@@ -6,7 +6,7 @@ Long-horizon, valuation-first equity research for a compounding portfolio. Compa
 | Ticker | Rating | Price | Fair value (10% / 9%) | Memo |
 |---|---|---|---|---|
 | **INTU** | **Foundation Buy** (with conditions) | $302.75 | $427 / $503 | [INTU memo](memos/INTU-foundation-memo-2026-10-12.md) |
-| ADSK | Fallback (ethics alternative), buy at ≤ $200 | $235.35 | $221 / $263 | — |
+| ADSK | Foundation Watch (INTU fallback), accumulate at ≤ $166 | $235.35 | $197 / $234 (probability-weighted) | [ADSK memo](memos/ADSK-foundation-memo-2026-10-12.md) |
 | NVDA | Foundation Watch, accumulate at ≤ $162 | $229.28 | — | [NVDA memo](memos/NVDA-foundation-memo-2026-10-12.md) |
 
 Full levels and checkpoints are in [`portfolio/watchlist.md`](portfolio/watchlist.md). The live dashboard is the "Portfolio valuation screen" artifact pinned in the claude.ai sidebar.
