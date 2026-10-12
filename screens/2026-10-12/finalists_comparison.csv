@@ -1,0 +1,6 @@
+ticker,price,fair_value_10pct,fair_value_9pct,base_irr_pct,bull_irr_pct,bear_irr_pct,prob_weighted_geo_irr_pct,bear_10y_loss_pct,true_fcf_yield_pct,implied_fcf_growth_10pct
+INTU,302.75,427,503,12.3,18.7,0.0,10.6,0,6.51,3.6
+DUOL,149.92,160,184,7.9,14.9,-4.1,6.4,-34,3.95,10.3
+ADSK,235.35,221,263,6.5,12.7,-4.4,5.2,-36,3.86,10.6
+PCTY,153.96,133,156,6.0,12.0,-3.1,5.1,-27,4.47,8.7
+NFLX,70.3,53,63,5.8,11.9,-7.3,3.8,-53,3.12,13.5
