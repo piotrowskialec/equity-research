@@ -1,0 +1,4 @@
+ticker,composite_rank,sentiment_current,sentiment_baseline,sentiment_momentum,sentiment_z_1mo,inst_13f_shares_chg_pct_q2_2026,inst_holders_chg_pct_q2_2026,job_postings_yoy_pct,job_postings_t30d_pct,gate_result,gate_reason
+MU,1,-0.12,0.01,-0.13,-1.25,1.22,29.57,156.11,12.73,FAIL,sentiment shock z<=-1.0 (CXMT DRAM news)
+NVDA,2,0.12,0.15,-0.03,-0.80,2.74,1.84,39.05,-4.72,PASS,
+SNDK,3,0.00,0.11,-0.11,-0.86,-1.94,54.53,142.52,-3.29,FAIL,net 13F share reduction; puts>calls
