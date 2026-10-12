@@ -1,0 +1,12 @@
+# Models
+
+Python 3 standard library only, no dependencies. Inputs are hard-coded from SEC filings (via MetricDuck) as of each pricing date and documented in the matching memo.
+
+| Script | What it produces | Run |
+|---|---|---|
+| `finalists_comparison.py` | The 10-year expected-return comparison of the finalists, all valued the same way | `python3 models/finalists_comparison.py screens/2026-10-12/finalists_comparison.csv` |
+| `intu_model.py` | Intuit reverse DCF, scenarios, fair value, Kelly sizing and the 30-year price path | `python3 models/intu_model.py memos/intu-30y-projection.csv` |
+| `nvda_model.py` | NVIDIA reverse DCF, scenarios, Kelly sizing and the 30-year price path | `python3 models/nvda_model.py memos/nvda-30y-projection.csv` |
+| `../screens/2026-10-12/screen.py` | The ranking for the PEG / ROE / P/E batch screen | `cd screens/2026-10-12 && python3 screen.py` |
+
+To update a model, change the inputs at the top of the script (price, shares, net debt, true FCF, scenario paths), re-run it, and record the new date in the memo.
