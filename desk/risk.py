@@ -69,3 +69,17 @@ def ewma_vol(returns, halflife=20, periods_per_year=252):
     """Exponentially weighted annualized volatility of a return series (last value)."""
     var = (returns ** 2).ewm(halflife=halflife).mean()
     return float(np.sqrt(var.iloc[-1] * periods_per_year))
+
+
+def overlay(signal, returns, target_vol=None, max_gross=1.0, halflife=20, periods_per_year=252):
+    """Exposure limits applied after, and independently of, the strategy logic.
+
+    Scales the strategy's signal toward `target_vol` (annualized) using volatility estimated
+    from returns through bar t only, then caps gross exposure at `max_gross`. Strategy code
+    never sees these limits, so a buggy or overfit signal cannot exceed them.
+    """
+    exp = signal.clip(-max_gross, max_gross)
+    if target_vol:
+        vol = np.sqrt((returns ** 2).ewm(halflife=halflife).mean() * periods_per_year)
+        exp = (signal * (target_vol / vol.replace(0.0, np.nan))).fillna(0.0)
+    return exp.clip(-max_gross, max_gross)

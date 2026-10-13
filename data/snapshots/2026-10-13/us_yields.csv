@@ -1,0 +1,27 @@
+kind,item,value,unit,chg_1d_bp,chg_1w_bp,one_week_ago,one_month_ago,range_52w_low,range_52w_high,as_of,source,notes
+curve,1M,4.13,%,,,,,,,2026-10-09,"Bigdata.com country tearsheet (US; FXStreet macro, FMP market data)",
+curve,2M,4.13,%,,,,,,,2026-10-09,Bigdata.com market tearsheet (FMP),
+curve,3M,4.25,%,,,4.19,4.00,3.82,4.28,2026-10-09,"Bigdata.com country tearsheet (US; FXStreet macro, FMP market data)",
+curve,6M,4.32,%,,,,,,,2026-10-09,"Bigdata.com country tearsheet (US; FXStreet macro, FMP market data)",
+curve,1Y,4.47,%,2,0,4.46,4.28,3.97,4.59,2026-10-09,"Bigdata.com country tearsheet (US; FXStreet macro, FMP market data)",
+curve,2Y,4.80,%,4,-3,4.83,4.56,4.13,4.92,2026-10-09,"Bigdata.com country tearsheet (US; FXStreet macro, FMP market data)",
+curve,3Y,4.89,%,,,,,,,2026-10-09,Bigdata.com market tearsheet (FMP),
+curve,5Y,5.02,%,2,-4,5.06,4.75,4.26,5.09,2026-10-09,"Bigdata.com country tearsheet (US; FXStreet macro, FMP market data)",
+curve,7Y,5.13,%,,,,,,,2026-10-09,Bigdata.com market tearsheet (FMP),
+curve,10Y,5.24,%,2,-4,5.28,4.95,4.55,5.31,2026-10-09,"Bigdata.com country tearsheet (US; FXStreet macro, FMP market data)",
+curve,20Y,5.65,%,,,,,,,2026-10-09,"Bigdata.com country tearsheet (US; FXStreet macro, FMP market data)",
+curve,30Y,5.60,%,0,-3,5.63,5.37,5.06,5.67,2026-10-09,"Bigdata.com country tearsheet (US; FXStreet macro, FMP market data)",
+spread,2s10s,44,bp,,,45,39,20,52,2026-10-09,"Bigdata.com country tearsheet (US; FXStreet macro, FMP market data)",
+spread,3M-10Y,99,bp,,,108,95,69,108,2026-10-09,"Bigdata.com country tearsheet (US; FXStreet macro, FMP market data)",
+spread,10s30s,35,bp,,,34,41,29,58,2026-10-09,"Bigdata.com country tearsheet (US; FXStreet macro, FMP market data)",
+spread,5s30s,58,bp,,,57,62,41,92,2026-10-09,"Bigdata.com country tearsheet (US; FXStreet macro, FMP market data)",
+intraday,10Y,5.193,%,-5,,,,,,2026-10-13T12:00Z,Tradeweb via Morningstar/Dow Jones (Bigdata.com search) https://app.bigdata.com/documents/1F8E32AE3D0DC81EA149785CEB0B96BC,"intraday, not a close"
+intraday,30Y,5.557,%,-4.1,,,,,,2026-10-13T12:00Z,Tradeweb via Morningstar/Dow Jones (Bigdata.com search) https://app.bigdata.com/documents/1F8E32AE3D0DC81EA149785CEB0B96BC,"intraday, not a close"
+recent_high,10Y,5.365,%,,,,,,,2026-10-07,CNBC via Bigdata.com https://app.bigdata.com/documents/F7E1B631C83CF8CA2242FF38E26025B4,24-year high per CNBC/Morningstar; tearsheet 52w range (5.31) is on a different basis
+recent_high,30Y,5.732,%,,,,,,,2026-10-07,CNBC via Bigdata.com https://app.bigdata.com/documents/F7E1B631C83CF8CA2242FF38E26025B4,Morningstar gives 5.733%
+policy,Fed funds target (upper),4.00,%,25,,,,,,2026-09-16T18:00Z,"Bigdata.com country tearsheet (US; FXStreet macro, FMP market data)",range 3.75-4.00% after a 25bp hike; next decision 2026-10-28 18:00 UTC
+auction,3-Month Bill,4.08,%,,,,,,,2026-10-13T15:30Z,"Bigdata.com country tearsheet (US; FXStreet macro, FMP market data)",previous 4.05%
+auction,6-Month Bill,4.20,%,,,,,,,2026-10-13T15:30Z,"Bigdata.com country tearsheet (US; FXStreet macro, FMP market data)",previous 4.17%
+auction,3-Year Note,4.93,%,,,,,,,2026-10-06T17:00Z,"Bigdata.com country tearsheet (US; FXStreet macro, FMP market data)",previous 4.47%
+auction,10-Year Note,5.30,%,,,,,,,2026-10-07T17:00Z,"Bigdata.com country tearsheet (US; FXStreet macro, FMP market data)",previous 4.83%
+auction,30-Year Bond,5.62,%,,,,,,,2026-10-08T17:00Z,"Bigdata.com country tearsheet (US; FXStreet macro, FMP market data)",previous 5.31%

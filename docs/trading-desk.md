@@ -25,6 +25,13 @@ The Quant Strategist runs on a different model from the other five roles. The or
 
 The full cycle runs once a day before the 08:00 UTC briefing. The hourly run is a lighter monitoring pass. The Scanner refreshes the snapshot and checks every open plan's entry, stop and invalidation levels. The full pipeline runs only when a level is hit, a plan is invalidated or a move exceeds the unusual-activity thresholds. This avoids re-trading noise every hour.
 
+## Validation and paper trading
+Systematic ideas follow one path: hypothesis, then backtest net of the full cost model, then the rejection engine, then the paper book, then review.
+1. **Rejection engine** (`desk/validation.py`). It chooses parameters in-sample only. A rule must then pass every gate in `config/desk.yaml`: out-of-sample Sharpe and drawdown, 2x costs, walk-forward, deflated Sharpe (with the trial count taken from the ledger), parameter and sub-period robustness, and beating buy-and-hold.
+2. **Experiment ledger** (`backtests/ledger.jsonl`). Every configuration and decision, failures included, with the code commit and data checksum. `desk.ledger.funnel` gives the research funnel.
+3. **Paper book** (`research/paper/book.csv`, `desk/paper.py`). Active trade plans are forward-tracked with hypothetical fills at observed prices plus costs. Nothing is sent to a broker. The hourly pass calls `paper.update` with the latest prices.
+4. **Weekly review.** Compare paper results, in R multiples, with what the backtests claimed. A rule whose live behaviour diverges goes back to the hypothesis stage.
+
 ## Candidate idea schema (`research/<date>/candidates/<agent>.json`)
 A JSON list. Each idea:
 ```json
@@ -48,7 +55,7 @@ A JSON list. Each idea:
 `asset_class` is one of `equity`, `equity_etf`, `option`, `future`, `fx`, `crypto`, `rates`. `direction` is `long`, `short` or `neutral`.
 
 ## Rules every agent follows
-1. **Research only.** Never place, simulate placing or route an order. Every output is labelled research and education.
+1. **Research only.** Never place or route an order. Hypothetical paper tracking of research plans is allowed. Every output is labelled research and education.
 2. **Provenance.** Every number cites its source and as-of time (tool and timestamp, or a file path). Never use a figure from memory. If data is missing, write `DATA MISSING: <what>, <why>` and move on.
 3. **Profile and exclusions.** Apply `investor_profile` and `exclusions` from the config before proposing anything. Defined risk only; no leverage; no lottery tickets.
 4. **No overfitting.** State how many configurations were tested and compare the best Sharpe with `desk.backtest.expected_max_sharpe`. Prefer rules that work across parameters, periods and markets.
@@ -67,6 +74,11 @@ A JSON list. Each idea:
 | `desk/data.py` | Download and load the history files; provenance manifest |
 | `desk/backtest.py` | Vectorized backtests (decide at bar t, hold from bar t+1), metrics, in-sample and out-of-sample splits, parameter sweeps, event studies, luck benchmark for the best of N Sharpe ratios |
 | `desk/risk.py` | Volatility stops, position sizing at a fixed risk per idea, reward/risk, portfolio heat, stress tests, correlation |
+| `desk/indicators.py` | Technical indicators from their published definitions (moving averages, RSI, MACD, Bollinger, Keltner, Donchian, ATR, ADX, SuperTrend, PSAR, Ichimoku, VWAP, OBV, MFI, CMF, pivots, volume profile and more), all causal |
+| `desk/execution.py` | Cost model and net-of-cost simulation: net = gross - fees - spread and slippage - impact - other |
+| `desk/validation.py` | The rejection engine |
+| `desk/ledger.py` | Experiment ledger and research funnel |
+| `desk/paper.py` | Paper-trading book for active plans |
 | `desk/charts.py` | PNG line, bar and heatmap charts in the briefing's house style |
 
-Dependencies: Python 3 with pandas, numpy, matplotlib and PyYAML (`requirements.txt`).
+Dependencies: Python 3 with pandas, numpy, matplotlib, PyYAML and tabulate (`requirements.txt`). Tests: `python3 -m unittest discover tests`.

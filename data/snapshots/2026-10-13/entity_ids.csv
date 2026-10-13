@@ -1,0 +1,39 @@
+ticker,name,rp_entity_id,security_type,listing_type,group,resolved_at_utc,source
+NVDA,NVIDIA Corp.,E09E2B,COMPANY,PUBLIC,coverage_focus,2026-10-13T16:01Z,Bigdata.com find_securities
+AMD,Advanced Micro Devices Inc.,69345C,COMPANY,PUBLIC,coverage_focus,2026-10-13T16:01Z,Bigdata.com find_securities
+MSFT,Microsoft Corp.,228D42,COMPANY,PUBLIC,coverage_focus,2026-10-13T16:01Z,Bigdata.com find_securities
+GOOGL,Alphabet Inc.,4A6F00,COMPANY,PUBLIC,coverage_focus,2026-10-13T16:01Z,Bigdata.com find_securities
+META,Meta Platforms Inc.,12E454,COMPANY,PUBLIC,coverage_focus,2026-10-13T16:01Z,Bigdata.com find_securities
+AAPL,Apple Inc.,D8442A,COMPANY,PUBLIC,coverage_focus,2026-10-13T16:01Z,Bigdata.com find_securities
+IBM,IBM Corp.,8D4486,COMPANY,PUBLIC,coverage_focus,2026-10-13T16:01Z,Bigdata.com find_securities
+PLTR,Palantir Technologies Inc.,F1C69A,COMPANY,PUBLIC,coverage_focus,2026-10-13T16:01Z,Bigdata.com find_securities
+IONQ,IonQ Inc.,E399BC,COMPANY,PUBLIC,coverage_focus,2026-10-13T16:01Z,Bigdata.com find_securities
+TSLA,Tesla Inc.,DD3BB1,COMPANY,PUBLIC,coverage_focus,2026-10-13T16:01Z,Bigdata.com find_securities
+MP,MP Materials Corp.,23EA2A,COMPANY,PUBLIC,coverage_focus,2026-10-13T16:01Z,Bigdata.com find_securities
+VRT,Vertiv Holdings Co.,96D34D,COMPANY,PUBLIC,coverage_focus,2026-10-13T16:01Z,Bigdata.com find_securities
+RIOT,Riot Platforms Inc.,56AAC4,COMPANY,PUBLIC,coverage_focus,2026-10-13T16:01Z,Bigdata.com find_securities
+INTU,Intuit Inc.,F11638,COMPANY,PUBLIC,memo_watchlist,2026-10-13T16:01Z,Bigdata.com find_securities
+ADSK,Autodesk Inc.,64E346,COMPANY,PUBLIC,memo_watchlist,2026-10-13T16:01Z,Bigdata.com find_securities
+TSM,TSMC Ltd. (Taiwan),9417FE,COMPANY,PUBLIC,calendar_extra,2026-10-13T16:01Z,Bigdata.com find_securities
+ASML,ASML Holding N.V.,AFCFF2,COMPANY,PUBLIC,calendar_extra,2026-10-13T16:01Z,Bigdata.com find_securities
+AVGO,Broadcom Inc.,09DE1F,COMPANY,PUBLIC,calendar_extra,2026-10-13T16:01Z,Bigdata.com find_securities
+ORCL,Oracle Corp.,D6489C,COMPANY,PUBLIC,calendar_extra,2026-10-13T16:01Z,Bigdata.com find_securities
+NFLX,Netflix Inc.,ECD263,COMPANY,PUBLIC,calendar_extra,2026-10-13T16:01Z,Bigdata.com find_securities
+JPM,JPMorgan Chase & Co.,619882,COMPANY,PUBLIC,us_bank,2026-10-13T16:01Z,Bigdata.com find_securities
+BAC,Bank of America Corp.,990AD0,COMPANY,PUBLIC,us_bank,2026-10-13T16:01Z,Bigdata.com find_securities
+WFC,Wells Fargo & Co.,E8846E,COMPANY,PUBLIC,us_bank,2026-10-13T16:01Z,Bigdata.com find_securities
+C,Citigroup Inc.,58CA9A,COMPANY,PUBLIC,us_bank,2026-10-13T16:01Z,Bigdata.com find_securities
+GS,Goldman Sachs Group Inc.,50070E,COMPANY,PUBLIC,us_bank,2026-10-13T16:01Z,Bigdata.com find_securities
+MS,Morgan Stanley Co.,9196A2,COMPANY,PUBLIC,us_bank,2026-10-13T16:01Z,Bigdata.com find_securities
+005930.KS,Samsung Electronics Co. Ltd.,B811D5,COMPANY,PUBLIC,korea_memory,2026-10-13T16:01Z,Bigdata.com find_securities
+000660.KS,SK Hynix Inc.,482909,COMPANY,PUBLIC,korea_memory,2026-10-13T16:01Z,Bigdata.com find_securities
+SPY,State Street SPDR S&P 500 ETF Trust,672082,ETF,,macro_etf,2026-10-13T16:04Z,Bigdata.com find_securities
+QQQ,Invesco QQQ Trust Series 1,5FJWA4,ETF,,macro_etf,2026-10-13T16:04Z,Bigdata.com find_securities
+IWM,iShares Russell 2000 ETF,279228,ETF,,macro_etf,2026-10-13T16:04Z,Bigdata.com find_securities
+XLK,Technology Select Sector SPDR Fund ETF,B1E90E,ETF,,macro_etf,2026-10-13T16:04Z,Bigdata.com find_securities
+XLE,Energy Select Sector SPDR Fund,9H6YKE,ETF,,macro_etf,2026-10-13T16:01Z,Bigdata.com find_securities
+TLT,iShares 20+ Year Treasury Bond ETF,70CCB2,ETF,,macro_etf,2026-10-13T16:04Z,Bigdata.com find_securities
+IEF,iShares 7-10 Year Treasury Bond ETF,UGFT4O,ETF,,macro_etf,2026-10-13T16:04Z,Bigdata.com find_securities
+GLD,SPDR Gold Shares,EE6C5C,ETF,,macro_etf,2026-10-13T16:04Z,Bigdata.com find_securities
+EWY,iShares MSCI South Korea ETF,QWARB6,ETF,,country_etf,2026-10-13T16:01Z,Bigdata.com find_securities
+SMH,VanEck Semiconductor ETF,FA71E8,ETF,,sector_etf,2026-10-13T16:04Z,Bigdata.com find_securities

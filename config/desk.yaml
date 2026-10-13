@@ -63,3 +63,19 @@ data_sources:
     - cdn.cboe.com
     - mcp.metricduck.com
   not_available: [Bloomberg Terminal, TradingView (no public API), FINRA short-interest feed]
+
+validation:                         # the rejection engine (desk/validation.py); a rule must pass every gate
+  min_is_sharpe: 0.0
+  min_oos_sharpe: 0.3               # annualized, net of base costs
+  max_oos_drawdown: -0.35
+  min_trades: 10
+  cost_multiple: 2.0                # every cost doubled...
+  min_sharpe_at_cost_multiple: 0.0  # ...and the out-of-sample Sharpe must stay positive
+  min_wf_sharpe: 0.2                # stitched walk-forward test windows
+  min_wf_efficiency: 0.5
+  min_dsr: 0.95                     # deflated Sharpe probability, trials counted from the ledger
+  min_neighbor_ratio: 0.5
+  subperiods: 3
+  min_positive_subperiods: 2
+  require_beats_benchmark: true     # out-of-sample Sharpe at least buy-and-hold's
+  cost_presets: desk/execution.py PRESETS (assumptions; always stress-tested)

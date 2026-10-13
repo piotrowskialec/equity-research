@@ -1,0 +1,70 @@
+[
+  {
+    "id": "20261013-fund-01",
+    "asset": "VRT",
+    "asset_class": "equity",
+    "direction": "long",
+    "thesis": "Vertiv (data-center power and cooling) fell 2.4% today and trades 35% below its consensus target median of $357.50 ahead of Q3 results on Oct 21. Fundamentals could not be refreshed this cycle, so this is a watch item, not a trade.",
+    "evidence": [
+      {
+        "fact": "VRT price, 1-day change, target median",
+        "value": "$233.68, -2.37%, $357.50",
+        "source": "Bigdata.com portfolio tearsheet",
+        "as_of": "2026-10-13T16:01Z"
+      },
+      {
+        "fact": "Q2 FY2026 EPS vs estimate",
+        "value": "1.52 vs 1.42 (+7.0%)",
+        "source": "Bigdata.com portfolio tearsheet",
+        "as_of": "2026-10-13T16:01Z"
+      }
+    ],
+    "catalysts": [
+      {
+        "event": "VRT Q3 2026 results",
+        "date": "2026-10-21T15:00Z"
+      }
+    ],
+    "horizon": "watch until Oct 21 results",
+    "ethics": {
+      "status": "pass",
+      "notes": ""
+    },
+    "confidence": "low",
+    "proposed_by": "fundamentals-analyst"
+  },
+  {
+    "id": "20261013-fund-02",
+    "asset": "INTU",
+    "asset_class": "equity",
+    "direction": "long",
+    "thesis": "Intuit at $307.58 is below the memo's tranche-1 level ($310; Foundation Buy, fair value $381-427).",
+    "evidence": [
+      {
+        "fact": "INTU price",
+        "value": "$307.58",
+        "source": "Bigdata.com portfolio tearsheet",
+        "as_of": "2026-10-13T16:01Z"
+      },
+      {
+        "fact": "FTC opinion and order: deceptive 'free' TurboTax advertising",
+        "value": "2024-01-22",
+        "source": "memos/INTU-foundation-memo-2026-10-12.md section 7",
+        "as_of": "2026-10-12"
+      }
+    ],
+    "catalysts": [
+      {
+        "event": "Q1 FY27 results",
+        "date": "late Nov 2026 (estimated)"
+      }
+    ],
+    "horizon": "multi-year (memo)",
+    "ethics": {
+      "status": "fail",
+      "notes": "FTC finding of deceptive advertising on 2024-01-22 is inside the desk's 3-year ethics gate (until 2027-01-22). The long-term memo leaves the decision to the investor; the trading desk does not propose it."
+    },
+    "confidence": "medium",
+    "proposed_by": "fundamentals-analyst"
+  }
+]

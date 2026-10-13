@@ -1,0 +1,47 @@
+[
+  {
+    "id": "20261013-quant-01",
+    "asset": "SPY",
+    "direction": "long",
+    "decision": "ADJUST",
+    "vol_annual": 15.45,
+    "vol_source": "VIX 15.45 as implied-volatility proxy (Bigdata.com, 2026-10-13T16:00Z); no ETF tearsheet credits left",
+    "entry_ref": 776.69,
+    "stop": 722.0,
+    "risk_pct": 0.7,
+    "notional_pct": 10.0,
+    "units": 12.9,
+    "cluster": "US equity beta",
+    "risk_notes": "Notional cap (10%) binds, so risk at stop is 0.70%, not 1%. Adjusted: no entry before the CPI print; enter only if SPY holds above its 50-day level (~767.7)."
+  },
+  {
+    "id": "20261013-scanner-02",
+    "asset": "IEF",
+    "direction": "long",
+    "decision": "ADJUST",
+    "vol_annual": 6.11,
+    "vol_source": "IEF 20-day realized volatility, Bigdata.com ETF tearsheet 2026-10-13T16:04Z",
+    "entry_ref": 89.15,
+    "stop": 88.4,
+    "risk_pct": 0.08,
+    "notional_pct": 10.0,
+    "units": 112,
+    "cluster": "rates / inflation",
+    "risk_notes": "Adjusted: entry only at 89.00-89.30 after CPI, which is what gets the first target to at least 2R. Positively correlated with SPY in an inflation shock (both fall on a hot CPI)."
+  },
+  {
+    "id": "20261013-quant-02",
+    "asset": "SPY put spread (hedge)",
+    "direction": "neutral",
+    "decision": "APPROVE (premium-capped, watch until priced)",
+    "vol_annual": 15.45,
+    "vol_source": "VIX",
+    "entry_ref": null,
+    "stop": null,
+    "risk_pct": 0.5,
+    "notional_pct": null,
+    "units": null,
+    "cluster": "hedge",
+    "risk_notes": "Max loss = premium, capped at 0.5% of equity. No option quotes this cycle: strikes and R/R must be set from a live chain before it counts as a plan."
+  }
+]

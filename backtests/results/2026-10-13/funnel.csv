@@ -1,0 +1,10 @@
+stage,count
+configurations tested,30
+strategy families evaluated,6
+passed preliminary,3
+passed cost 2x,3
+passed walk forward,3
+passed multiple testing,2
+passed robustness,2
+passed benchmark,1
+approved for paper trading,1

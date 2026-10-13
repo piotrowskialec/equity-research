@@ -1,0 +1,3 @@
+id,plan_date,asset,direction,entry_low,entry_high,stop,t1,t2,time_stop,units,risk_pct,status,opened_at,entry_price,t1_hit,closed_at,exit_price,exit_reason,r_multiple,last_price,last_marked_at,unrealized_r
+20261013-quant-01,2026-10-13,SPY,long,767.7,780.0,722.0,887.0,920.0,2027-10-13,12.9,0.7,pending,,,False,,,,,,,
+20261013-scanner-02,2026-10-13,IEF,long,89.0,89.3,88.4,91.56,94.26,2026-12-11,112.0,0.08,pending,,,False,,,,,,,

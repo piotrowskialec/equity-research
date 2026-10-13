@@ -76,7 +76,8 @@ def hbars(labels, values, path, title, subtitle="", source="", fmt="{:+.1f}%", d
     for yi, v in zip(y, values):
         ax.text(v + (0.015 * span if v >= 0 else -0.015 * span), yi, fmt.format(v),
                 va="center", ha="left" if v >= 0 else "right", color=INK_2, fontsize=8.5)
-    ax.set_xlim(min(0, min(values)) - 0.18 * span, max(0, max(values)) + 0.18 * span)
+    lo = min(0, min(values))
+    ax.set_xlim(lo - 0.18 * span if lo < 0 else 0, max(0, max(values)) + 0.18 * span)
     return _finish(fig, ax, title, subtitle, source, path)
 
 

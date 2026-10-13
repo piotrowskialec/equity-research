@@ -93,7 +93,7 @@ def main(date):
     for i, c in enumerate(kept, 1):
         lines += ["", f"**{i}. {c['asset']} ({c['direction']})**: {c['thesis']}"]
         for ev in c.get("evidence", []):
-            lines.append(f"- {ev.get('fact', '')} ({ev.get('source', '')}, {ev.get('as_of', '')})")
+            lines.append(f"- {ev.get('fact', '')}: {ev.get('value', '')} {ev.get('unit', '')} ({ev.get('source', '')}, {ev.get('as_of', '')})")
     if dropped:
         lines += ["", "## Dropped at pre-screen", "", "| Asset | Direction | Reason |", "|---|---|---|"]
         for c in dropped:

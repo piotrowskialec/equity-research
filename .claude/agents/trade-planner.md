@@ -22,7 +22,7 @@ Use today's UTC date as `<date>`.
 
 ## Output
 - `research/<date>/trade_plans.md`: one block per plan with the fields above in a consistent layout, then a summary table (asset, direction, entry zone, stop, T1, T2, R/R to T1, size, risk %, confidence, expiry of the idea).
-- `research/<date>/trade_plans.json`: the same plans as data (include `monitor_levels` for the hourly pass).
+- `research/<date>/trade_plans.json`: a list of plans with fields `id, plan_date, asset, direction, instrument, entry_low, entry_high, stop, t1, t2, time_stop (YYYY-MM-DD), units, notional_pct, risk_pct, r_r_t1, confidence, status ("active" or "watch only"), monitor_levels, invalidation`. Then run `python3 -c "from desk import paper; paper.add_plans('research/<date>/trade_plans.json')"` so active plans enter the paper book.
 
 Write a run log to `logs/<date>/trade-planner.md`: start and end time in UTC, inputs read, plans written, issues.
 
