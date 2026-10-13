@@ -1,0 +1,104 @@
+[
+  {
+    "id": "20261013-quant-01",
+    "plan_date": "2026-10-13",
+    "asset": "SPY",
+    "direction": "long",
+    "instrument": "SPY ETF",
+    "entry_low": 767.7,
+    "entry_high": 780.0,
+    "stop": 722.0,
+    "t1": 887.0,
+    "t2": 920.0,
+    "time_stop": "2027-10-13",
+    "units": 12.9,
+    "notional_pct": 10.0,
+    "risk_pct": 0.7,
+    "r_r_t1": 2.01,
+    "confidence": "medium",
+    "status": "active",
+    "monitor_levels": {
+      "enter_after": "2026-10-14T12:30Z CPI",
+      "zone": [
+        767.7,
+        780.0
+      ],
+      "stop": 722.0,
+      "rule_exit": "monthly S&P 500 average below its 12-month average (~SPY 710 today)"
+    },
+    "invalidation": "Monthly trend rule turns flat, or SPY closes below 722 (the 200-day average)."
+  },
+  {
+    "id": "20261013-scanner-02",
+    "plan_date": "2026-10-13",
+    "asset": "IEF",
+    "direction": "long",
+    "instrument": "IEF ETF",
+    "entry_low": 89.0,
+    "entry_high": 89.3,
+    "stop": 88.4,
+    "t1": 91.56,
+    "t2": 94.26,
+    "time_stop": "2026-12-11",
+    "units": 112,
+    "notional_pct": 10.0,
+    "risk_pct": 0.08,
+    "r_r_t1": 3.2,
+    "confidence": "low",
+    "status": "active",
+    "monitor_levels": {
+      "enter_after": "2026-10-14T12:30Z CPI",
+      "zone": [
+        89.0,
+        89.3
+      ],
+      "stop": 88.4,
+      "invalidate_if": "10-year yield above 5.365%"
+    },
+    "invalidation": "Hot CPI pushes the 10-year above 5.365% (last week's 24-year high), or IEF closes below 88.40."
+  },
+  {
+    "id": "20261013-quant-02",
+    "plan_date": "2026-10-13",
+    "asset": "SPY put spread",
+    "direction": "neutral",
+    "instrument": "long ~5% OTM / short ~12% OTM SPY puts, 60-90 days",
+    "status": "watch only",
+    "risk_pct": 0.5,
+    "confidence": "low",
+    "monitor_levels": {
+      "price_from": "live option chain",
+      "premium_cap_pct_equity": 0.5
+    },
+    "invalidation": "VIX above 20 before entry (protection no longer cheap)."
+  },
+  {
+    "id": "20261013-scanner-01",
+    "plan_date": "2026-10-13",
+    "asset": "XLE",
+    "direction": "long",
+    "status": "watch only",
+    "confidence": "low",
+    "monitor_levels": {
+      "pullback_zone": [
+        62.8,
+        63.5
+      ],
+      "stop_if_entered": 57.3,
+      "invalidate_if": "verified Hormuz reopening deal"
+    },
+    "invalidation": "Close below the 50-day average (62.80) or a verified reopening of Hormuz."
+  },
+  {
+    "id": "20261013-fund-01",
+    "asset": "VRT",
+    "direction": "long",
+    "status": "watch only",
+    "confidence": "low",
+    "plan_date": "2026-10-13",
+    "monitor_levels": {
+      "event": "Q3 results 2026-10-21T15:00Z"
+    },
+    "invalidation": "Guidance cut on Oct 21."
+  }
+]

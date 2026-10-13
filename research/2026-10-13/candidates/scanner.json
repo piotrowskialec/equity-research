@@ -1,0 +1,73 @@
+[
+  {
+    "id": "20261013-scanner-01",
+    "asset": "XLE",
+    "asset_class": "equity_etf",
+    "direction": "long",
+    "thesis": "Energy equities are the most liquid way to hold the ongoing Middle East supply shock and the extreme distillate/refining tightness (heating oil +129.9% YTD vs WTI +63.2%). XLE is in a confirmed uptrend, 0.3% below its 52-week high and above rising 50- and 200-day averages, and it diversifies the desk's tech-heavy coverage. Risk-first: add on pullbacks toward the 50-day average rather than chasing an RSI near 69; the idea is invalidated by a daily close below the 50-day average (62.80) or a verified Hormuz reopening deal.",
+    "evidence": [
+      {"fact": "XLE return YTD / 3M / 1D", "value": "49.53 / 17.39 / 1.28", "unit": "%", "source": "Bigdata.com market tearsheet (FMP)", "as_of": "2026-10-13T16:00Z", "url": "https://bigdata.com"},
+      {"fact": "XLE last vs 52-week high, 50-day MA, 200-day MA", "value": "66.81 vs 67.01 / 62.80 / 57.16", "unit": "USD", "source": "Bigdata.com ETF tearsheet (FMP)", "as_of": "2026-10-13T16:04Z", "url": "https://bigdata.com"},
+      {"fact": "XLE RSI(14) and 20-day realized volatility", "value": "68.69 / 22.77", "unit": "index / %", "source": "Bigdata.com ETF tearsheet (FMP)", "as_of": "2026-10-13T16:04Z", "url": "https://bigdata.com"},
+      {"fact": "XLE average daily volume (liquidity check vs desk minimum of $20M ADV)", "value": "30956611", "unit": "shares", "source": "Bigdata.com ETF tearsheet (FMP)", "as_of": "2026-10-13T16:04Z", "url": "https://bigdata.com"},
+      {"fact": "Heating oil futures YTD vs WTI futures YTD (refining/distillate tightness)", "value": "129.86 vs 63.17", "unit": "%", "source": "Bigdata.com market tearsheet (FMP)", "as_of": "2026-10-13T16:00Z", "url": "https://bigdata.com"},
+      {"fact": "Refiners in XLE top 10: MPC 5.11%, VLO 5.01%, PSX 4.79%", "value": "14.91", "unit": "% of fund", "source": "Bigdata.com ETF tearsheet (FMP)", "as_of": "2026-10-13T16:04Z", "url": "https://bigdata.com"},
+      {"fact": "US average diesel price, +72% y/y (AAA)", "value": "6.28", "unit": "USD/gal", "source": "CNBC via Bigdata.com", "as_of": "2026-10-13T15:48Z", "url": "https://app.bigdata.com/documents/0DF3E967ABF85B34C988D814CF28BE67"},
+      {"fact": "Iran has launched more than a dozen strikes on shipping near Hormuz since end-September; US blockade of Iranian ports continues", "value": "12+", "unit": "strikes", "source": "Benzinga via Bigdata.com", "as_of": "2026-10-13T05:42Z", "url": "https://app.bigdata.com/documents/F2871A99CC3217AD69640C527A64CE99"},
+      {"fact": "Iran calls US response to its 7 conditions for reopening Hormuz 'inadequate'", "value": "7", "unit": "conditions", "source": "MT Newswires via Bigdata.com", "as_of": "2026-10-12T09:23Z", "url": "https://app.bigdata.com/documents/6F56EDD9870CF53CC7351B2E49837421"},
+      {"fact": "Global crude freight rate (Goldman estimate), vs $4/bbl a year ago; Dated Brent at a $40/bbl premium to WTI", "value": "30", "unit": "USD/bbl", "source": "Dow Jones/Morningstar via Bigdata.com", "as_of": "2026-10-13T08:26Z", "url": "https://app.bigdata.com/documents/4D9210BC4348EFB3654A374332FE1EFE"},
+      {"fact": "COUNTER-EVIDENCE: Saudi crude output rose ~2 mb/d in September as Hormuz shipments resumed; OPEC cut 2026 demand growth to 200k b/d", "value": "8.372", "unit": "mb/d", "source": "MT Newswires (OPEC MOMR) via Bigdata.com", "as_of": "2026-10-13T14:18Z", "url": "https://app.bigdata.com/documents/EB118066E3ACC523B763A617F299ED8F"},
+      {"fact": "COUNTER-EVIDENCE: WTI futures 1-month change (crude has faded while XLE held up)", "value": "-5.95", "unit": "%", "source": "Bigdata.com market tearsheet (FMP)", "as_of": "2026-10-13T16:00Z", "url": "https://bigdata.com"},
+      {"fact": "COUNTER-EVIDENCE: a Q2 ceasefire framework briefly took Brent toward $70/bbl (event-driven reversal risk)", "value": "70", "unit": "USD/bbl", "source": "Anchor Capital 4Q26 strategy (PubT) via Bigdata.com", "as_of": "2026-10-13T12:07Z", "url": "https://app.bigdata.com/documents/7AC07818338E8C2471A399A50BEE5F35"}
+    ],
+    "catalysts": [
+      {"event": "US CPI (Sep)", "date": "2026-10-14T12:30Z"},
+      {"event": "EIA weekly crude, distillate and gasoline stocks", "date": "2026-10-15T16:00Z"},
+      {"event": "US-Iran talks on Hormuz; Trump said no US strike on Iran before the midterms", "date": "2026-11-03"}
+    ],
+    "horizon": "2-8 weeks",
+    "signal": "Discretionary trend filter: price above rising 50- and 200-day MAs and within 1% of the 52-week high; entry on pullback toward the 50-day MA. Not backtested by the scanner (no ETF price history in data/history).",
+    "backtest_ref": "",
+    "suggested_levels": {"pullback_zone": "63.0-64.5", "invalidation": "daily close below the 50-day MA (62.80 on 2026-10-13)", "breakout_reference": "52-week high 67.01", "note": "Illustrative only; the Trade Planner sets entry, stop and targets. At 66.81 a stop under the 50-day MA is ~6.0% away, so a 2R first target would need ~74.8 (+12%)."},
+    "ethics": {"status": "review", "notes": "Energy is not an excluded category in config/desk.yaml. The constituent-level ethics gate (regulator finding of deceptive practice in the last three years) was not checked for XLE's 21 holdings this cycle; the Risk Analyst should confirm before approval."},
+    "confidence": "low",
+    "confidence_reason": "Strong trend and supply evidence, but the oil market is event-driven: a verified Hormuz deal could reverse crude quickly, and OPEC data already show Gulf exports recovering. XLE is extended (RSI 68.7, +16.9% above its 200-day MA).",
+    "proposed_by": "market-scanner"
+  },
+  {
+    "id": "20261013-scanner-02",
+    "asset": "IEF",
+    "asset_class": "rates",
+    "direction": "long",
+    "thesis": "Conditional mean-reversion long in 7-10 year Treasuries through IEF (1x, unlevered). The 10-year yield hit a 24-year high of 5.365% last week while September payrolls (+29K vs 90K) and August core PCE (3.0% vs 3.3%) came in soft, and markets expect the Fed to hold on Oct 28. Act only after the Oct 14 CPI, and only if IEF holds above its 52-week low (88.64). A hot CPI that takes the 10-year above 5.365% invalidates the idea.",
+    "evidence": [
+      {"fact": "US 10-year yield, close", "value": "5.24", "unit": "%", "source": "Bigdata.com country tearsheet (US)", "as_of": "2026-10-09", "url": "https://bigdata.com"},
+      {"fact": "US 10-year yield intraday, down 5bp on lower oil and the AI-stock pullback", "value": "5.193", "unit": "%", "source": "Tradeweb via Dow Jones/Morningstar on Bigdata.com", "as_of": "2026-10-13T12:00Z", "url": "https://app.bigdata.com/documents/1F8E32AE3D0DC81EA149785CEB0B96BC"},
+      {"fact": "US 10-year 24-year high reached last week", "value": "5.365", "unit": "%", "source": "CNBC via Bigdata.com", "as_of": "2026-10-10T10:00Z", "url": "https://app.bigdata.com/documents/F7E1B631C83CF8CA2242FF38E26025B4"},
+      {"fact": "IEF last vs 52-week low, 50-day MA, 200-day MA", "value": "89.52 vs 88.64 / 91.56 / 94.26", "unit": "USD", "source": "Bigdata.com ETF tearsheet (FMP)", "as_of": "2026-10-13T16:04Z", "url": "https://bigdata.com"},
+      {"fact": "IEF RSI(14) now / 1 month ago; 20-day realized volatility", "value": "36.71 / 26.42; 6.11", "unit": "index; %", "source": "Bigdata.com ETF tearsheet (FMP)", "as_of": "2026-10-13T16:04Z", "url": "https://bigdata.com"},
+      {"fact": "Nonfarm payrolls (Sep) vs consensus", "value": "29 vs 90", "unit": "thousand", "source": "Bigdata.com country tearsheet (FXStreet)", "as_of": "2026-10-02T12:30Z", "url": "https://bigdata.com"},
+      {"fact": "Average hourly earnings y/y (Sep) vs consensus", "value": "3.0 vs 3.2", "unit": "%", "source": "Bigdata.com country tearsheet (FXStreet)", "as_of": "2026-10-02T12:30Z", "url": "https://bigdata.com"},
+      {"fact": "Core PCE y/y (Aug) vs consensus", "value": "3.0 vs 3.3", "unit": "%", "source": "Bigdata.com country tearsheet (FXStreet)", "as_of": "2026-09-30T12:30Z", "url": "https://bigdata.com"},
+      {"fact": "Markets expect the Fed to hold at 3.75-4.00% at the October meeting, with hikes still anticipated in coming months", "value": "4.00", "unit": "% upper bound", "source": "Dow Jones/Morningstar via Bigdata.com", "as_of": "2026-10-13T12:00Z", "url": "https://app.bigdata.com/documents/1F8E32AE3D0DC81EA149785CEB0B96BC"},
+      {"fact": "COUNTER-EVIDENCE: Sep CPI consensus headline m/m and y/y", "value": "0.6 / 3.6", "unit": "%", "source": "Bigdata.com events calendar (economic)", "as_of": "2026-10-13T16:00Z", "url": "https://bigdata.com"},
+      {"fact": "COUNTER-EVIDENCE: ISM manufacturing prices paid (Sep) vs consensus", "value": "77.9 vs 72.3", "unit": "index", "source": "Bigdata.com country tearsheet (FXStreet)", "as_of": "2026-10-01T14:00Z", "url": "https://bigdata.com"},
+      {"fact": "COUNTER-EVIDENCE: University of Michigan 1-year inflation expectations (Oct prelim)", "value": "4.7", "unit": "%", "source": "Bigdata.com country tearsheet (FXStreet)", "as_of": "2026-10-09T14:00Z", "url": "https://bigdata.com"},
+      {"fact": "COUNTER-EVIDENCE: markets price roughly 75bp more tightening this cycle across the US, UK and Europe (Goldman Sachs CEO, Q3 call)", "value": "75", "unit": "bp", "source": "Benzinga transcript via Bigdata.com", "as_of": "2026-10-13T14:52Z", "url": "https://app.bigdata.com/documents/262A287207FE1C33A0C564D0349C9D11"}
+    ],
+    "catalysts": [
+      {"event": "US CPI (Sep)", "date": "2026-10-14T12:30Z"},
+      {"event": "US PPI and retail sales (Sep)", "date": "2026-10-15T12:30Z"},
+      {"event": "Fed Chair Warsh speaks at the IMF meetings", "date": "2026-10-16T03:30Z"},
+      {"event": "FOMC decision", "date": "2026-10-28T18:00Z"}
+    ],
+    "horizon": "2-8 weeks",
+    "signal": "Discretionary mean reversion after a 24-year yield high with oversold momentum (1-month RSI 26.4); conditional on the CPI print. Not backtested by the scanner.",
+    "backtest_ref": "",
+    "suggested_levels": {"condition": "after 2026-10-14 12:30Z CPI, IEF holds above 88.64 and the 10-year stays below 5.365%", "invalidation": "IEF daily close below 88.64 (52-week low) or 10-year above 5.365%", "targets_reference": "50-day MA 91.56; 200-day MA 94.26", "note": "Illustrative only. From 89.52 with a stop at 88.40, the 50-day MA is only ~1.8R, below the desk's 2R minimum; it is ~3.0R from an entry near 89.20. The Trade Planner should require the better entry or skip."},
+    "ethics": {"status": "pass", "notes": "US Treasury securities held through a 1x ETF; no corporate issuer; no exclusion applies."},
+    "confidence": "low",
+    "confidence_reason": "Counter-trend: IEF is below both its 50- and 200-day averages, and one hot CPI or oil spike could extend the global bond selloff. The edge is the asymmetry at a multi-decade yield extreme, not a confirmed trend change.",
+    "proposed_by": "market-scanner"
+  }
+]

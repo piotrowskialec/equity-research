@@ -1,0 +1,104 @@
+{
+  "retrieved_at_utc": "2026-10-13T15:54:39+00:00",
+  "datasets": {
+    "spx_monthly": {
+      "url": "https://raw.githubusercontent.com/datasets/s-and-p-500/main/data/data.csv",
+      "source": "Robert Shiller, Yale (via datahub.io core)",
+      "frequency": "monthly",
+      "file": "data/history/spx_monthly.csv",
+      "rows": 1869,
+      "first": "1871-01-01",
+      "last": "2026-09-01",
+      "sha256_upstream": "3a45dffabc414afc298c12159abc84c2875f88175ff3d4473ef7417e725ecac6",
+      "notes": "SP500 is the monthly AVERAGE of daily closes, not the month-end close. Averaging smooths the series and flatters trend rules unless signals are lagged an extra month. Dividend/earnings/CPI/PE10 are 0.0 (missing) in recent rows."
+    },
+    "vix_daily": {
+      "url": "https://raw.githubusercontent.com/datasets/finance-vix/main/data/vix-daily.csv",
+      "source": "CBOE (via datahub.io core)",
+      "frequency": "daily",
+      "file": "data/history/vix_daily.csv",
+      "rows": 9278,
+      "first": "1990-01-02",
+      "last": "2026-09-22",
+      "sha256_upstream": "570e05630c9a5e7350d0c3dbe3acc58e793cb5248181ab0e949c121cc082fb83",
+      "notes": "Daily close of the CBOE VIX index (not investable directly)."
+    },
+    "wti_daily": {
+      "url": "https://raw.githubusercontent.com/datasets/oil-prices/main/data/wti-daily.csv",
+      "source": "EIA spot price, Cushing OK (via datahub.io core)",
+      "frequency": "daily",
+      "file": "data/history/wti_daily.csv",
+      "rows": 9517,
+      "first": "1986-01-02",
+      "last": "2026-10-06",
+      "sha256_upstream": "1f2f5b7ed1956086886e6ba5f693c1e11941e094e36c9b8e6cff108e12f7ede7",
+      "notes": "Spot prices, not futures: no roll yield, not directly investable."
+    },
+    "brent_daily": {
+      "url": "https://raw.githubusercontent.com/datasets/oil-prices/main/data/brent-daily.csv",
+      "source": "EIA spot price, Europe Brent (via datahub.io core)",
+      "frequency": "daily",
+      "file": "data/history/brent_daily.csv",
+      "rows": 9102,
+      "first": "1987-05-20",
+      "last": "2026-10-06",
+      "sha256_upstream": "565088f31a7cac1e037c6d58659ebddb7f7e7dc3dff198f3014635791242df5b",
+      "notes": "Spot (dated) Brent can sit far above front-month futures in a squeeze."
+    },
+    "natgas_daily": {
+      "url": "https://raw.githubusercontent.com/datasets/natural-gas/main/data/daily.csv",
+      "source": "EIA Henry Hub spot (via datahub.io core)",
+      "frequency": "daily",
+      "file": "data/history/natgas_daily.csv",
+      "rows": 5703,
+      "first": "1997-01-07",
+      "last": "2026-10-06",
+      "sha256_upstream": "ef606b397e88d42d89b84090863b05c55ed5e6eeffe17d813c6bc32473a2c291",
+      "notes": "Spot prices, not futures."
+    },
+    "gold_monthly": {
+      "url": "https://raw.githubusercontent.com/datasets/gold-prices/main/data/monthly.csv",
+      "source": "Gold price, USD/oz (via datahub.io core)",
+      "frequency": "monthly",
+      "file": "data/history/gold_monthly.csv",
+      "rows": 2325,
+      "first": "1833-01",
+      "last": "2026-09",
+      "sha256_upstream": "f5945c29f746ff14e54acd635dcbb43dbe9f4706f22d6ac8c5d7c3b7908ebcf5",
+      "notes": "Monthly series; treat as a monthly average."
+    },
+    "ust10y_monthly": {
+      "url": "https://raw.githubusercontent.com/datasets/bond-yields-us-10y/main/data/monthly.csv",
+      "source": "US 10-year Treasury yield, monthly (via datahub.io core)",
+      "frequency": "monthly",
+      "file": "data/history/ust10y_monthly.csv",
+      "rows": 881,
+      "first": "1953-04-01",
+      "last": "2026-08-01",
+      "sha256_upstream": "314515604d06592af462d7e9ec8b4014d746c5ab21deb0a2e9ec72d1675c9265",
+      "notes": "Monthly average yield in percent."
+    },
+    "cpi_us_monthly": {
+      "url": "https://raw.githubusercontent.com/datasets/cpi-us/main/data/cpiai.csv",
+      "source": "BLS CPI-U all items (via datahub.io core)",
+      "frequency": "monthly",
+      "file": "data/history/cpi_us_monthly.csv",
+      "rows": 1363,
+      "first": "1913-01-01",
+      "last": "2026-08-01",
+      "sha256_upstream": "f124bd596ebebc15bcdeb0a6445af0e2c48120325852f9b6a87744ea92acfe86",
+      "notes": ""
+    },
+    "fx_daily": {
+      "url": "https://raw.githubusercontent.com/datasets/exchange-rates/main/data/daily.csv",
+      "source": "Federal Reserve H.10 via FRED (via datahub.io core)",
+      "frequency": "daily",
+      "file": "data/history/fx_daily.csv",
+      "rows": 13991,
+      "first": "1971-01-04",
+      "last": "2026-10-02",
+      "sha256_upstream": "60178da035ddb8e7bedd365c21ff18544a92854203b6a8010633cba0acbe44ad",
+      "notes": "Wide format, units of foreign currency per 1 USD for every column (so EUR/USD = 1 / Euro). Rising values mean a stronger dollar."
+    }
+  }
+}

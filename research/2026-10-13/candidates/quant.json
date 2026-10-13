@@ -1,0 +1,92 @@
+[
+  {
+    "id": "20261013-quant-01",
+    "asset": "SPY",
+    "asset_class": "equity_etf",
+    "direction": "long",
+    "thesis": "The S&P 500 trend filter (hold while the index is above its 12-month average) is the only rule of six that cleared every gate of the rejection engine, and it is long today.",
+    "evidence": [
+      {
+        "fact": "Trend filter OOS 1990-2026 Sharpe vs buy-and-hold",
+        "value": "0.87 vs 0.74",
+        "source": "backtests/results/2026-10-13/summary.md",
+        "as_of": "2026-10-13"
+      },
+      {
+        "fact": "Trend filter OOS max drawdown vs buy-and-hold",
+        "value": "-19% vs -51%",
+        "source": "backtests/results/2026-10-13/summary.md",
+        "as_of": "2026-10-13"
+      },
+      {
+        "fact": "S&P 500 vs 50-day and 200-day averages",
+        "value": "7,788.58 vs 7,703.27 / 7,255.12",
+        "source": "Bigdata.com US country tearsheet (FMP)",
+        "as_of": "2026-10-13T15:51Z"
+      }
+    ],
+    "catalysts": [
+      {
+        "event": "US CPI (Sep)",
+        "date": "2026-10-14T12:30Z"
+      },
+      {
+        "event": "Fed Chair Warsh speech",
+        "date": "2026-10-16T03:30Z"
+      },
+      {
+        "event": "FOMC decision",
+        "date": "2026-10-28T18:00Z"
+      }
+    ],
+    "horizon": "6-12 months",
+    "signal": "S&P 500 above its 12-month average (monthly, lag 2)",
+    "backtest_ref": "backtests/results/2026-10-13/summary.md#sp-500-trend-filter",
+    "ethics": {
+      "status": "pass",
+      "notes": "Broad index fund"
+    },
+    "confidence": "medium",
+    "proposed_by": "quant-strategist"
+  },
+  {
+    "id": "20261013-quant-02",
+    "asset": "SPY put spread (hedge)",
+    "asset_class": "option",
+    "direction": "neutral",
+    "thesis": "Defined-risk hedge: a long put spread on SPY (long ~5% out of the money, short ~12% out of the money, 60-90 days) while VIX is below 16. After VIX closes below 16 it rose on average 2.0 points over the next 63 days (61% of cases), so protection is historically cheap now relative to later.",
+    "evidence": [
+      {
+        "fact": "VIX after closes below 16: mean 63-day change, share up, 90th percentile",
+        "value": "+2.01 pts, 61%, +6.73 pts",
+        "source": "backtests/results/2026-10-13/event_vix_below_16.csv",
+        "as_of": "1990-2026"
+      },
+      {
+        "fact": "VIX",
+        "value": "15.45",
+        "source": "Bigdata.com market tearsheet (FMP)",
+        "as_of": "2026-10-13T16:00Z"
+      }
+    ],
+    "catalysts": [
+      {
+        "event": "US CPI (Sep)",
+        "date": "2026-10-14T12:30Z"
+      },
+      {
+        "event": "Mega-cap earnings (META, TSLA, IBM)",
+        "date": "2026-10-21"
+      }
+    ],
+    "horizon": "60-90 days",
+    "signal": "VIX below 16 (event study, not a gated rule)",
+    "backtest_ref": "backtests/results/2026-10-13/summary.md#what-vix-did-after-closing-below-16-1990-2026",
+    "ethics": {
+      "status": "pass",
+      "notes": "Defined-risk long put spread used as a hedge"
+    },
+    "confidence": "low",
+    "proposed_by": "quant-strategist"
+  }
+]

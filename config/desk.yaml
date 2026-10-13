@@ -1,0 +1,81 @@
+# Research desk configuration.
+# RESEARCH AND EDUCATION ONLY: no live orders, no broker access, no real money.
+# Agents read this file at the start of every cycle. See docs/trading-desk.md.
+
+desk:
+  timezone: UTC
+  update_frequency: every 4 hours   # monitoring cycle (see docs/trading-desk.md for what it runs)
+  report_time: "08:00"              # daily briefing, UTC
+  report_path: reports/daily_briefing_{date}.md
+  mode: research_only               # never place orders; never connect to a broker
+
+risk:                               # all sizes are hypothetical, for analysis only
+  reference_equity: 100000          # notional account used to express position sizes
+  risk_limit_per_idea: 0.01         # max loss at the stop, as a fraction of equity
+  max_positions: 10
+  max_portfolio_heat: 0.06          # sum of risk-at-stop across all open ideas
+  max_cluster_heat: 0.02            # ideas in one correlated cluster (|rho| > 0.6) share this
+  max_notional_per_idea: 0.10       # fraction of equity, before any leverage
+  leverage: 1.0                     # plans never use leverage
+  min_reward_risk: 2.0              # reject plans whose first target is < 2R
+
+investor_profile:                   # "an ethical investor, not a gambler"
+  style: evidence-backed, risk-first; no lottery-ticket trades
+  instruments:
+    equities_and_etfs: allowed if liquid (market cap >= $2B or average daily value >= $20M)
+    options: defined-risk only (long calls/puts, vertical spreads, collars, covered calls), >= 30 days to expiry; never naked short options, never 0DTE or weekly lottery tickets
+    futures: used for signals; plans are expressed through unlevered ETFs or 1x notional
+    fx: used for signals; plans at 1x notional
+    crypto: BTC and ETH only, max risk 0.5% of equity per idea; no altcoins or memecoins
+    shorts: only as a hedge or a pair leg with a hard stop, or through defined-risk puts
+
+exclusions:                         # applied before any idea reaches the Risk Analyst
+  tickers: [BRK.A, BRK.B, COST, LLY]
+  categories:
+    - low-margin retail
+    - conglomerates
+    - pharmaceuticals
+    - gambling, casinos and sports betting
+    - predatory or high-cost consumer lending
+    - tobacco
+    - controversial weapons
+  ethics_gate: a regulator finding of deceptive practice in the last three years excludes the name
+
+coverage:
+  focus: [NVDA, AMD, MSFT, GOOGL, META, AAPL, IBM, PLTR, IONQ, TSLA, MP, VRT, RIOT]
+  memo_watchlist: [INTU, ADSK, NVDA]          # see portfolio/watchlist.md
+  macro: [SPY, QQQ, IWM, XLK, XLE, TLT, IEF, GLD, WTI, Brent, DXY, EURUSD, USDJPY, USDKRW, BTC, ETH, VIX]
+
+data_sources:
+  connected:
+    - Bigdata.com MCP (market and macro tearsheets, calendars, news, filings, company data)
+    - WebSearch / WebFetch (news and official pages)
+    - data/history (public CSV datasets; see data/history/manifest.json)
+  requested: [SEC EDGAR, FINRA, Bloomberg, Reuters, Yahoo Finance, TradingView, FRED, CoinGecko, economic calendars]
+  blocked_by_network_policy:        # add to the environment's allowed domains to use directly
+    - query1.finance.yahoo.com
+    - query2.finance.yahoo.com
+    - fred.stlouisfed.org
+    - api.coingecko.com
+    - data.sec.gov
+    - www.sec.gov
+    - stooq.com
+    - cdn.cboe.com
+    - mcp.metricduck.com
+  not_available: [Bloomberg Terminal, TradingView (no public API), FINRA short-interest feed]
+
+validation:                         # the rejection engine (desk/validation.py); a rule must pass every gate
+  min_is_sharpe: 0.0
+  min_oos_sharpe: 0.3               # annualized, net of base costs
+  max_oos_drawdown: -0.35
+  min_trades: 10
+  cost_multiple: 2.0                # every cost doubled...
+  min_sharpe_at_cost_multiple: 0.0  # ...and the out-of-sample Sharpe must stay positive
+  min_wf_sharpe: 0.2                # stitched walk-forward test windows
+  min_wf_efficiency: 0.5
+  min_dsr: 0.95                     # deflated Sharpe probability, trials counted from the ledger
+  min_neighbor_ratio: 0.5
+  subperiods: 3
+  min_positive_subperiods: 2
+  require_beats_benchmark: true     # out-of-sample Sharpe at least buy-and-hold's
+  cost_presets: desk/execution.py PRESETS (assumptions; always stress-tested)

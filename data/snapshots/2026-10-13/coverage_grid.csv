@@ -1,0 +1,16 @@
+ticker,name,rp_entity_id,group,price_usd,chg_1d_pct,eps_reported,eps_estimate,eps_surprise_pct,eps_period,eps_reported_date,pt_consensus,pt_low,pt_median,pt_high,pt_consensus_vs_price_pct,sentiment,sentiment_direction,market_cap_usd,as_of_utc,source,notes
+NVDA,NVIDIA Corp.,E09E2B,coverage_focus,226,-0.1414,2.22,2.09,6.22,Q2 FY2027,2026-08-26,339.17,210,325,515,50.1,0.05,NEUTRAL,5464949040000,2026-10-13T16:01Z,Bigdata.com portfolio tearsheet,
+AMD,Advanced Micro Devices Inc.,69345C,coverage_focus,593.17,-0.1801,1.66,1.62,2.47,Q2 FY2026,2026-08-04,607.59,260,641,1250,2.4,0.07,NEUTRAL,968967744000,2026-10-13T16:01Z,Bigdata.com portfolio tearsheet,
+MSFT,Microsoft Corp.,228D42,coverage_focus,545.0506,0.7208,4.74,4.24,11.79,Q4 FY2026,2026-07-29,574.5,440,572.5,725,5.4,-0.18,NEUTRAL,4018336382500,2026-10-13T16:01Z,Bigdata.com portfolio tearsheet,
+GOOGL,Alphabet Inc.,4A6F00,coverage_focus,355.82,0.8789,9.11,2.87,217.42,Q2 FY2026,2026-07-22,431.83,350,425,485,21.4,-0.34,DOWN,4268656692798,2026-10-13T16:01Z,Bigdata.com portfolio tearsheet,
+META,Meta Platforms Inc.,12E454,coverage_focus,762.095,2.5755,6.18,7.19,-14.05,Q2 FY2026,2026-07-29,793.47,595,800,1000,4.1,-0.45,DOWN,1892680622047,2026-10-13T16:01Z,Bigdata.com portfolio tearsheet,
+AAPL,Apple Inc.,D8442A,coverage_focus,344.5743,1.0571,2.02,1.89,6.88,Q3 FY2026,2026-07-30,341.68,245,357.5,400,-0.8,-0.25,NEUTRAL,5007947775320,2026-10-13T16:01Z,Bigdata.com portfolio tearsheet,
+IBM,IBM Corp.,8D4486,coverage_focus,231.24001,1.8589,2.93,2.93,0,Q2 FY2026,2026-07-22,255.5,175,250,350,10.5,0.03,NEUTRAL,213883260680,2026-10-13T16:01Z,Bigdata.com portfolio tearsheet,
+PLTR,Palantir Technologies Inc.,F1C69A,coverage_focus,207.4743,-0.73,0.41,0.3446,18.98,Q2 FY2026,2026-08-03,195.86,80,207.5,265,-5.6,0.12,NEUTRAL,479878630000,2026-10-13T16:01Z,Bigdata.com portfolio tearsheet,
+IONQ,IonQ Inc.,E399BC,coverage_focus,34.765,-4.1494,-0.33,-0.29,-13.79,Q2 FY2026,2026-08-05,65.2,49,70,80,87.5,0.2,NEUTRAL,13538501014,2026-10-13T16:01Z,Bigdata.com portfolio tearsheet,1-day move >= 4% (unusual-activity threshold)
+TSLA,Tesla Inc.,DD3BB1,coverage_focus,376.078,-0.5164,0.33,0.5,-34,Q2 FY2026,2026-07-22,441.36,157,435,840,17.4,-0.19,NEUTRAL,1493047401354,2026-10-13T16:01Z,Bigdata.com portfolio tearsheet,
+MP,MP Materials Corp.,23EA2A,coverage_focus,41.975,-3.1942,-0.01,-0.01006,0.6,Q2 FY2026,2026-08-06,80.7,69,81,100,92.3,-0.27,NEUTRAL,7719033920,2026-10-13T16:01Z,Bigdata.com portfolio tearsheet,
+VRT,Vertiv Holdings Co.,96D34D,coverage_focus,233.67999,-2.373,1.52,1.42,7.04,Q2 FY2026,2026-07-29,364.94,320,357.5,500,56.2,0.22,NEUTRAL,92150727680,2026-10-13T16:01Z,Bigdata.com portfolio tearsheet,
+RIOT,Riot Platforms Inc.,56AAC4,coverage_focus,16.0086,-2.8015,-0.68,-0.30328,-124.22,Q2 FY2026,2026-08-10,31.64,24,30,40,97.6,-0.48,DOWN,6228150758,2026-10-13T16:01Z,Bigdata.com portfolio tearsheet,
+INTU,Intuit Inc.,F11638,memo_watchlist,307.58,0.5196,4.03,3.58,12.57,Q4 FY2026,2026-08-25,379.68,290,400,500,23.4,-0.13,NEUTRAL,83699586630,2026-10-13T16:01Z,Bigdata.com portfolio tearsheet,"below position-plans Tranche 1 trigger ($310) but fails desk.yaml ethics gate (FTC order 2024-01-22, per INTU memo s.7)"
+ADSK,Autodesk Inc.,64E346,memo_watchlist,231.55,-0.8521,3.3,3.12,5.77,Q2 FY2027,2026-08-27,301.06,215,302.5,341,30.0,0.1,NEUTRAL,49310861919,2026-10-13T16:01Z,Bigdata.com portfolio tearsheet,
