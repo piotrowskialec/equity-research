@@ -17,7 +17,7 @@ Use today's UTC date as `<date>`.
 - **Size.** Units, notional % and risk % from the risk review (do not exceed them).
 - **Scenarios.** Bull, base and bear, each with a probability (judgment, labelled as such), a price outcome and P&L in R multiples; show the expected value in R.
 - **Catalysts.** Dated, with what the outcome would mean for the plan.
-- **Monitoring.** What the hourly monitoring pass must check for this plan (levels, data releases, news triggers).
+- **Monitoring.** What the 4-hourly monitoring pass must check for this plan (levels, data releases, news triggers).
 - **Confidence.** Low, medium or high, with the reason.
 
 ## Output

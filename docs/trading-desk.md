@@ -23,13 +23,13 @@ The Quant Strategist runs on a different model from the other five roles. The or
 6. **Report** (Report Writer): the briefing, saved to `reports/daily_briefing_<date>.md`.
 7. **Log**: each agent writes `logs/<date>/<agent>.md` (start and end times in UTC, tools used, data gaps, errors).
 
-The full cycle runs once a day before the 08:00 UTC briefing. The hourly run is a lighter monitoring pass. The Scanner refreshes the snapshot and checks every open plan's entry, stop and invalidation levels. The full pipeline runs only when a level is hit, a plan is invalidated or a move exceeds the unusual-activity thresholds. This avoids re-trading noise every hour.
+The full cycle runs once a day before the 08:00 UTC briefing. The 4-hourly run is a lighter monitoring pass. The Scanner refreshes the snapshot and checks every open plan's entry, stop and invalidation levels. The full pipeline runs only when a level is hit, a plan is invalidated or a move exceeds the unusual-activity thresholds. This avoids re-trading noise every few hours.
 
 ## Validation and paper trading
 Systematic ideas follow one path: hypothesis, then backtest net of the full cost model, then the rejection engine, then the paper book, then review.
 1. **Rejection engine** (`desk/validation.py`). It chooses parameters in-sample only. A rule must then pass every gate in `config/desk.yaml`: out-of-sample Sharpe and drawdown, 2x costs, walk-forward, deflated Sharpe (with the trial count taken from the ledger), parameter and sub-period robustness, and beating buy-and-hold.
 2. **Experiment ledger** (`backtests/ledger.jsonl`). Every configuration and decision, failures included, with the code commit and data checksum. `desk.ledger.funnel` gives the research funnel.
-3. **Paper book** (`research/paper/book.csv`, `desk/paper.py`). Active trade plans are forward-tracked with hypothetical fills at observed prices plus costs. Nothing is sent to a broker. The hourly pass calls `paper.update` with the latest prices.
+3. **Paper book** (`research/paper/book.csv`, `desk/paper.py`). Active trade plans are forward-tracked with hypothetical fills at observed prices plus costs. Nothing is sent to a broker. The 4-hourly monitoring pass calls `paper.update` with the latest prices.
 4. **Weekly review.** Compare paper results, in R multiples, with what the backtests claimed. A rule whose live behaviour diverges goes back to the hypothesis stage.
 
 ## Candidate idea schema (`research/<date>/candidates/<agent>.json`)

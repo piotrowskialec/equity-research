@@ -4,7 +4,7 @@
 
 desk:
   timezone: UTC
-  update_frequency: hourly          # monitoring cycle (see docs/trading-desk.md for what it runs)
+  update_frequency: every 4 hours   # monitoring cycle (see docs/trading-desk.md for what it runs)
   report_time: "08:00"              # daily briefing, UTC
   report_path: reports/daily_briefing_{date}.md
   mode: research_only               # never place orders; never connect to a broker
