@@ -8,6 +8,7 @@ Long-horizon, valuation-first equity research for a compounding portfolio. Compa
 | **INTU** | **Foundation Buy** (with conditions) | $302.75 | $427 / $503 | [INTU memo](memos/INTU-foundation-memo-2026-10-12.md) |
 | ADSK | Foundation Watch (INTU fallback), accumulate at ≤ $166 | $235.35 | $197 / $234 (probability-weighted) | [ADSK memo](memos/ADSK-foundation-memo-2026-10-12.md) |
 | NVDA | Foundation Watch, accumulate at ≤ $162 | $229.28 | — | [NVDA memo](memos/NVDA-foundation-memo-2026-10-12.md) |
+| GRBK | Small-cap pick (2026-10-13): starter ≤ $62, add ≤ $55, full ≤ $49 | $61.83 | $59.51 strict / $94.24 persistent | [small-cap screen](screens/small-cap-2026-10-13/README.md) |
 
 Full levels and checkpoints are in [`portfolio/watchlist.md`](portfolio/watchlist.md). The live dashboard is the "Portfolio valuation screen" artifact pinned in the claude.ai sidebar.
 
