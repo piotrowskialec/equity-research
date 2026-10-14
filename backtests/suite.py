@@ -43,7 +43,7 @@ def main(date):
     out.mkdir(parents=True, exist_ok=True)
     cfg = yaml.safe_load((ROOT / "config" / "desk.yaml").read_text())["validation"]
     cfg_gates = {k: v for k, v in cfg.items() if k in validation.DEFAULT_GATES}
-    run_id = f"suite-{date}-{pd.Timestamp.now(tz="UTC").strftime("%H%M%S")}"
+    run_id = f"suite-{date}-{pd.Timestamp.now(tz='UTC').strftime('%H%M%S')}"
     results, md = [], []
 
     spx = load("spx_monthly")
