@@ -12,7 +12,8 @@ What it does
      the book toward it with new money only (no forced sales, so no realized tax).
   5. Evidence on DCA vs lump sum from S&P 500 history (data/history/spx_monthly.csv).
 
-Usage: python3 models/portfolio_fcf_dca.py [monthly_contribution] [months]
+Usage: python3 models/portfolio_fcf_dca.py [account_value] [monthly_contribution] [months]
+(defaults: an illustrative $100,000 account, $1,000 a month, 24 months)
 """
 import csv
 import sys
@@ -21,14 +22,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 UST10 = 5.24  # % 10-year Treasury, 2026-10-09 close (Bigdata.com US country tearsheet)
 
-# ticker: qty, avg cost, last price (brokerage positions page, 2026-10-13 close)
-HOLDINGS = {
-    "AMD": (20, 100.8445, 605.53), "META": (4.009, 664.1556, 762.50), "IBM": (12.635, 139.3328, 230.78),
-    "NVDA": (20.032, 141.5046, 228.52), "MSFT": (6.095, 298.7564, 543.45), "GOOGL": (10.024, 317.0281, 353.78),
-    "AAPL": (10.27, 131.0458, 341.27), "AMZN": (4, 251.04, 258.58), "TSLA": (7, 448.86, 375.23),
-    "MP": (40, 59.985, 42.43), "IONQ": (50, 54.74, 34.73), "MU": (3, 1040.5267, 953.19),
-}
-CASH = 19.79
+# Current weights (% of the account) and gain since purchase (%), from the brokerage positions
+# page at the 2026-10-13 close. Share counts, prices paid and dollar values are deliberately
+# left out of this public repo; pass your own account value on the command line.
+WEIGHTS = {"AMD": 28.17, "NVDA": 10.65, "GOOGL": 8.25, "AAPL": 8.15, "MSFT": 7.70, "META": 7.11,
+           "IBM": 6.78, "MU": 6.65, "TSLA": 6.11, "IONQ": 4.04, "MP": 3.95, "AMZN": 2.41}
+CASH_WEIGHT = 0.05
+GAIN_PCT = {"AMD": 500.5, "NVDA": 61.5, "GOOGL": 11.6, "AAPL": 160.4, "MSFT": 81.9, "META": 14.8,
+            "IBM": 65.6, "MU": -8.4, "TSLA": -16.4, "IONQ": -36.6, "MP": -29.3, "AMZN": 3.0}
 
 # ticker: market cap $B, TTM FCF $B, TTM stock comp $B (None = not found), source note.
 # All web figures are search-result summaries of filings, UNVERIFIED against the filings.
@@ -75,15 +76,14 @@ def implied_growth(cap, F, r=0.10):
     return m
 
 
-def holdings_table():
+def holdings_table(total=100_000.0):
+    """Holdings scaled to an account of `total` dollars (default: an illustrative $100,000)."""
     rows = []
-    total = sum(q * p for q, _, p in HOLDINGS.values()) + CASH
-    for t, (q, cost, px) in HOLDINGS.items():
+    for t, w in WEIGHTS.items():
         cap, fcf, sbc, src = FCF[t]
-        val = q * px
+        val = total * w / 100
         true = fcf - sbc if sbc is not None else None
-        rows.append({"ticker": t, "value": val, "weight": 100 * val / total, "gain_pct": 100 * (px / cost - 1),
-                     "unrealized": q * (px - cost), "fcf_yield": 100 * fcf / cap,
+        rows.append({"ticker": t, "value": val, "weight": w, "gain_pct": GAIN_PCT[t], "fcf_yield": 100 * fcf / cap,
                      "true_fcf_yield": 100 * true / cap if true is not None else None,
                      "implied_g": implied_growth(cap, true if true is not None else fcf), "source": src})
     return rows, total
@@ -136,10 +136,11 @@ def dca_vs_lump(months=12):
 
 
 def main():
-    monthly = float(sys.argv[1]) if len(sys.argv) > 1 else 500.0
-    months = int(sys.argv[2]) if len(sys.argv) > 2 else 24
-    rows, total = holdings_table()
-    print(f"Portfolio ${total:,.2f} (cash ${CASH:,.2f}); 10Y hurdle {UST10:.2f}%\n")
+    total = float(sys.argv[1]) if len(sys.argv) > 1 else 100_000.0
+    monthly = float(sys.argv[2]) if len(sys.argv) > 2 else 1_000.0
+    months = int(sys.argv[3]) if len(sys.argv) > 3 else 24
+    rows, _ = holdings_table(total)
+    print(f"Account ${total:,.0f} (illustrative unless you pass your own); cash {CASH_WEIGHT}%; 10Y hurdle {UST10:.2f}%\n")
     print(f"{'Tkr':5} {'Value':>9} {'Wt%':>6} {'Tgt%':>5} {'Gain%':>7} {'FCFy%':>6} {'TrueFCFy%':>9} {'ImplG10':>8}")
     for r in sorted(rows, key=lambda r: -r["value"]):
         tf = f"{r['true_fcf_yield']:.2f}" if r["true_fcf_yield"] is not None else "n/a"

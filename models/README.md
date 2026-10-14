@@ -8,7 +8,7 @@ Python 3 standard library only, no dependencies. Inputs are hard-coded from SEC 
 | `intu_model.py` | Intuit reverse DCF, scenarios, fair value, Kelly sizing and the 30-year price path | `python3 models/intu_model.py memos/intu-30y-projection.csv` |
 | `adsk_model.py` | Autodesk reverse DCF, scenarios, fair value, sizing and the 30-year price path | `python3 models/adsk_model.py memos/adsk-30y-projection.csv` |
 | `nvda_model.py` | NVIDIA reverse DCF, scenarios, Kelly sizing and the 30-year price path | `python3 models/nvda_model.py memos/nvda-30y-projection.csv` |
-| `portfolio_fcf_dca.py` | FCF yields, implied growth, FCF-based target weights and the DCA schedule for the brokerage portfolio (`portfolio/fcf-dca-strategy-2026-10-13.md`) | `python3 models/portfolio_fcf_dca.py 500 24` (monthly amount, months) |
+| `portfolio_fcf_dca.py` | FCF yields, implied growth, FCF-based target weights and the DCA schedule for the brokerage portfolio (`portfolio/fcf-dca-strategy-2026-10-13.md`) | `python3 models/portfolio_fcf_dca.py 100000 1000 24` (account value, monthly amount, months) |
 | `../screens/2026-10-12/screen.py` | The ranking for the PEG / ROE / P/E batch screen | `cd screens/2026-10-12 && python3 screen.py` |
 
 To update a model, change the inputs at the top of the script (price, shares, net debt, true FCF, scenario paths), re-run it, and record the new date in the memo.

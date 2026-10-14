@@ -1,9 +1,9 @@
 # FCF and DCA strategy for the brokerage portfolio (2026-10-13)
 
-Research and education only; not investment advice, and nothing here places orders. Positions come from the brokerage positions page (2026-10-13 close, refreshed 21:07 ET); the account number is deliberately left out. Every number below is reproduced by `python3 models/portfolio_fcf_dca.py 500 24`.
+Research and education only; not investment advice, and nothing here places orders. Weights come from the brokerage positions page (2026-10-13 close). This repo is public, so share counts, prices paid, dollar values and the account number are deliberately left out; everything is expressed as weights and percentages. Every number below is reproduced by `python3 models/portfolio_fcf_dca.py` (illustrative $100,000 account); pass your own account value and monthly amount to size it.
 
 **Bottom line**
-- **The book is priced for very fast growth.** It is worth $42,999 and earns a weighted FCF yield of 1.44%, against a 5.24% risk-free 10-year Treasury.
+- **The book is priced for very fast growth.** Its weighted FCF yield is 1.44%, against a 5.24% risk-free 10-year Treasury.
 - **Concentration is the main risk.** AMD alone is 28% of the portfolio, and semiconductors (AMD, NVDA and MU) are 45.5%. AMD's price implies true FCF compounding 34% a year for 10 years.
 - **The strategy:** keep every winner (no forced sales and no realized tax), and steer all new money by FCF quality:
   - toward AAPL, MSFT, GOOGL, NVDA, META, IBM and AMZN;
@@ -12,21 +12,21 @@ Research and education only; not investment advice, and nothing here places orde
 - **DCA as a method:** history favours a lump sum 63% of the time, so DCA earns its place for money that arrives monthly and for discipline, not for higher returns.
 
 ## 1. What you own
-| Ticker | Value | Weight | Gain | FCF yield | True FCF yield | Growth the price implies (10 yr) | Target weight |
-|---|---|---|---|---|---|---|---|
-| AMD | $12,111 | **28.2%** | +500% | 0.88% | 0.70% | **34%/yr** | 12% (cap 15%) |
-| NVDA | $4,578 | 10.6% | +61% | 2.32% | 2.19% | 18%/yr | 12% |
-| GOOGL | $3,546 | 8.2% | +12% | 1.25% | n/a | 26%/yr | 12% |
-| AAPL | $3,505 | 8.2% | +160% | 2.73% | n/a | 15%/yr | 12% |
-| MSFT | $3,312 | 7.7% | +82% | 1.67% | n/a | 22%/yr | 12% |
-| META | $3,057 | 7.1% | +15% | 1.39% (est.) | 0.31% | **46%/yr** | 10% |
-| IBM | $2,916 | 6.8% | +66% | **6.31%** (est.) | n/a | 4%/yr | 8% |
-| MU | $2,860 | 6.7% | −8% | **5.84%** | n/a | 5%/yr | 5% |
-| TSLA | $2,627 | 6.1% | −16% | 0.39% | n/a | **43%/yr** | 4% |
-| IONQ | $1,736 | 4.0% | −37% | −3.40% (est.) | n/a | negative FCF | 2% (no adds) |
-| MP | $1,697 | 3.9% | −29% | −7.77% (est.) | n/a | negative FCF | 2% (no adds) |
-| AMZN | $1,034 | 2.4% | +3% | −0.27% | n/a | negative FCF (capex) | 6% |
-| Cash | $20 | 0.05% | | | | | |
+| Ticker | Weight | Gain | FCF yield | True FCF yield | Growth the price implies (10 yr) | Target weight |
+|---|---|---|---|---|---|---|
+| AMD | **28.2%** | +500% | 0.88% | 0.70% | **34%/yr** | 12% (cap 15%) |
+| NVDA | 10.6% | +61% | 2.32% | 2.19% | 18%/yr | 12% |
+| GOOGL | 8.2% | +12% | 1.25% | n/a | 26%/yr | 12% |
+| AAPL | 8.2% | +160% | 2.73% | n/a | 15%/yr | 12% |
+| MSFT | 7.7% | +82% | 1.67% | n/a | 22%/yr | 12% |
+| META | 7.1% | +15% | 1.39% (est.) | 0.31% | **46%/yr** | 10% |
+| IBM | 6.8% | +66% | **6.31%** (est.) | n/a | 4%/yr | 8% |
+| MU | 6.7% | −8% | **5.84%** | n/a | 5%/yr | 5% |
+| TSLA | 6.1% | −16% | 0.39% | n/a | **43%/yr** | 4% |
+| IONQ | 4.0% | −37% | −3.40% (est.) | n/a | negative FCF | 2% (no adds) |
+| MP | 3.9% | −29% | −7.77% (est.) | n/a | negative FCF | 2% (no adds) |
+| AMZN | 2.4% | +3% | −0.27% | n/a | negative FCF (capex) | 6% |
+| Cash | 0.05% | | | | | |
 
 Definitions:
 - **FCF yield:** trailing-12-month free cash flow divided by market cap.
@@ -55,28 +55,28 @@ On these targets the book's weighted FCF yield rises from 1.44% to 1.83%. That s
 - any name at or above its cap;
 - any name above target.
 
-Prices are held flat in this projection, so it shows where money goes, not what it will be worth.
+Prices are held flat in this projection, so it shows where money goes, not what it will be worth. Contributions are expressed as a share of today's account value per month, for 24 months.
 
-| Destination | $500/month for 24 months ($12,000) | $1,000/month for 24 months ($24,000) |
+| Destination (share of new money) | 1% of the account per month | 2% of the account per month |
 |---|---|---|
-| MSFT | $2,278 (19%) | $4,282 (18%) |
-| AAPL | $2,123 (18%) | $4,092 (17%) |
-| GOOGL | $2,090 (17%) | $4,051 (17%) |
-| META | $1,660 (14%) | $3,275 (14%) |
-| AMZN | $1,638 (14%) | $2,754 (11%) |
-| NVDA | $1,261 (11%) | $3,033 (13%) |
-| IBM | $950 (8%) | $2,156 (9%) |
-| MU / TSLA | — | $340 / $16 |
-| AMD weight after | 28.2% → **22.0%** | 28.2% → **18.1%** |
-| Semiconductors after | 45.5% → 37.8% | 45.5% → 34.2% |
+| MSFT | 19% | 18% |
+| AAPL | 18% | 17% |
+| GOOGL | 18% | 17% |
+| META | 14% | 14% |
+| AMZN | 14% | 12% |
+| NVDA | 10% | 12% |
+| IBM | 8% | 9% |
+| MU | — | 1% |
+| AMD weight after | 28.2% → **22.7%** | 28.2% → **19.0%** |
+| Semiconductors after | 45.5% → 38.6% | 45.5% → 35.0% |
 
-Run your own amount with `python3 models/portfolio_fcf_dca.py <monthly> <months>`.
+Run your own numbers locally with `python3 models/portfolio_fcf_dca.py <account value> <monthly> <months>`.
 
 **Price discipline on top of the schedule.** Skip a month's purchase in a name whose price has run more than 10% above its 50-day average. Hold that slice as cash and redeploy it on pullbacks. For the names with house memos, the memo levels win: NVDA's accumulation zone is at or below $162 (`portfolio/watchlist.md`), so its DCA slice goes to cash until then.
 
-**The AMD decision is yours.** Its $10,094 unrealized gain is taxable on sale in this individual (taxable) account. Two honest paths:
-1. **Dilute only:** no sales, and let new money shrink AMD. Expect it to stay at about 18-22% of the book for two years at these contribution levels.
-2. **Trim to the 15% cap now:** sell about $5,660 (about 9.4 shares), using long-term lots first. This realizes roughly $4,700 of gain.
+**The AMD decision is yours.** The position is up about 500%, and gains are taxable on sale in this individual (taxable) account. Two honest paths:
+1. **Dilute only:** no sales, and let new money shrink AMD. Expect it to stay at about 19-23% of the book for two years at these contribution levels.
+2. **Trim to the 15% cap now:** sell about 47% of the AMD position, using long-term lots first. Roughly 83% of the sale proceeds would be realized gain.
 
 The model doesn't choose for you. Path 2 cuts the single-stock risk sooner, and path 1 avoids the tax.
 
