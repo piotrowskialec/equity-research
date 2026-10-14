@@ -85,5 +85,6 @@ A JSON list. Each idea:
 | `desk/variance.py` | Expected vs actual: macro surprises vs consensus, plan expected R vs realized R, forecast bias and error, P&L bridge |
 | `desk/controls.py` | Desk controls tested SOX-style (ethics gate, risk limits, no look-ahead, ledger, provenance, balanced books, reconciliation, research-only); writes `research/<date>/controls.md` |
 | `desk/charts.py` | PNG line, bar and heatmap charts in the briefing's house style |
+| `desk/openbb_source.py` | OpenBB Platform adapter (official `openbb` package): TTM FCF and stock comp from SEC filings, daily prices and option chains from CBOE, FRED series. Failures raise `DataMissing` with a ready "DATA MISSING:" line naming the host to allow |
 
-Dependencies: Python 3 with pandas, numpy, matplotlib, PyYAML and tabulate (`requirements.txt`). Tests: `python3 -m unittest discover tests`.
+Dependencies: Python 3 with pandas, numpy, matplotlib, PyYAML and tabulate (`requirements.txt`). OpenBB is optional and heavy, so it has its own file: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt -r requirements-openbb.txt`, then `.venv/bin/python -m desk.openbb_source check` shows which providers are reachable. FRED needs a free key in the `FRED_API_KEY` environment variable (an environment secret, never committed). `models/portfolio_fcf_dca.py --sec` refreshes the model's FCF figures from SEC filings. Tests: `python3 -m unittest discover tests`.

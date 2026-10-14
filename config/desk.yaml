@@ -51,6 +51,11 @@ data_sources:
     - Bigdata.com MCP (market and macro tearsheets, calendars, news, filings, company data)
     - WebSearch / WebFetch (news and official pages)
     - data/history (public CSV datasets; see data/history/manifest.json)
+    - OpenBB Platform (desk/openbb_source.py; optional install, requirements-openbb.txt)
+  openbb_providers:                  # free providers only; each needs its hosts allowed
+    sec: [www.sec.gov, data.sec.gov]            # FCF, stock comp, statements
+    cboe: [cdn.cboe.com, www.cboe.com]          # prices, VIX, option chains
+    fred: [api.stlouisfed.org]                  # macro and rates; FRED_API_KEY env var
   requested: [SEC EDGAR, FINRA, Bloomberg, Reuters, Yahoo Finance, TradingView, FRED, CoinGecko, economic calendars]
   blocked_by_network_policy:        # add to the environment's allowed domains to use directly
     - query1.finance.yahoo.com
@@ -61,6 +66,8 @@ data_sources:
     - www.sec.gov
     - stooq.com
     - cdn.cboe.com
+    - www.cboe.com
+    - api.stlouisfed.org
     - mcp.metricduck.com
   not_available: [Bloomberg Terminal, TradingView (no public API), FINRA short-interest feed]
 
