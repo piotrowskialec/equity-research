@@ -1,50 +1,82 @@
 # equity-research
 
-Long-horizon, valuation-first equity research for a compounding portfolio. Companies are underwritten on audited SEC data, ranked by expected 10-year return relative to downside risk, and screened for ethics. The operating rules for Claude are in [`CLAUDE.md`](CLAUDE.md).
+[![tests](https://github.com/piotrowskialec/equity-research/actions/workflows/tests.yml/badge.svg)](https://github.com/piotrowskialec/equity-research/actions/workflows/tests.yml)
 
-## Current conclusions (2026-10-12)
+Evidence-first research for an ethical, long-horizon investor. Two parts share this repo:
+
+1. **Long-term underwriting:** companies valued on audited SEC data, ranked by expected 10-year return against downside risk, and screened for ethics.
+2. **Research desk:** a six-agent team that scans markets, tests ideas through a rejection engine, sizes them under strict risk limits and writes a daily briefing.
+
+Research and education only. Nothing here places orders, connects to a broker or is investment advice. Claude's operating rules are in [`CLAUDE.md`](CLAUDE.md).
+
+## Start here
+| What | Where |
+|---|---|
+| Latest daily briefing | [`reports/daily_briefing_2026-10-13.md`](reports/daily_briefing_2026-10-13.md) |
+| Long-term ratings and levels | [`portfolio/watchlist.md`](portfolio/watchlist.md) |
+| How the desk works | [`docs/trading-desk.md`](docs/trading-desk.md) |
+| Valuation method | [`docs/methodology.md`](docs/methodology.md) |
+| Desk settings, risk limits, ethics gate | [`config/desk.yaml`](config/desk.yaml) |
+
+## Long-term underwriting (as of 2026-10-12)
 | Ticker | Rating | Price | Fair value (10% / 9%) | Memo |
 |---|---|---|---|---|
-| **INTU** | **Foundation Buy** (with conditions) | $302.75 | $427 / $503 | [INTU memo](memos/INTU-foundation-memo-2026-10-12.md) |
+| **INTU** | **Foundation Buy** (with conditions; see the ethics note) | $302.75 | $427 / $503 | [INTU memo](memos/INTU-foundation-memo-2026-10-12.md) |
 | ADSK | Foundation Watch (INTU fallback), accumulate at ≤ $166 | $235.35 | $197 / $234 (probability-weighted) | [ADSK memo](memos/ADSK-foundation-memo-2026-10-12.md) |
 | NVDA | Foundation Watch, accumulate at ≤ $162 | $229.28 | — | [NVDA memo](memos/NVDA-foundation-memo-2026-10-12.md) |
+| GRBK | Small-cap pick (2026-10-13): starter ≤ $62, add ≤ $55, full ≤ $49 | $61.83 | $59.51 strict / $94.24 persistent | [small-cap screen](screens/small-cap-2026-10-13/README.md) |
 
-Full levels and checkpoints are in [`portfolio/watchlist.md`](portfolio/watchlist.md). The live dashboard is the "Portfolio valuation screen" artifact pinned in the claude.ai sidebar.
+Ethics note: the research desk's 3-year ethics gate excludes INTU from trade ideas until 2027-01-22 (FTC deceptive-advertising finding, 2024-01-22). Whether that also rules it out as a long-term holding is the investor's decision, as the memo says.
 
-## Research desk (trading research, education only)
-A six-agent team (Market Scanner, Fundamentals Analyst, Quant Strategist, Risk Analyst, Trade Planner, Report Writer) scans global markets, tests ideas, filters them for risk and writes a daily briefing to `reports/daily_briefing_YYYY-MM-DD.md`. It never places orders or connects to a broker. How it works: [`docs/trading-desk.md`](docs/trading-desk.md). Settings, risk limits and the investor profile: [`config/desk.yaml`](config/desk.yaml).
+Workflow: screen (`screens/<date>/`), underwrite (copy `templates/foundation-memo-template.md`, model in `models/`), plan (`portfolio/`), then refresh after each earnings checkpoint.
+
+## Research desk
+Agents: Market Scanner, Fundamentals Analyst, Quant Strategist, Risk Analyst, Trade Planner, Report Writer (briefs in [`.claude/agents/`](.claude/agents/)).
+
+Pipeline: scan → analyze and backtest → consolidate → risk review → trade plans → briefing. Systematic ideas must pass the rejection engine (out-of-sample, 2x costs, walk-forward, deflated Sharpe, robustness, beat buy-and-hold). Approved plans are tracked in a paper book with double-entry books, and the desk's own controls are tested every cycle.
+
+Schedule: full cycle daily at 06:50 UTC; monitoring pass every 4 hours. Both run as Claude Code routines and commit to `claude/intelligent-hawking-r0a7ie`.
 
 ## Repository layout
 ```
-CLAUDE.md                      Analyst role, coverage universe, exclusions, operating rules
-.mcp.json                      MetricDuck MCP server config
-.claude/agents/                Research desk agent briefs (one file per role)
-config/desk.yaml               Desk settings: schedule, risk limits, investor profile, exclusions, data sources
-desk/                          Desk tooling: history data, backtest engine, risk sizing, charts, idea consolidation
-data/                          history/ (backtest series + provenance manifest), snapshots/<date>/ (cycle data)
-research/<date>/               Scanner, fundamentals, candidates, risk review and trade plans for each cycle
-backtests/                     Strategy suite and results/<date>/
-reports/                       Daily briefings and their charts
-logs/<date>/                   Per-agent run logs and the cycle summary
-docs/methodology.md            True FCF, valuation, ranking, sizing and exit-trigger rules
-docs/trading-desk.md           Research desk operating manual
-memos/                         Underwriting memos and their 30-year projection CSVs
-models/                        Python models that regenerate every number in the memos
-screens/<date>/                Batch screens: inputs, scoring script, ranking, telemetry
-portfolio/watchlist.md         Ratings, add/hold/trim levels, next checkpoints
-portfolio/position-plans.md    Tranche checklists and exit triggers for live positions
-templates/                     Memo template
-.github/ISSUE_TEMPLATE/        Research-request issue template
+Long-term underwriting
+  memos/                  Underwriting memos and their 30-year projection CSVs
+  models/                 Python models that regenerate every number in the memos
+  screens/<date>/         Batch screens: inputs, scoring script, ranking, telemetry
+  portfolio/              Watchlist levels, tranche plans and exit triggers
+  templates/              Memo template
+
+Research desk
+  .claude/agents/         Agent briefs, one per role
+  config/desk.yaml        Schedule, risk limits, investor profile, exclusions, validation gates
+  desk/                   Tooling: data, backtest, indicators, execution costs, validation,
+                          ledger, risk, paper book, accounting, variance, controls, charts
+  data/                   history/ (backtest series + manifest), snapshots/<date>/
+  research/<date>/        Scan, fundamentals, candidates, risk review, trade plans, controls
+  research/notes/         Deep-research notes (one folder per topic)
+  research/paper/         Paper-trading book
+  backtests/              Strategy suite, experiment ledger, results/<date>/
+  reports/                Daily briefings and charts/<date>/
+  logs/<date>/            Agent run logs and the cycle summary
+
+Shared
+  docs/                   methodology.md, trading-desk.md
+  tests/                  Unit tests (python3 -m unittest discover tests)
+  CLAUDE.md, .mcp.json    Analyst rules; MetricDuck MCP config
+  .github/                Issue template, CI workflow
 ```
 
-## Workflow
-1. **Screen:** `screens/<date>/` holds the inputs, script and ranking, with telemetry checks on the finalists.
-2. **Underwrite:** copy `templates/foundation-memo-template.md` and put the model in `models/`.
-3. **Plan:** add the levels to `portfolio/watchlist.md` and the tranches to `portfolio/position-plans.md`.
-4. **Refresh:** after each checkpoint (earnings, tax season), re-run the model, update the memo date and levels, and tick the tranche boxes.
+## Run it
+```bash
+pip install -r requirements.txt
+python3 -m unittest discover tests        # tests (also run by CI)
+python3 -m desk.data                      # refresh historical data
+python3 backtests/suite.py 2026-10-13     # strategy suite through the rejection engine
+python3 -m desk.controls 2026-10-13       # desk controls workpaper
+python3 models/intu_model.py out.csv      # a long-term underwriting model
+```
 
 ## Data and limits
-- **Sources:** SEC filings (MetricDuck), Bigdata.com news and fund flows, and the Anthropic Economic Index. See [`docs/methodology.md`](docs/methodology.md) for how much each is trusted.
-- **Research desk data:** Bigdata.com market, macro, calendar and company data, plus public historical CSVs in `data/history/` (refresh with `python3 -m desk.data`). Yahoo Finance, FRED, CoinGecko and SEC EDGAR are blocked by the cloud environment's network policy; `config/desk.yaml` lists the hosts to allow.
-- **Assumptions:** scenario probabilities, growth paths and exit multiples are judgment calls and are labelled as such in every memo.
-- **Not investment advice:** this is research to support your own decisions.
+- **Sources:** SEC filings (MetricDuck), Bigdata.com market, macro, news and company data, public historical CSVs in `data/history/` (see `manifest.json`), and the Anthropic Economic Index. Trust levels are in [`docs/methodology.md`](docs/methodology.md).
+- **Blocked in the cloud environment:** Yahoo Finance, FRED, CoinGecko, SEC EDGAR, Stooq and CBOE; `config/desk.yaml` lists the hosts to allow.
+- **Assumptions:** scenario probabilities, growth paths, exit multiples and cost presets are judgment calls and are labelled as such.
