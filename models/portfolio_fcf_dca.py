@@ -12,8 +12,10 @@ What it does
      the book toward it with new money only (no forced sales, so no realized tax).
   5. Evidence on DCA vs lump sum from S&P 500 history (data/history/spx_monthly.csv).
 
-Usage: python3 models/portfolio_fcf_dca.py [account_value] [monthly_contribution] [months]
-(defaults: an illustrative $100,000 account, $1,000 a month, 24 months)
+Usage: python3 models/portfolio_fcf_dca.py [account_value] [monthly_contribution] [months] [--sec]
+(defaults: an illustrative $100,000 account, $1,000 a month, 24 months). --sec replaces the
+web FCF and stock-comp figures with TTM values from SEC filings via OpenBB where reachable
+(desk/openbb_source.py); market caps are kept.
 """
 import csv
 import sys
@@ -76,6 +78,22 @@ def implied_growth(cap, F, r=0.10):
     return m
 
 
+def refresh_from_sec(tickers=None):
+    """Overwrite FCF and stock comp with SEC filing values via OpenBB; returns the gaps."""
+    sys.path.insert(0, str(ROOT))
+    from desk.openbb_source import DataMissing, fcf
+
+    gaps = {}
+    for t in tickers or list(FCF):
+        try:
+            r = fcf(t)
+        except DataMissing as exc:
+            gaps[t] = str(exc)
+            continue
+        FCF[t] = (FCF[t][0], r["fcf"] / 1e9, r["sbc"] / 1e9 if r["sbc"] is not None else None, r["source"])
+    return gaps
+
+
 def holdings_table(total=100_000.0):
     """Holdings scaled to an account of `total` dollars (default: an illustrative $100,000)."""
     rows = []
@@ -136,9 +154,13 @@ def dca_vs_lump(months=12):
 
 
 def main():
-    total = float(sys.argv[1]) if len(sys.argv) > 1 else 100_000.0
-    monthly = float(sys.argv[2]) if len(sys.argv) > 2 else 1_000.0
-    months = int(sys.argv[3]) if len(sys.argv) > 3 else 24
+    argv = [a for a in sys.argv[1:] if a != "--sec"]
+    total = float(argv[0]) if len(argv) > 0 else 100_000.0
+    monthly = float(argv[1]) if len(argv) > 1 else 1_000.0
+    months = int(argv[2]) if len(argv) > 2 else 24
+    if "--sec" in sys.argv:
+        for t, msg in refresh_from_sec().items():
+            print(f"{t}: {msg}; keeping the web figure")
     rows, _ = holdings_table(total)
     print(f"Account ${total:,.0f} (illustrative unless you pass your own); cash {CASH_WEIGHT}%; 10Y hurdle {UST10:.2f}%\n")
     print(f"{'Tkr':5} {'Value':>9} {'Wt%':>6} {'Tgt%':>5} {'Gain%':>7} {'FCFy%':>6} {'TrueFCFy%':>9} {'ImplG10':>8}")

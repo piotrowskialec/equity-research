@@ -217,3 +217,35 @@ class PaperGates(unittest.TestCase):
             b = paper.update({"SPY": 776.69}, "2026-10-14T13:00Z", CostModel(0, 0, 0), book)
             self.assertEqual(b.set_index("id").loc["new", "status"], "open")
             self.assertEqual(paper.summary(book)["plans"], 1)
+
+
+class OpenBBAdapter(unittest.TestCase):
+    """Offline: the pure FCF maths and the DATA MISSING path, no network or openbb needed."""
+
+    def test_fcf_from_cash_flow(self):
+        from desk.openbb_source import fcf_from_cash_flow
+        df = pd.DataFrame({"period_ending": ["2025-06-30", "2026-06-30"],
+                           "net_cash_from_operating_activities": [90e9, 100e9],
+                           "purchase_of_plant_property_and_equipment": [-8e9, -10e9],
+                           "stock_based_compensation": [5e9, 6e9]})
+        r = fcf_from_cash_flow(df)
+        self.assertEqual(r["period_ending"], "2026-06-30")
+        self.assertEqual((r["fcf"], r["sbc"], r["true_fcf"]), (90e9, 6e9, 84e9))
+        df["purchase_of_plant_property_and_equipment"] = [8e9, 10e9]  # positive capex convention
+        self.assertEqual(fcf_from_cash_flow(df)["fcf"], 90e9)
+
+    def test_missing_data_is_explicit(self):
+        from desk.openbb_source import DataMissing, _call, fcf_from_cash_flow
+        with self.assertRaises(DataMissing):
+            fcf_from_cash_flow(pd.DataFrame({"period_ending": ["2026-06-30"], "stock_based_compensation": [1.0]}))
+
+        def blocked(_):
+            raise RuntimeError("ClientHttpProxyError -> 403, message='Forbidden'")
+        import desk.openbb_source as ob
+        orig = ob._obb
+        ob._obb = lambda: None
+        try:
+            with self.assertRaisesRegex(DataMissing, r"^DATA MISSING: .*allow www\.sec\.gov"):
+                _call("sec", "AAPL cash flow", blocked)
+        finally:
+            ob._obb = orig
