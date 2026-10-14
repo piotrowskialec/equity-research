@@ -1,0 +1,23 @@
+Ticker    Price     BVPS     Bear     Base     Bull   Wtd FV  Upside     @9%    @11%  ImplROE
+GRBK      61.83    45.93    49.01    56.29    76.45    59.51   -3.8%   -0.0%   -7.3%    18.5%
+       ROE start: bear 11.8% / base 15.7% / bull 25.1%
+SKWD      59.88    28.55    25.19    36.17    38.65    34.04  -43.1%  -40.7%  -45.4%    29.1%
+       ROE start: bear 7.0% / base 15.9% / bull 17.6%
+ITIC     289.21   151.62   134.27   163.93   176.80   159.73  -44.8%  -42.8%  -46.6%    34.0%
+       ROE start: bear 6.6% / base 12.3% / bull 14.8%
+AMSF      24.96    13.48    14.20    17.08    17.21    16.39  -34.3%  -32.2%  -36.4%    36.3%
+       ROE start: bear 11.6% / base 18.2% / bull 18.5%
+TILE      35.20    11.74     9.27    14.60    18.50    14.24  -59.5%  -58.0%  -61.1%    45.0%
+       ROE start: bear 4.0% / base 16.0% / bull 23.1%
+
+Ranked by probability-weighted upside (strict): GRBK -3.8%, AMSF -34.3%, SKWD -43.1%, ITIC -44.8%, TILE -59.5%
+
+Persistent variant (r = 10%)
+Ticker     Bear     Base     Bull   Wtd FV  Upside
+GRBK      55.12    79.22   163.43    94.24   52.4%
+SKWD      18.28    59.28    71.47    52.08  -13.0%
+ITIC     109.15   182.93   216.73   172.94  -40.2%
+AMSF      15.12    21.75    22.05    20.17  -19.2%
+TILE       5.28    21.26    37.81    21.40  -39.2%
+
+Ranked by probability-weighted upside (persistent): GRBK +52.4%, SKWD -13.0%, AMSF -19.2%, TILE -39.2%, ITIC -40.2%
