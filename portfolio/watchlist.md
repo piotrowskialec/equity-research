@@ -1,5 +1,7 @@
 # Watchlist and ratings
 
+For the live brokerage portfolio's FCF review and monthly DCA plan, see [fcf-dca-strategy-2026-10-13.md](fcf-dca-strategy-2026-10-13.md).
+
 *Last updated 2026-10-12. Prices are the 2026-10-09 close. Levels come from each memo and go stale as prices move.*
 
 | Ticker | Rating | Price | Fair value (10% / 9%) | Add up to | Hold range | Trim above | Next checkpoint | Memo |
