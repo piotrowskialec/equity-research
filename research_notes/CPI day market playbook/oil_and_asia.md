@@ -1,0 +1,118 @@
+# Oil supply shock (Hormuz) and the Oct 13 Korea/Asia chip sell-off: state of play for the 2026-10-14 session
+
+Method note: direct page fetches (WebFetch/curl) were blocked by the egress proxy (DNS failure / 403 CONNECT) in this session, so every finding below comes from search-engine result summaries of the cited pages, not from reading the full articles. Treat exact figures as "reported, not independently read". Bigdata.com was not used (credits exhausted). Nothing dated after the Asia close on Oct 14 was found, so no Oct 14 Asia closes, no China Sep CPI/PPI/trade actuals and no ASML Q3 actuals are included.
+
+## Oil: Hormuz shipping, Iran strikes, US blockade, talks, Saudi/OPEC, physical vs futures, distillates, catalysts
+
+### Takeaway
+The shock is an escalating fight over physical flows. The US blockade keeps Iranian exports at zero. Iran has answered with record tanker attacks on Gulf "shuttle" flows. The Houthis have now hit Saudi Aramco's Dhahran HQ (Oct 13 evening). Futures (Brent Dec ~$105.7) are held down by demand destruction, OPEC demand cuts, G7/SPR releases and the US-Russia diesel deal. Physical Dated Brent ($120-133 in early October) and diesel cracks show that prompt barrels, especially middle distillates, are far tighter than the futures curve implies. Near-term skew for XLE is up on escalation headlines and down on any talks or reopening headline.
+
+### Cited Findings
+**Prices**
+- Oct 13 settles: Brent Dec fell 96c (-0.9%) to $105.69; WTI Nov rose 0.43% to $94.14. Traders weighed the US-Russia diesel deal against the Saudi-Houthi escalation. — [CNBC Oct 13](https://www.cnbc.com/2026/10/13/oil-prices-today-brent-wti-hormuz.html); [FN News](https://en.fnnews.com/news/202610140452085589); [investingLive](https://investinglive.com/commodities/catch-up-time-oil-settles-mixed-brent-near-106-booms-reported-near-aramco-hq-in-dhahran)
+- Oct 8: Brent +4% to $104.28 and WTI +3.6% to $91.49, after nine tankers were attacked in and around Hormuz in a week and a hurricane threatened US Gulf production. Prices came off highs after Trump said the US would not attack Iran before the November midterms. — [CNBC Oct 8](https://www.cnbc.com/2026/10/08/oil-prices-today-brent-wti-hormuz.html)
+- Oct 12: Brent fell 1.4% to $103.31 after the Russian diesel announcement. The US diesel refining premium fell $6.45/bbl on Oct 9. — [EBC (secondary)](https://www.ebc.com/forex/us-russia-diesel-deal-2026-fuel-prices)
+
+**Hormuz shipping and Iranian strikes**
+- 11 tankers were attacked in the Hormuz area in the week ending Oct 4, the most since the war began in late February (IMO data). Five more were attacked the following week. A projectile hit the UAE-owned tanker *On Peace* and injured 12 Indian sailors. — [CNBC Oct 9](https://www.cnbc.com/2026/10/09/iran-war-strait-hormuz-tanker-attack-oil.html)
+- Kpler counted only 7 commodity vessels transiting on Tue Oct 6, the lowest since Jul 23, and 10 on Oct 7. Counts may be revised up because many ships switch off AIS. — [Baird Maritime](https://www.bairdmaritime.com/shipping/tanker-attacks-send-visible-strait-of-hormuz-transits-tumbling-to-two-month-low); [CNN Oct 11](https://www.cnn.com/2026/10/11/middleeast/iran-hormuz-oil-analysis-intl)
+- Crude flow estimates conflict. Kpler had at least 10.1 mb/d (Oct 6 note); CNBC reported 8.5 mb/d for the week to Oct 7; CNN cites Kpler at about 13.1 mb/d at end-September. Middle East exports are about 10% below pre-war levels (Kpler via CNBC). — [CNBC Oct 9](https://www.cnbc.com/2026/10/09/iran-war-strait-hormuz-tanker-attack-oil.html); [CNN Oct 11](https://www.cnn.com/2026/10/11/middleeast/iran-hormuz-oil-analysis-intl)
+- Iran is shifting to target the shuttle network that let Gulf oil bypass its grip. The IRGC claims to hit 5-6 ships a night. Iran has threatened US-linked data centres and undersea cables in neighbouring states if the blockade continues. — [The Week Oct 13](https://theweek.in/news/middle-east/2026/10/13/irans-new-strategy-targeting-oil-shuttles-to-control-the-strait-of-hormuz.amp.html)
+- The US blockade of Iranian ports continues, and Vortexa puts Iranian crude exports at zero in October. — [CNN Oct 11](https://www.cnn.com/2026/10/11/middleeast/iran-hormuz-oil-analysis-intl)
+
+**Saudi/Houthi escalation (new, Oct 13 evening)**
+- A company source told Reuters that a Houthi ballistic missile hit Aramco's Dhahran HQ complex, damaging the top three floors of an office tower, which was on fire. The Saudi Energy Ministry called it an administrative building with a limited fire and no casualties. The coalition said it intercepted a missile over Dhahran and that drones and missiles were intercepted over Riyadh. The Houthis had threatened Aramco HQ and a Riyadh refinery after Saudi strikes on Sanaa. They have fired at Saudi sites for about a week in Yemen's reignited civil war. — [Globe and Mail](https://www.theglobeandmail.com/world/article-saudi-aramco-missile-houthi-iran-war/); [GV Wire](https://gvwire.com/2026/10/13/missile-hits-headquarters-of-saudi-aramco-source-says-as-houthi-conflict-escalates/)
+- Trump blamed Iran for the Houthi resurgence ("probably at the behest of Iran"). The IRGC commander warned foreign nations against interfering in Hormuz and the Gulf. — [Fox News live, Oct 13](https://www.foxnews.com/live-news/us-iran-war-saudi-arabia-trump-houthis-10-13-26)
+- No production or export-terminal damage was reported in the sources found. The event came after the Oct 13 oil settlement, so Oct 14 trading is the first to price it.
+
+**US-Iran talks**
+- Late September: Trump described a "very good meeting" with Iran's delegation. Reuters reported that Iran could reopen Hormuz within a week if the US eased military pressure and lifted the port blockade. — [CNBC Sep 28](https://www.cnbc.com/2026/09/28/oil-price-today-wti-brent-trump-iran.html)
+- Other reporting has talks collapsing and then resuming; the dates are unclear from the result summaries. — [NBC News](https://www.nbcnews.com/business/energy/oil-prices-trump-iran-talks-collapse-rcna347869); [Nasdaq/RTT](https://www.nasdaq.com/articles/oil-prices-subdued-us-iran-resume-talks)
+- Trump said the midterms won't affect Iran policy and that the war will end "very soon" (Iran International live blog, ~Oct 10). — [Iran International](https://www.iranintl.com/en/liveblog/202610105959)
+
+**Saudi/OPEC supply and demand**
+- OPEC's October MOMR (Oct 13) cut 2026 demand growth to 0.2 mb/d from 0.4 mb/d, putting total demand at 105.72 mb/d. It raised 2027 growth to 2.55 mb/d. Saudi Arabia supplied most of September's output rise. Every report since May has trimmed 2026 growth by 0.2 mb/d. — [Eastern Herald (secondary; OPEC PDF not read)](https://easternherald.com/2026/10/13/opec-oil-demand-forecast-2027-cut/)
+- Saudi crude exports were reported at a 30-month high in October. — [Gulf News](https://gulfnews.com/business/energy/saudi-crude-exports-hit-30-month-high-in-october-1.92794346)
+- For context, the IEA's August OMR showed Saudi crude supply at 7.34 mb/d in June and 8.24 mb/d in July, against a 10.35 mb/d implied target. The IEA forecast 2026 world demand falling 1.6 mb/d on the Hormuz closure and high prices. — [IEA OMR Aug 2026](https://www.iea.org/reports/oil-market-report-august-2026)
+- The desk scan's figure of "Saudi +~2 mb/d in Sep" comes from MT Newswires via Bigdata.com ([scanner.md](/home/user/equity-research/research/2026-10-13/scanner.md)). I could not independently verify it.
+
+**Physical vs futures, and distillates**
+- Dated Brent rose above $120 on Oct 2 while ICE Brent was near $101. — [OilPrice](https://oilprice.com/Energy/Crude-Oil/Dated-Brent-Above-120-Signals-a-Serious-Oil-Squeeze.amp.html)
+- A data page showed Dated Brent at $132.59 on Oct 9, a $27.87 premium to ICE front-month at $104.72. This is unverified secondary data. — [CommodityScope](https://commodityscope.com/prices/dated-brent-crude-oil)
+- The EIA spot Brent figure of $125.44 on Oct 6 comes from the desk scan and was not re-verified here. The EIA has previously documented spot Brent surging past futures in this conflict (April). — [EIA Today in Energy](https://www.eia.gov/todayinenergy/detail.php?id=67544)
+- Societe Generale said the Dated premium went above $20/bbl in September, one of the highest of the decade, and that diesel signals higher prices. — [FXStreet/SocGen Sep 21](https://www.fxstreet.com/news/brent-diesel-signals-higher-prices-societe-generale-202609211130); see also [Energy Intelligence](https://www.energyintel.com/000001a0-a66d-d6e5-aba7-a6ff9e600000)
+- The US diesel crack hit a record $117.92/bbl on Sep 16, and NY Harbor ULSD stocks are at a four-year low. This comes from a lower-tier analysis site. — [Discovery Alert](https://discoveryalert.com/analysis/diesel-shortage-crack-spread-october-2026/)
+- US distillate stocks were 105.1 mb as of Oct 2, about 13.5% below a year ago and about 12% below the 5-year average (secondary trackers). — [Admiral Markets preview](https://admiralmarkets.com/analytics/traders-blog/eia-crude-oil-inventories-october-2026); [FuelDataPortal](https://fueldataportal.com/data/petroleum-inventories)
+- Russia had extended its diesel export ban through October, removing close to 10% of seaborne supply. EU governments considered releasing 50 mb (about 17% of EU emergency diesel stocks). — [OilPrice](https://oilprice.com/Energy/Crude-Oil/Dated-Brent-Above-120-Signals-a-Serious-Oil-Squeeze.amp.html)
+
+**Policy offsets**
+- Oct 9: Trump announced a Russian diesel deal, with a first tranche above 300k tonnes and a total plan reported above 4.8 Mt. No signed text, schedule or price has been published. Treasury issued OFAC General License 135; its expiry is reported as both Apr 7, 2027 and end-October, which conflict. Russia lifted some diesel export curbs on Oct 10. Seven senators urged a reversal. — [Al Jazeera Oct 9](https://www.aljazeera.com/economy/2026/10/9/trump-announces-russian-diesel-deal-amid-soaring-us-fuel-prices); [NBC News](https://www.nbcnews.com/business/energy/trump-putin-diesel-prices-rcna602566); [EBC](https://www.ebc.com/forex/us-russia-diesel-deal-2026-fuel-prices)
+- The DOE authorised an SPR emergency exchange of up to 4 mb, tied to hurricane disruption. The G7 agreed the prior week to release 100 mb of crude and diesel reserves. — [Sharjah24](https://sharjah24.ae/en/Articles/2026/10/11/d83); [EBC](https://www.ebc.com/forex/us-russia-diesel-deal-2026-fuel-prices)
+
+**Catalysts**
+- The EIA Weekly Petroleum Status Report is delayed to Thu Oct 15 at 12:00 ET (Columbus Day) and covers the week to Oct 9. — [Admiral Markets](https://admiralmarkets.com/analytics/traders-blog/eia-crude-oil-inventories-october-2026); [EIA schedule](https://www.eia.gov/petroleum/supply/weekly/schedule.php)
+- The December ICE Brent contract expires on Oct 30. — [OilPrice futures](https://oilprice.com/futures/brent/)
+
+### Inferences
+- Dated Brent minus futures is about $20-28/bbl. Physical prompt barrels (Atlantic Basin, diesel-rich grades) are scarce. Futures price expected demand destruction (OPEC's five straight cuts; IEA's -1.6 mb/d) and policy supply (G7 100 mb, SPR, Russian diesel). A rising crude share through Hormuz (8.5-13 mb/d) also matters. The gap should close if flows normalise, or if futures are forced up as December expiry (Oct 30) approaches.
+- The Aramco HQ hit is the first strike on core Saudi energy assets in this cycle that I found. Combined with the Houthis' threat to a Riyadh refinery, it adds tail risk to the Saudi supply that is offsetting Hormuz. Expect a gap-up risk in Brent and XLE on Oct 14, damped by the ministry's "limited fire" account.
+- XLE is two-sided in 1-10 days. Upside comes from Saudi/Houthi strikes, Hormuz transit drops or a large distillate draw on Oct 15. Downside comes from talks or reopening headlines (late-September precedent: "reopen within a week"), Russian diesel arriving, or SPR/G7 barrels. Refiners and distillate-heavy names have more upside convexity than upstream if cracks stay at records.
+- For CPI day: energy keeps headline inflation sticky (desk consensus 0.6% m/m headline vs 0.2% core), and that feeds the 5%+ 10-year yield, which pressures long-duration tech.
+
+### Gaps
+- Oct 14 intraday oil prices and the reaction to the Aramco strike were not found.
+- The OPEC October MOMR primary text was not read (only a secondary summary). Saudi September production (+~2 mb/d) was not verified.
+- No date-certain status of US-Iran talks as of Oct 13-14 was found.
+- No OPEC+ meeting date in the next 10 days was found.
+- No Argus or S&P Global Platts Dated Brent figure for Oct 12-13 was found, and EIA's $125.44 on Oct 6 was not re-verified.
+- No heating-oil futures level was found.
+
+## Korea: cause of KOSPI -5.5% on Oct 13 and read-through to TSMC, ASML, NVDA, AMD, MU
+
+### Takeaway
+The cause is identified, and it is mainly a memory-chip shock. CXMT's CEO said on Oct 9-10 that the company will release 4F² server DDR5 RDIMMs by year-end, which sparked fears of DRAM oversupply and price competition. SK Hynix fell 10.1% and Samsung 7.4%, and foreigners net sold about ₩4.5tn, the most since Jul 28. AI-capex financing worries and oil/Middle East risk added to the move. Most analysts see the CXMT news as thin on specifics (no specs, customers or yields), which leaves room for a reversal. TSMC's Oct 15 print is the key test for the broader AI chip complex.
+
+### Cited Findings
+- KOSPI closed at 6,035.35 on Oct 13, down 5.46%, after an intraday low of 5,914.35 (-7.4%), its lowest since late July. It is down 13.83% over five straight losing sessions. A sell-side sidecar was triggered for the first time since Aug 19. — [INDmoney](https://www.indmoney.com/blog/us-stocks/why-is-kospi-falling-today); [AP via News4Jax](https://www.news4jax.com/news/2026/10/13/south-koreas-kospi-index-sinks-more-than-7-on-sell-off-of-semiconductor-shares-over-ai-boom-worries/); [Seoul Economic Daily](https://en.sedaily.com/finance/2026/10/13/kospi-plunges-6-percent-falls-below-6000-on-memory-supply)
+- Samsung closed at ₩232,000 (-7.39%) and SK Hynix at ₩1.443m (-10.09%). Another outlet reported -6.59% and -8.54%, likely intraday figures. — [Korea JoongAng Daily](https://www.koreajoongangdaily.com/business/samsung-sk-hynix-shares-plunge-on-black-tuesday-amid-concerns-over-chinese-chip/12918371); [Asia Business Daily](https://www.asiae.co.kr/en/article/2026101313490233421)
+- Foreigners net sold ₩4.5259tn at the close, the largest since Jul 28 (Korea Economic Daily). An earlier in-session figure was ₩2.335tn (Investing.com). — [Bloomingbit](https://en.bloomingbit.io/feed/news/122131)
+- The trigger: CXMT CEO Cao Kanyu said at the 4th Integrated Circuit and Chiplet Conference (Shanghai, Oct 9-10) that CXMT has laid the groundwork for a 4F² architecture and will release server DDR5 RDIMMs on it by year-end. — [Seoul Economic Daily](https://en.sedaily.com/international/2026/10/13/chinese-memory-makers-tech-claim-sinks-samsung-sk-hynix); [Yahoo Finance](https://finance.yahoo.com/markets/stocks/articles/samsung-sk-hynix-shares-plunge-031742499.html)
+- Sceptical view: the two-day drop of about 11% came on an announcement with no specifications, launch date or customer qualification. CXMT still struggles with HBM yields and is generally seen as one or more generations behind. — [FinanceFeeds](https://financefeeds.com/samsung-stock-232000-won-cxmt-4f2-dram-kospi-sidecar-bull-285500-bear-215000/); [IBTimes](https://www.ibtimes.com.au/micron-shares-fall-cxmt-next-generation-dram-1876655)
+- Other drivers: AP framed the move as an "AI boom worries" sell-off. CNBC cited AI financing worries and intensifying competition. investingLive cited oil and Middle East fears hitting Asian stocks. Oil near two-week highs lifted the dollar and yields. — [News4Jax/AP](https://www.news4jax.com/news/2026/10/13/south-koreas-kospi-index-sinks-more-than-7-on-sell-off-of-semiconductor-shares-over-ai-boom-worries/); [CNBC Oct 13](https://www.cnbc.com/2026/10/13/sk-hynix-softbank-samsung-electronics-shares-tech-stocks-fall.html); [investingLive](https://investinglive.com/stock-market-update/kospi-plunges-more-than-6-below-6-000-as-chip-selloff-and-oil-fears-hit-asian-stocks/)
+- Regional spillover: Kioxia fell almost 10% early, the Nikkei about 2% and SoftBank also fell. TAIEX was -1.95% per the desk scan. — [TradingKey](https://www.tradingkey.com/analysis/stocks/more/262212769-japan-south-korea-stocks-kospi-nikkei-softbank-sk-hynix-samsung-kioxia-tradingkey); [CNBC Oct 13](https://www.cnbc.com/2026/10/13/sk-hynix-softbank-samsung-electronics-shares-tech-stocks-fall.html)
+- US read-across: Micron fell 3.9% on Oct 12 to $989.04, its first close below $1,000 since mid-September, and another 3.6% on Oct 13 (some reports say about 5% intraday). SanDisk, Seagate and Western Digital also fell. Nvidia was down about 2% and the Nasdaq Composite -0.46% (unverified single-day attribution). NVDA and AMD had already fallen the prior week on AI-capex questions. — [CNBC Oct 13](https://www.cnbc.com/2026/10/13/sk-hynix-softbank-samsung-electronics-shares-tech-stocks-fall.html); [IBTimes](https://www.ibtimes.com.au/micron-shares-fall-cxmt-next-generation-dram-1876655); [NewsBytes](https://www.newsbytesapp.com/news/business/chinas-cxmt-moves-drag-nvidia-micron-sk-hynix-shares/tldr)
+- Precedent: the KOSPI rose about 14% in a single day on a record rebound in late July after an AI-valuation sell-off. It also had a record worst day in early March on the Iran war, followed by a jump of up to 12%. — [CNBC Jul 31](https://www.cnbc.com/2026/07/31/south-korea-kospi-samsung-sk-hynix-meltdown-record-rebound.html); [HL](https://www.hl.co.uk/shares/stock-market-news/market-reports/asia-report-markets-rebound-from-iran-conflict-losses)
+- ASML (reports Oct 14) guided Q3 sales to €11.0-12.0bn at a 55-57% gross margin. Consensus is about €11.7bn in sales and about €10.67 EPS. The 2026 outlook was raised in July to €43-45bn. Focus is on EUV and High-NA bookings for 2027-28. — [Yahoo/Zacks preview](https://finance.yahoo.com/markets/stocks/articles/asmls-q3-earnings-coming-play-150000186.html); [Top1Markets](https://www.top1markets.com/news/asml-stock-q3-orders-high-na-and-china-exposure)
+- TSMC (Oct 15, 14:00 Taipei / 06:00 GMT): Q3 sales are already known at NT$1,494.2bn (+50.9% y/y). Guidance was $44.6-45.8bn revenue, 65-67% gross margin and 56-58% operating margin. Consensus is about $45.5-45.7bn and EPS of about $4.43. 2026 capex guidance was raised to $60-64bn. The 2nm ramp could cost 3-4 points of margin. The options-implied move is about ±4.3%. — [Hudson Labs](https://www.hudson-labs.com/research/tsmc-q3-2026-earnings-preview-tsm-revenue-and-margins); [TipRanks](https://www.tipranks.com/news/tsmc-q3-earnings-on-october-15-analysts-see-95-upside-in-tsm-stock); [Admiral Markets](https://admiralmarkets.com/analytics/traders-blog/tsmc-earnings-q3-2026-preview)
+
+### Inferences
+- This is mostly a positioning and valuation shock on crowded memory longs. KOSPI was still +43% YTD and SK Hynix trades at about ₩1.4m. Fundamental DRAM pricing data have not turned yet. The ₩4.5tn foreign outflow suggests de-grossing, which can overshoot both ways, as July's +14% day showed.
+- MU is the purest US read-through, since server DRAM is its highest-margin segment. NVDA and AMD are exposed through the "AI capex fatigue" narrative rather than directly. Cheaper DRAM/HBM would in principle help GPU vendors' BOM. TSMC and ASML are less directly exposed to CXMT, but ASML's China share and bookings are a separate risk.
+- With the Oct 14 ASML bookings and the Oct 15 TSMC guidance and capex both due, the 1-3 day semi tape is binary around these two prints. Strong 2027 capex or bookings would likely stabilise the KOSPI and memory names. A weak print, together with CPI-driven yield pressure (10-year above 5.2%), raises drawdown risk across SOX and long-duration tech.
+- The memory shock and the oil shock interact through yields: oil keeps inflation sticky, which pushes rates higher and compresses multiples on the very stocks that are de-rating.
+
+### Gaps
+- No Oct 14 KOSPI, Nikkei or TAIEX session data was found. Whether the sidecar or circuit-breakers recurred is unknown.
+- No Korean policy response was found (FSC/NPS stabilisation fund, short-selling rules, BoK comment). The won level on Oct 13 was not found.
+- No confirmed AMD single-day move on Oct 13 was found, and the NVDA move attribution is weak.
+- No DRAM contract or spot price data (TrendForce/DRAMeXchange) for October was found to test the oversupply thesis.
+- ASML Q3 actual results (released Oct 14) were not yet indexed.
+
+## Other overnight Asia/Europe developments for Oct 14
+
+### Takeaway
+China's September CPI, PPI and trade data were due on Oct 14, but actuals were not available in search. Previews expect energy-driven PPI above 4% and still-strong exports. Central banks are not near-term catalysts: the BoJ is priced at about 93% hold for its late-October meeting, the ECB about 61% hold for Oct 29, and no Lagarde or Ueda remarks dated Oct 14 were found.
+
+### Cited Findings
+- China Sep previews: CPI is expected at about 1.0% y/y (from 0.8%), driven by input costs. PPI is expected above 4% (from 3.5-3.8% in August; CICC says about 4.5%) on Brent averaging about $100 in September. Export growth is forecast at 25-30% y/y nominal (CICC 24.9%, Lundgreen 30%). Real export growth is about 10%, because chip and commodity prices have lifted export prices about 15%. — [FXStreet Oct 13](https://www.fxstreet.com/analysis/china-trade-and-inflation-data-takes-focus-amid-export-strength-202610130549); [Lundgreen](https://www.lundgreensinvestorinsights.com/next-week-in-china-12-16-october-2026/); [CICC via Futu](https://news.futunn.com/en/post/1000577142/cicc-export-growth-remains-elevated-ppi-growth-may-hit-a)
+- BoJ: on Oct 6, Ueda did little to challenge bets against a back-to-back October hike but said the bank will keep raising rates. The policy rate is 1.25%, with a hold priced at about 93%. Meeting dates conflict: BoJ's calendar says Oct 29-30, while centralbank.watch lists Oct 28. — [Bloomberg Oct 6](https://www.bloomberg.com/news/articles/2026-10-06/ueda-does-little-to-challenge-bets-against-october-boj-hike); [centralbank.watch](https://centralbank.watch/); [BoJ calendar](https://www.boj.or.jp/en/about/calendar/index.htm)
+- ECB: a hold on Oct 29 is priced at about 61%, so a move is about 39% priced. On Sep 30, Lagarde did not rule out leaving before her term ends in October 2027. Italy's Giorgetti asked her for clarity on Oct 2. — [centralbank.watch ECB](https://centralbank.watch/european-central-bank/); [Bloomberg Sep 30](https://www.bloomberg.com/news/articles/2026-09-30/ecb-s-lagarde-won-t-rule-out-leaving-few-months-before-her-term-ends); [Bloomberg Oct 2](https://www.bloomberg.com/news/articles/2026-10-02/lagarde-should-give-clarity-on-her-future-at-ecb-giorgetti-says)
+
+### Inferences
+- A hot China PPI print above 4.5% would confirm global energy pass-through into goods prices ahead of US CPI. That reinforces the "higher for longer" read for a Fed that already hiked to 4.00% in September (desk scan).
+- The ECB pricing a meaningful chance of a move suggests the global tightening impulse (which Goldman put at about 75 bp more, per the desk scan) remains a headwind for risk assets independent of the Korea shock.
+
+### Gaps
+- China September CPI, PPI and trade actuals were not found.
+- No ECB or Lagarde speech scheduled for Oct 14 was confirmed, as the ECB weekly calendar page was not readable.
+- No overnight European equity or Asia close data for Oct 14 was found.
