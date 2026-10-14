@@ -3,7 +3,7 @@
 Research and education only; not investment advice, and nothing here places orders. Weights come from the brokerage positions page (2026-10-13 close). This repo is public, so share counts, prices paid, dollar values and the account number are deliberately left out; everything is expressed as weights and percentages. Every number below is reproduced by `python3 models/portfolio_fcf_dca.py` (illustrative $100,000 account); pass your own account value and monthly amount to size it.
 
 **Bottom line**
-- **The book is priced for very fast growth.** Its weighted FCF yield is 1.44%, against a 5.24% risk-free 10-year Treasury.
+- **The book is priced for very fast growth.** Its weighted FCF yield is 1.52%, against a 5.24% risk-free 10-year Treasury.
 - **Concentration is the main risk.** AMD alone is 28% of the portfolio, and semiconductors (AMD, NVDA and MU) are 45.5%. AMD's price implies true FCF compounding 34% a year for 10 years.
 - **The strategy:** keep every winner (no forced sales and no realized tax), and steer all new money by FCF quality:
   - toward AAPL, MSFT, GOOGL, NVDA, META, IBM and AMZN;
@@ -14,16 +14,16 @@ Research and education only; not investment advice, and nothing here places orde
 ## 1. What you own
 | Ticker | Weight | Gain | FCF yield | True FCF yield | Growth the price implies (10 yr) | Target weight |
 |---|---|---|---|---|---|---|
-| AMD | **28.2%** | +500% | 0.88% | 0.70% | **34%/yr** | 12% (cap 15%) |
+| AMD | **28.2%** | +500% | 0.87% | 0.69% | **35%/yr** | 12% (cap 15%) |
 | NVDA | 10.6% | +61% | 2.32% | 2.19% | 18%/yr | 12% |
 | GOOGL | 8.2% | +12% | 1.25% | n/a | 26%/yr | 12% |
 | AAPL | 8.2% | +160% | 2.73% | n/a | 15%/yr | 12% |
-| MSFT | 7.7% | +82% | 1.67% | n/a | 22%/yr | 12% |
-| META | 7.1% | +15% | 1.39% (est.) | 0.31% | **46%/yr** | 10% |
-| IBM | 6.8% | +66% | **6.31%** (est.) | n/a | 4%/yr | 8% |
+| MSFT | 7.7% | +82% | 1.67% | 1.36% | 25%/yr | 12% |
+| META | 7.1% | +15% | 2.16% | 1.09% | **28%/yr** | 10% |
+| IBM | 6.8% | +66% | **6.87%** | n/a | 3%/yr | 8% |
 | MU | 6.7% | −8% | **5.84%** | n/a | 5%/yr | 5% |
-| TSLA | 6.1% | −16% | 0.39% | n/a | **43%/yr** | 4% |
-| IONQ | 4.0% | −37% | −3.40% (est.) | n/a | negative FCF | 2% (no adds) |
+| TSLA | 6.1% | −16% | 0.38% | n/a | **43%/yr** | 4% |
+| IONQ | 4.0% | −37% | −3.57% | n/a | negative FCF | 2% (no adds) |
 | MP | 3.9% | −29% | −7.77% (est.) | n/a | negative FCF | 2% (no adds) |
 | AMZN | 2.4% | +3% | −0.27% | n/a | negative FCF (capex) | 6% |
 | Cash | 0.05% | | | | | |
@@ -35,7 +35,7 @@ Definitions:
 
 How to read the table:
 - **IBM and MU** are the only holdings whose cash yield beats Treasuries. MU's is a peak-of-cycle memory year, so treat it as cyclical.
-- **AMD, META and TSLA** need sustained growth of 34-46% a year for a decade just to earn 10%. That is a bet on growth, not on cash flow.
+- **AMD, META and TSLA** need sustained growth of 28-43% a year for a decade just to earn 10%. That is a bet on growth, not on cash flow.
 - **GOOGL and META** have FCF temporarily depressed by record AI capex: Alphabet's 2026 capex guide is $195-205B and Meta's is $130-145B. Their yields will look better if that spending pays back.
 - **AMZN** is negative for the same reason: its trailing-12-month operating cash flow was $161B, but capex took FCF to −$7.6B.
 
@@ -47,7 +47,7 @@ How to read the table:
 | C: negative FCF | IONQ 2, MP 2 | 4% | Hold or exit; never add |
 | Cash | | 3% | Dry powder for the price-disciplined adds below |
 
-On these targets the book's weighted FCF yield rises from 1.44% to 1.83%. That still trails Treasuries: this remains a growth portfolio, but a less concentrated one with more cash generation behind it.
+On these targets the book's weighted FCF yield rises from 1.52% to 1.95%. That still trails Treasuries: this remains a growth portfolio, but a less concentrated one with more cash generation behind it.
 
 ## 3. The DCA plan
 **Mechanics.** Each month, split the contribution across names that are below target, in proportion to how far below they are. Names excluded that month get nothing:
@@ -101,22 +101,22 @@ If you receive a windfall, history favours investing most of it at once. Splitti
 - **Ethics gate:** any regulator finding of deceptive practice removes a name from new purchases (`config/desk.yaml`).
 
 ## 6. Data and limitations
-- **Sources are mostly unverified.** FCF figures are search-result summaries of company filings, each labelled with its source in `models/portfolio_fcf_dca.py`. NVDA's comes from SEC XBRL data (via MetricDuck). Bigdata.com was out of credits and MetricDuck was not connected, so the rest could not be checked against the filings.
-- **Some figures are my estimates:** META (first-half 2026 annualized), IBM (midpoint of a $13-14B range), MP and IONQ (annualized partial-year burn). The AMZN and MU market caps are estimates from share counts.
-- **Stock comp is incomplete:** it was found for NVDA, AMD and META only. For the others the true FCF yield is unavailable, and their reported FCF yield overstates owner cash flow.
+- **Sources are mostly secondary.** FCF figures are search-result summaries of company filings and releases, each labelled with its source in `models/portfolio_fcf_dca.py`, and were refreshed by web search on 2026-10-14. NVDA's comes from SEC XBRL data (via MetricDuck). Once the SEC hosts are allowed, `python3 models/portfolio_fcf_dca.py --sec` replaces them with filing values via OpenBB.
+- **Some figures are estimates or differ by definition:** MP is annualized first-half burn. IBM is FY2025 used as the trailing figure (first half 2026 was flat), on IBM's own definition, which excludes financing receivables. META is operating cash flow less property purchases; Meta's own FCF also deducts finance-lease principal and is lower. TSLA is the sum of four reported quarters. The AMZN and MU market caps are estimates from share counts.
+- **Stock comp is incomplete:** it was found for NVDA, AMD, MSFT and META only. For the others the true FCF yield is unavailable, and their reported FCF yield overstates owner cash flow.
 - **Market caps are used instead of enterprise values.** That understates the cash cushion at NVDA, AAPL, MU and IONQ and the debt at IBM.
 - **The target weights and the 15% AMD cap are judgment calls,** not optimized outputs.
 - **Before acting:** check the figures against the 10-Q/10-K, and consider taxes and your own circumstances.
 
-Sources (web, unverified):
-- **AMD:** [StockAnalysis](https://stockanalysis.com/stocks/amd/financials/cash-flow-statement/?p=trailing).
-- **MSFT:** [StockAnalysis](https://stockanalysis.com/stocks/msft/financials/cash-flow-statement/) and [TIKR](https://www.tikr.com/blog/did-microsoft-really-cut-its-capex-heres-the-accounting-move-behind-the-headline).
-- **GOOGL:** [Tom's Hardware](https://www.tomshardware.com/tech-industry/big-tech/alphabet-goes-cash-flow-negative-for-the-first-time-as-ai-capex-doubles-to-44-9-billion-in-a-single-quarter).
-- **META:** [FourWeekMBA](https://fourweekmba.com/ai-meta-q2-2026-capex-free-cash-flow-ai-infrastructure/) for cash flow and [Macrotrends](https://www.macrotrends.net/stocks/charts/META/meta-platforms/stock-based-compensation) for stock comp.
+Sources (web search, 2026-10-14; secondary unless marked as a filing or company release):
+- **AMD:** [Stock Titan](https://www.stocktitan.net/financials/AMD/) (TTM to June 2026, from the 10-Q).
+- **MSFT:** [StockAnalysis](https://stockanalysis.com/stocks/msft/financials/cash-flow-statement/) (FCF and stock comp) and [TIKR](https://www.tikr.com/blog/did-microsoft-really-cut-its-capex-heres-the-accounting-move-behind-the-headline).
+- **GOOGL:** [Alphabet Q2 2026 slides](https://s206.q4cdn.com/479360582/files/doc_financials/2026/q2/2026q2-alphabet-earnings-slides.pdf) (company) and [8-K exhibit](https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000066/googexhibit991q22026.htm) (filing).
+- **META:** [GuruFocus](https://www.gurufocus.com/term/total-free-cash-flow/META) for TTM FCF, the [Q2 8-K exhibit](https://www.sec.gov/Archives/edgar/data/0001326801/000162828026050596/meta-06302026xexhibit991.htm) (filing) for the quarter, and [Macrotrends](https://www.macrotrends.net/stocks/charts/META/meta-platforms/stock-based-compensation) for stock comp.
 - **AAPL:** [Stock Titan](https://www.stocktitan.net/financials/AAPL/).
-- **IBM:** [Hudson Labs](https://www.hudson-labs.com/research/ibm-q2-2026-earnings).
+- **IBM:** [Q4 2025 8-K exhibit](https://www.sec.gov/Archives/edgar/data/51143/000005114326000004/ibm-20260128xex991.htm) (filing) and [Q2 2026 release](https://newsroom.ibm.com/2026-07-22-IBM-RELEASES-SECOND-QUARTER-RESULTS) (company).
 - **AMZN:** [Nasdaq (Amazon release)](https://www.nasdaq.com/press-release/amazoncom-announces-second-quarter-results-2026-07-30).
-- **TSLA:** [INDmoney](https://www.indmoney.com/blog/us-stocks/why-tsla-stock-tsla-fell-q2-earnings-profit-cash-flow-spacex-analysis).
-- **MU:** [Pulse 2.0](https://pulse2.com/micron-reports-record-fiscal-q4-revenue-of-54-23-billion-and-fy2026-revenue-of-133-19-billion/).
+- **TSLA:** [Q3 2025 update](https://www.sec.gov/Archives/edgar/data/1318605/000162828025045861/exhibit991.htm) (filing), [Quartr Q4 2025](https://quartr.com/events/tesla-tsla-q4-2025_3ek6D0lv), [Q2 2026 (CleanTechnica)](https://cleantechnica.com/2026/07/25/tesla-1-1-billion-negative-free-cash-flow-betting-the-companys-survival-again/).
+- **MU:** [Q4 FY2026 8-K exhibit](https://www.sec.gov/Archives/edgar/data/0000723125/000072312526000018/a2026q4ex991-pressrelease.htm) (filing).
 - **MP:** [SEC 10-Q](https://www.sec.gov/Archives/edgar/data/0001801368/000180136826000048/mp-20260630.htm).
-- **IONQ:** [Quantum Computing Report](https://quantumcomputingreport.com/ionq-reports-record-q2-2026-financial-results-revenue-soars-287-to-80-1m-full-year-guidance-raised-to-290m/).
+- **IONQ:** [Stock Titan](https://www.stocktitan.net/financials/IONQ/) (TTM) and [StockStory](https://stockstory.org/us/stocks/nyse/ionq/news/earnings/ionq-nyseionq-exceeds-q2-cy2026-expectations-guides-for-strong-full-year-sales) (quarter).

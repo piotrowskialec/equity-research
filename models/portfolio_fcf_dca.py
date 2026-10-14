@@ -34,20 +34,21 @@ GAIN_PCT = {"AMD": 500.5, "NVDA": 61.5, "GOOGL": 11.6, "AAPL": 160.4, "MSFT": 81
             "IBM": 65.6, "MU": -8.4, "TSLA": -16.4, "IONQ": -36.6, "MP": -29.3, "AMZN": 3.0}
 
 # ticker: market cap $B, TTM FCF $B, TTM stock comp $B (None = not found), source note.
-# All web figures are search-result summaries of filings, UNVERIFIED against the filings.
+# Web figures are search-result summaries of filings and releases, not read from the filings
+# themselves; run with --sec once SEC hosts are reachable to replace them (desk/openbb_source.py).
 FCF = {
     "NVDA": (5465.0, 127.006, 7.241, "4Q to Jul-2026, SEC XBRL via MetricDuck (models/nvda_model.py)"),
-    "AMD": (969.0, 8.574, 1.761, "TTM to Mar-2026, StockAnalysis (web, unverified)"),
-    "MSFT": (4018.3, 66.987, None, "FY Jun-2026 OCF-capex, StockAnalysis/TIKR (web, unverified)"),
-    "GOOGL": (4268.7, 53.273, None, "TTM to Jun-2026 (web, unverified)"),
-    "META": (1892.7, 26.34, 20.43, "ESTIMATE: H1-2026 FCF $13.17B x2; SBC = FY2025 (web, unverified)"),
-    "AAPL": (5007.9, 136.7, None, "TTM to Jun-2026, Stock Titan/SEC-API (web, unverified)"),
-    "IBM": (213.9, 13.5, None, "ESTIMATE: midpoint of ~$13-14B TTM to Jun-2026 (web, unverified)"),
+    "AMD": (969.0, 8.4, 1.761, "TTM to Jun-2026 from 10-Q, Stock Titan (web search 2026-10-14); SBC TTM to Mar-2026"),
+    "MSFT": (4018.3, 66.987, 12.405, "FY Jun-2026 OCF 182.9 - capex 115.9; SBC 12.4, StockAnalysis (web search 2026-10-14)"),
+    "GOOGL": (4268.7, 53.273, None, "TTM to Jun-2026, company Q2 slides; Q2 alone -5.9 (8-K) (web search 2026-10-14)"),
+    "META": (1892.7, 40.976, 20.43, "TTM to Jun-2026 OCF - PP&E, GuruFocus/TIKR; Meta's own FCF (less finance-lease principal) is lower; Q2 alone 0.78; SBC = FY2025 (web search 2026-10-14)"),
+    "AAPL": (5007.9, 136.7, None, "TTM to Jun-2026 OCF 146.7 - capex 10.0, StockAnalysis/Stock Titan (web search 2026-10-14)"),
+    "IBM": (213.9, 14.7, None, "FY2025 14.7 (8-K); H1-2026 flat y/y so TTM ~ FY2025; IBM-defined FCF excludes financing receivables (web search 2026-10-14)"),
     "AMZN": (2766.0, -7.6, None, "TTM to Jun-2026, company release (web); MCAP ESTIMATE ~10.7B shares"),
-    "TSLA": (1493.0, 5.76, None, "TTM to Jun-2026, INDmoney from shareholder update (web, unverified)"),
+    "TSLA": (1493.0, 5.74, None, "TTM to Jun-2026 = Q3-25 3.99 + Q4-25 1.4 + Q1-26 1.44 + Q2-26 -1.09, shareholder updates (web search 2026-10-14)"),
     "MU": (1067.0, 62.31, None, "FY Aug-2026 adj. FCF, release via Pulse 2.0 (web); MCAP ESTIMATE ~1.12B shares"),
-    "MP": (7.72, -0.60, None, "ESTIMATE: H1-2026 FCF -$0.30B x2 (10-Q via web)"),
-    "IONQ": (13.54, -0.46, None, "ESTIMATE: Q2-2026 FCF -$0.114B x4 (web, unverified)"),
+    "MP": (7.72, -0.60, None, "ESTIMATE: H1-2026 FCF -0.303 x2; 2026 capex guide 0.5-0.6 (Q2 release via web search 2026-10-14)"),
+    "IONQ": (13.54, -0.484, None, "TTM to Jun-2026, Stock Titan; Q2 alone -0.114 (web search 2026-10-14)"),
 }
 # Market caps not otherwise noted: Bigdata.com portfolio tearsheet, 2026-10-13 16:01 UTC.
 
