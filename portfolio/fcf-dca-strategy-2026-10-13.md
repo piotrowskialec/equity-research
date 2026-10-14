@@ -1,0 +1,122 @@
+# FCF and DCA strategy for the brokerage portfolio (2026-10-13)
+
+Research and education only; not investment advice, and nothing here places orders. Positions come from the brokerage positions page (2026-10-13 close, refreshed 21:07 ET); the account number is deliberately left out. Every number below is reproduced by `python3 models/portfolio_fcf_dca.py 500 24`.
+
+**Bottom line**
+- **The book is priced for very fast growth.** It is worth $42,999 and earns a weighted FCF yield of 1.44%, against a 5.24% risk-free 10-year Treasury.
+- **Concentration is the main risk.** AMD alone is 28% of the portfolio, and semiconductors (AMD, NVDA and MU) are 45.5%. AMD's price implies true FCF compounding 34% a year for 10 years.
+- **The strategy:** keep every winner (no forced sales and no realized tax), and steer all new money by FCF quality:
+  - toward AAPL, MSFT, GOOGL, NVDA, META, IBM and AMZN;
+  - nothing to AMD while it is above 15% of the book;
+  - nothing to IONQ or MP while their free cash flow is negative.
+- **DCA as a method:** history favours a lump sum 63% of the time, so DCA earns its place for money that arrives monthly and for discipline, not for higher returns.
+
+## 1. What you own
+| Ticker | Value | Weight | Gain | FCF yield | True FCF yield | Growth the price implies (10 yr) | Target weight |
+|---|---|---|---|---|---|---|---|
+| AMD | $12,111 | **28.2%** | +500% | 0.88% | 0.70% | **34%/yr** | 12% (cap 15%) |
+| NVDA | $4,578 | 10.6% | +61% | 2.32% | 2.19% | 18%/yr | 12% |
+| GOOGL | $3,546 | 8.2% | +12% | 1.25% | n/a | 26%/yr | 12% |
+| AAPL | $3,505 | 8.2% | +160% | 2.73% | n/a | 15%/yr | 12% |
+| MSFT | $3,312 | 7.7% | +82% | 1.67% | n/a | 22%/yr | 12% |
+| META | $3,057 | 7.1% | +15% | 1.39% (est.) | 0.31% | **46%/yr** | 10% |
+| IBM | $2,916 | 6.8% | +66% | **6.31%** (est.) | n/a | 4%/yr | 8% |
+| MU | $2,860 | 6.7% | −8% | **5.84%** | n/a | 5%/yr | 5% |
+| TSLA | $2,627 | 6.1% | −16% | 0.39% | n/a | **43%/yr** | 4% |
+| IONQ | $1,736 | 4.0% | −37% | −3.40% (est.) | n/a | negative FCF | 2% (no adds) |
+| MP | $1,697 | 3.9% | −29% | −7.77% (est.) | n/a | negative FCF | 2% (no adds) |
+| AMZN | $1,034 | 2.4% | +3% | −0.27% | n/a | negative FCF (capex) | 6% |
+| Cash | $20 | 0.05% | | | | | |
+
+Definitions:
+- **FCF yield:** trailing-12-month free cash flow divided by market cap.
+- **True FCF yield:** FCF minus stock compensation, where that was found. It is the repo's standard in `docs/methodology.md`.
+- **Implied growth:** the 10-year FCF growth that equates today's market cap to a DCF at a 10% discount rate with 3% terminal growth. It uses true FCF where available, otherwise reported FCF.
+
+How to read the table:
+- **IBM and MU** are the only holdings whose cash yield beats Treasuries. MU's is a peak-of-cycle memory year, so treat it as cyclical.
+- **AMD, META and TSLA** need sustained growth of 34-46% a year for a decade just to earn 10%. That is a bet on growth, not on cash flow.
+- **GOOGL and META** have FCF temporarily depressed by record AI capex: Alphabet's 2026 capex guide is $195-205B and Meta's is $130-145B. Their yields will look better if that spending pays back.
+- **AMZN** is negative for the same reason: its trailing-12-month operating cash flow was $161B, but capex took FCF to −$7.6B.
+
+## 2. Target allocation (judgment, labelled)
+| Tier | Names | Target | Rule |
+|---|---|---|---|
+| A: durable FCF at scale | AAPL 12, MSFT 12, GOOGL 12, NVDA 12, META 10, IBM 8 | 66% | Main destination for new money |
+| B: cyclical, capex-depressed or richly valued | AMD 12 (hard cap 15%), AMZN 6, MU 5, TSLA 4 | 27% | Add only below target; AMD gets nothing while above its cap |
+| C: negative FCF | IONQ 2, MP 2 | 4% | Hold or exit; never add |
+| Cash | | 3% | Dry powder for the price-disciplined adds below |
+
+On these targets the book's weighted FCF yield rises from 1.44% to 1.83%. That still trails Treasuries: this remains a growth portfolio, but a less concentrated one with more cash generation behind it.
+
+## 3. The DCA plan
+**Mechanics.** Each month, split the contribution across names that are below target, in proportion to how far below they are. Names excluded that month get nothing:
+- IONQ and MP (negative FCF);
+- any name at or above its cap;
+- any name above target.
+
+Prices are held flat in this projection, so it shows where money goes, not what it will be worth.
+
+| Destination | $500/month for 24 months ($12,000) | $1,000/month for 24 months ($24,000) |
+|---|---|---|
+| MSFT | $2,278 (19%) | $4,282 (18%) |
+| AAPL | $2,123 (18%) | $4,092 (17%) |
+| GOOGL | $2,090 (17%) | $4,051 (17%) |
+| META | $1,660 (14%) | $3,275 (14%) |
+| AMZN | $1,638 (14%) | $2,754 (11%) |
+| NVDA | $1,261 (11%) | $3,033 (13%) |
+| IBM | $950 (8%) | $2,156 (9%) |
+| MU / TSLA | — | $340 / $16 |
+| AMD weight after | 28.2% → **22.0%** | 28.2% → **18.1%** |
+| Semiconductors after | 45.5% → 37.8% | 45.5% → 34.2% |
+
+Run your own amount with `python3 models/portfolio_fcf_dca.py <monthly> <months>`.
+
+**Price discipline on top of the schedule.** Skip a month's purchase in a name whose price has run more than 10% above its 50-day average. Hold that slice as cash and redeploy it on pullbacks. For the names with house memos, the memo levels win: NVDA's accumulation zone is at or below $162 (`portfolio/watchlist.md`), so its DCA slice goes to cash until then.
+
+**The AMD decision is yours.** Its $10,094 unrealized gain is taxable on sale in this individual (taxable) account. Two honest paths:
+1. **Dilute only:** no sales, and let new money shrink AMD. Expect it to stay at about 18-22% of the book for two years at these contribution levels.
+2. **Trim to the 15% cap now:** sell about $5,660 (about 9.4 shares), using long-term lots first. This realizes roughly $4,700 of gain.
+
+The model doesn't choose for you. Path 2 cuts the single-stock risk sooner, and path 1 avoids the tax.
+
+## 4. DCA vs lump sum: what history says
+S&P 500 monthly data, 1871-2026, price only:
+
+| Approach | Lump sum ahead | Lump sum's mean edge |
+|---|---|---|
+| 6-month DCA vs lump sum | 61% of 1,863 windows | +1.3% of capital |
+| 12-month DCA vs lump sum | 63% of 1,857 windows | +3.1% of capital |
+
+Markets rise more often than they fall, so money invested sooner usually ends ahead. DCA is still the right tool here for two reasons:
+- Your new money arrives monthly, so investing it as it arrives is effectively a lump sum each month.
+- In a regime with a 5.24% 10-year yield, an oil shock and stretched valuations, a rule that buys more shares when prices fall protects against regret and bad timing.
+
+If you receive a windfall, history favours investing most of it at once. Splitting it over 3-6 months is a reasonable compromise when valuations are this high.
+
+## 5. What would change the plan
+- **AMD:** FCF growth that actually compounds above 30% for several quarters would justify a higher cap. A memory or AI-capex downturn would argue for trimming sooner.
+- **GOOGL, META and AMZN:** if their capex stops converting to revenue growth, move their targets down. If FCF recovers, move them up.
+- **IONQ and MP:** re-admit to the DCA only after two consecutive quarters of positive operating cash flow net of capex.
+- **Ethics gate:** any regulator finding of deceptive practice removes a name from new purchases (`config/desk.yaml`).
+
+## 6. Data and limitations
+- **Sources are mostly unverified.** FCF figures are search-result summaries of company filings, each labelled with its source in `models/portfolio_fcf_dca.py`. NVDA's comes from SEC XBRL data (via MetricDuck). Bigdata.com was out of credits and MetricDuck was not connected, so the rest could not be checked against the filings.
+- **Some figures are my estimates:** META (first-half 2026 annualized), IBM (midpoint of a $13-14B range), MP and IONQ (annualized partial-year burn). The AMZN and MU market caps are estimates from share counts.
+- **Stock comp is incomplete:** it was found for NVDA, AMD and META only. For the others the true FCF yield is unavailable, and their reported FCF yield overstates owner cash flow.
+- **Market caps are used instead of enterprise values.** That understates the cash cushion at NVDA, AAPL, MU and IONQ and the debt at IBM.
+- **The target weights and the 15% AMD cap are judgment calls,** not optimized outputs.
+- **Before acting:** check the figures against the 10-Q/10-K, and consider taxes and your own circumstances.
+
+Sources (web, unverified):
+- **AMD:** [StockAnalysis](https://stockanalysis.com/stocks/amd/financials/cash-flow-statement/?p=trailing).
+- **MSFT:** [StockAnalysis](https://stockanalysis.com/stocks/msft/financials/cash-flow-statement/) and [TIKR](https://www.tikr.com/blog/did-microsoft-really-cut-its-capex-heres-the-accounting-move-behind-the-headline).
+- **GOOGL:** [Tom's Hardware](https://www.tomshardware.com/tech-industry/big-tech/alphabet-goes-cash-flow-negative-for-the-first-time-as-ai-capex-doubles-to-44-9-billion-in-a-single-quarter).
+- **META:** [FourWeekMBA](https://fourweekmba.com/ai-meta-q2-2026-capex-free-cash-flow-ai-infrastructure/) for cash flow and [Macrotrends](https://www.macrotrends.net/stocks/charts/META/meta-platforms/stock-based-compensation) for stock comp.
+- **AAPL:** [Stock Titan](https://www.stocktitan.net/financials/AAPL/).
+- **IBM:** [Hudson Labs](https://www.hudson-labs.com/research/ibm-q2-2026-earnings).
+- **AMZN:** [Nasdaq (Amazon release)](https://www.nasdaq.com/press-release/amazoncom-announces-second-quarter-results-2026-07-30).
+- **TSLA:** [INDmoney](https://www.indmoney.com/blog/us-stocks/why-tsla-stock-tsla-fell-q2-earnings-profit-cash-flow-spacex-analysis).
+- **MU:** [Pulse 2.0](https://pulse2.com/micron-reports-record-fiscal-q4-revenue-of-54-23-billion-and-fy2026-revenue-of-133-19-billion/).
+- **MP:** [SEC 10-Q](https://www.sec.gov/Archives/edgar/data/0001801368/000180136826000048/mp-20260630.htm).
+- **IONQ:** [Quantum Computing Report](https://quantumcomputingreport.com/ionq-reports-record-q2-2026-financial-results-revenue-soars-287-to-80-1m-full-year-guidance-raised-to-290m/).
