@@ -198,3 +198,22 @@ class BackOffice(unittest.TestCase):
         acc = variance.forecast_accuracy([1, 2, 3], [2, 2, 4])
         self.assertAlmostEqual(acc["bias"], 2 / 3)
         self.assertAlmostEqual(acc["mae"], 2 / 3)
+
+
+class PaperGates(unittest.TestCase):
+    def test_enter_after_time_stop_and_supersede(self):
+        import json
+        with tempfile.TemporaryDirectory() as d:
+            f1, f2, book = Path(d) / "p1.json", Path(d) / "p2.json", Path(d) / "b.csv"
+            base = {"asset": "SPY", "direction": "long", "entry_low": 767.7, "entry_high": 780, "stop": 722,
+                    "t1": 887, "t2": 920, "time_stop": "2027-10-13", "status": "active"}
+            f1.write_text(json.dumps([{**base, "id": "old"}]))
+            paper.add_plans(f1, book)
+            f2.write_text(json.dumps([{**base, "id": "new", "entry_high": 777, "supersedes": "old",
+                                       "monitor_levels": {"enter_after": "2026-10-14T12:30Z CPI"}}]))
+            paper.add_plans(f2, book)
+            b = paper.update({"SPY": 776.69}, "2026-10-14T08:00Z", CostModel(0, 0, 0), book)
+            self.assertEqual(dict(zip(b.id, b.status)), {"old": "superseded", "new": "pending"})
+            b = paper.update({"SPY": 776.69}, "2026-10-14T13:00Z", CostModel(0, 0, 0), book)
+            self.assertEqual(b.set_index("id").loc["new", "status"], "open")
+            self.assertEqual(paper.summary(book)["plans"], 1)
