@@ -168,3 +168,33 @@ class Paper(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BackOffice(unittest.TestCase):
+    def test_books_balance_and_reconcile(self):
+        from desk import accounting, variance
+        book = pd.DataFrame([
+            {"id": "a", "asset": "SPY", "direction": "long", "status": "closed", "units": 10, "entry_price": 101.0,
+             "opened_at": "2026-10-14T15:00Z", "exit_price": 109.0, "closed_at": "2026-10-20T15:00Z", "exit_reason": "target 2",
+             "r_multiple": 1.5, "last_price": float("nan"), "last_marked_at": ""},
+            {"id": "b", "asset": "IEF", "direction": "long", "status": "open", "units": 100, "entry_price": 89.2,
+             "opened_at": "2026-10-14T15:00Z", "exit_price": float("nan"), "closed_at": "", "exit_reason": "",
+             "r_multiple": float("nan"), "last_price": 90.0, "last_marked_at": "2026-10-15T15:00Z"},
+            {"id": "c", "asset": "XLE", "direction": "long", "status": "pending", "units": 5, "entry_price": float("nan"),
+             "opened_at": "", "exit_price": float("nan"), "closed_at": "", "exit_reason": "", "r_multiple": float("nan"),
+             "last_price": float("nan"), "last_marked_at": ""}])
+        je = accounting.journal(book, 100_000)
+        self.assertAlmostEqual(je.debit.sum(), je.credit.sum(), places=6)
+        st = accounting.statements(je)
+        self.assertTrue(st["balanced"])
+        bridge = variance.pnl_bridge(je)
+        self.assertAlmostEqual(bridge.amount.iloc[-1], st["income"]["Net income (loss)"], places=6)
+        plans = [{"id": "a", "status": "active"}, {"id": "b", "status": "active"}, {"id": "c", "status": "active"}]
+        rec = accounting.reconcile(book, je, plans)
+        self.assertFalse((rec.category == "investigate").any())
+
+    def test_forecast_accuracy(self):
+        from desk import variance
+        acc = variance.forecast_accuracy([1, 2, 3], [2, 2, 4])
+        self.assertAlmostEqual(acc["bias"], 2 / 3)
+        self.assertAlmostEqual(acc["mae"], 2 / 3)

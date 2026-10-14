@@ -30,7 +30,9 @@ Systematic ideas follow one path: hypothesis, then backtest net of the full cost
 1. **Rejection engine** (`desk/validation.py`). It chooses parameters in-sample only. A rule must then pass every gate in `config/desk.yaml`: out-of-sample Sharpe and drawdown, 2x costs, walk-forward, deflated Sharpe (with the trial count taken from the ledger), parameter and sub-period robustness, and beating buy-and-hold.
 2. **Experiment ledger** (`backtests/ledger.jsonl`). Every configuration and decision, failures included, with the code commit and data checksum. `desk.ledger.funnel` gives the research funnel.
 3. **Paper book** (`research/paper/book.csv`, `desk/paper.py`). Active trade plans are forward-tracked with hypothetical fills at observed prices plus costs. Nothing is sent to a broker. The 4-hourly monitoring pass calls `paper.update` with the latest prices.
-4. **Weekly review.** Compare paper results, in R multiples, with what the backtests claimed. A rule whose live behaviour diverges goes back to the hypothesis stage.
+4. **Back office** (`desk/accounting.py`, `desk/variance.py`). Journal, statements and reconciliation for the paper account, plus variance of expected against actual results.
+5. **Controls** (`python3 -m desk.controls <date>`). Run at the end of every daily cycle; any conclusion other than Effective goes in the briefing.
+6. **Weekly review.** Compare paper results, in R multiples, with what the backtests claimed. A rule whose live behaviour diverges goes back to the hypothesis stage.
 
 ## Candidate idea schema (`research/<date>/candidates/<agent>.json`)
 A JSON list. Each idea:
@@ -79,6 +81,9 @@ A JSON list. Each idea:
 | `desk/validation.py` | The rejection engine |
 | `desk/ledger.py` | Experiment ledger and research funnel |
 | `desk/paper.py` | Paper-trading book for active plans |
+| `desk/accounting.py` | Paper-account back office: double-entry journal, trial balance, income statement, balance sheet, cash flow, three-way reconciliation (book, journal, plans) |
+| `desk/variance.py` | Expected vs actual: macro surprises vs consensus, plan expected R vs realized R, forecast bias and error, P&L bridge |
+| `desk/controls.py` | Desk controls tested SOX-style (ethics gate, risk limits, no look-ahead, ledger, provenance, balanced books, reconciliation, research-only); writes `research/<date>/controls.md` |
 | `desk/charts.py` | PNG line, bar and heatmap charts in the briefing's house style |
 
 Dependencies: Python 3 with pandas, numpy, matplotlib, PyYAML and tabulate (`requirements.txt`). Tests: `python3 -m unittest discover tests`.
