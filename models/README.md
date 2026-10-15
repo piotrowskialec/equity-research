@@ -16,3 +16,11 @@ Python 3 standard library only, no dependencies. Inputs are hard-coded from SEC 
 | `../screens/2026-10-12/screen.py` | The ranking for the PEG / ROE / P/E batch screen | `cd screens/2026-10-12 && python3 screen.py` |
 
 To update a model, change the inputs at the top of the script (price, shares, net debt, true FCF, scenario paths), re-run it, and record the new date in the memo.
+
+## Shared engine (foundation-30y-projection skill)
+
+`.claude/skills/foundation-30y-projection/scripts/projection.py` runs the same owner-FCF reverse DCF, 4-scenario 30-year projection, fair value, Kelly and exit-multiple sensitivity from a JSON config. Configs in `models/configs/` (`veev.json`, `dhr.json`, `lonn.json`) reproduce the per-company models exactly. Re-price by editing `price` (and any changed inputs) and re-running:
+
+```bash
+python3 .claude/skills/foundation-30y-projection/scripts/projection.py models/configs/veev.json memos/veev-30y-projection.csv
+```
