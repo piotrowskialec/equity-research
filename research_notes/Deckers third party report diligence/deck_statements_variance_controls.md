@@ -67,9 +67,9 @@ Segment/channel/geography from the Q1 FY27 10-Q disaggregation (exact XBRL, $M):
 | Non-US | 463.3 | 502.1 | +38.8 | +8.4% | 71% |
 | **Total** | 964.5 | 1,019.5 | **+55.0** | **+5.7%** | 100% |
 
-**Operating-income bridge ($M):** Q1 FY26 165.3 → +30.7 gross profit on volume (at the prior 55.77% margin) → +6.6 gross-margin rate (+64bp) → −47.2 SG&A (+12.7%) → Q1 FY27 155.3. Check: 155.3.
+**Operating-income bridge ($M):** Q1 FY26 165.3 → +30.7 gross profit on volume (at the prior 55.77% margin) → +6.6 gross-margin rate (+65bp) → −47.2 SG&A (+12.7%) → Q1 FY27 155.3. Check: 155.3.
 
-Price/volume/mix and FX: **not decomposable from public data**. DECK does not disclose units or ASPs by brand in XBRL, and the FX effect is stated only in MD&A text (see controls/Q2 notes). Mix: DTC (higher margin) grew 13.0% vs wholesale 2.2%, so DTC share rose 2.2pp to 34.6%; that is the likely source of the +64bp gross margin despite tariffs (estimate).
+Price/volume/mix and FX: **not decomposable from public data**. DECK does not disclose units or ASPs by brand in XBRL, and the FX effect is stated only in MD&A text (see controls/Q2 notes). Mix: DTC (higher margin) grew 13.0% vs wholesale 2.2%, so DTC share rose 2.2pp to 34.6%; that is the likely source of the gross-margin gain despite tariffs (estimate).
 
 ## ICFR analytical tests across 7 quarters (outside-investor substitute for samples)
 

@@ -29,12 +29,12 @@ The level was revised from $200 to $166 in the [ADSK memo](../memos/ADSK-foundat
 
 ## DECK: target 4% of portfolio (next addition, 2026-10-16)
 From the [DECK memo](../memos/DECK-foundation-memo-2026-10-16.md). Funded from new money, which also lifts the book's FCF yield and adds its first consumer holding.
-- [ ] **Tranche 1 (1.6%)**: price ≤ $90 (the 2026-10-15 close was $86.58, below the $94 fair value at a 10% hurdle)
-- [ ] **Tranche 2 (1.2%)**: Q2 FY27 results show HOKA growth ≥ 10% and inventory growth ≤ revenue growth, at price ≤ $95
-- [ ] **Tranche 3 (1.2%)**: price ≤ $78 (near the $77.51 52-week low) with the thesis intact
+- [ ] **Tranche 1 (1.6%)**: **after the Q2 FY27 print on 2026-10-22** (changed 2026-10-16 per [third-party diligence](../reports/Deckers%20third%20party%20report%20diligence.md): fair value falls to $84–92 under a weak print). Green (HOKA ≥ +10%, inventory growth ≤ revenue, GM ex-refund ≥ 56%, guide held): buy at ≤ $95 together with T2. Amber: ≤ $90 if HOKA +7–10%, ≤ $85 if HOKA +5–7%. Red (HOKA < 5%, GM < 52%, inventory > +10pp, or revenue-guide low end < $5.75B): no buy
+- [ ] **Tranche 2 (1.2%)**: Q2 FY27 (or a later quarter) shows HOKA growth ≥ 10% and inventory growth ≤ revenue growth, at price ≤ $95. Before buying, read the FY26 modern-slavery statement (ethics follow-up)
+- [ ] **Tranche 3 (1.2%)**: price ≤ $78 (near the $77.20 52-week low) with the thesis intact (no red line in the latest quarter; suspended after a red print)
 
 **Exit triggers (any one):**
 - HOKA revenue growth below 5% for 2 quarters
-- Gross margin below 52% for 2 quarters
+- Gross margin below 52% for 2 quarters (measured excluding any one-off IEEPA tariff refund)
 - Inventory growth more than 10pp above revenue growth for 2 quarters, or funded debt taken on for buybacks
 - Ethics gate: a credible forced- or child-labour finding in the supplier base means immediate exit
