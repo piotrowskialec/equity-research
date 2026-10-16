@@ -26,3 +26,15 @@ The level was revised from $200 to $166 in the [ADSK memo](../memos/ADSK-foundat
 - FCF / (net income + stock comp + D&A) above 1.25 for a year without a stated reason, or a new audit-committee or regulator inquiry
 - Net debt above 2x EBITDA, another large debt-funded deal, or the share count rising
 - Ethics gate: any new finding of misleading disclosure means immediate exit
+
+## DECK: target 4% of portfolio (next addition, 2026-10-16)
+From the [DECK memo](../memos/DECK-foundation-memo-2026-10-16.md). Funded from new money, which also lifts the book's FCF yield and adds its first consumer holding.
+- [ ] **Tranche 1 (1.6%)**: price ≤ $90 (the 2026-10-15 close was $86.58, below the $94 fair value at a 10% hurdle)
+- [ ] **Tranche 2 (1.2%)**: Q2 FY27 results show HOKA growth ≥ 10% and inventory growth ≤ revenue growth, at price ≤ $95
+- [ ] **Tranche 3 (1.2%)**: price ≤ $78 (near the $77.51 52-week low) with the thesis intact
+
+**Exit triggers (any one):**
+- HOKA revenue growth below 5% for 2 quarters
+- Gross margin below 52% for 2 quarters
+- Inventory growth more than 10pp above revenue growth for 2 quarters, or funded debt taken on for buybacks
+- Ethics gate: a credible forced- or child-labour finding in the supplier base means immediate exit
