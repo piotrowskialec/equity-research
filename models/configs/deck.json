@@ -1,0 +1,85 @@
+{
+ "ticker": "DECK",
+ "currency": "USD",
+ "price": 86.58,
+ "shares_bn": 0.13672,
+ "net_debt_bn": -1.1303,
+ "non_operating_assets_bn": 0.0,
+ "owner_fcf0_bn": 1.0730000000000002,
+ "revenue0_bn": 5.53,
+ "first_projection_year": 2028,
+ "dividend_payout_of_fcf": 0.0,
+ "terminal_growth": 0.03,
+ "discount_rates": [
+  0.08,
+  0.09,
+  0.1,
+  0.11
+ ],
+ "fair_value_hurdles": [
+  0.09,
+  0.1
+ ],
+ "risk_free": 0.04,
+ "sensitivity_multiples": [
+  8,
+  10,
+  11,
+  14,
+  16
+ ],
+ "scenarios": {
+  "Severe bear": {
+   "prob": 0.15,
+   "growth": [
+    -0.02,
+    0.01,
+    0.01
+   ],
+   "margin10": 0.13,
+   "margin30": 0.12,
+   "mult10": 8,
+   "mult30": 7,
+   "share_change": -0.05
+  },
+  "Bear": {
+   "prob": 0.25,
+   "growth": [
+    0.03,
+    0.03,
+    0.025
+   ],
+   "margin10": 0.16,
+   "margin30": 0.15,
+   "mult10": 9,
+   "mult30": 8,
+   "share_change": -0.05
+  },
+  "Base": {
+   "prob": 0.4,
+   "growth": [
+    0.08,
+    0.05,
+    0.03
+   ],
+   "margin10": 0.185,
+   "margin30": 0.18,
+   "mult10": 11,
+   "mult30": 10,
+   "share_change": -0.05
+  },
+  "Bull": {
+   "prob": 0.2,
+   "growth": [
+    0.12,
+    0.07,
+    0.04
+   ],
+   "margin10": 0.2,
+   "margin30": 0.2,
+   "mult10": 14,
+   "mult30": 12,
+   "share_change": -0.04
+  }
+ }
+}

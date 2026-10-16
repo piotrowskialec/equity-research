@@ -1,0 +1,14 @@
+ # Ticker  Cluster    Gates  Score BS/30 Moat/25 Val/25 Run/20  Red flags
+ 1 DECK    consumer   ABCDE     74    22      21     19     12  [PASS ALL] brand/fashion cycle; US flat; tariffs; Q1 op income -6%
+ 2 PRDO    consumer   ABCDE     72    27      14     22      9  [PASS ALL] False Claims Act suits; Title IV dependence; GM estimated; growth acquisition-aided
+ 3 GNTX    industrials ABCDE     65    21      13     22      9  [PASS ALL] growth via VOXX deal; tariff-refund GM; Q2 sales -1%; auto cycle
+ 4 ITRN    foreign    ABCDE     60    19      16      8     17  [PASS ALL] Israel risk; BRL FX; family related-party pay ~17% NI; leases & SBC not deducted
+ 5 MLI     industrials ABCDE     59    27      12     11      9  [PASS ALL] growth = copper price; normalized EV/FCF 21.2 fails D; GM<30%; mcap est (split)
+ 6 YALA    foreign    ABCD      70    28      15     25      2  [near] revenue shrinking; MENA; SBC not deducted; FCF years/intangibles unverified
+ 7 CARG    software   ACDE      62    14      17     19     12  [near] cash < leases after buybacks; AI disintermediation
+ 8 USLM    industrials ABCE      61    27      15      4     15  [near] EV/FCF 28x fails D; leases unchecked; 5y ROIC median proxy
+ 9 NSSC    semis      ABCE      61    27      18      4     12  [near] P/E 29.8 fails D; prior restatement history unverified; litigation charge
+10 CRUS    semis      ABCD      58    24      10     19      5  [near] Apple 91% of revenue; Q2 guide -4%
+11 LOGI    semis      ABCD      52    22      16     12      2  [near] tariff refund in TTM; supplier incident; near $15B cap
+
+Weights: balance sheet 30 / moat 25 / valuation 25 / runway 20. Ranked by gates passed, then score.
