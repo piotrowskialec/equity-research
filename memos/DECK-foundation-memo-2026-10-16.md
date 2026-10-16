@@ -78,7 +78,7 @@ Brand moats in footwear are real but fragile, which is why the bear cases carry 
 
 | Item | Value |
 |---|---|
-| Market cap ($86.58 × 136.72M) | $11.84B |
+| Market cap ($86.58 × 136.2M, 10-Q cover count 7/16/26) | $11.79B |
 | EV (net cash after leases) | **$10.71B** |
 | EV / owner FCF (TTM $1.073B) | **10.0x** → 10.0% owner-FCF yield |
 | P/E (TTM) | 12.2x (8-quarter median ~25.4x) |
@@ -109,14 +109,14 @@ Leases are treated as debt (conservative, since owner FCF is already after rent)
 | Bear | $145 | 5.3% | $560 | 6.4% |
 | **Base** | **$272** | **12.1%** | **$1,419** | **9.8%** |
 | Bull | $434 | 17.5% | $2,379 | 11.7% |
-| **Probability-weighted** | **$244** | 10.9% arith / **9.4% geometric** | **$1,217** | 9.2% |
+| **Probability-weighted** | **$245** | 10.9% arith / **9.4% geometric** | **$1,222** | 9.2% |
 
 **Probability-weighted price path:**
 
 | Year | 1 | 2 | 3 | 5 | 10 | 15 | 20 | 25 | 30 |
 |---|---|---|---|---|---|---|---|---|---|
 | FY (Mar) | 2028 | 2029 | 2030 | 2032 | 2037 | 2042 | 2047 | 2052 | 2057 |
-| Price | $96 | $106 | $118 | $145 | $244 | $377 | $570 | $844 | $1,217 |
+| Price | $96 | $106 | $118 | $145 | $245 | $378 | $573 | $847 | $1,222 |
 
 ### Assumption sensitivity: the verdict is not robust to everything
 
@@ -146,14 +146,14 @@ Leases are treated as debt (conservative, since owner FCF is already after rent)
 
 | Tranche | Condition |
 |---|---|
-| 1 (40% of target) | Now, at ≤ $90 (price is below the $94 10%-hurdle fair value) |
+| 1 (40% of target) | **Changed 2026-10-16:** after the Q2 FY27 print (10/22/26). ≤ $95 if green, ≤ $90/$85 if amber, none if red. See `reports/Deckers third party report diligence.md` §Q2 scorecard |
 | 2 (30%) | After Q2 FY27 results, if HOKA growth ≥ 10% and inventory growth ≤ revenue growth, at ≤ $95 |
-| 3 (30%) | ≤ $78 (52-week low $77.51), if the thesis is intact |
+| 3 (30%) | ≤ $78 (52-week intraday low $77.20 per LSEG), if the thesis is intact |
 
 ## 6. Exit triggers (any one)
 
 1. HOKA revenue growth below 5% for two consecutive quarters (the brand-fade signal).
-2. Gross margin below 52% for two consecutive quarters.
+2. Gross margin below 52% for two consecutive quarters (excluding any one-off IEEPA tariff refund).
 3. Inventory growth above revenue growth +10pp for two consecutive quarters, or the company takes on funded debt for buybacks.
 4. **Ethics gate:** a credible finding of forced or child labour in the supplier base, or a regulator action on supply-chain labour.
 

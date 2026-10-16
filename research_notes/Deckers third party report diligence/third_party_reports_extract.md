@@ -38,7 +38,7 @@ Transcribed by the coordinator from the PDFs the user supplied (2026-10-16). Fig
 
 - Price target 90 days ago: $127.84, now $119.04 (−6.9%).
 - **Next expected report date: 2026-10-22.** Fiscal year ends March.
-- Revenue consensus: FY27 $5.9B (+7.5%; range $5.8–5.9B), FY28 $6.3B (+15.4%? as printed; range $6.1–6.4B), 26 analysts.
+- Revenue consensus: FY27 $5.9B (+7.5%; range $5.8–5.9B), FY28 $6.3B (printed growth "+15.4%" is inconsistent: $6.3B / $5.9B = **+6.8%**; treat the printed % as an LSEG error; range $6.1–6.4B), 26 analysts.
 - Earnings surprises: 12 of the last 12 quarters positive (100%). Last 4 quarters averaged +14.8%.
 
 | Announced | Period end | Actual EPS | Consensus | Surprise |
@@ -165,7 +165,7 @@ DECK has the highest net margin in the group.
 | Close on 10/15/26 | $86.58 |
 | Market cap | $11.79B |
 | Trailing P/E | 12.29 |
-| Shares outstanding | 136.2M |
+| Shares outstanding | 136.2M (ties to the Q1 FY27 10-Q cover count at 7/16/26; our model now uses it) |
 | 52-week range | $77.20–$122.29 |
 
 **Constituents**

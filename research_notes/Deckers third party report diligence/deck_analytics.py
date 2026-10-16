@@ -75,8 +75,8 @@ for n, x, y in [("HOKA", 653.119, 703.538), ("UGG", 265.092, 278.049), ("Other b
 print(f"| **Total** | 964.5 | 1,019.5 | **{tot:+.1f}** | **{(1019.531/964.538-1)*100:+.1f}%** | 100% |")
 gpa, gpb = gp(a)/1000, gp(b)/1000
 vol = (rev[a]-rev[b])/1000 * gpb/(rev[b]/1000); rate = (gp(a)/rev[a]-gp(b)/rev[b]) * rev[a]/1000
-print(f"\n**Operating-income bridge ($M):** Q1 FY26 {oi[b]/1000:.1f} → +{vol:.1f} gross profit on volume (at the prior 55.77% margin) → +{rate:.1f} gross-margin rate (+64bp) → −{(sga[a]-sga[b])/1000:.1f} SG&A (+12.7%) → Q1 FY27 {oi[a]/1000:.1f}. Check: {oi[b]/1000+vol+rate-(sga[a]-sga[b])/1000:.1f}.")
-print("\nPrice/volume/mix and FX: **not decomposable from public data**. DECK does not disclose units or ASPs by brand in XBRL, and the FX effect is stated only in MD&A text (see controls/Q2 notes). Mix: DTC (higher margin) grew 13.0% vs wholesale 2.2%, so DTC share rose 2.2pp to 34.6%; that is the likely source of the +64bp gross margin despite tariffs (estimate).")
+print(f"\n**Operating-income bridge ($M):** Q1 FY26 {oi[b]/1000:.1f} → +{vol:.1f} gross profit on volume (at the prior 55.77% margin) → +{rate:.1f} gross-margin rate ({BP(gp(a)/rev[a]-gp(b)/rev[b])}) → −{(sga[a]-sga[b])/1000:.1f} SG&A (+12.7%) → Q1 FY27 {oi[a]/1000:.1f}. Check: {oi[b]/1000+vol+rate-(sga[a]-sga[b])/1000:.1f}.")
+print("\nPrice/volume/mix and FX: **not decomposable from public data**. DECK does not disclose units or ASPs by brand in XBRL, and the FX effect is stated only in MD&A text (see controls/Q2 notes). Mix: DTC (higher margin) grew 13.0% vs wholesale 2.2%, so DTC share rose 2.2pp to 34.6%; that is the likely source of the gross-margin gain despite tariffs (estimate).")
 
 print("\n## ICFR analytical tests across 7 quarters (outside-investor substitute for samples)\n")
 print("| Quarter | Revenue $M | DSO (days) | DSI (days) | NI $M | OCF $M | SBC % rev | Buyback $M | Shares (M) |\n|---|---|---|---|---|---|---|---|---|")
