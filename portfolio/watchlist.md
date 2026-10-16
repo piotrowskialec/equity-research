@@ -6,9 +6,12 @@ For the live brokerage portfolio's FCF review and monthly DCA plan, see [fcf-dca
 
 **Next addition (2026-10-16): DECK.** Of every name underwritten this week, it is the only one that is below fair value today and also diversifies the book. With 4% of new money it adds +32bp to the book's FCF yield (1.52% → 1.84%) and is the book's first consumer holding (tech + semis are ~86% today). INTU, the existing Foundation Buy, closed at $330.17 on 2026-10-15, above its $310 tranche-1 level, so DECK goes first while INTU waits for its level.
 
+**INTU challenger screen (2026-10-16): ADBE tops INTU** on the same engine (geometric 10-yr 10.4% vs INTU's 8.3% at $330.17; severe bear −3.6%/yr vs −7.0%). It carries a March 2026 DOJ/FTC subscription-cancellation settlement (no admission), so the same ethics call as INTU applies. See [the screen](../reports/INTU%20challengers%20screen.md).
+
 | Ticker | Rating | Price | Fair value (10% / 9%) | Add up to | Hold range | Trim above | Next checkpoint | Memo |
 |---|---|---|---|---|---|---|---|---|
 | **INTU** | **Foundation Buy** (with conditions) | $302.75 | $427 / $503 (base); $381 / $447 probability-weighted | $359 | $359–520 | $520 | Q1 FY27 results, late Nov 2026 (estimated) | [memo](../memos/INTU-foundation-memo-2026-10-12.md) |
+| **ADBE** | **Foundation Buy zone (screen; full memo pending)** | $251.67 (2026-10-15) | $418 / $492 (base) | $330 | $330–478 | $478 | Q4 FY26 results, ~mid-Dec 2026 (estimated) | [screen](../reports/INTU%20challengers%20screen.md) |
 | ADSK | Foundation Watch (INTU fallback) | $235.35 | $220 / $263 (base); $197 / $234 probability-weighted | $166 | $166–240 | $240 | Q3 FY27 results, about Nov 24–25, 2026 (estimated) | [memo](../memos/ADSK-foundation-memo-2026-10-12.md) |
 | NVDA | Foundation Watch | $229.28 | — | $162 (full position ≤ $118) | — | — | Q3 FY27 results, late Nov 2026 | [memo](../memos/NVDA-foundation-memo-2026-10-12.md) |
 | GRBK | Small-cap pick (not a Foundation memo yet) | $61.83 (2026-10-12) | $59.51 strict / $94.24 persistent (residual income) | Starter ≤ $62, add ≤ $55, full ≤ $49 | — | — | Q3 2026 results, late Oct 2026 (estimated); FY2026 10-K for material-weakness remediation | [screen](../screens/small-cap-2026-10-13/README.md) |
