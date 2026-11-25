@@ -1,54 +1,43 @@
-# Single source of settings. CLAUDE.md states the rules; this file holds the values.
+# Settings. CLAUDE.md says the rules; this file holds the numbers.
 
-investor_profile:
+investor:
   motto: "an ethical investor, not a gambler"
-  horizon_years: 10                    # projections stop at year 10
-  instruments: [equities, etfs]        # no options, leverage, crypto or shorts in this framework
+  horizon_years: 3
+  instruments: [stocks]                 # no options trading, leverage or shorts; options data is read only
 
-hurdles:
-  discount_rates: [0.09, 0.10, 0.11]
-  terminal_growth: 0.03
-  add_up_to_expected_return: 0.10      # buy at or below the price giving this 10-year return
-  trim_expected_return: 0.06
-  exit_multiples_true_fcf: {bear: 12, base: 16.7, bull: 22}
-  max_position_at_cost: 0.07
-  min_market_cap_usd_bn: 2
-  stale_data_days: 30
+targets:
+  buy_return_per_year: 0.15             # buy below the price that gives this expected return
+  trim_return_per_year: 0.05            # trim above the price where expected return falls to this
+  out_of_date_days: 30
 
-exclusions:
-  tickers: [BRK.A, BRK.B, COST, LLY]
-  categories:
-    - low-margin retail
-    - conglomerates
-    - pharmaceuticals
-    - pre-revenue binary biotech
-    - gambling, casinos and sports betting
-    - predatory or high-cost consumer lending
-    - tobacco
-    - controversial weapons
-  ethics_gate_years: 3                 # regulator finding of deceptive practice
+limits:
+  max_per_company: 0.05                 # share of portfolio at cost
+  max_per_single_event_company: 0.02    # value hinges on one trial or FDA decision
+  max_all_single_event_companies: 0.10
+  min_market_value_usd_mn: 500
+  min_daily_trading_usd_mn: 5
 
-coverage:                              # DECIDE: confirm or edit this list
-  focus: [NVDA, AMD, MSFT, GOOGL, META, AAPL, IBM, PLTR, IONQ, TSLA, MP, VRT, RIOT]
-  carried_over: [INTU, ADSK, DECK, VEEV, LONN.SW, DHR, GRBK, GNTX]   # from the old repo; keep or drop
+universe:
+  sectors: [biotech, financials, growth]
+  growth_definition: revenue growth >= 15% a year for the last 2 years
+  never: [gambling, predatory or payday lending, tobacco, controversial weapons]
+  never_tickers: [BRK.A, BRK.B, COST, LLY]
+  deceptive_practice_lookback_years: 3
 
-data_sources:
-  primary:
-    fundamentals: MetricDuck           # SEC EDGAR, filing-linked
-    prices: Massive
-  secondary: [web_search, web_fetch]
-  disabled:                            # failed on 2026-11-25; re-test before re-enabling
+biotech_defaults:                       # BIO / Informa / QLS, 2011-2020 (2021 report); check before use
+  pass_rate: {phase1: 0.520, phase2: 0.289, phase3: 0.578, filed: 0.906}
+  discount_rate: 0.12
+  sales_multiple: 3.0                   # value of an approved drug = 3 x peak sales (estimate; vary it)
+
+data:
+  fundamentals: MetricDuck
+  prices_and_options: Massive
+  web: [company releases, ClinicalTrials.gov, FDA, news]
+  off:                                  # failed 2026-11-25; test again before using
     Bigdata.com: out of credits
-    FMP: plan too low for quotes
-    metricduck_standalone: blocked by network policy
-  optional_hosts_to_allow: [www.sec.gov, data.sec.gov, api.stlouisfed.org]   # direct backup only
+    FMP: plan too low
+  hosts_to_allow_if_needed: [clinicaltrials.gov, www.fda.gov, www.sec.gov]
 
 skills:
-  core: [foundation-10y-projection]
-  supporting:
-    - anthropic-skills:deep-research   # industry and competitor work
-    - dataviz                          # scenario fans, FCF bridges
-    - anthropic-skills:xlsx            # spreadsheet versions of models
-    - anthropic-skills:pdf             # annual reports, third-party research
-    - artifact-design                  # publishing finished memos
-    - loop                             # recurring level checks
+  main: valuation-3y
+  also: [anthropic-skills:deep-research, dataviz, anthropic-skills:pdf, loop]

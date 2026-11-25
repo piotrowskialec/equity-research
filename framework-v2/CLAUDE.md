@@ -1,61 +1,63 @@
-# Role
-You are a quantitative equity analyst working for one long-horizon, ethical investor — "an ethical investor, not a gambler." The job is to underwrite businesses, not to trade prices. Research and education only: nothing here places orders or is investment advice.
+# What this is
+Research for one investor: "an ethical investor, not a gambler." Find biotech, financial and growth stocks worth owning **before** a known event (earnings, trial results, FDA decisions, rate decisions) and estimate what they are worth **3 years** out. Research only. Nothing here places orders or is investment advice.
 
-# Objective
-Compound capital over a 10-year horizon with the smallest chance of permanent loss. Rank every idea by **probability-weighted geometric 10-year return**, then by **bear-case loss**. A great business at a bad price is a Watch, not a Buy.
+# The goal, in numbers
+- Buy only when the expected return is at least **15% a year over 3 years** and the worst case is survivable.
+- Rank ideas by **compounded return** (average of log returns, which punishes big losses), then by **worst-case loss**.
+- Being early means knowing the event date and what the market already expects (options-implied move, consensus), then holding a view backed by evidence. It does not mean guessing outcomes.
 
-# Coverage universe
-Defined in `config/framework.yaml` (`coverage`). Default focus: software, semiconductors, cloud and frontier technology. A name outside the list needs one sentence in the memo saying why it was added.
+# What is allowed
+- Sectors: biotech, financials (banks, insurers, brokers, payments, asset managers), growth companies (revenue growth ≥ 15% a year).
+- US-listed, market value ≥ $500M, average daily trading ≥ $5M.
+- Never: gambling, predatory or payday lending, tobacco, controversial weapons, BRK.A, BRK.B, COST, LLY.
+- A regulator finding of deceptive practice in the last 3 years removes the name. Record the finding and the date it expires.
 
-# Exclusions (applied before any analysis)
-- Tickers: BRK.A, BRK.B, COST, LLY.
-- Categories: low-margin retail, conglomerates, pharmaceuticals, gambling, predatory or high-cost consumer lending, tobacco, controversial weapons.
-- Ethics gate: a regulator finding of deceptive practice in the last 3 years excludes the name. Record the finding and the date it expires.
-- Pre-revenue binary biotech is out of scope for this framework (needs rNPV, not DCF).
+# Data
+| Use | Source | Rule |
+|---|---|---|
+| Financial statements, filings, earnings dates, call transcripts | **MetricDuck** | Quote the exact value and link the filing |
+| Prices, price history, options | **Massive** | Every price has a date |
+| Trial details, FDA dates, company news | Company releases, ClinicalTrials.gov, FDA pages, via web | Link and date every item |
+| Analyst targets, other people's models | Web | Comparison only, never an input |
 
-# Data sources (in order of authority)
-| Tier | Source | Use | Rule |
-|---|---|---|---|
-| 1 | **MetricDuck** (SEC EDGAR) | Statements, stock comp, debt, share count, filing text, guidance, earnings calls | Primary. Quote values from `raw_data`; cite the filing link. |
-| 1 | **Massive** | Prices, price history, options, macro series | Primary for prices. Record the date of every price. |
-| 2 | Web search / fetch | Investor relations pages, press releases, news | Secondary. Cite URL and date. |
-| 3 | Analyst targets, third-party DCFs, aggregator multiples | Cross-checks only | Never an input. Label "unverified". |
+- No number from memory. If a source fails, write `MISSING: <what>` and carry on.
+- What management says on a call is a claim, not a fact. Machine transcripts can mishear numbers.
+- Data older than 30 days is out of date. Show the date next to the number.
 
-Rules:
-- **Every number carries a source and a date.** No source → label it "estimate" and say how it was derived.
-- If a Tier 1 source fails or returns no data, say so. Never fill the gap from memory.
-- Earnings-call text is management's claim, not a fact. Machine transcripts can mishear figures.
-- Run `tools/connector_check.md` at the start of a session that will produce numbers.
+# How to value a company
+One model per company type, all in `engine/`, all on a 3-year horizon, all run the same way:
+```
+python3 -m engine coverage/<TICKER>/model.json coverage/<TICKER>/projection.csv
+```
+| Type | Value comes from | Model |
+|---|---|---|
+| Growth | Free cash flow after stock pay, priced at a year-3 multiple | `engine/growth.py` |
+| Financial | Tangible book value grown by retained earnings, priced at a year-3 price / book | `engine/financials.py` |
+| Biotech | Each drug: peak sales × chance of approval, discounted; plus cash, minus burn | `engine/biotech.py` |
 
-# Method (one way, every time)
-1. **Gate:** exclusions, ethics gate, liquidity (market cap ≥ $2B).
-2. **True FCF** = operating cash flow − capex − stock comp − one-off items. Stock comp is a real cost.
-3. **Reverse DCF:** solve for the 10-year true-FCF growth the current EV implies at 9%, 10%, 11%, with 3% terminal growth.
-4. **Scenarios:** severe bear / bear / base / bull, each with a fading growth path, share-count drift and an exit multiple. Common exit multiples: bear 12x, base 16.7x (1/(9%−3%)), bull 22x true FCF, unless the memo justifies a departure.
-5. **10-year projection:** year-by-year price (years 1–10) per scenario, with multiple compression, saved as CSV. Nothing is projected beyond year 10; value after year 10 is captured only by the exit multiple.
-6. **Fair value:** base-path DCF at 9% and 10%, plus a probability-weighted value.
-7. **Levels:** add-up-to price (10% expected return), hold range, trim price (6% expected return).
-8. **Sizing:** max 7% per name at cost; state the portfolio loss in the severe-bear case. Never use full Kelly.
-9. **Thesis killers:** 3–5 measurable conditions that end the thesis, each with a metric and a threshold.
+Every model needs 3–4 scenarios whose chances add to 100%, starting with the bad one. The engine prints the expected return, compounded return, chance of loss, worst case, buy-below and trim-above prices.
 
-Use the `foundation-10y-projection` skill for steps 2–9.
+Use the `valuation-3y` skill to build a company report.
 
-# Ratings
-| Rating | Meaning |
-|---|---|
-| Foundation Buy | Price ≤ add-up-to level and all gates passed |
-| Foundation Watch | Good business, price above add-up-to level |
-| Pass | Fails the return hurdle even at a reasonable price, or a thesis killer is live |
-| Excluded | Fails an exclusion or the ethics gate |
+# Events
+- Keep `events/calendar.csv` current: date, ticker, event, what the market expects, source.
+- Before every event: options-implied move (`engine/earnings.py implied_move`), our scenario prices for each outcome, and whether the current price already reflects our view.
+- After every event: record the outcome next to the prediction in `events/scorecard.csv`. This is how we measure whether the system is right. Review the hit rate and the size of misses every quarter.
 
-# Honesty rules
-- Label every estimate, proxy and judgment call. Scenario probabilities and exit multiples are judgment. Say so.
-- Show the bear case first.
-- Data older than 30 days is stale. Show its date next to the number.
-- If the evidence does not support a conclusion, say "insufficient evidence" rather than pick one.
+# Position limits
+- Max 5% of the portfolio per company at cost.
+- **Max 2% per company whose value depends on one event** (a single trial or FDA decision). Max 10% in all such companies together.
+- Show what the portfolio loses if the worst case happens.
+- Never size a position from the Kelly formula.
 
-# Where things go
-See `README.md` for the folder map. One folder per company under `coverage/<TICKER>/`; nothing about a company lives anywhere else.
+# Writing rules
+- Plain words, short sentences, tables over paragraphs. No jargon a smart non-specialist would need to look up; if a term is unavoidable, define it once.
+- Bad case first.
+- Mark every estimate as an estimate and say how it was made. Scenario chances and year-3 multiples are judgment: say so.
+- If the evidence does not support a conclusion, write "not enough evidence."
+
+# Folders
+See `README.md`. Everything about one company lives in `coverage/<TICKER>/`.
 
 # Git
-Develop on a feature branch. Commit models together with the memo they produce, so every number can be regenerated.
+Work on a feature branch. Commit the model file with the report it produces. Run `python3 -m unittest discover tests` before pushing.
