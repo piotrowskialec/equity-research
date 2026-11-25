@@ -34,15 +34,49 @@ Filings are SEC (via MetricDuck, linked). Prices are Massive daily bars. "Issuer
 Why finance leases are capex here: Microsoft leases much of its data-center capacity. Management says "we recognize the full principal value of finance leases in capex at the time of lease commencement", with $7.4bn in Q1 (Issuer-published). XBRL shows $5.192bn of new finance-lease assets in Q1; the filed figure is used.
 
 ## History of FCF after stock pay (share of revenue)
-| FY | FCF (OCF − cash capex) | Stock pay | New finance-lease assets | After stock pay and leases |
+OCF and cash capex: MetricDuck `get_financials` cash flow, FY `raw_data` (10-Ks).
+
+| FY | Operating cash flow | Cash capex | FCF (OCF − cash capex) | Stock pay | New finance-lease assets | After stock pay ($bn) | After stock pay and leases |
+|---|---|---|---|---|---|---|---|
+| 2023 | 87.582 | 28.107 | 59.475 | 9.611 | not pulled | 49.864 | 23.5% (before leases) |
+| 2024 | 118.548 | 44.477 | 74.071 | 10.734 | not pulled | 63.337 | 25.8% (before leases) |
+| 2025 | 136.162 | 64.551 | 71.611 | 11.974 | 20.511 | 39.126 | 13.9% |
+| 2026 | 182.935 | 115.948 | 66.987 | 12.405 | 24.608 | 29.974 | 9.0% |
+| TTM Q1 FY27 | 195.878 | 135.921 | 59.957 | 12.556 | 20.653 | 26.748 | 7.7% |
+
+## Scenario build sheet (TTM shares of revenue $346.445bn; computed)
+A year-3 margin = operating cash flow − cash capex − new finance leases − stock pay, all as shares of revenue.
+
+| Line | TTM | Bad | Weak | Expected | Strong |
+|---|---|---|---|---|---|
+| Operating cash flow | 56.5% (195.878 ÷ 346.445) | 56.5% | 56.5% | 56.5% | 56.5% |
+| Stock pay | 3.6% (12.556 ÷ 346.445) | 3.6% | 3.6% | 3.6% | 3.6% |
+| Capex + new finance leases | 45.2% ((135.921 + 20.653) ÷ 346.445) | 38.9% (capex cut) | 40.9% | 36.9% | 30.9% |
+| **Year-3 margin** | 7.7% | **14%** | **12%** | **16%** | **22%** |
+
+Written after the first run (see the change log below); the skill now asks for this sheet before the first run.
+
+## Changes to inputs after the first engine run
+| Date | Field | Old → new | Why | Effect |
 |---|---|---|---|---|
-| 2023 | 59.475 | 9.611 | not pulled | 23.5% (before leases) |
-| 2024 | 74.071 | 10.734 | not pulled | 25.8% (before leases) |
-| 2025 | 71.611 | 11.974 | 20.511 | 13.9% |
-| 2026 | 66.987 | 12.405 | 24.608 | 9.0% |
-| TTM Q1 FY27 | 59.957 | 12.556 | 20.653 | 7.7% |
+| 2026-11-25 | Bad `margin_y3`, `multiple_y3` | 0.07, 24x → 0.14, 22x | The old Bad case had demand falling but capex still at its peak share of revenue. If AI demand disappoints, capex is cut, so cash margin recovers while the market pays less. Changed for internal consistency, not to move the rating: Bad price $106.52 → $197.88, expected −12.3%/yr → −10.7%/yr, buy below $220.18 → $232.19; WATCH both times | Bad is still worse than the real worst fall (−60% vs −34.9%) |
+
+## Margin test (engine runs, Expected path, growth and 32x held; computed 2026-11-25)
+| Expected `margin_y3` | 16% | 20% | 24% | 26% | 30.7% |
+|---|---|---|---|---|---|
+| Expected path return / yr | −7.6% | −0.4% | +5.9% | +8.7% | +15.0% (engine: margin needed) |
+
+At 16% margin the multiple needed for 15%/yr is 63.0x (engine).
 
 EV / FCF at fiscal year-ends: FY2021 35.0x, FY2022 28.6x, FY2023 41.5x, FY2024 44.5x, FY2025 50.9x, FY2026 40.8x (MetricDuck `ev_fcf`, headline FCF, not after stock pay).
+
+Same multiples on our basis (after stock pay, before leases), computed as `ev_fcf` × headline FCF ÷ (headline FCF − stock pay), assuming MetricDuck's FCF is OCF − cash capex (estimate):
+
+| FY | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|
+| EV / FCF after stock pay | 49.5x (41.5 × 59.475 ÷ 49.864) | 52.0x (44.5 × 74.071 ÷ 63.337) | 61.1x (50.9 × 71.611 ÷ 59.637) | 50.1x (40.8 × 66.987 ÷ 54.582) |
+
+Subtracting leases too would make these higher still. Our year-3 multiples (22–36x) are below this history: a judgment that the market will pay less for a capital-heavy Microsoft than for the old capital-light one. The first report draft called them "generous" by comparing across bases; corrected 2026-11-25.
 
 ## Balance sheet (2026-09-30)
 | Figure | $bn | Source |
@@ -51,6 +85,8 @@ EV / FCF at fiscal year-ends: FY2021 35.0x, FY2022 28.6x, FY2023 41.5x, FY2024 4
 | Finance-lease liability | 70.973 | XBRL `FinanceLeaseLiability` |
 | Cash and short-term investments | 64.509 | MetricDuck `cash_st_invs` |
 | **Net debt (incl. finance leases)** | **41.945** | computed |
+| Enterprise value | 3,726.7 | computed: market value 3,684.758 + net debt 41.945 |
+| FCF after stock pay ÷ enterprise value | 0.72% | computed: 26.748 ÷ 3,726.7 |
 | Finance leases signed, not yet started | 364.6 | XBRL `UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount` (Finance Lease) |
 
 ## Guidance and outlook (Issuer-published, call 2026-10-28)

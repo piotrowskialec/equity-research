@@ -23,7 +23,9 @@ Price change over the last 20 trading days: {x%}. {If over 15%: the cause, with 
 - **With year-3 multiples 20% lower:** expected {x%}/yr, buy below {y}, rating {z}.
 - **Bad case check:** bad case {x%} against the real worst 2-year fall {y%} ({dates}).
 - **Guidance check:** the Expected case against the company's own guidance or target.
-- Chances and year-3 multiples are judgment. Reason for each: {…}
+- **What the Expected path needs (growth):** {margin}% year-3 margin or {multiple}x (engine), against the company's own margin history {range}.
+- **Changes after the first run:** {each input changed after seeing engine output: old → new and why, or "none"}.
+- Chances and year-3 multiples are judgment. Reason for each: {…}. Any multiple cited from history or peers is converted to our FCF basis (after stock pay and leases).
 
 ## 3. The numbers
 - **Growth:** revenue, organic growth (goodwill check), FCF from the company's reconciliation, stock pay, FCF after stock pay, net cash or debt, shares (3 years + last 4 quarters).
@@ -37,9 +39,14 @@ Three measurable things, each with a number: {metric, level, when we will know}.
 Size limit from the engine ({5% or 2% single-event}), buy levels, and what the portfolio loses in the worst case.
 
 ## 6. Ethics check
-Where we looked (SEC, FTC, CFPB, state regulators, FDA, the 10-K legal note) and what we found, with dates. A finding of deceptive practice in the last 3 years excludes the name.
+| Where (search words, date) | Finding | Date | Deceptive practice? | Counts until |
+|---|---|---|---|---|
+
+One row each for: the 10-K/10-Q legal note, SEC, FTC, CFPB, state attorneys general, FDA (biotech), and every other regulator the legal note names (foreign ones included). A finding of deceptive practice in the last 3 years excludes the name. If a finding can't be classified, it is a `hold_reason` and a question for the user.
 
 ## 7. Estimates and gaps
 Every input that is an estimate (with how it was made), and every `MISSING` item.
 
 *Research, not personal financial advice.*
+
+<!-- Before committing: python3 tools/check_report.py coverage/{TICKER} must report 0 untraced numbers. -->

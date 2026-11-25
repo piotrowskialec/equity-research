@@ -25,7 +25,8 @@ Use today's UTC date as `<date>`. Load tools with ToolSearch: `+MetricDuck`, `+M
 - `dataviz`: charts for drawdowns and overlap.
 
 ## Checks
-1. **Allowed?** Sector, size, volume, banned categories, deceptive-practice check (with expiry date).
+1. **Allowed?** Sector, size, volume, banned categories, deceptive-practice check (with expiry date). The ethics table must have a row for each of the skill's seven searches; a missing row is a REJECT until done.
+   **Report integrity:** `python3 tools/check_report.py coverage/<TICKER>` reports 0; any input changed after the first engine run is logged in `sources.md` with its reason; every cited multiple is on our FCF basis (after stock pay and leases).
 2. **By type:**
    - Biotech: runway in quarters vs the event date; share sales in the last 2 years; cash at year 3 (engine flag); is the success chance above the industry average, and is the reason cited?
    - Financial: credit losses vs 10-year history, uninsured or flighty deposits, capital ratio vs minimum, exposure to one loan type or region.

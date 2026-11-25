@@ -36,6 +36,12 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 19. MetricDuck: stock pay is `stock_comp` via `get_metric_history` (not in `compare_companies`); debt and cash for many names at once via `screen_companies(tickers=[...])`.
 20. Massive: about 5 calls a minute; daily bars go back only about 2 years on our plan; pass one workspace handle to every `store_as` call; options chain snapshots and the earnings calendar are not on the plan.
 
+**Process (from the first valuation run, MSFT)**
+21. Write the scenario build sheet (the arithmetic behind each input) before the first engine run. After it, inputs are frozen: log every change with old → new, why and its effect.
+22. Compare multiples only on the same basis: convert headline EV/FCF to FCF after stock pay (and leases) before citing it.
+23. `python3 tools/check_report.py coverage/<TICKER>` must report 0 untraced numbers before a report is committed.
+24. Ethics: run every search in the skill and log each, including foreign regulators named in the legal note. An unclear finding is a `hold_reason` and a question for the user, never the analyst's call.
+
 ## 2026-11-24: Finviz screen → implied-move scores → first pick
 
 ### Screening (Finviz)
@@ -159,3 +165,16 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 | Reported capex missed leased data-center capacity: $20.7bn of new finance-lease assets a year, $71.0bn of lease liability, and $364.6bn signed but not started. FCF after stock pay fell from $47.4bn to $26.7bn once leases were counted. | Subtract new finance-lease assets from FCF and add the lease liability to net debt; report unstarted leases as a commitment. The skill now says so. |
 | The first Bad case had growth collapsing while capex stayed at its peak, which is not internally consistent (a company cuts capex when demand falls). | Each scenario's growth, capex and margin must tell one consistent story; write the arithmetic linking them in the report. |
 | No interest-income XBRL fact was found for MSFT. | Use management's own statement on net interest, labelled Issuer-published. |
+
+### Review of the run (same day)
+| What happened | Rule |
+|---|---|
+| The Bad case was changed (7% margin at 24x → 14% at 22x) **after** seeing the engine output, and the change wasn't logged anywhere. It didn't change the rating, but nothing would have shown it if it had. | Write a scenario build sheet in `sources.md` before the first run. After it, inputs are frozen: any change gets a row (old → new, why, effect on price and rating) in `sources.md` and a line in the report. |
+| The report said our 22–36x multiples were "generous" next to Microsoft's 28.6–50.9x history. That history is on headline FCF; on our basis (after stock pay) it was 49.5–61.1x, so our multiples are **below** history. The conclusion was backwards. | Convert every cited multiple to our FCF basis (multiple × headline FCF ÷ our FCF) and show the conversion. |
+| The margin test (what margin gets the Expected path to 15%?) was worked out by hand in four separate runs. | The engine now prints what the Expected path alone needs: year-3 margin at its multiple, or multiple at its margin (`growth.needed_for_return`). MSFT: 30.7% or 63.0x. |
+| A report number ("about 46%") didn't match the sources (45.2%); it was caught by reading. Once a checker existed, it found 12 more report numbers with no written source (OCF and capex history, the margin test). | `tools/check_report.py` traces every report number to the engine output, `sources.md` or `model.json`. It must report 0 before a commit. |
+| The ethics check searched the FTC and the 10-Q note only; SEC, CFPB and state actions were skipped. A foreign regulator (the Irish DPC) was in the legal note. | The skill now lists seven searches, each logged even when empty, including every regulator the legal note names. A finding that can't be classified becomes a `hold_reason` and a question for the user; the analyst doesn't decide it. |
+| GAAP EPS swung with OpenAI investment gains and losses, which made the surprise score noisy. | Compute the score raw and with disclosed one-offs removed; report both. |
+| Dividends (~$29bn) were larger than FCF after stock pay ($26.7bn), and the payout setting can't exceed 1. | Set the payout to 0 (all FCF kept as cash; total value is the same) and say the dividend is partly paid from the balance sheet. |
+| `prices.csv` was written by pasting 500 rows. | Compute from the Massive table with SQL and write the file with a script (`date,close,source`). |
+| The event was 64 days out, so no implied move was needed yet, but nothing would remind us to measure it. | The calendar row says `measure implied move by <event − 30 days>`. |

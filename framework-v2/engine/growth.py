@@ -71,6 +71,25 @@ def project(c):
     return scenarios, rows
 
 
+def needed_for_return(c, target, scenario="Expected", key="margin_y3", lo=0.0, hi=1.0):
+    """The value of one scenario input (margin_y3 or multiple_y3) at which that scenario alone
+    returns `target` a year, holding everything else fixed. None if not reachable in [lo, hi].
+    Added 2026-11-25 after the MSFT run, where this was worked out by hand."""
+    def ret(x):
+        d = {**c, "scenarios": {scenario: {**c["scenarios"][scenario], key: x, "prob": 1.0}}}
+        s = project(d)[0][scenario]
+        total = (s["price"] + s["divs"]) / c["price"]
+        return total ** (1 / HORIZON) - 1 if total > 0 else -1.0
+    if ret(hi) < target:
+        return None
+    if ret(lo) >= target:
+        return lo
+    for _ in range(100):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if ret(mid) < target else (lo, mid)
+    return hi
+
+
 def warnings(c, scenarios, rows):
     out = []
     for name in c["scenarios"]:

@@ -1,0 +1,122 @@
+"""Check that every number in a company report can be traced.
+
+    python3 tools/check_report.py coverage/<TICKER> [report.md]
+
+A number in the report passes if it matches (at the precision shown) a number in:
+the engine's printed output for the model, `sources.md`, `model.json` or `config/framework.yaml`.
+Matching follows the unit: a percent matches a percent or a decimal (14% = 0.14), $bn matches
+$bn or $M (26.7 = 26,748), anything else matches as written.
+A pass means a matching number exists, not that it is the right one: whole-number percents
+(e.g. "15%") are a weak check because many sources contain them. Re-read the headline numbers.
+Dates, fiscal labels, links and bare whole numbers below 100 without a unit are skipped.
+
+Anything printed as UNTRACED must be corrected, or written into `sources.md` with how it was
+computed, before the report is committed. Exit code 1 if anything is untraced.
+Added 2026-11-25: the MSFT report said "about 46%" where the sources gave 45.2%; it was caught by hand.
+"""
+import contextlib
+import io
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from engine.__main__ import main as engine_main  # noqa: E402
+
+NUM = re.compile(r"(?<![\w.])([−\-+]?)\$?(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?\s?(%|x|bn|M|mn)?(?![\w])")
+SKIP = [
+    re.compile(r"\(https?://[^)]*\)"),          # link targets
+    re.compile(r"https?://\S+"),
+    re.compile(r"\d{4}-\d{2}-\d{2}"),           # dates
+    re.compile(r"\b(?:FY|CY|Q[1-4] ?FY|Q)\d{2,4}\b"),  # fiscal labels: FY2025, Q1 FY27, Q2
+    re.compile(r"\b(?:19|20)\d{2}\b"),          # years
+    re.compile(r"`[^`]*`"),                     # code, field names, commands
+]
+
+
+def numbers(text):
+    """(value, decimals, unit, line number, as written) for each number in text."""
+    out = []
+    for n, line in enumerate(text.splitlines(), 1):
+        for pat in SKIP:
+            line = pat.sub(" ", line)
+        for m in NUM.finditer(line):
+            whole, frac, unit = m.group(2).replace(",", ""), m.group(3), m.group(4)
+            dec = len(frac) if frac else 0
+            v = float(f"{whole}.{frac}" if frac else whole)
+            if not unit and not frac and v < 100:
+                continue
+            out.append((v, dec, unit, n, m.group(0).strip()))
+    return out
+
+
+def corpus_values(texts, model, cfg_text):
+    vals = set()
+    for t in texts + [cfg_text]:
+        for v, *_ in numbers(t):
+            vals.add(v)
+        # Also bare small numbers and decimals in the corpus (e.g. 0.14, 22) count.
+        for m in re.finditer(r"-?\d+(?:\.\d+)?", t.replace(",", "")):
+            vals.add(abs(float(m.group(0))))
+
+    def walk(o):
+        if isinstance(o, dict):
+            for x in o.values():
+                walk(x)
+        elif isinstance(o, list):
+            for x in o:
+                walk(x)
+        elif isinstance(o, (int, float)) and not isinstance(o, bool):
+            vals.add(abs(float(o)))
+    walk(model)
+    return vals
+
+
+def traced(v, dec, corpus, unit=None):
+    """True if a corpus number, read in the report's unit, rounds to v at the precision shown."""
+    tol = 0.5 * 10 ** -dec + 1e-9
+    for c in corpus:
+        cands = [c]
+        if unit == "%" and c <= 1.5:
+            cands.append(c * 100)          # 0.452 -> 45.2%
+        elif unit == "bn":
+            cands.append(c / 1000)         # 26748 ($M) -> 26.7bn
+        elif unit in ("M", "mn"):
+            cands.append(c * 1000)
+        elif unit is None and dec and c >= 1000:
+            cands.append(c / 1000)         # "$26.7" written without "bn" in a $bn table
+        if any(abs(x - v) <= tol for x in cands):
+            return True
+    return False
+
+
+def check(folder, report=None):
+    folder = pathlib.Path(folder)
+    report = pathlib.Path(report) if report else sorted(folder.glob("report-*.md"))[-1]
+    model_path = folder / "model.json"
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        engine_main(["engine", str(model_path)])
+    texts = [buf.getvalue(), (folder / "sources.md").read_text(), model_path.read_text()]
+    corpus = corpus_values(texts, json.loads(model_path.read_text()),
+                           (ROOT / "config" / "framework.yaml").read_text())
+    missing = [(n, raw) for v, dec, unit, n, raw in numbers(report.read_text())
+               if not traced(v, dec, corpus, unit)]
+    return report, missing
+
+
+def cli(argv):
+    if len(argv) not in (2, 3):
+        sys.exit(__doc__)
+    report, missing = check(*argv[1:])
+    for n, raw in missing:
+        print(f"UNTRACED {report.name}:{n}: {raw}")
+    print(f"{len(missing)} untraced number(s) in {report}")
+    return 1 if missing else 0
+
+
+if __name__ == "__main__":
+    sys.exit(cli(sys.argv))

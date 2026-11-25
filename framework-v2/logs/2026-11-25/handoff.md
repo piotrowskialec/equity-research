@@ -29,3 +29,20 @@
 - Debt and cash missing from the screen for NBIX, DUOL, FRSH.
 - Organic growth not measured for the acquisition names (OMC could be revisited).
 - No analyst-estimate source connected; ClinicalTrials.gov and FDA site access untested.
+
+## Later on 2026-11-25: MSFT run and skill fixes
+- **MSFT valued** (`coverage/MSFT/`): WATCH, buy below $232.19 vs $496.13. Failed gates: buy-below, compounded return, analyst hold (ethics). The Expected path alone needs a 30.7% year-3 margin (or 63.0x) to return 15% a year.
+- **Skill fixed from the run** (lessons rules 21–24):
+  - scenario build sheet before the first run, and logged input changes;
+  - multiples converted to our FCF basis;
+  - `tools/check_report.py` must pass;
+  - seven logged ethics searches, with an unclear finding going to the user;
+  - one-off-adjusted surprise score;
+  - dividends above FCF;
+  - investment-phase companies;
+  - scripted `prices.csv`;
+  - measure-by date for the implied move.
+- **MSFT report corrected:** the multiples were called "generous" but are below history on a like-for-like basis (49.5–61.1x). The post-run Bad-case change is now logged.
+- **User decisions:**
+  - classify the Irish DPC / LinkedIn GDPR finding;
+  - whether to finish MSFT's SEC, CFPB and state ethics searches (the rating is WATCH on price either way).
