@@ -20,7 +20,7 @@ limits:
 
 universe:
   sectors: [biotech, financials, growth]
-  growth_definition: revenue growth >= 15% a year for the last 2 years
+  growth_definition: revenue growth >= 15% in each of the last two trailing-twelve-month periods (latest TTM vs a year earlier, and that vs a year before); fiscal years are shown for context only
   never: [gambling, predatory or payday lending, tobacco, controversial weapons]
   never_tickers: [BRK.A, BRK.B, COST, LLY]
   deceptive_practice_lookback_years: 3

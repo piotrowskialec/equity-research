@@ -21,6 +21,7 @@ Run everything from `framework-v2/` (`cd framework-v2`): every path below is rel
 Save each pull to `sources.md` or `prices.csv` as it arrives.
 
 ## 1. Check the name is allowed (stop and say why if any fails)
+- **In the universe:** an allowed sector (`config/framework.yaml` `universe.sectors`). For growth names, revenue growth ≥ 15% in each of the last two trailing-twelve-month periods (`get_metric_history(ticker, "revenues", "TTM", window=9)`).
 - **Banned categories and tickers** in `config/framework.yaml` (`universe`).
 - **Size:** market value ≥ $500M at the latest close.
 - **Trading:** average daily value ≥ $5M over the last 20 trading days (Massive daily bars, volume × VWAP).
@@ -40,7 +41,7 @@ The growth model refuses to price a year with FCF ≤ 0 (critical warning). If a
 
 ## 3. Gather data (load tools with ToolSearch: `+MetricDuck`, `+Massive`)
 - **Price:** Massive previous-day bar `/v2/aggs/ticker/{T}/prev`. Record its date as `price_date`. Fallback: MetricDuck `get_stock_price`, labelled end-of-day.
-- **Price history:** Massive `/v2/aggs/ticker/{T}/range/1/day/{from}/{to}`, 5 years (or since listing). Pass one workspace handle to every `store_as` call. Save to `prices.csv`.
+- **Price history:** Massive `/v2/aggs/ticker/{T}/range/1/day/{from}/{to}`, 5 years (or since listing). Our plan returns only about 2 years: record the first date you got and say the drawdown may be understated. Pass one workspace handle to every `store_as` call. Save to `prices.csv`.
   - `worst_drawdown_2y` = the worst fall from a closing high to a later closing low within any 2-year window, as a negative decimal (−0.55 = −55%).
   - **20-day move:** if the price moved more than 15% in the last 20 trading days, find and cite the cause before writing scenarios.
 - **Statements:** MetricDuck `get_financials` (annual 3 years + last 4 quarters). Quote from `raw_data`, not the rounded table.
@@ -71,6 +72,8 @@ The growth model refuses to price a year with FCF ≤ 0 (critical warning). If a
 - A current ROE above 1.5× its 6-year average is a peak. The Expected case should not assume it lasts.
 - Holding company with a listed stake (HCI owns 83.6% of Exzeo): book value misprices it. Set `hold_reason` until a sum-of-parts check is done.
 - Life insurers' earnings move with derivative and reserve marks: say the book model is a poor fit.
+- **Finance leases are capex:** companies that lease capacity (data centers, stores, fleets) don't show it in cash capex. Subtract new finance-lease assets (XBRL `RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability`, TTM) from FCF and add the finance-lease liability (`FinanceLeaseLiability`) to net debt. Report leases signed but not started (`UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount`, Finance Lease) as a commitment (MSFT: $364.6bn).
+- If no interest-income fact is tagged, use management's own statement on net interest (labelled Issuer-published) and say so.
 - Customer money (payments, payroll, card float) can inflate operating cash flow: find where it sits before trusting OCF.
 - Biotech: if cash runs out before year 3, enter `planned_raise_mn` and `raise_price`. Otherwise the engine flags it critical.
 

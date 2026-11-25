@@ -25,6 +25,8 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 14. Always run year-3 multiples 20% lower and report the change.
 15. Holding companies with a listed stake, life insurers and capital-light financials don't fit the book model: say so.
 
+16a. Finance leases are capex in disguise: subtract new finance-lease assets from FCF and count the lease liability as debt (MSFT: $20.7bn a year of leased capacity, $71.0bn liability, $364.6bn more signed).
+
 **Engine and records**
 16. Check every model with a case simple enough to work out by hand; when fixing a bug, run the new test against the old code.
 17. Never overwrite a logged prediction: mark it superseded with the reason and add a corrected row.
@@ -32,7 +34,7 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 
 **Tools**
 19. MetricDuck: stock pay is `stock_comp` via `get_metric_history` (not in `compare_companies`); debt and cash for many names at once via `screen_companies(tickers=[...])`.
-20. Massive: about 5 calls a minute; pass one workspace handle to every `store_as` call; options chain snapshots and the earnings calendar are not on the plan.
+20. Massive: about 5 calls a minute; daily bars go back only about 2 years on our plan; pass one workspace handle to every `store_as` call; options chain snapshots and the earnings calendar are not on the plan.
 
 ## 2026-11-24: Finviz screen → implied-move scores → first pick
 
@@ -147,3 +149,13 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 | The financial model silently assumed a 30% payout when the field was missing. | No invented defaults for company inputs: a missing input is a critical warning. |
 | Biotech pass rates, discount rate and sales multiple were in both the config and the engine code. | One source of truth: the engine reads `biotech_defaults` from the config; a test checks they agree. |
 | The skill didn't say the financial model's ROE is on tangible equity, and didn't cover approved-but-loss-making biotech. | Every model input is defined in the skill, with the case each model fits and the cases it doesn't. |
+
+## 2026-11-25: first valuation-3y run (MSFT)
+
+| What happened | Rule |
+|---|---|
+| MSFT's FY2025 revenue grew 14.9% (under the 15% growth rule) while both trailing-twelve-month periods grew 15.6% and 17.9%. The rule didn't say which basis counts. | The config now defines the rule on the last two trailing-twelve-month periods, and the skill's step 1 checks it (the step had no universe check at all). |
+| A 5-year Massive request returned daily bars from 2024-11-25 only. | Our plan gives about 2 years of daily bars: record the first date and say the drawdown may be understated. |
+| Reported capex missed leased data-center capacity: $20.7bn of new finance-lease assets a year, $71.0bn of lease liability, and $364.6bn signed but not started. FCF after stock pay fell from $47.4bn to $26.7bn once leases were counted. | Subtract new finance-lease assets from FCF and add the lease liability to net debt; report unstarted leases as a commitment. The skill now says so. |
+| The first Bad case had growth collapsing while capex stayed at its peak, which is not internally consistent (a company cuts capex when demand falls). | Each scenario's growth, capex and margin must tell one consistent story; write the arithmetic linking them in the report. |
+| No interest-income XBRL fact was found for MSFT. | Use management's own statement on net interest, labelled Issuer-published. |

@@ -1,0 +1,18 @@
+{
+  "type": "growth",
+  "ticker": "MSFT",
+  "_sources": "Every input is in coverage/MSFT/sources.md. Scenario chances, growth paths, margins and multiples are judgment.",
+  "price": 496.13, "price_date": "2026-11-24", "worst_drawdown_2y": -0.3491,
+  "next_event_date": "2027-01-27", "next_event_basis": "last year's Q2 8-K filed 2026-01-28 + 1 year (estimate)",
+  "single_event": false,
+  "hold_reason": "Ethics gate not cleared: the Irish DPC's October 2024 GDPR decision against LinkedIn (under appeal, 10-Q Note 13) has not been classified as a deceptive-practice finding or not",
+  "shares_mn": 7427, "net_debt_mn": 41945,
+  "revenue0_mn": 346445, "fcf0_mn": 26748,
+  "dividend_payout_of_fcf": 0.0,
+  "scenarios": {
+    "Bad":      {"prob": 0.20, "growth_y1": 0.12, "growth_y3": 0.05, "margin_y3": 0.14, "multiple_y3": 22, "share_change": 0.000},
+    "Weak":     {"prob": 0.25, "growth_y1": 0.15, "growth_y3": 0.10, "margin_y3": 0.12, "multiple_y3": 28, "share_change": 0.000},
+    "Expected": {"prob": 0.40, "growth_y1": 0.18, "growth_y3": 0.14, "margin_y3": 0.16, "multiple_y3": 32, "share_change": -0.003},
+    "Strong":   {"prob": 0.15, "growth_y1": 0.20, "growth_y3": 0.18, "margin_y3": 0.22, "multiple_y3": 36, "share_change": -0.005}
+  }
+}

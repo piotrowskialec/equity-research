@@ -1,0 +1,76 @@
+# MSFT: sources (as of 2026-11-25)
+
+Filings are SEC (via MetricDuck, linked). Prices are Massive daily bars. "Issuer-published" = Microsoft's own earnings-call transcript, a claim, not a filed figure.
+
+## Price and trading
+| Figure | Value | Source |
+|---|---|---|
+| Price | $496.13, close 2026-11-24 | Massive daily bars (`prices.csv`) |
+| Shares outstanding | 7,427M at 2026-09-30 | [10-Q Q1 FY27](https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm) |
+| Market value | $3,684.8bn | computed: 7,427M × $496.13 |
+| 20-day average trading | $16,041.7M a day (2026-10-28 to 2026-11-24) | Massive, volume × VWAP |
+| 20-day price change | −6.6% ($531.33 → $496.13) | `prices.csv` |
+| Worst fall, 2 years of data | −34.91%: $542.07 (2025-10-28) → $352.83 (2026-06-25) | `prices.csv`. **Only 2 years available**: Massive returned bars from 2024-11-25 for a 5-year request (plan limit) |
+
+## Growth (allowed-universe check)
+| Figure | Value | Source |
+|---|---|---|
+| Revenue FY2023 / FY2024 / FY2025 / FY2026 | $211.915bn / $245.122bn / $281.724bn / $331.839bn | 10-Ks ([FY26](https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm)) |
+| Growth FY2024 / FY2025 / FY2026 | +15.7% / **+14.9%** / +17.8% | computed |
+| Revenue TTM to 2024-09-30 / 2025-09-30 / 2026-09-30 | $254.190bn / $293.812bn / **$346.445bn** | MetricDuck TTM, filing-linked |
+| TTM growth, last two years | +15.6% / +17.9% | computed. Passes the 15% rule on a trailing basis; FY2025 alone misses by 0.07 points (see lessons) |
+| Goodwill | $119.62bn → $119.65bn over the last 4 quarters | 10-Qs: no acquired growth |
+
+## Free cash flow after stock pay (TTM to 2026-09-30)
+| Line | $bn | Source |
+|---|---|---|
+| Operating cash flow (Q2 FY26 to Q1 FY27: 35.758 + 46.679 + 55.441 + 58.000) | 195.878 | 10-Qs / 10-K |
+| Cash capex, property and equipment (29.876 + 30.876 + 35.802 + 39.367) | −135.921 | same |
+| New finance-lease assets (FY26 24.608 − Q1 FY26 9.147 + Q1 FY27 5.192) | −20.653 | XBRL `RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability` |
+| Stock pay | −12.556 | `get_metric_history stock_comp` TTM |
+| **FCF after stock pay** | **26.748** | computed; 7.7% of revenue |
+| Interest on cash | not stripped | Issuer-published: "interest income will be more than offset by interest expense, which includes the interest payments related to datacenter finance leases" (call, 2026-10-28). Net interest ≈ 0. Interest income itself: `MISSING` (no XBRL fact found) |
+
+Why finance leases are capex here: Microsoft leases much of its data-center capacity. Management says "we recognize the full principal value of finance leases in capex at the time of lease commencement", with $7.4bn in Q1 (Issuer-published). XBRL shows $5.192bn of new finance-lease assets in Q1; the filed figure is used.
+
+## History of FCF after stock pay (share of revenue)
+| FY | FCF (OCF − cash capex) | Stock pay | New finance-lease assets | After stock pay and leases |
+|---|---|---|---|---|
+| 2023 | 59.475 | 9.611 | not pulled | 23.5% (before leases) |
+| 2024 | 74.071 | 10.734 | not pulled | 25.8% (before leases) |
+| 2025 | 71.611 | 11.974 | 20.511 | 13.9% |
+| 2026 | 66.987 | 12.405 | 24.608 | 9.0% |
+| TTM Q1 FY27 | 59.957 | 12.556 | 20.653 | 7.7% |
+
+EV / FCF at fiscal year-ends: FY2021 35.0x, FY2022 28.6x, FY2023 41.5x, FY2024 44.5x, FY2025 50.9x, FY2026 40.8x (MetricDuck `ev_fcf`, headline FCF, not after stock pay).
+
+## Balance sheet (2026-09-30)
+| Figure | $bn | Source |
+|---|---|---|
+| Debt | 35.481 | 10-Q Q1 FY27 |
+| Finance-lease liability | 70.973 | XBRL `FinanceLeaseLiability` |
+| Cash and short-term investments | 64.509 | MetricDuck `cash_st_invs` |
+| **Net debt (incl. finance leases)** | **41.945** | computed |
+| Finance leases signed, not yet started | 364.6 | XBRL `UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount` (Finance Lease) |
+
+## Guidance and outlook (Issuer-published, call 2026-10-28)
+- Q2 FY27 revenue $96.0–97.1bn (+18–19%); Azure +49–50% constant currency; COGS +26–27%.
+- Capex over $50bn in Q2, about **$170bn for calendar 2026**, accelerating in the second half of FY27.
+- "We expect to continue to remain free cash flow positive in FY27 ... we will access additional sources of funding when we believe it is attractive."
+- Q1 FY27: revenue $92.3bn (+19%), Microsoft Cloud $63.9bn (+30%), commercial RPO $677bn (+73%) ([8-K release](https://www.sec.gov/Archives/edgar/data/789019/000119312526436122/msft-20261028.htm)).
+
+## Earnings history
+Diluted EPS, 12 quarters (Q2 FY24 to Q1 FY27): 2.93, 2.94, 2.95, 3.30, 3.23, 3.46, 3.65, 3.72, 5.16, 4.27, 4.81, 4.92 (10-Qs/10-Ks). `engine.earnings.surprise_score` = 2.14. GAAP EPS includes gains and losses on the OpenAI investment (Q1 FY26: −$0.41; Q1 FY27: +$0.03, per the 8-K), so the score is noisy.
+
+## Next event
+| Event | Date | Basis |
+|---|---|---|
+| Q2 FY27 results | ~2027-01-27 (est.) | last year's Q2 earnings 8-K filed 2026-01-28 ([list_filings](https://www.sec.gov/Archives/edgar/data/789019/000119312526027207/msft-20251231.htm)); 64 days after the price date, so no implied move is required yet |
+
+## Ethics
+| Where | Finding | Date | Counts until |
+|---|---|---|---|
+| FTC (web search) | U.S. v. Microsoft (Xbox, children's data, COPPA): $20M civil penalty ([Fortune](https://fortune.com/2023/06/06/microsoft-pay-20-million-settle-ftc-charges-illegally-collected-kids-data/)) | June 2023 | A COPPA violation, not a deceptive-practice charge; over 3 years old either way |
+| 10-Q Note 13 | Irish Data Protection Commission final decision against LinkedIn for GDPR violations in targeted advertising; under appeal | October 2024 | 2027-10 if it counts. **Not yet classified** as deceptive practice or not → `hold_reason` |
+| 10-Q Note 13 | Accrued legal liabilities $582M; reasonably possible further losses ~$400M | 2026-09-30 | — |
+| Not searched | SEC, CFPB and state actions individually | — | `MISSING` |
