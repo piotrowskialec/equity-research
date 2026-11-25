@@ -24,3 +24,5 @@ To update a model, change the inputs at the top of the script (price, shares, ne
 ```bash
 python3 .claude/skills/foundation-30y-projection/scripts/projection.py models/configs/veev.json memos/veev-30y-projection.csv
 ```
+
+| `configs/rely.json` | RELY foundation memo (2026-11-24); run with `.claude/skills/foundation-30y-projection/scripts/projection.py` → `memos/rely-30y-projection.csv` |

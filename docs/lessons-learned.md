@@ -40,3 +40,11 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 |---|---|
 | A long data pull ran before anything was saved. | Append raw pulls to a CSV in the screen folder as each batch arrives, so a dropped session loses nothing. |
 | The user expects each session's lessons kept. | End every session by adding a dated section here. |
+
+### Picking the first name (RELY)
+| What happened | Rule |
+|---|---|
+| RELY's TTM net income ($364M) was inflated by a $136M tax valuation-allowance release, so its reported P/E of 12.8x flattered it. | Always check the tax line before using P/E. Value on owner FCF and note when cash taxes will normalize. |
+| MetricDuck's TTM capex counted only PP&E and missed capitalized software, so its FCF was ~$14M above the company's definition. | Rebuild FCF from the release's own reconciliation when it exists. |
+| For a payments company, customer-fund flows could have inflated operating cash flow. | Check where customer funds sit (RELY: financing) before trusting OCF. |
+| The top-ranked name also had the fattest tail (a severe bear of −10%/yr). | Size from the ruin check (severe-bear loss × position ≤ 5% of the portfolio), not from upside. |
