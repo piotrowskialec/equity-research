@@ -56,7 +56,7 @@ Every model needs 3–4 scenarios whose chances add to 100%, starting with the b
 6. No analyst hold (`hold_reason`).
 7. An event within 30 days has its options-implied move recorded.
 
-The engine also prints every result again with year-3 multiples 20% lower.
+The engine also prints every result again with year-3 multiples 20% lower and, for growth models, the year-3 margin or multiple the Expected path needs to return 15% a year.
 
 Otherwise the rating is WATCH, with the failed gates listed. The engine also gives the size limit (5%, or 2% for single-event companies) and what the worst case would cost the portfolio. PASS (don't follow) is an analyst call, recorded with the reason.
 
@@ -83,4 +83,4 @@ Use the `valuation-3y` skill to build a company report.
 See `README.md`. Everything about one company lives in `coverage/<TICKER>/`.
 
 # Git
-Work on a feature branch. Commit the model file with the report it produces. Run `python3 -m unittest discover tests` before pushing.
+Work on a feature branch. Commit the model file with the report it produces. Before pushing, run `python3 -m unittest discover tests` and, for each new or changed report, `python3 tools/check_report.py coverage/<TICKER>` (0 untraced numbers).

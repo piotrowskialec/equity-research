@@ -50,6 +50,12 @@ def run(c, cfg=None, today=None, stress=True):
         if c["fcf0_mn"] > 0:
             result["growth_price_assumes_10y"] = {
                 r: growth.implied_growth(ev, c["fcf0_mn"], r) for r in (0.10, 0.12, 0.15)}
+        if "Expected" in c["scenarios"]:
+            b = t["buy_return_per_year"]
+            result["expected_path_needs"] = {
+                "target": b,
+                "margin_y3": growth.needed_for_return(c, b, key="margin_y3", lo=0.0, hi=1.0),
+                "multiple_y3": growth.needed_for_return(c, b, key="multiple_y3", lo=0.0, hi=200.0)}
     return scenarios, detail, result
 
 
@@ -72,6 +78,12 @@ def main(argv):
     if "growth_price_assumes_10y" in r:
         print("FCF growth the price assumes for 10 years: " +
               ", ".join(f"{g:.1%} at {k:.0%}" for k, g in r["growth_price_assumes_10y"].items()))
+    if "expected_path_needs" in r:
+        n, e = r["expected_path_needs"], c["scenarios"]["Expected"]
+        fmt = lambda v, f: "not reachable" if v is None else f(v)
+        print(f"For the Expected path alone to return {n['target']:.0%}/yr it needs: "
+              f"year-3 margin {fmt(n['margin_y3'], lambda v: f'{v:.1%}')} (now {e['margin_y3']:.1%}, at {e['multiple_y3']}x), "
+              f"or year-3 multiple {fmt(n['multiple_y3'], lambda v: f'{v:.1f}x')} (now {e['multiple_y3']}x, at {e['margin_y3']:.1%} margin)")
     if r["warnings"]:
         print("\nWarnings:")
         for w in r["warnings"]:

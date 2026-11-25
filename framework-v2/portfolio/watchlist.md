@@ -11,6 +11,7 @@ One row per company. Levels come from each report and go stale after 30 days. Gr
 | MIAX | WATCH | $37.75 (2026-11-24) | $36.28 (+4% away) | $47.67 | 13.5% / 10.3% | −34% | Q4 FY26, 2027-02-24 (est.) | [report](../coverage/MIAX/report-2026-11-24.md) |
 | TROW | WATCH | $103.09 (2026-11-24) | $78.05 (+32% away) | $102.55 | 4.8% / 3.2% | −36% | Q4 FY26, 2027-02-03 (est.) | [report](../coverage/TROW/report-2026-11-24.md) |
 | SLDE | WATCH | $25.09 (2026-11-24) | $18.95 (+32% away) | $24.89 | 4.7% / 1.4% | -46% | Q4 FY26, 2027-02-23 (est.) | [report](../coverage/SLDE/report-2026-11-24.md) |
+| MSFT | WATCH | $496.13 (2026-11-24) | $232.19 (+114% away) | $305.05 | −10.7% / −13.1% | −60% | Q2 FY27, ~2027-01-27 (est.) | [report](../coverage/MSFT/report-2026-11-25.md) |
 
 Not valued: XZO (fails the $5M daily-trading floor: $4.3M 20-day average), ETOR and SII (foreign filers; latest full data 2025-12-31, older than the 30-day rule), MKTX (pending $167 cash takeover by ICE).
 

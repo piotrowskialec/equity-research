@@ -15,16 +15,25 @@ Run everything from `framework-v2/` (`cd framework-v2`): every path below is rel
 | `model.json` | Engine inputs (format below) |
 | `projection.csv` | Engine output |
 | `sources.md` | Every figure: value, link, date, and how it was computed |
-| `prices.csv` | Daily closes used for `worst_drawdown_2y` and the 20-day move |
+| `prices.csv` | Daily closes used for `worst_drawdown_2y` and the 20-day move: columns `date,close,source`, written by a script from the Massive table, never pasted by hand |
 | `report-<YYYY-MM-DD>.md` | From `templates/company-report.md` |
 
 Save each pull to `sources.md` or `prices.csv` as it arrives.
 
 ## 1. Check the name is allowed (stop and say why if any fails)
+- **In the universe:** an allowed sector (`config/framework.yaml` `universe.sectors`). For growth names, revenue growth ≥ 15% in each of the last two trailing-twelve-month periods (`get_metric_history(ticker, "revenues", "TTM", window=9)`).
 - **Banned categories and tickers** in `config/framework.yaml` (`universe`).
 - **Size:** market value ≥ $500M at the latest close.
 - **Trading:** average daily value ≥ $5M over the last 20 trading days (Massive daily bars, volume × VWAP).
-- **Deceptive practice in the last 3 years:** search regulator actions (SEC, FTC, CFPB, state regulators, and the FDA for biotech) and the 10-K legal-proceedings note. Record each finding with its date and the date it stops counting. "None found" must say where you looked.
+- **Deceptive practice in the last 3 years.** Do every search below and write each one in the `sources.md` ethics table, even when nothing is found. A row says where you looked, the search words and the date.
+  1. **The 10-K/10-Q legal note** (`get_filing_section(..., "legal_proceedings")` and the contingencies note). List every regulator it names, **foreign ones included** (MSFT: the Irish Data Protection Commission).
+  2. **SEC:** web search `"<company name>" site:sec.gov litigation OR "administrative proceeding"`.
+  3. **FTC:** web search `"<company name>" site:ftc.gov cases`.
+  4. **CFPB:** web search `"<company name>" site:consumerfinance.gov enforcement` (required for financials; do it for all).
+  5. **State attorneys general:** web search `"<company name>" "attorney general" settlement deceptive`.
+  6. **FDA (biotech):** warning letters and untitled letters for the company.
+  7. **Each regulator named in step 1** that isn't covered above.
+- **Classify each finding within 3 years:** is it a finding (a decision, order or settlement, not just a charge) of **deceptive practice** (misleading customers, investors or regulators)? Privacy, antitrust or safety findings are not deceptive practice unless the decision says the company misled people. If you can't tell without reading the decision, or the call is close, **don't decide it yourself**: set `hold_reason` naming the finding, and put the question to the user in your final message. Record the date it stops counting (decision date + 3 years).
 
 ## 2. Pick the model
 | The company… | Type |
@@ -40,7 +49,7 @@ The growth model refuses to price a year with FCF ≤ 0 (critical warning). If a
 
 ## 3. Gather data (load tools with ToolSearch: `+MetricDuck`, `+Massive`)
 - **Price:** Massive previous-day bar `/v2/aggs/ticker/{T}/prev`. Record its date as `price_date`. Fallback: MetricDuck `get_stock_price`, labelled end-of-day.
-- **Price history:** Massive `/v2/aggs/ticker/{T}/range/1/day/{from}/{to}`, 5 years (or since listing). Pass one workspace handle to every `store_as` call. Save to `prices.csv`.
+- **Price history:** Massive `/v2/aggs/ticker/{T}/range/1/day/{from}/{to}`, 5 years (or since listing). Our plan returns only about 2 years: record the first date you got and say the drawdown may be understated. Pass one workspace handle to every `store_as` call. Compute the drawdown, 20-day move and 20-day trading with `query_data` SQL, then write `prices.csv` (`date,close,source`) with a short script, not by pasting rows.
   - `worst_drawdown_2y` = the worst fall from a closing high to a later closing low within any 2-year window, as a negative decimal (−0.55 = −55%).
   - **20-day move:** if the price moved more than 15% in the last 20 trading days, find and cite the cause before writing scenarios.
 - **Statements:** MetricDuck `get_financials` (annual 3 years + last 4 quarters). Quote from `raw_data`, not the rounded table.
@@ -59,7 +68,7 @@ The growth model refuses to price a year with FCF ≤ 0 (critical warning). If a
   - the method in `screens/2026-11-24-finviz-implied-move/implied_move_score.py`. Take the straddles on the expiry before and after the event; the earnings-only move is m_event² = m_post² − (m_pre² ÷ N_pre) × (N_post − 1); `engine.earnings.implied_move` = straddle ÷ price.
   - Record each leg's trade date and volume. Grade the data A–D. Write `implied_move` in the model.
   - **An event within 30 days of the price date with no `implied_move` blocks a BUY.**
-- **Earnings history:** 9+ quarters of diluted EPS (`get_metric_history(ticker, "eps_diluted", "Q", window=12)`) → `engine.earnings.surprise_score`.
+- **Earnings history:** 9+ quarters of diluted EPS (`get_metric_history(ticker, "eps_diluted", "Q", window=12)`) → `engine.earnings.surprise_score`. If the earnings releases name one-offs per share (investment gains and losses, tax items, deal costs), compute the score both ways, raw and with them removed, and report both with the source (MSFT: OpenAI gains and losses).
 - **Guidance and risks:** `get_filing_index` → `get_filing_section` (risk factors, MD&A, debt, legal). What management says on calls is a claim: label it, and note when a transcript is machine-made.
 
 ### Traps seen before
@@ -71,11 +80,24 @@ The growth model refuses to price a year with FCF ≤ 0 (critical warning). If a
 - A current ROE above 1.5× its 6-year average is a peak. The Expected case should not assume it lasts.
 - Holding company with a listed stake (HCI owns 83.6% of Exzeo): book value misprices it. Set `hold_reason` until a sum-of-parts check is done.
 - Life insurers' earnings move with derivative and reserve marks: say the book model is a poor fit.
+- **Finance leases are capex:** companies that lease capacity (data centers, stores, fleets) don't show it in cash capex. Subtract new finance-lease assets (XBRL `RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability`, TTM) from FCF and add the finance-lease liability (`FinanceLeaseLiability`) to net debt. Report leases signed but not started (`UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount`, Finance Lease) as a commitment (MSFT: $364.6bn).
+- If no interest-income fact is tagged, use management's own statement on net interest (labelled Issuer-published) and say so.
 - Customer money (payments, payroll, card float) can inflate operating cash flow: find where it sits before trusting OCF.
+- **Dividends larger than FCF after stock pay** (MSFT: ~$29bn of dividends on $26.7bn): `dividend_payout_of_fcf` can't exceed 1, so set it to 0. All FCF then counts as kept cash, and total value is the same. Say in the report that the dividend is being paid partly from the balance sheet.
+- **Investment phase:** when capex (plus new finance leases) as a share of revenue has risen by more than 10 points in 3 years, FCF today is depressed by choice. Show the 3–5 year margin history, build each scenario's year-3 margin in the build sheet (step 4), and report the engine's "Expected path needs" line next to that history.
 - Biotech: if cash runs out before year 3, enter `planned_raise_mn` and `raise_price`. Otherwise the engine flags it critical.
 
 ## 4. Write `model.json` and run
 Format: `engine/examples/<type>-example.json`.
+
+**Before the first run, write a scenario build sheet in `sources.md`.** For each scenario, show the arithmetic behind each input from today's figures:
+- **Growth:** year-3 margin = operating cash flow − capex − new finance leases − stock pay, each as a share of revenue.
+- **Financial:** ROE from the components you expect to change, e.g. credit losses, margin and payout.
+- **Biotech:** peak sales = patients × share × price.
+
+Check each scenario hangs together. A Bad case with weak demand but capex still at its peak is not a scenario.
+
+**After the first run, inputs are frozen.** If you change any input after seeing engine output, add a row to a "Changes after the first run" table in `sources.md`: date, field, old → new, why, and what it did to the price and rating. Say so in the report too. A change that moves the rating toward BUY needs a reason that has nothing to do with the result.
 
 **Required in every file:**
 - `type`, `ticker`, `price`, `price_date`
@@ -100,12 +122,13 @@ Format: `engine/examples/<type>-example.json`.
 - The Expected case should not beat the company's own guidance or long-range target without a stated reason.
 - Biotech pass rates default to the industry averages in `config/framework.yaml` (`biotech_defaults`). Override one drug only with a cited reason in `chance_source`.
 - Year-3 multiples: justify them from what similar companies trade at today, with sources. They are judgment: say so.
+- **Match the basis.** The model's multiple is EV ÷ FCF *after stock pay (and leases, when counted)*. Headline multiples (MetricDuck `ev_fcf`, data sites) are on FCF *before* stock pay, which is larger, so they look lower. Convert any multiple you cite: multiple × headline FCF ÷ our FCF. Show the conversion in `sources.md`. (MSFT: 28.6–50.9x headline was 49.5–61.1x on our basis; the first draft compared across bases and drew the wrong conclusion.)
 
 ```bash
 python3 -m engine coverage/<TICKER>/model.json coverage/<TICKER>/projection.csv
 ```
 
-The engine prints the scenarios, expected and compounded return, chance of loss, worst case, buy-below and trim-above. It also prints **the same with year-3 multiples 20% lower**, any warnings, and the decision gate by gate:
+The engine prints the scenarios, expected and compounded return, chance of loss, worst case, buy-below and trim-above. For growth models it also prints the FCF growth the price assumes for 10 years and **what the Expected path alone needs to return 15% a year** (year-3 margin at its multiple, or multiple at its margin), so you don't work out sensitivities by hand. It also prints **the same with year-3 multiples 20% lower**, any warnings, and the decision gate by gate:
 1. fresh price
 2. price at or below buy-below
 3. compounded return ≥ 5%/yr
@@ -121,12 +144,13 @@ Use `templates/company-report.md`:
 - Plain words. Bad case first.
 - Copy the engine's numbers, gates and warnings exactly; no number in the text that the engine run didn't produce or `sources.md` doesn't hold.
 - Mark every estimate and every `MISSING` item.
+- **Then run `python3 tools/check_report.py coverage/<TICKER>`.** Each UNTRACED number is either wrong (fix it) or computed in your head (write the computation into `sources.md`). Repeat until it reports 0. A pass means a matching number exists in the sources; it doesn't prove it's the right one, so still re-read the headline numbers.
 
 ## 6. Finish
-- **`events/calendar.csv`:** add the event (columns `date,ticker,event,market_expects,our_view,source,added`). The file uses Windows line endings (`\r\n`): keep them.
+- **`events/calendar.csv`:** add the event (columns `date,ticker,event,market_expects,our_view,source,added`). The file uses Windows line endings (`\r\n`): keep them. If the event is more than 30 days out, `market_expects` says `measure implied move by <event date − 30 days>` so the scanner picks it up.
 - **`events/scorecard.csv`:** add the prediction (scenario prices and chances). Never edit an existing row: a correction is a new row, with the old one marked superseded.
 - **`portfolio/watchlist.md`:** update the row, or move the name out of the candidates section.
-- **Commit** the model, CSVs, sources and report together. Run `python3 -m unittest discover tests` first.
+- **Commit** the model, CSVs, sources and report together. Run `python3 -m unittest discover tests` and `python3 tools/check_report.py coverage/<TICKER>` first.
 - **Tell the user:**
   - the engine's rating and its failed gates;
   - price vs buy-below;
@@ -134,5 +158,6 @@ Use `templates/company-report.md`:
   - the 20%-lower-multiples result;
   - the event date with its basis, and the implied move;
   - the size limit;
-  - the weakest data point.
+  - the weakest data point;
+  - any question only the user can settle (an unclassified ethics finding, a judgment call), asked plainly.
 - **Lessons:** if the run taught something, add a dated entry to `../docs/lessons-learned.md` and update this skill.

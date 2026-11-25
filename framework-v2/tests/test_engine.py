@@ -302,6 +302,56 @@ class SkillAudit(unittest.TestCase):
         self.assertEqual(biotech.DEFAULT_SALES_MULTIPLE, d["sales_multiple"])
 
 
+class MsftRunLessons(unittest.TestCase):
+    """Added 2026-11-25 after the first valuation-3y run (MSFT)."""
+    BASE = {"type": "growth", "ticker": "T", "price": 10.0, "shares_mn": 100, "net_debt_mn": 0,
+            "revenue0_mn": 100, "fcf0_mn": 10,
+            "scenarios": {"Expected": {"prob": 1.0, "growth_y1": 0.1, "growth_y3": 0.1, "margin_y3": 0.1,
+                                       "multiple_y3": 10, "share_change": -0.01}}}
+
+    def _ret(self, c):
+        s = growth.project(c)[0]["Expected"]
+        return ((s["price"] + s["divs"]) / c["price"]) ** (1 / 3) - 1
+
+    def test_needed_margin_gives_the_target_return(self):
+        m = growth.needed_for_return(self.BASE, 0.15, key="margin_y3")
+        c = json.loads(json.dumps(self.BASE)); c["scenarios"]["Expected"]["margin_y3"] = m
+        self.assertAlmostEqual(self._ret(c), 0.15, places=6)
+
+    def test_needed_multiple_gives_the_target_return(self):
+        x = growth.needed_for_return(self.BASE, 0.15, key="multiple_y3", hi=200.0)
+        c = json.loads(json.dumps(self.BASE)); c["scenarios"]["Expected"]["multiple_y3"] = x
+        self.assertAlmostEqual(self._ret(c), 0.15, places=6)
+
+    def test_unreachable_target_is_none(self):
+        self.assertIsNone(growth.needed_for_return(self.BASE, 5.0, key="margin_y3"))
+
+    def test_engine_reports_what_expected_path_needs(self):
+        c = {**self.BASE, "price_date": "2026-11-24", "worst_drawdown_2y": -0.3,
+             "next_event_date": "2027-02-01", "next_event_basis": "test", "single_event": False,
+             "scenarios": {k: {**self.BASE["scenarios"]["Expected"], "prob": p}
+                           for k, p in (("Bad", .2), ("Weak", .2), ("Expected", .4), ("Strong", .2))}}
+        _, _, r = run(c, today="2026-11-25")
+        self.assertEqual(r["expected_path_needs"]["target"], load_config()["targets"]["buy_return_per_year"])
+        self.assertGreater(r["expected_path_needs"]["margin_y3"], 0)
+
+    def test_report_numbers_trace_to_sources(self):
+        import sys
+        sys.path.insert(0, str(EXAMPLES.parent.parent / "tools"))
+        import check_report
+        nums = [raw for *_, raw in check_report.numbers(
+            "Price $496.13 on 2026-11-24, FY2025 growth +14.9%, 3 years, [link](https://x.com/a1.5)")]
+        self.assertEqual(nums, ["$496.13", "+14.9%"])
+        corpus = check_report.corpus_values(["FCF 26748", "margin 0.452"], {}, "")
+        self.assertTrue(check_report.traced(26.7, 1, corpus, "bn"))  # $bn from $M
+        self.assertTrue(check_report.traced(45.2, 1, corpus, "%"))   # percent from decimal
+        self.assertFalse(check_report.traced(46, 0, corpus, "%"))    # the MSFT "about 46%" slip
+        self.assertFalse(check_report.traced(45.2, 1, corpus, "x"))  # a decimal is not a multiple
+        folder = EXAMPLES.parent.parent / "coverage" / "MSFT"
+        if folder.exists():
+            self.assertEqual(check_report.check(folder)[1], [])
+
+
 class Examples(unittest.TestCase):
     def test_all_examples_run(self):
         for f in EXAMPLES.glob("*.json"):
