@@ -66,3 +66,5 @@ Three measurable triggers (growth floor, margin or FCF floor, leverage or compet
 - **Basis breaks:** a business moved to discontinued operations (LONN/CHI) breaks the multi-year table. Mark the break in a "Basis note" column.
 - **Wrong names:** subagent briefs can carry wrong names (a CEO name was wrong once). Verify names from two sources.
 - **Missing primary sources:** when primary PDFs can't be opened, every figure is a search extract. Put a data-quality warning box at the top of the memo.
+- **Stock-comp metric id:** in MetricDuck it is `stock_comp` (TTM available), not `stock_based_comp`.
+- **Screen-level ranking:** headline FCF yield misranks high-SBC software (PATH 5.9% headline vs ~2.6% owner). Rank candidates on owner FCF before choosing which name gets a memo. See also `docs/lessons-learned.md`.

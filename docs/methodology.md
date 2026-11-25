@@ -1,6 +1,6 @@
 # Methodology
 
-These rules apply to every memo and screen in this repo. The investor profile and exclusions are in [`CLAUDE.md`](../CLAUDE.md).
+These rules apply to every memo and screen in this repo. Read [`lessons-learned.md`](lessons-learned.md) first: it records past mistakes and the rule that prevents each. The investor profile and exclusions are in [`CLAUDE.md`](../CLAUDE.md).
 
 ## 1. Data sources and how much to trust them
 | Source | Used for | Trust |

@@ -1,0 +1,42 @@
+# Lessons learned
+
+Mistakes made, or nearly made, while doing the work, and the rule that prevents each one. Read this before screening, pulling market data or scoring events. Add a dated entry at the end of every session that teaches something. Valuation-specific lessons stay in [`.claude/skills/foundation-30y-projection/references/method.md`](../.claude/skills/foundation-30y-projection/references/method.md).
+
+## 2026-11-24: Finviz screen → implied-move scores → first pick
+
+### Screening (Finviz)
+| What happened | Rule |
+|---|---|
+| Two filter codes typed from memory were wrong: `fa_debteq_u05` (should be `u0.5`) and `fa_curratio_o15` (should be `o1.5`). Finviz silently ignores a code it doesn't recognize, so the screen looked fine. | Never hand over a Finviz link without loading it and reading back the filter state. In the browser, every `[data-testid^="screener-filter-"]` button carries `data-value`. Count the filters that are set against the number intended. |
+| Finviz blocks fetches (robots), so a link can only be verified in a real browser. | Use the browser pane. The URL form is now `/screener/stocks?...`. The old `screener.ashx` redirects to it. |
+| Codes checked live: `fa_evsales_u5`, `fa_roi_o15` (shown as "Return on Invested Capital"), `fa_sales3years_pos`, `ta_highlow52w_b20h`, `cap_smallover`, `sec_technology`, `sec_financial`, `ind_banksregional`. | Options for any filter can be read by clicking its trigger and listing `[role="option"]`. |
+| A 200K average-volume filter dropped ITRN, which had passed every gate in October. | A prefilter must be looser than the real gates. Test it against names known to pass (`&t=DECK,PRDO,GNTX,ITRN,MLI`) before trusting the count. |
+| Tightening filters to shrink 75 names cut a real pass (MLI) and barely reduced the count. | Shrink the list with the rules Finviz can't express (the $15B ceiling, sector exclusions), not with tighter numbers. Sort by market cap to apply the ceiling. |
+| A rule check written from memory was wrong: it said MNTN, ITRN and AII failed the $5M a day rule. In fact MNTN failed the $500M floor and only XZO failed liquidity. | Compute every rule check (price × volume, market cap) before writing it down. |
+
+### Market data (Massive plan as of 2026-11-24)
+| What happened | Rule |
+|---|---|
+| These endpoints return NOT_ENTITLED on this plan: the options chain snapshot, options IV/greeks history, the Benzinga earnings calendar and TMX corporate events. | Don't plan around them. Use options contract reference (`/v3/reference/options/contracts`) plus daily option aggregates (`/v2/aggs/ticker/O:.../range`). |
+| The plan allows about 5 calls a minute. Parallel calls beyond that fail with RATE_LIMIT. | Batch 5 calls, then `sleep 55`. One grouped daily bar (`/v2/aggs/grouped/locale/us/market/stocks/{date}`) prices the whole market in one call. |
+| Option bar timestamps are the start of the day (05:00 UTC). Stock grouped bars are the end of the day (21:00 UTC). | Convert both to dates before comparing freshness. |
+| Option closes are last trades. Most legs on small caps traded under 20 contracts, and some legs had no trade for a week. | Record the trade date and volume for every leg. Delta-adjust stale legs. Fill a missing leg by parity and flag it. Grade data quality A–D and say plainly when a number is noise. |
+
+### Event scoring
+| What happened | Rule |
+|---|---|
+| After a ~10% one-day selloff (MU, SKHY, SNDK), the near-term straddle was so inflated that subtracting "normal" variance left no earnings premium. | The term-structure method breaks right after a shock. Flag it and recheck after volatility settles. |
+| MKTX showed a pinned price (60-day daily RMS 0.12%) and untraded options. It turned out to be a $167 cash takeover by ICE (2026-07-30). | A pinned price with very low volatility means check for a pending deal before scoring anything. |
+| Earnings dates had to be estimated from last year's 8-K cadence. Foreign issuers have no 8-K cadence on file. | Label every date as estimated and give its basis. Write MISSING for foreign issuers rather than guessing. |
+
+### Filing data (MetricDuck)
+| What happened | Rule |
+|---|---|
+| `stock_based_comp` is not a metric id. | Use `stock_comp` (TTM works). In `compare_companies`, growth is `revenue_growth_yoy` / `revenue_3y_cagr`. |
+| Headline FCF yields ranked PATH near RELY. After stock pay, PATH's owner-FCF yield was ~2.6% against RELY's ~6.3%. | Always rank on owner FCF (FCF − SBC), never headline FCF yield. |
+
+### Process
+| What happened | Rule |
+|---|---|
+| A long data pull ran before anything was saved. | Append raw pulls to a CSV in the screen folder as each batch arrives, so a dropped session loses nothing. |
+| The user expects each session's lessons kept. | End every session by adding a dated section here. |
