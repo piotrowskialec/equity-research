@@ -23,6 +23,8 @@ Levels are never typed: `tools/daily_watch.py` re-runs each `coverage/<TICKER>/m
 | `EXCLUDED` | Fails a hard rule (trading floor, takeover, banned category) | Kept for the record |
 
 ## Daily routine (about 10 minutes, after the US close)
+Scheduled: weekdays at 6:17pm New York time, as the scheduled task "Equity research: daily watchlist" (created 2026-11-25). It starts a fresh session that follows the steps below on branch `claude/cool-brown-mganav` and pushes the day's files. It needs the MetricDuck and Massive connectors enabled on the task (claude.ai routines settings); without them it stops at step 1 and says so.
+
 1. **Connectors:** `tools/connector_check.md` (MetricDuck and Massive).
 2. **Prices:** Massive `call_api("/v2/aggs/grouped/locale/us/market/stocks/<date>", store_as="grouped")`, then `query_data` for the master tickers (`T, c, v*vw/1e6`). Save as `prices/<date>.csv` (columns `ticker,close,day_value_mn,source`).
 3. **Run:** `python3 tools/daily_watch.py`. It exits 1 on a data problem (missing price, or a model priced that day that disagrees with the file): fix it first.
