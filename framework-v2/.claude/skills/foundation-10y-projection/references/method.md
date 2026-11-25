@@ -32,8 +32,8 @@ Always state the result as a share of revenue, and cross-check it against the la
 - **Base case to management's goal.** Tie the base case to a public, dated company target and check the model hits it. VEEV's $6bn 2030 run-rate goal was hit in FY2031; LONN's 10–13% organic CMD target was too. If the base case beats management's own target, justify it.
 - **Default probabilities:** 10 / 20 / 50 / 20 (severe bear / bear / base / bull).
 - **Margins:** set the year-10 margin from first principles (target EBITDA margin − steady-state capex − tax − working capital), not from a gut number.
-- **Exit multiples compress.** Base year-10 is typically 23–26x owner FCF, falling to 17–18x by year 30, unless there is a reason otherwise. Always print the base-case **exit-multiple sensitivity**; it tells the reader whether the verdict depends on the multiple (DHR: no; LONN: yes).
-- **Flag aggressive tails.** If the 30-year bull revenue exceeds ~15–20x today, flag it as an upper bound with no TAM evidence.
+- **Exit multiples compress.** Base year-10 is typically 23–26x owner FCF unless there is a reason otherwise; it must already price in slower growth after year 10, because nothing is projected beyond it. Always print the base-case **exit-multiple sensitivity**; it tells the reader whether the verdict depends on the multiple (DHR: no; LONN: yes).
+- **Flag aggressive tails.** If the 10-year bull revenue exceeds ~4–5x today, flag it as an upper bound with no TAM evidence.
 
 ## 5. Currency and hurdle rates
 - **USD names:** fair value at 9% and 10%.

@@ -6,7 +6,7 @@ Long-horizon underwriting for an ethical investor. Rules in [`CLAUDE.md`](CLAUDE
 ```
 CLAUDE.md                     Operating rules for Claude
 config/framework.yaml         Hurdles, exclusions, coverage, data sources, skills
-.claude/skills/               foundation-30y-projection (core method)
+.claude/skills/               foundation-10y-projection (core method)
 .claude/agents/               Research agents (fundamentals, scanner, quant, risk, planner, writer)
 templates/                    Memo template
 tools/connector_check.md      Start-of-session data source check
@@ -15,7 +15,7 @@ screens/<date>/               Batch screens: inputs, scoring, ranking
 coverage/<TICKER>/            Everything about one company:
     memo-<date>.md              Underwriting memo
     model/model.py              Regenerates every number in the memo
-    model/projection-30y.csv    Year-by-year price per scenario
+    model/projection-10y.csv    Year-by-year price per scenario
     sources.md                  Every figure with its filing link or dated price
     killers.md                  Thesis killers and their current readings
 portfolio/

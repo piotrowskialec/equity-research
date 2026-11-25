@@ -27,9 +27,9 @@ Each scenario:
 | Field | Meaning |
 |---|---|
 | `prob` | Probability. The four must sum to 1 (default 0.10 / 0.20 / 0.50 / 0.20) |
-| `growth` | `[year1, year10, year30]` revenue growth, interpolated linearly |
-| `margin10`, `margin30` | Owner-FCF margin in years 10 and 30, interpolated from today's margin |
-| `mult10`, `mult30` | EV/owner-FCF exit multiple in years 10 and 30, interpolated from today's multiple |
+| `growth` | `[year1, year10]` revenue growth, interpolated linearly (a legacy third value is ignored) |
+| `margin10` | Owner-FCF margin in year 10, interpolated from today's margin |
+| `mult10` | EV/owner-FCF exit multiple in year 10, interpolated from today's multiple |
 | `share_change` | Annual share-count change (−0.01 = 1% net buyback) |
 
 ## Example (VEEV as priced 2026-10-14)
@@ -43,10 +43,10 @@ Each scenario:
   "discount_rates": [0.08, 0.09, 0.10, 0.11], "fair_value_hurdles": [0.09, 0.10], "risk_free": 0.04,
   "sensitivity_multiples": [20, 26, 32, 40],
   "scenarios": {
-    "Severe bear": {"prob": 0.10, "growth": [0.08, 0.02, 0.01], "margin10": 0.20, "margin30": 0.20, "mult10": 14, "mult30": 11, "share_change": 0.005},
-    "Bear":        {"prob": 0.20, "growth": [0.11, 0.05, 0.03], "margin10": 0.28, "margin30": 0.28, "mult10": 20, "mult30": 14, "share_change": -0.005},
-    "Base":        {"prob": 0.50, "growth": [0.14, 0.09, 0.04], "margin10": 0.34, "margin30": 0.35, "mult10": 26, "mult30": 18, "share_change": -0.010},
-    "Bull":        {"prob": 0.20, "growth": [0.17, 0.12, 0.05], "margin10": 0.38, "margin30": 0.40, "mult10": 31, "mult30": 20, "share_change": -0.015}
+    "Severe bear": {"prob": 0.10, "growth": [0.08, 0.02], "margin10": 0.20, "mult10": 14, "share_change": 0.005},
+    "Bear":        {"prob": 0.20, "growth": [0.11, 0.05], "margin10": 0.28, "mult10": 20, "share_change": -0.005},
+    "Base":        {"prob": 0.50, "growth": [0.14, 0.09], "margin10": 0.34, "mult10": 26, "share_change": -0.010},
+    "Bull":        {"prob": 0.20, "growth": [0.17, 0.12], "margin10": 0.38, "mult10": 31, "share_change": -0.015}
   }
 }
 ```

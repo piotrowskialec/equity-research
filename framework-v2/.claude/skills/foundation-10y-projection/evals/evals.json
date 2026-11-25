@@ -1,0 +1,8 @@
+{
+  "skill_name": "foundation-10y-projection",
+  "evals": [
+    {"id": 1, "prompt": "Do the same 10-year projection for Thermo Fisher", "expected_output": "TMO foundation memo + 10y CSV + config; MetricDuck SEC data; owner FCF after SBC and unlevered with net debt; comparison table vs VEEV/DHR/LONN; verdict with fair value at 9%/10%", "files": []},
+    {"id": 2, "prompt": "what's west pharmaceutical actually worth? give me bull bear base and a buy price, same way you did lonza", "expected_output": "WST memo with reverse DCF, 4 scenarios, exit-multiple sensitivity, tranche plan with price levels, GLP-1 oral-pill risk in severe bear, exit triggers + ethics gate", "files": []},
+    {"id": 3, "prompt": "Samsung Biologics 10 year projection in KRW, compare it to Lonza", "expected_output": "Non-SEC filer handled via research subagents; KRW currency hurdle note; comparison vs LONN on common columns; data-quality warning", "files": []}
+  ]
+}

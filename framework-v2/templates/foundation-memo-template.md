@@ -23,7 +23,7 @@ Balance sheet, debt maturities, buyback authorization, commitments and guarantee
 ## 3. Valuation
 - Enterprise value and true FCF yield (show the arithmetic)
 - Reverse DCF at 9% / 10% / 11%
-- Scenarios (severe bear / bear / base / bull): growth path, exit multiple, share change, 10-yr and 30-yr price and return
+- Scenarios (severe bear / bear / base / bull): growth path, exit multiple, share change, 5-yr and 10-yr price and return
 - Probability-weighted price (arithmetic and geometric); Kelly fraction and the size actually used
 
 ## 4. Catalysts (dated, sourced)

@@ -2,7 +2,7 @@
 
 investor_profile:
   motto: "an ethical investor, not a gambler"
-  horizon_years: 10-30
+  horizon_years: 10                    # projections stop at year 10
   instruments: [equities, etfs]        # no options, leverage, crypto or shorts in this framework
 
 hurdles:
@@ -44,7 +44,7 @@ data_sources:
   optional_hosts_to_allow: [www.sec.gov, data.sec.gov, api.stlouisfed.org]   # direct backup only
 
 skills:
-  core: [foundation-30y-projection]
+  core: [foundation-10y-projection]
   supporting:
     - anthropic-skills:deep-research   # industry and competitor work
     - dataviz                          # scenario fans, FCF bridges
