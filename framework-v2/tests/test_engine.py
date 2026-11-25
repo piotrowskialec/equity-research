@@ -224,7 +224,8 @@ class Decision(unittest.TestCase):
     TODAY = date(2026, 11, 25)
 
     def model(self, **kw):
-        c = {"type": "growth", "price": 10.0, "price_date": "2026-11-24", "worst_drawdown_2y": -0.30}
+        c = {"type": "growth", "price": 10.0, "price_date": "2026-11-24", "worst_drawdown_2y": -0.30,
+             "next_event_date": "2027-02-20"}
         c.update(kw)
         return c
 
@@ -249,6 +250,9 @@ class Decision(unittest.TestCase):
             "missing drawdown": (self.model(worst_drawdown_2y=None), []),
             "soft bad case": (self.model(worst_drawdown_2y=-0.60), []),
             "critical warning": (self.model(), ["CRITICAL: test"]),
+            "analyst hold": (self.model(hold_reason="sum-of-parts check not done"), []),
+            "near event, no implied move": (self.model(next_event_date="2026-12-05"), []),
+            "missing event date": (self.model(next_event_date=None), []),
         }
         for label, (c, w) in cases.items():
             with self.subTest(label):
@@ -264,6 +268,38 @@ class Decision(unittest.TestCase):
         c["buy_return"] = 0.05
         with self.assertRaises(ValueError):
             run(c)
+
+
+class SkillAudit(unittest.TestCase):
+    """Rules added in the 2026-11-25 valuation-3y audit."""
+    CFG = load_config()
+    TODAY = date(2026, 11, 25)
+
+    def test_near_event_passes_once_implied_move_recorded(self):
+        r = summarize(10, {"bad": {"prob": 0.2, "price": 6}, "good": {"prob": 0.8, "price": 20}})
+        c = {"type": "growth", "price": 10.0, "price_date": "2026-11-24", "worst_drawdown_2y": -0.35,
+             "next_event_date": "2026-12-05", "implied_move": 0.09}
+        self.assertEqual(decide(c, r, [], self.CFG, self.TODAY)["rating"], "BUY")
+
+    def test_missing_payout_ratio_is_critical(self):
+        c = json.loads((EXAMPLES / "financial-example.json").read_text())
+        del c["payout_ratio"]
+        scen, rows = financials.project(c)
+        self.assertTrue(any(w.startswith("CRITICAL") for w in financials.warnings(c, scen, rows)))
+
+    def test_multiples_20pct_lower_is_computed_and_worse(self):
+        for f in EXAMPLES.glob("*.json"):
+            with self.subTest(f.name):
+                _, _, r = run(json.loads(f.read_text()))
+                m = r["multiples_20pct_lower"]
+                self.assertLessEqual(m["expected_return_per_year"], r["expected_return_per_year"] + 1e-12)
+                self.assertLessEqual(m["buy_below"], r["buy_below"] + 1e-9)
+
+    def test_biotech_defaults_come_from_config(self):
+        d = self.CFG["biotech_defaults"]
+        self.assertEqual({k: v for k, v in biotech.PASS_RATE.items() if k != "approved"}, d["pass_rate"])
+        self.assertEqual(biotech.DEFAULT_DISCOUNT_RATE, d["discount_rate"])
+        self.assertEqual(biotech.DEFAULT_SALES_MULTIPLE, d["sales_multiple"])
 
 
 class Examples(unittest.TestCase):

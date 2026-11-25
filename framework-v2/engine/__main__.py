@@ -12,7 +12,22 @@ from .common import HORIZON, decide, load_config, summarize
 MODELS = {"growth": growth, "financial": financials, "biotech": biotech}
 
 
-def run(c, cfg=None, today=None):
+STRESS_KEYS = {"growth": "multiple_y3", "financial": "price_to_book_y3"}
+
+
+def stressed(c, factor=0.8):
+    """Copy of the model with every year-3 multiple scaled by `factor` (biotech: each drug's sales multiple)."""
+    d = json.loads(json.dumps(c))
+    if d["type"] == "biotech":
+        for drug in d["drugs"]:
+            drug["sales_multiple"] = drug.get("sales_multiple", biotech.DEFAULT_SALES_MULTIPLE) * factor
+    else:
+        for s in d["scenarios"].values():
+            s[STRESS_KEYS[d["type"]]] *= factor
+    return d
+
+
+def run(c, cfg=None, today=None, stress=True):
     """Value one company and decide. Targets come from config/framework.yaml, never the model file."""
     cfg = cfg or load_config()
     for key in ("buy_return", "trim_return"):
@@ -25,6 +40,11 @@ def run(c, cfg=None, today=None):
                        trim_return=t["trim_return_per_year"])
     result["warnings"] = model.warnings(c, scenarios, detail)
     result["decision"] = decide(c, result, result["warnings"], cfg, today)
+    if stress:
+        _, _, r2 = run(stressed(c), cfg, today, stress=False)
+        result["multiples_20pct_lower"] = {k: r2[k] for k in (
+            "expected_return_per_year", "compounded_return_per_year", "buy_below", "worst_total_return")}
+        result["multiples_20pct_lower"]["rating"] = r2["decision"]["rating"]
     if c["type"] == "growth":
         ev = c["price"] * c["shares_mn"] + c.get("net_debt_mn", 0.0)
         if c["fcf0_mn"] > 0:
@@ -56,6 +76,10 @@ def main(argv):
         print("\nWarnings:")
         for w in r["warnings"]:
             print(f"  - {w}")
+    m = r["multiples_20pct_lower"]
+    print(f"\nWith year-3 multiples 20% lower: expected {m['expected_return_per_year']:.1%}/yr, "
+          f"compounded {m['compounded_return_per_year']:.1%}/yr, buy below {m['buy_below']:.2f}, "
+          f"worst case {m['worst_total_return']:+.0%}, rating {m['rating']}")
     d = r["decision"]
     print(f"\nDecision: {d['rating']}")
     for name, ok, why in d["gates"]:

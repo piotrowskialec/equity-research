@@ -44,7 +44,7 @@ python3 -m engine coverage/<TICKER>/model.json coverage/<TICKER>/projection.csv
 
 Every model needs 3–4 scenarios whose chances add to 100%, starting with the bad one. The engine prints the expected return, compounded return, chance of loss, worst case, buy-below and trim-above prices, any warnings, and the decision.
 
-**Every model file must have:** `price_date` (YYYY-MM-DD) and `worst_drawdown_2y` (the stock's real worst 2-year fall, from Massive closes, e.g. -0.55). Biotech also needs the catalyst `date`, `cost_after_year3_mn` per drug, and a `chance_source` for any overridden chance. Mark `single_event: true` when one event decides the value (hurricane-exposed insurers, single-asset biotech). Targets are never set in a model file.
+**Every model file must have:** `price_date` (YYYY-MM-DD), `worst_drawdown_2y` (the stock's real worst 2-year fall, from Massive closes, e.g. -0.55), `next_event_date` with `next_event_basis`, and `single_event` (true when one event decides the value: hurricane-exposed insurers, single-asset biotech). Add `implied_move` when the event is within 30 days. Financial models need `tangible_book_per_share` and `payout_ratio`; biotech needs the catalyst `date`, `cost_after_year3_mn` per drug, and a `chance_source` for any overridden chance. `hold_reason` blocks a BUY for something the engine can't see (e.g. a sum-of-parts check still to do). Targets are never set in a model file. The `valuation-3y` skill lists every field.
 
 # The decision (made by the engine, not by hand)
 `engine/common.decide` rates a company **BUY only if every gate passes**, using `config/framework.yaml`:
@@ -52,7 +52,11 @@ Every model needs 3–4 scenarios whose chances add to 100%, starting with the b
 2. The price is at or below buy-below (expected return ≥ 15% a year).
 3. The compounded return is ≥ 5% a year. This blocks long shots whose average looks good only because of a rare big win.
 4. The bad case is at least as bad as the stock's real worst 2-year fall.
-5. No critical model warning (for example: cash runs out before year 3, FCF not positive in year 3, a catalyst with no date).
+5. No critical model warning (for example: cash runs out before year 3, FCF not positive in year 3, a catalyst with no date, a missing payout ratio).
+6. No analyst hold (`hold_reason`).
+7. An event within 30 days has its options-implied move recorded.
+
+The engine also prints every result again with year-3 multiples 20% lower.
 
 Otherwise the rating is WATCH, with the failed gates listed. The engine also gives the size limit (5%, or 2% for single-event companies) and what the worst case would cost the portfolio. PASS (don't follow) is an analyst call, recorded with the reason.
 

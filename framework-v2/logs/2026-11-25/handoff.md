@@ -6,6 +6,11 @@
 - **Watchlist:** 7 names from 2026-11-24, all WATCH (`portfolio/watchlist.md`). RELY and MIAX are blocked until their bad cases are rebuilt.
 - **Lessons:** `../docs/lessons-learned.md` now opens with 20 standing rules. Read them first.
 
+## Late update (2026-11-25): valuation-3y audited before its first run
+- The engine now has 7 gates: added `hold_reason` (HCI is held until a sum-of-parts check) and "implied move known before an event within 30 days". It prints the 20%-lower-multiples run automatically. A missing `payout_ratio` is critical. Biotech defaults come only from the config. 36 tests pass.
+- Every model file now needs `next_event_date` and `next_event_basis` (added to the 7 existing models).
+- The skill and the report template were rewritten to match. The first full run should follow the skill exactly.
+
 ## Start-of-session steps
 1. Run `tools/connector_check.md` (MetricDuck, Massive).
 2. Merge or open a PR for the 2026-11-25 screen branch if the user wants it on `main`.

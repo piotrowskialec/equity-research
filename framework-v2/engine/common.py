@@ -74,6 +74,9 @@ def decide(c, result, warnings, cfg, today=None):
          average looks good only because of a rare big win)
       4. the bad case is at least as bad as the stock's real worst 2-year drawdown
       5. no critical model warning
+      6. no analyst hold (model field "hold_reason", e.g. a sum-of-parts check still to do)
+      7. an event within 30 days of the price date has its options-implied move recorded
+         (model fields "next_event_date" and "implied_move")
     Also returns the size limit and what the worst case would cost the portfolio.
     """
     t, lim = cfg["targets"], cfg["limits"]
@@ -102,6 +105,22 @@ def decide(c, result, warnings, cfg, today=None):
     else:
         gates.append(("bad case at least as bad as history", result["worst_total_return"] <= dd + 1e-9,
                       f"bad case {result['worst_total_return']:.0%} vs real worst 2-year drawdown {dd:.0%}"))
+
+    hold = c.get("hold_reason")
+    gates.append(("no analyst hold", not hold, hold or "none"))
+
+    ev = c.get("next_event_date")
+    try:
+        days_to_event = (date.fromisoformat(ev) - date.fromisoformat(pd)).days
+        if days_to_event <= 30 and c.get("implied_move") is None:
+            gates.append(("implied move known before a near event", False,
+                          f"event {ev} is {days_to_event} days after the price date; implied_move MISSING"))
+        else:
+            gates.append(("implied move known before a near event", True,
+                          f"event {ev}, {days_to_event} days out"
+                          + (f", implied move {c['implied_move']:.1%}" if c.get("implied_move") is not None else "")))
+    except (TypeError, ValueError):
+        gates.append(("implied move known before a near event", False, "MISSING or bad next_event_date"))
 
     critical = [w for w in warnings if w.startswith("CRITICAL")]
     gates.append(("no critical model warning", not critical, "; ".join(critical) or "none"))

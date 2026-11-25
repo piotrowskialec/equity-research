@@ -3,7 +3,7 @@
  "ticker": "MIAX",
  "_sources": "coverage/MIAX/sources.md; scenarios are judgment. Asset managers / exchanges valued on FCF after stock pay (lessons-learned 2026-11-24).",
  "price": 37.75,
- "price_date": "2026-11-24", "worst_drawdown_2y": -0.48, "single_event": false,
+ "price_date": "2026-11-24", "worst_drawdown_2y": -0.48, "single_event": false, "next_event_date": "2027-02-24", "next_event_basis": "8-K last year 2026-02-25 + 1 year (estimate)",
  "shares_mn": 99.945378,
  "net_debt_mn": -697.33,
  "revenue0_mn": 1500.0,

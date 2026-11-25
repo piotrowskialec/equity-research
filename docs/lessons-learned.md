@@ -137,3 +137,13 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 | Names were left out as "growth by acquisition" from memory, and large caps were waved through the trading floor as "obviously liquid". | Every exclusion needs data: a goodwill jump in `get_metric_history(ticker, "goodwill", "Q")` shows a deal (OMC +71%, DNOW +163% in one quarter). Measure the 20-day trading floor for every shortlisted name, large or small. |
 | Event dates were written as "~late Feb (estimate)" with no basis. | Put each date and its basis (last year's release 8-K via `list_filings(form_subtype="8-K-earnings")`, or company guidance) in the screen's `event_dates.csv`. |
 | HALO fell 27% in the 20 days before the screen and the screen didn't say why. | Check the 20-day price change of every shortlisted name; explain any move over 15% before it goes forward. |
+
+## 2026-11-25: valuation-3y audit before its first run
+
+| What happened | Rule |
+|---|---|
+| The skill told the analyst to use the Massive options chain, which the plan doesn't allow, and to "run" a 20%-lower-multiples case with no command for it. | A skill step must name a tool or command that works on our plan. The engine now prints the 20%-lower run automatically. |
+| Blocks the analyst was told to apply by hand (HCI "don't rate", "implied move before every event") had no effect on the engine's rating. | If a rule should block a BUY, it must be an engine gate: `hold_reason` and the near-event implied-move gate now exist, with tests. |
+| The financial model silently assumed a 30% payout when the field was missing. | No invented defaults for company inputs: a missing input is a critical warning. |
+| Biotech pass rates, discount rate and sales multiple were in both the config and the engine code. | One source of truth: the engine reads `biotech_defaults` from the config; a test checks they agree. |
+| The skill didn't say the financial model's ROE is on tangible equity, and didn't cover approved-but-loss-making biotech. | Every model input is defined in the skill, with the case each model fits and the cases it doesn't. |
