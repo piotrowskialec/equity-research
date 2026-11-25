@@ -44,7 +44,7 @@ Sector, size, trading volume, banned categories and the deceptive-practice check
 - Biotech: check the cash runway against the event date. Running out before year 3 means a share sale: put it in `planned_raise_mn`.
 
 ## 4. Write `model.json` and run
-Format: see `engine/examples/<type>-example.json`. Rules:
+Format: see `engine/examples/<type>-example.json`. Required in every file: `price_date`, `worst_drawdown_2y` (real worst 2-year fall from Massive closes) and `single_event`. Biotech also: catalyst `date`, `cost_after_year3_mn` per drug, `chance_source` for any overridden chance. Never put targets (buy or trim returns) in a model file: the engine refuses them. Rules:
 - 3–4 scenarios (biotech: success / fail × market conditions). Chances add to 100%. Start from the bad case.
 - Biotech pass rates default to industry averages (see `engine/biotech.py`). Change one only with a cited reason (e.g. the same drug class has a better record).
 - Year-3 multiples: justify from what similar companies trade at today, with sources. They are judgment: say so.
@@ -53,7 +53,7 @@ Format: see `engine/examples/<type>-example.json`. Rules:
 python3 -m engine coverage/<TICKER>/model.json coverage/<TICKER>/projection.csv
 ```
 
-Check before writing:
+The engine prints warnings and the decision gate by gate. **Use its rating; never set one by hand.** Then check:
 - Does the expected scenario match the company's own guidance? If it beats it, say why.
 - Does the answer flip if the year-3 multiple is 20% lower? Run it and report.
 - Is the bad case bad enough? Compare it with the company's worst past drawdown (Massive price history).

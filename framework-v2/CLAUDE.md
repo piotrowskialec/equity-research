@@ -36,7 +36,19 @@ python3 -m engine coverage/<TICKER>/model.json coverage/<TICKER>/projection.csv
 | Capital-light financial (asset managers, exchanges) | As growth: FCF after stock pay, with dividends from FCF | `engine/growth.py` |
 | Biotech | Each drug: peak sales × chance of approval, discounted; plus cash, minus burn | `engine/biotech.py` |
 
-Every model needs 3–4 scenarios whose chances add to 100%, starting with the bad one. The engine prints the expected return, compounded return, chance of loss, worst case, buy-below and trim-above prices.
+Every model needs 3–4 scenarios whose chances add to 100%, starting with the bad one. The engine prints the expected return, compounded return, chance of loss, worst case, buy-below and trim-above prices, any warnings, and the decision.
+
+**Every model file must have:** `price_date` (YYYY-MM-DD) and `worst_drawdown_2y` (the stock's real worst 2-year fall, from Massive closes, e.g. -0.55). Biotech also needs the catalyst `date`, `cost_after_year3_mn` per drug, and a `chance_source` for any overridden chance. Mark `single_event: true` when one event decides the value (hurricane-exposed insurers, single-asset biotech). Targets are never set in a model file.
+
+# The decision (made by the engine, not by hand)
+`engine/common.decide` rates a company **BUY only if every gate passes**, using `config/framework.yaml`:
+1. The price is dated and no older than 30 days.
+2. The price is at or below buy-below (expected return ≥ 15% a year).
+3. The compounded return is ≥ 5% a year. This blocks long shots whose average looks good only because of a rare big win.
+4. The bad case is at least as bad as the stock's real worst 2-year fall.
+5. No critical model warning (for example: cash runs out before year 3, FCF not positive in year 3, a catalyst with no date).
+
+Otherwise the rating is WATCH, with the failed gates listed. The engine also gives the size limit (5%, or 2% for single-event companies) and what the worst case would cost the portfolio. PASS (don't follow) is an analyst call, recorded with the reason.
 
 Use the `valuation-3y` skill to build a company report.
 

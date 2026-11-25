@@ -78,3 +78,16 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 | After the fix, the RELY and MIAX Bad cases became milder than the stocks' real worst falls (−45% vs −55%; −34% vs −48%). | The generator now checks Bad case against the real drawdown and blocks a buy in the report when it is too soft. |
 | Predictions logged in the scorecard on 2026-11-24 came from the buggy engine. | Never overwrite a logged prediction: mark it superseded with the reason and add a corrected row. |
 | The root `.claude/agents/` still held the six old trading-desk agents (Bigdata.com), so the new ones never loaded from the repo root. | Root `.claude/agents/` now links to `framework-v2/.claude/agents/`, like the skill. When a framework moves, check what actually loads from the root. |
+
+## 2026-11-25: engine audit, part 2 (decision and models)
+
+| What happened | Rule |
+|---|---|
+| A long shot (20% chance of 9x, 80% chance of −90%) cleared the buy price: its *average* return was 23% a year while its compounded return was −37% a year. | **Fixed:** the engine decides. BUY needs every gate: fresh price, at or below buy-below, compounded return ≥ 5% a year, bad case at least as bad as the real worst 2-year fall, no critical warning. |
+| The buy rule lived in the report generator, and `config/framework.yaml` was never read, so targets existed in two places. | The engine reads the config; a model file that sets targets is refused. |
+| Financial model: a loss year paid a *negative* dividend, which put money back into book value. | No dividend is paid out of a loss. |
+| Biotech: entering a *lower*, evidence-based chance of approval made a drug worth ~3x *more*, because the success branch fell back to the industry average. | The success branch now uses chance ÷ chance of passing, so the two branches always average back to the drug's own value. A test checks this for three chances. |
+| Biotech: a company running out of cash had the shortfall ignored (cash floored at zero). | The shortfall is subtracted, as if raised at fair value, and flagged as critical. Development cost after year 3 is now an input. |
+| Growth: negative year-3 FCF times a multiple gave a negative price that was quietly floored at zero. | Operations count at zero and the case is flagged critical: an FCF multiple can't value a cash-burning year. |
+| Probabilities of −20% and 120% were accepted because they summed to 100%. | Each probability must be between 0 and 1. |
+| New tests were checked against the old code: 6 of 7 fail there, so they catch the bugs they were written for. | When fixing a bug, run the new test against the old code before trusting it. |

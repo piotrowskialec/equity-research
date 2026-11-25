@@ -60,7 +60,8 @@ for tk,i in INFO.items():
     c=json.load(open(f"coverage/{tk}/model.json"))
     sc,_,r=run(c)
     exp=r["expected_return_per_year"]; buy=r["buy_below"]; price=c["price"]
-    rating = "BUY" if price<=buy else "WATCH"
+    dec=r["decision"]; rating=dec["rating"]
+    failed=[f"{n} ({why})" for n,ok,why in dec["gates"] if not ok]
     order=["Bad","Weak","Expected","Strong"]
     rows=[]
     for k in order:
@@ -98,7 +99,7 @@ Is our view already in the price? {'No: price is below our buy level.' if rating
 |---|---|---|---|---|
 """ + "\n".join(rows) + f"""
 
-Chances, returns on equity / margins and year-3 multiples are judgment. With year-3 multiples 20% lower the expected return is {r2['expected_return_per_year']:.1%} a year (buy below ${r2['buy_below']:.2f}). Worst 2-year drawdown of the stock: {i['dd']} (Massive closes); our bad case is {r['worst_total_return']:.0%}. {('**Bad case too soft:** it is milder than the real drawdown, which breaks the rule in `docs/lessons-learned.md`. Rebuild it before any buy.' if r['worst_total_return'] > float(i['dd'].replace('%',''))/100 else 'Bad case is at least as bad as the real drawdown.')}
+Chances, returns on equity / margins and year-3 multiples are judgment. With year-3 multiples 20% lower the expected return is {r2['expected_return_per_year']:.1%} a year (buy below ${r2['buy_below']:.2f}). Worst 2-year drawdown of the stock: {c['worst_drawdown_2y']:.1%} (Massive closes); our bad case is {r['worst_total_return']:.0%}. {('**Bad case too soft:** it is milder than the real drawdown, which breaks the rule in `docs/lessons-learned.md`. Rebuild it before any buy.' if r['worst_total_return'] > c['worst_drawdown_2y'] else 'Bad case is at least as bad as the real drawdown.')}
 
 ## 3. The numbers
 | Figure | Value | Source |
@@ -111,13 +112,13 @@ Average daily trading (20 days): ${i['adv']}M.
 """ + "\n".join(f"{n+1}. {w}" for n,w in enumerate(i['wrong'])) + f"""
 
 ## 5. Position
-{'No buy at $'+str(price)+'.' if rating=='WATCH' else 'Buy.'}{(' Not before the Bad case is rebuilt (see section 2).' if r['worst_total_return'] > float(i['dd'].replace('%',''))/100 else '')} Buy up to 2% at ≤ ${buy:.2f}; add to the limit only after the next report confirms the Expected path. {i['extra']} Worst case at a 2% position: {0.02*r['worst_total_return']:.1%} of the portfolio.
+{('No buy at $'+str(price)+'. Engine gates not passed: '+'; '.join(failed)+'.') if rating=='WATCH' else 'Buy: every engine gate passes.'} Buy up to {dec['max_size']:.0%} at ≤ ${buy:.2f} once every gate passes; add to the limit only after the next report confirms the Expected path. {i['extra']} Worst case at that size: {dec['portfolio_loss_at_worst']:.1%} of the portfolio.
 
 ## 6. Ethics check
 {i['ethics']}
 
 ## 7. Estimates and gaps
-""" + "\n".join(f"- {g}" for g in i['gaps']) + """
+""" + "\n".join(f"- {g}" for g in i['gaps'] + [f"Engine warning: {w}" for w in r['warnings']]) + """
 - Next report date is an estimate from last year's filing date.
 - All scenario chances, returns and multiples are judgment.
 

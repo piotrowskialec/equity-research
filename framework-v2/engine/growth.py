@@ -55,14 +55,29 @@ def project(c):
             # buybacks spend cash, issuance brings it in. Stock pay is already a cost in FCF, so
             # dilution from it is not charged twice. Fixed 2026-11-25: before, kept cash was
             # ignored and buybacks were free. See docs/lessons-learned.md.
-            px = (fcf * mult - nd) / sh
+            # Negative FCF times a multiple is not a value: count the operations at zero and
+            # flag it (see warnings). Cash already burned is still subtracted through net debt.
+            ops = max(fcf * mult, 0.0)
+            px = (ops - nd) / sh
             if sc and px > 0:
                 nd -= sc * sh * px
                 sh *= 1 + sc
-                px = (fcf * mult - nd) / sh
+                px = (ops - nd) / sh
             rows.append({"scenario": name, "year": t, "revenue_mn": round(rev, 1),
                          "fcf_margin": round(margin, 4), "fcf_mn": round(fcf, 1),
                          "multiple": round(mult, 2), "net_debt_mn": round(nd, 1),
                          "shares_mn": round(sh, 2), "dividend": round(div_ps, 2), "price": round(px, 2)})
         scenarios[name] = {"prob": s["prob"], "price": px, "divs": divs}
     return scenarios, rows
+
+
+def warnings(c, scenarios, rows):
+    out = []
+    for name in c["scenarios"]:
+        last = [r for r in rows if r["scenario"] == name][-1]
+        if last["fcf_mn"] <= 0:
+            out.append(f"CRITICAL: {name}: FCF is not positive in year 3, so an FCF multiple can't value it; "
+                       "operations counted at zero. Use a sales-based check or the biotech model.")
+    if c["fcf0_mn"] <= 0:
+        out.append("Starting FCF is not positive: the 'growth the price assumes' check is skipped.")
+    return out
