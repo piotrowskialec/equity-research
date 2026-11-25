@@ -49,7 +49,10 @@ The growth model refuses to price a year with FCF ≤ 0 (critical warning). If a
 
 ## 3. Gather data (load tools with ToolSearch: `+MetricDuck`, `+Massive`)
 - **Price:** Massive previous-day bar `/v2/aggs/ticker/{T}/prev`. Record its date as `price_date`. Fallback: MetricDuck `get_stock_price`, labelled end-of-day.
-- **Price history:** Massive `/v2/aggs/ticker/{T}/range/1/day/{from}/{to}`, 5 years (or since listing). Our plan returns only about 2 years: record the first date you got and say the drawdown may be understated. Pass one workspace handle to every `store_as` call. Compute the drawdown, 20-day move and 20-day trading with `query_data` SQL, then write `prices.csv` (`date,close,source`) with a short script, not by pasting rows.
+- **Price history:** Massive `/v2/aggs/ticker/{T}/range/1/day/{from}/{to}`, 5 years (or since listing). Our plan returns only about 2 years. Pass one workspace handle to every `store_as` call. Compute the drawdown, 20-day move and 20-day trading with `query_data` SQL.
+  - **Always fill the first 3 years from MetricDuck** `get_stock_price(ticker, start_date, end_date, limit=800)` (IEX closes; split the window if the reply is cut). On 2026-11-25 the 2-year figure understated the real worst fall for 2 of 3 names: ACGL −16% vs −26%, AX −35% vs −46%.
+  - A high before the Massive window can pair with a low inside it: check highs in the 2 years before Massive's first date.
+  - `prices.csv` (`date,close,source`): Massive closes written by a script; MetricDuck closes can't be scripted, so save only the closes the figures use, with their source.
   - `worst_drawdown_2y` = the worst fall from a closing high to a later closing low within any 2-year window, as a negative decimal (−0.55 = −55%).
   - **20-day move:** if the price moved more than 15% in the last 20 trading days, find and cite the cause before writing scenarios.
 - **Statements:** MetricDuck `get_financials` (annual 3 years + last 4 quarters). Quote from `raw_data`, not the rounded table.
@@ -83,6 +86,8 @@ The growth model refuses to price a year with FCF ≤ 0 (critical warning). If a
 - **Finance leases are capex:** companies that lease capacity (data centers, stores, fleets) don't show it in cash capex. Subtract new finance-lease assets (XBRL `RightOfUseAssetObtainedInExchangeForFinanceLeaseLiability`, TTM) from FCF and add the finance-lease liability (`FinanceLeaseLiability`) to net debt. Report leases signed but not started (`UnrecordedUnconditionalPurchaseObligationBalanceSheetAmount`, Finance Lease) as a commitment (MSFT: $364.6bn).
 - If no interest-income fact is tagged, use management's own statement on net interest (labelled Issuer-published) and say so.
 - Customer money (payments, payroll, card float) can inflate operating cash flow: find where it sits before trusting OCF.
+- **Tax losses running out:** if operating cash flow adds back deferred tax, or the company recently released a tax valuation allowance, find the tax-loss carryforwards (XBRL `OperatingLossCarryforwards`). If they run out within the horizon, rebuild FCF at a full tax rate: operating income (stock pay already in it) × (1 − effective rate) + depreciation − capex. EVER: screen yield 12.5% → 9.1% fully taxed.
+- **Royalty and licensing companies:** find when the patents behind the royalties expire, and what happens to the royalty rate then (10-K risk factors and revenue note). If it is inside the horizon and the step-down size isn't disclosed, write "not enough evidence" rather than guess. HALO: core patents expire 2027 and 2029; size of the step-down not disclosed.
 - **Dividends larger than FCF after stock pay** (MSFT: ~$29bn of dividends on $26.7bn): `dividend_payout_of_fcf` can't exceed 1, so set it to 0. All FCF then counts as kept cash, and total value is the same. Say in the report that the dividend is being paid partly from the balance sheet.
 - **Investment phase:** when capex (plus new finance leases) as a share of revenue has risen by more than 10 points in 3 years, FCF today is depressed by choice. Show the 3–5 year margin history, build each scenario's year-3 margin in the build sheet (step 4), and report the engine's "Expected path needs" line next to that history.
 - Biotech: if cash runs out before year 3, enter `planned_raise_mn` and `raise_price`. Otherwise the engine flags it critical.
@@ -101,7 +106,7 @@ Check each scenario hangs together. A Bad case with weak demand but capex still 
 
 **Required in every file:**
 - `type`, `ticker`, `price`, `price_date`
-- `worst_drawdown_2y`
+- `worst_drawdown_2y` and `drawdown_since` (first close behind it). The engine fails gate 4 unless the history covers 5 years, or the stock listed later and you set `listed_on`. Run `python3 tools/drawdown.py coverage/<TICKER>/prices.csv` to get both.
 - `next_event_date`, `next_event_basis`
 - `single_event`: true when one event decides the value, e.g. hurricane-exposed insurers or a single-asset biotech
 - `implied_move`, when the event is within 30 days
@@ -147,10 +152,11 @@ Use `templates/company-report.md`:
 - **Then run `python3 tools/check_report.py coverage/<TICKER>`.** Each UNTRACED number is either wrong (fix it) or computed in your head (write the computation into `sources.md`). Repeat until it reports 0. A pass means a matching number exists in the sources; it doesn't prove it's the right one, so still re-read the headline numbers.
 
 ## 6. Finish
+- **Append event rows with `python3 tools/csvrow.py <file> '<row>'`** (keeps `\r\n`, checks the column count).
 - **`events/calendar.csv`:** add the event (columns `date,ticker,event,market_expects,our_view,source,added`). The file uses Windows line endings (`\r\n`): keep them. If the event is more than 30 days out, `market_expects` says `measure implied move by <event date − 30 days>` so the scanner picks it up.
 - **`events/scorecard.csv`:** add the prediction (scenario prices and chances). Never edit an existing row: a correction is a new row, with the old one marked superseded.
 - **`portfolio/watchlist.md`:** update the row, or move the name out of the candidates section.
-- **Commit** the model, CSVs, sources and report together. Run `python3 -m unittest discover tests` and `python3 tools/check_report.py coverage/<TICKER>` first.
+- **Commit** the model, CSVs, sources and report together. Run `python3 -m unittest discover tests`, `python3 tools/check_report.py coverage/<TICKER>` and `python3 tools/check_coverage.py` first; all must be clean. A first-pass model with no report needs `_note` starting "FIRST PASS" and a `hold_reason`.
 - **Tell the user:**
   - the engine's rating and its failed gates;
   - price vs buy-below;

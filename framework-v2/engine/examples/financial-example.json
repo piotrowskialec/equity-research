@@ -5,6 +5,7 @@
   "price": 60.0,
   "price_date": "2026-11-24",
   "worst_drawdown_2y": -0.5,
+  "drawdown_since": "2021-11-24",
   "tangible_book_per_share": 40.0,
   "payout_ratio": 0.35,
   "scenarios": {

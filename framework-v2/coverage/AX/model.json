@@ -1,0 +1,45 @@
+{
+  "type": "financial",
+  "ticker": "AX",
+  "_note": "FIRST PASS 2026-11-25 (ranking only, not a full valuation-3y report). See sources.md.",
+  "price": 87.1,
+  "price_date": "2026-11-24",
+  "worst_drawdown_2y": -0.4625,
+  "drawdown_since": "2021-11-24",
+  "next_event_date": "2027-01-28",
+  "next_event_basis": "FQ2 2027 results: last year's FQ2 8-K filed 2026-01-29 + 1 year (estimate)",
+  "single_event": false,
+  "hold_reason": "First pass only: ethics searches not done (full report not built)",
+  "tangible_book_per_share": 53.53,
+  "payout_ratio": 0.0,
+  "scenarios": {
+    "Bad": {
+      "prob": 0.2,
+      "roe_y1": 0.04,
+      "roe_y3": 0.06,
+      "price_to_book_y3": 0.7,
+      "share_change": 0.0
+    },
+    "Weak": {
+      "prob": 0.25,
+      "roe_y1": 0.14,
+      "roe_y3": 0.12,
+      "price_to_book_y3": 1.15,
+      "share_change": 0.0
+    },
+    "Expected": {
+      "prob": 0.4,
+      "roe_y1": 0.17,
+      "roe_y3": 0.15,
+      "price_to_book_y3": 1.4,
+      "share_change": 0.0
+    },
+    "Strong": {
+      "prob": 0.15,
+      "roe_y1": 0.18,
+      "roe_y3": 0.18,
+      "price_to_book_y3": 1.8,
+      "share_change": -0.01
+    }
+  }
+}

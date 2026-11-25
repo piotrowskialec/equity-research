@@ -12,6 +12,8 @@ One row per company. Levels come from each report and go stale after 30 days. Gr
 | TROW | WATCH | $103.09 (2026-11-24) | $78.05 (+32% away) | $102.55 | 4.8% / 3.2% | −36% | Q4 FY26, 2027-02-03 (est.) | [report](../coverage/TROW/report-2026-11-24.md) |
 | SLDE | WATCH | $25.09 (2026-11-24) | $18.95 (+32% away) | $24.89 | 4.7% / 1.4% | -46% | Q4 FY26, 2027-02-23 (est.) | [report](../coverage/SLDE/report-2026-11-24.md) |
 | MSFT | WATCH | $496.13 (2026-11-24) | $232.19 (+114% away) | $305.05 | −10.7% / −13.1% | −60% | Q2 FY27, ~2027-01-27 (est.) | [report](../coverage/MSFT/report-2026-11-25.md) |
+| EVER | WATCH | $27.53 (2026-11-24) | $23.19 (+19% away) | $30.47 | 8.6% / 1.3% | −70% | Q4 2026, ~2027-02-22 (est.) | [report](../coverage/EVER/report-2026-11-25.md) |
+| NMIH | WATCH | $39.33 (2026-11-24) | $32.89 (+20% away) | $43.21 | 8.3% / 6.0% | −43% | Q4 2026, ~2027-02-09 (est.) | [report](../coverage/NMIH/report-2026-11-25.md) |
 
 Not valued: XZO (fails the $5M daily-trading floor: $4.3M 20-day average), ETOR and SII (foreign filers; latest full data 2025-12-31, older than the 30-day rule), MKTX (pending $167 cash takeover by ICE).
 
@@ -20,11 +22,11 @@ Found by the screen; the engine rates them only after a full `valuation-3y` repo
 
 | Sector | Ticker | Why it's here | Next event (basis in `event_dates.csv`) |
 |---|---|---|---|
-| Growth | EVER | FCF after stock pay 12.5% of EV, revenue +24%, no debt | Q4 results ~2027-02-22 (est.) |
+| Growth | EVER | **Valued 2026-11-25: WATCH** (row above). Fully taxed FCF after stock pay is 9.1% of EV, not 12.5%: tax losses run out in 2026 | Q4 results ~2027-02-22 (est.) |
 | Growth | QNST | FCF after stock pay 9.6% of EV, revenue +29% | FQ2 results ~2027-02-04 (est.) |
-| Growth | HALO | FCF after stock pay 6.3% of EV, revenue +45%; fell 27% in 20 days | Q4 results ~2027-02-16 (est.) |
-| Financial | ACGL | ROE at its 6-year average (18%); 11.8% normalized earnings yield | Q4 results ~2027-02-08 (est.) |
-| Financial | AX | ROE 15.8–21.4% for 6 years; 11.7% normalized earnings yield | FQ2 results ~2027-01-28 (est.) |
+| Growth | HALO | **Not enough evidence (2026-11-25):** core ENHANZE patents expire 2027 (US) and 2029; royalty rates then drop, but the size of the drop is not disclosed. European patent trial vs Merck starts 2026-11-30 | Q4 results ~2027-02-16 (est.) |
+| Financial | ACGL | **First pass 2026-11-25: WATCH**, buy below $81.79 vs $109.69; 4.3% / 3.2% a year; ethics hold (undated $5M NY penalty not classified) (`coverage/ACGL/`) | Q4 results ~2027-02-08 (est.) |
+| Financial | AX | **First pass 2026-11-25: WATCH**, buy below $66.33 vs $87.10; 5.0% / 2.3% a year; real 5-year worst fall −46% (`coverage/AX/`) | FQ2 results ~2027-01-28 (est.) |
 | Financial | ZION | P/B 1.18; 10.8% normalized earnings yield | Q4 results ~2027-01-19 (est.) |
 | Biotech | JANX | Trades below cash ($645M value vs $946M cash) | JANX007 data, 1H 2027 (guidance) |
 | Biotech | WVE | Value near cash; obesity readout | WVE-007 Phase 2a data, 2027 (guidance) |

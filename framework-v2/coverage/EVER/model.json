@@ -1,0 +1,49 @@
+{
+  "type": "growth",
+  "ticker": "EVER",
+  "price": 27.53,
+  "price_date": "2026-11-24",
+  "worst_drawdown_2y": -0.6949,
+  "drawdown_since": "2021-11-24",
+  "next_event_date": "2027-02-22",
+  "next_event_basis": "Q4 2026 results: last year's Q4 8-K filed 2026-02-23 + 1 year (estimate)",
+  "single_event": false,
+  "shares_mn": 35.472131,
+  "net_debt_mn": -229.07,
+  "revenue0_mn": 799.335,
+  "fcf0_mn": 68.266,
+  "scenarios": {
+    "Bad": {
+      "prob": 0.2,
+      "growth_y1": -0.3,
+      "growth_y3": -0.1,
+      "margin_y3": 0.005,
+      "multiple_y3": 8,
+      "share_change": 0.0
+    },
+    "Weak": {
+      "prob": 0.25,
+      "growth_y1": 0.05,
+      "growth_y3": 0.0,
+      "margin_y3": 0.06,
+      "multiple_y3": 8,
+      "share_change": 0.0
+    },
+    "Expected": {
+      "prob": 0.4,
+      "growth_y1": 0.12,
+      "growth_y3": 0.08,
+      "margin_y3": 0.09,
+      "multiple_y3": 11,
+      "share_change": -0.01
+    },
+    "Strong": {
+      "prob": 0.15,
+      "growth_y1": 0.18,
+      "growth_y3": 0.12,
+      "margin_y3": 0.11,
+      "multiple_y3": 14,
+      "share_change": -0.015
+    }
+  }
+}

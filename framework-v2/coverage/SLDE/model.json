@@ -1,39 +1,45 @@
 {
- "type": "financial",
- "ticker": "SLDE",
- "_sources": "coverage/SLDE/sources.md; scenarios are judgment",
- "price": 25.09,
- "price_date": "2026-11-24", "worst_drawdown_2y": -0.453, "single_event": true, "next_event_date": "2027-02-23", "next_event_basis": "8-K last year 2026-02-24 + 1 year (estimate)",
- "tangible_book_per_share": 10.8496,
- "payout_ratio": 0.0,
- "scenarios": {
-  "Bad": {
-   "prob": 0.25,
-   "roe_y1": 0.05,
-   "roe_y3": 0.1,
-   "price_to_book_y3": 1.0,
-   "share_change": 0.0
-  },
-  "Weak": {
-   "prob": 0.25,
-   "roe_y1": 0.2,
-   "roe_y3": 0.14,
-   "price_to_book_y3": 1.4,
-   "share_change": -0.03
-  },
-  "Expected": {
-   "prob": 0.35,
-   "roe_y1": 0.32,
-   "roe_y3": 0.22,
-   "price_to_book_y3": 1.9,
-   "share_change": -0.05
-  },
-  "Strong": {
-   "prob": 0.15,
-   "roe_y1": 0.4,
-   "roe_y3": 0.3,
-   "price_to_book_y3": 2.4,
-   "share_change": -0.06
+  "type": "financial",
+  "ticker": "SLDE",
+  "_sources": "coverage/SLDE/sources.md; scenarios are judgment",
+  "price": 25.09,
+  "price_date": "2026-11-24",
+  "worst_drawdown_2y": -0.453,
+  "drawdown_since": "2024-11-25",
+  "_drawdown_note": "Estimate: drawdown came from Massive daily bars (about 2 years on our plan); first date not recorded in sources.md. Fill years 3-5 from MetricDuck before trusting gate 4.",
+  "single_event": true,
+  "next_event_date": "2027-02-23",
+  "next_event_basis": "8-K last year 2026-02-24 + 1 year (estimate)",
+  "tangible_book_per_share": 10.8496,
+  "payout_ratio": 0.0,
+  "scenarios": {
+    "Bad": {
+      "prob": 0.25,
+      "roe_y1": 0.05,
+      "roe_y3": 0.1,
+      "price_to_book_y3": 1.0,
+      "share_change": 0.0
+    },
+    "Weak": {
+      "prob": 0.25,
+      "roe_y1": 0.2,
+      "roe_y3": 0.14,
+      "price_to_book_y3": 1.4,
+      "share_change": -0.03
+    },
+    "Expected": {
+      "prob": 0.35,
+      "roe_y1": 0.32,
+      "roe_y3": 0.22,
+      "price_to_book_y3": 1.9,
+      "share_change": -0.05
+    },
+    "Strong": {
+      "prob": 0.15,
+      "roe_y1": 0.4,
+      "roe_y3": 0.3,
+      "price_to_book_y3": 2.4,
+      "share_change": -0.06
+    }
   }
- }
 }

@@ -34,13 +34,16 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 
 **Tools**
 19. MetricDuck: stock pay is `stock_comp` via `get_metric_history` (not in `compare_companies`); debt and cash for many names at once via `screen_companies(tickers=[...])`.
-20. Massive: about 5 calls a minute; daily bars go back only about 2 years on our plan; pass one workspace handle to every `store_as` call; options chain snapshots and the earnings calendar are not on the plan.
+20. Massive: about 5 calls a minute; daily bars go back only about 2 years on our plan, so fill years 3–5 from MetricDuck `get_stock_price` before setting `worst_drawdown_2y`; pass one workspace handle to every `store_as` call; options chain snapshots and the earnings calendar are not on the plan.
 
 **Process (from the first valuation run, MSFT)**
 21. Write the scenario build sheet (the arithmetic behind each input) before the first engine run. After it, inputs are frozen: log every change with old → new, why and its effect.
 22. Compare multiples only on the same basis: convert headline EV/FCF to FCF after stock pay (and leases) before citing it.
 23. `python3 tools/check_report.py coverage/<TICKER>` must report 0 untraced numbers before a report is committed.
 24. Ethics: run every search in the skill and log each, including foreign regulators named in the legal note. An unclear finding is a `hold_reason` and a question for the user, never the analyst's call.
+25. Screens rank on reported FCF; check what flatters it before trusting the rank: an expiring tax shield (tax losses running out), patents behind royalties expiring inside 3 years, a one-off. The top screen name (EVER) dropped from 12.5% to 9.1% once fully taxed.
+26. If the engine says WATCH for every name, the answer is "no buy today", with each name's buy-below. Never pick the least-bad name as a buy.
+27. Anything typed twice is checked by code. The engine enforces 5 years of drawdown history (`drawdown_since`); `tools/check_coverage.py` re-runs the engine against every report title, gate list, watchlist row and `prices.csv`; `tools/check_report.py` traces every report number. All three run in the test suite and CI.
 
 ## 2026-11-24: Finviz screen → implied-move scores → first pick
 
@@ -178,3 +181,36 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 | Dividends (~$29bn) were larger than FCF after stock pay ($26.7bn), and the payout setting can't exceed 1. | Set the payout to 0 (all FCF kept as cash; total value is the same) and say the dividend is partly paid from the balance sheet. |
 | `prices.csv` was written by pasting 500 rows. | Compute from the Massive table with SQL and write the file with a script (`date,close,source`). |
 | The event was 64 days out, so no implied move was needed yet, but nothing would remind us to measure it. | The calendar row says `measure implied move by <event − 30 days>`. |
+
+## 2026-11-25: "best ticker now" run (EVER full; ACGL, AX first pass; HALO checked)
+
+| What happened | Rule |
+|---|---|
+| The screen's top name, EVER (12.5% FCF yield), was paying almost no cash tax: federal tax losses of $52.9M run out in 2026, and $12.9M of 2026 tax was booked but not paid. Fully taxed, the yield is 9.1%, and the engine rated it WATCH (8.6% expected, 1.3% compounded). | Check deferred tax in OCF and the tax-loss balance; rebuild FCF at full tax when the losses run out within 3 years (skill trap added; rule 25). |
+| First-pass drawdowns for ACGL (−15.9%) and AX (−34.9%) came from Massive's 2 years only. MetricDuck closes back to 2021 showed −26.2% and −46.3%, so both Bad cases failed the drawdown gate and were rebuilt (logged). | Fill years 3–5 from MetricDuck before setting `worst_drawdown_2y`, and check highs before Massive's first date (rule 20 updated; skill step 3). |
+| HALO looked cheap (6.3% FCF yield, +39% growth), but its core ENHANZE patents expire in 2027 and 2029, when royalty rates drop by an undisclosed amount, inside our 3-year window. | Royalty businesses: find patent expiry and royalty step-down before valuing; if the size is unknown, "not enough evidence". |
+| An ethics search found a $5M New York penalty against an Arch unit on Violation Tracker; the site is blocked from this session and no other source dated it. | Unclassified finding → `hold_reason` and a question for the user (rule 24, applied). |
+| The user asked for the single best ticker. Every name valued was WATCH. | Say so: no buy today, with buy-below prices. Ranking by compounded return still names the one to watch first (rule 26). |
+| The report checker passed a loose claim ("about 3x normal volume"); a hand check gave 3.6x. | Re-read headline claims by hand even when the checker passes (already in the skill). |
+
+
+## 2026-11-25: "diamond in the rough" screen (NMIH)
+
+| What happened | Rule |
+|---|---|
+| A financials screen for ROE > 14% at price ÷ book < 1.3 found NMIH, the first name of the day to pass the compounded-return gate (6.0%/yr). Quality near book value beat cheap-looking cash-flow yields. | When the growth screen comes up empty, screen financials for steady ROE near book value before giving up. |
+| MetricDuck `dividends_paid` showed $98.4M a year for NMIH, but the 10-Q had no shareholder-dividend fact; the figure matched the insurance subsidiary's statutory dividend capacity to its parent. | For insurers and banks, check a dividend figure against the 10-Q's common-dividend fact before entering `payout_ratio`. |
+| The 2-year drawdown again understated the 5-year one (NMIH −18.8% vs −41.8%). Third name of the day. | Rule 20 stands: fill years 3–5 from MetricDuck every time. |
+
+## 2026-11-25: code fixes from the day's mistakes
+
+| Discrepancy | Fix (code, with a test that fails on the old code) |
+|---|---|
+| Three models' drawdowns came from 2 years of prices; the engine accepted them. | Gate 4 now needs `drawdown_since` with 5 years of history (`drawdown_history_years` in config) or `listed_on`. Seven older models and MSFT now fail gate 4 with the reason shown; their 5-year drawdowns are still to be pulled. |
+| `decide()` given today's date as a string failed the freshness gate silently ("MISSING or bad price_date"); a test passed it that way without checking. | `decide()` accepts ISO strings; test checks the gate result. |
+| Watchlist rows, report titles and gate lists were typed by hand; nothing compared them with the engine. | `tools/check_coverage.py` (in the test suite). It found 8 problems: seven 2026-11-24 reports had no gate list (each now has an engine re-run block) and MSFT's report missed the new gate. |
+| Report numbers from the engine could not be traced: per-scenario dividends were computed but not printed; year-by-year cash and revenue lived only in `projection.csv`; "75M" didn't match "75,000,000". | Engine prints a dividends column; `check_report.py` reads `projection.csv` and files the report cites in backticks, and matches raw units. Untraced numbers in older reports fell from 64 to 39 (all RELY). |
+| RELY's report held 39 numbers never written to its `sources.md`; one (P/E 12.8x) was wrong. | Re-pulled from the filings and recorded; the P/E corrected to 13.0x. Every report now traces (a test enforces it). |
+| Calendar and scorecard rows were appended with one-off snippets. | `tools/csvrow.py` keeps `\r\n` and checks the column count. |
+| `prices.csv` and `worst_drawdown_2y` could disagree. | `tools/drawdown.py` computes both; `check_coverage.py` compares them. |
+

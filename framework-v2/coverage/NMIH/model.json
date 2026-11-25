@@ -1,0 +1,43 @@
+{
+  "type": "financial",
+  "ticker": "NMIH",
+  "price": 39.33,
+  "price_date": "2026-11-24",
+  "worst_drawdown_2y": -0.4182,
+  "drawdown_since": "2021-11-26",
+  "next_event_date": "2027-02-09",
+  "next_event_basis": "Q4 2026 results: last year's Q4 8-K filed 2026-02-10 + 1 year (estimate)",
+  "single_event": false,
+  "tangible_book_per_share": 36.09,
+  "payout_ratio": 0.0,
+  "scenarios": {
+    "Bad": {
+      "prob": 0.2,
+      "roe_y1": 0.02,
+      "roe_y3": 0.06,
+      "price_to_book_y3": 0.55,
+      "share_change": 0.0
+    },
+    "Weak": {
+      "prob": 0.25,
+      "roe_y1": 0.12,
+      "roe_y3": 0.1,
+      "price_to_book_y3": 0.95,
+      "share_change": -0.02
+    },
+    "Expected": {
+      "prob": 0.4,
+      "roe_y1": 0.14,
+      "roe_y3": 0.13,
+      "price_to_book_y3": 1.1,
+      "share_change": -0.03
+    },
+    "Strong": {
+      "prob": 0.15,
+      "roe_y1": 0.155,
+      "roe_y3": 0.15,
+      "price_to_book_y3": 1.35,
+      "share_change": -0.04
+    }
+  }
+}

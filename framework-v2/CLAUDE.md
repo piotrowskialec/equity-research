@@ -44,14 +44,14 @@ python3 -m engine coverage/<TICKER>/model.json coverage/<TICKER>/projection.csv
 
 Every model needs 3–4 scenarios whose chances add to 100%, starting with the bad one. The engine prints the expected return, compounded return, chance of loss, worst case, buy-below and trim-above prices, any warnings, and the decision.
 
-**Every model file must have:** `price_date` (YYYY-MM-DD), `worst_drawdown_2y` (the stock's real worst 2-year fall, from Massive closes, e.g. -0.55), `next_event_date` with `next_event_basis`, and `single_event` (true when one event decides the value: hurricane-exposed insurers, single-asset biotech). Add `implied_move` when the event is within 30 days. Financial models need `tangible_book_per_share` and `payout_ratio`; biotech needs the catalyst `date`, `cost_after_year3_mn` per drug, and a `chance_source` for any overridden chance. `hold_reason` blocks a BUY for something the engine can't see (e.g. a sum-of-parts check still to do). Targets are never set in a model file. The `valuation-3y` skill lists every field.
+**Every model file must have:** `price_date` (YYYY-MM-DD), `worst_drawdown_2y` (the stock's real worst 2-year fall, e.g. -0.55) with `drawdown_since` (the first close behind it: at least 5 years back, or since listing with `listed_on`; Massive gives 2 years, so fill the rest from MetricDuck; `tools/drawdown.py` computes both from `prices.csv`), `next_event_date` with `next_event_basis`, and `single_event` (true when one event decides the value: hurricane-exposed insurers, single-asset biotech). Add `implied_move` when the event is within 30 days. Financial models need `tangible_book_per_share` and `payout_ratio`; biotech needs the catalyst `date`, `cost_after_year3_mn` per drug, and a `chance_source` for any overridden chance. `hold_reason` blocks a BUY for something the engine can't see (e.g. a sum-of-parts check still to do). Targets are never set in a model file. The `valuation-3y` skill lists every field.
 
 # The decision (made by the engine, not by hand)
 `engine/common.decide` rates a company **BUY only if every gate passes**, using `config/framework.yaml`:
 1. The price is dated and no older than 30 days.
 2. The price is at or below buy-below (expected return ≥ 15% a year).
 3. The compounded return is ≥ 5% a year. This blocks long shots whose average looks good only because of a rare big win.
-4. The bad case is at least as bad as the stock's real worst 2-year fall.
+4. The bad case is at least as bad as the stock's real worst 2-year fall, measured on at least 5 years of prices (or since listing).
 5. No critical model warning (for example: cash runs out before year 3, FCF not positive in year 3, a catalyst with no date, a missing payout ratio).
 6. No analyst hold (`hold_reason`).
 7. An event within 30 days has its options-implied move recorded.
@@ -83,4 +83,4 @@ Use the `valuation-3y` skill to build a company report.
 See `README.md`. Everything about one company lives in `coverage/<TICKER>/`.
 
 # Git
-Work on a feature branch. Commit the model file with the report it produces. Before pushing, run `python3 -m unittest discover tests` and, for each new or changed report, `python3 tools/check_report.py coverage/<TICKER>` (0 untraced numbers).
+Work on a feature branch. Commit the model file with the report it produces. Before pushing, run `python3 -m unittest discover tests` (it also runs both checks below), `python3 tools/check_report.py coverage/<TICKER>` for each new or changed report (0 untraced numbers), and `python3 tools/check_coverage.py` (every report title, gate list, watchlist row and `prices.csv` matches the engine). Append calendar and scorecard rows with `python3 tools/csvrow.py`.

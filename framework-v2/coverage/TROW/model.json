@@ -1,46 +1,52 @@
 {
- "type": "growth",
- "ticker": "TROW",
- "_sources": "coverage/TROW/sources.md; scenarios are judgment. Asset managers / exchanges valued on FCF after stock pay (lessons-learned 2026-11-24).",
- "price": 103.09,
- "price_date": "2026-11-24", "worst_drawdown_2y": -0.356, "single_event": false, "next_event_date": "2027-02-03", "next_event_basis": "8-K last year 2026-02-04 + 1 year (estimate)",
- "shares_mn": 213.325929,
- "net_debt_mn": -3770.0,
- "revenue0_mn": 7700.0,
- "fcf0_mn": 1265.0,
- "dividend_payout_of_fcf": 0.9,
- "scenarios": {
-  "Bad": {
-   "prob": 0.2,
-   "growth_y1": -0.12,
-   "growth_y3": 0.0,
-   "margin_y3": 0.12,
-   "multiple_y3": 10,
-   "share_change": 0.0
-  },
-  "Weak": {
-   "prob": 0.25,
-   "growth_y1": 0.02,
-   "growth_y3": 0.01,
-   "margin_y3": 0.15,
-   "multiple_y3": 12,
-   "share_change": -0.02
-  },
-  "Expected": {
-   "prob": 0.4,
-   "growth_y1": 0.06,
-   "growth_y3": 0.04,
-   "margin_y3": 0.165,
-   "multiple_y3": 14,
-   "share_change": -0.02
-  },
-  "Strong": {
-   "prob": 0.15,
-   "growth_y1": 0.09,
-   "growth_y3": 0.07,
-   "margin_y3": 0.18,
-   "multiple_y3": 16,
-   "share_change": -0.03
+  "type": "growth",
+  "ticker": "TROW",
+  "_sources": "coverage/TROW/sources.md; scenarios are judgment. Asset managers / exchanges valued on FCF after stock pay (lessons-learned 2026-11-24).",
+  "price": 103.09,
+  "price_date": "2026-11-24",
+  "worst_drawdown_2y": -0.356,
+  "drawdown_since": "2024-11-25",
+  "_drawdown_note": "Estimate: drawdown came from Massive daily bars (about 2 years on our plan); first date not recorded in sources.md. Fill years 3-5 from MetricDuck before trusting gate 4.",
+  "single_event": false,
+  "next_event_date": "2027-02-03",
+  "next_event_basis": "8-K last year 2026-02-04 + 1 year (estimate)",
+  "shares_mn": 213.325929,
+  "net_debt_mn": -3770.0,
+  "revenue0_mn": 7700.0,
+  "fcf0_mn": 1265.0,
+  "dividend_payout_of_fcf": 0.9,
+  "scenarios": {
+    "Bad": {
+      "prob": 0.2,
+      "growth_y1": -0.12,
+      "growth_y3": 0.0,
+      "margin_y3": 0.12,
+      "multiple_y3": 10,
+      "share_change": 0.0
+    },
+    "Weak": {
+      "prob": 0.25,
+      "growth_y1": 0.02,
+      "growth_y3": 0.01,
+      "margin_y3": 0.15,
+      "multiple_y3": 12,
+      "share_change": -0.02
+    },
+    "Expected": {
+      "prob": 0.4,
+      "growth_y1": 0.06,
+      "growth_y3": 0.04,
+      "margin_y3": 0.165,
+      "multiple_y3": 14,
+      "share_change": -0.02
+    },
+    "Strong": {
+      "prob": 0.15,
+      "growth_y1": 0.09,
+      "growth_y3": 0.07,
+      "margin_y3": 0.18,
+      "multiple_y3": 16,
+      "share_change": -0.03
+    }
   }
- }
 }

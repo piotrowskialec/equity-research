@@ -28,6 +28,9 @@ logs/                   Data-source checks and run notes
 tools/connector_check.md  Start-of-session data check
 tools/gen_reports_*.py    Builds reports from the models, so text and numbers can't drift
 tools/check_report.py     Traces every number in a report to the engine output, sources.md or model.json
+tools/check_coverage.py   Checks every coverage folder against a fresh engine run (report, watchlist, prices)
+tools/drawdown.py         Worst 2-year fall and history coverage from a prices.csv
+tools/csvrow.py           Appends a row to the CRLF event files, checking the column count
 ../docs/lessons-learned.md  Mistakes made and the rule for each: read before screening
 ```
 

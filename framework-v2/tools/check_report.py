@@ -3,7 +3,8 @@
     python3 tools/check_report.py coverage/<TICKER> [report.md]
 
 A number in the report passes if it matches (at the precision shown) a number in:
-the engine's printed output for the model, `sources.md`, `model.json` or `config/framework.yaml`.
+the engine's printed output for the model, `sources.md`, `model.json`, `config/framework.yaml`,
+or a repo file or folder the report cites in backticks.
 Matching follows the unit: a percent matches a percent or a decimal (14% = 0.14), $bn matches
 $bn or $M (26.7 = 26,748), anything else matches as written.
 A pass means a matching number exists, not that it is the right one: whole-number percents
@@ -83,14 +84,27 @@ def traced(v, dec, corpus, unit=None):
         if unit == "%" and c <= 1.5:
             cands.append(c * 100)          # 0.452 -> 45.2%
         elif unit == "bn":
-            cands.append(c / 1000)         # 26748 ($M) -> 26.7bn
+            cands += [c / 1000, c / 1e9]   # 26748 ($M) or 26,748,000,000 -> 26.7bn
         elif unit in ("M", "mn"):
-            cands.append(c * 1000)
+            cands += [c * 1000, c / 1e6]   # 0.075 ($bn) or 75,000,000 -> 75M
         elif unit is None and dec and c >= 1000:
             cands.append(c / 1000)         # "$26.7" written without "bn" in a $bn table
         if any(abs(x - v) <= tol for x in cands):
             return True
     return False
+
+
+def cited_files(text):
+    """Text of repo files or folders the report cites in backticks (e.g. a screen folder):
+    a number taken from a cited screen counts as traced. Added 2026-11-25."""
+    out = []
+    for ref in re.findall(r"`([\w./-]+)`", text):
+        p = (ROOT / ref)
+        if not p.resolve().is_relative_to(ROOT) or not p.exists():
+            continue
+        files = [p] if p.is_file() else sorted(q for q in p.rglob("*") if q.suffix in (".csv", ".md", ".json", ".py"))
+        out += [f.read_text(errors="ignore") for f in files[:50]]
+    return out
 
 
 def check(folder, report=None):
@@ -101,6 +115,10 @@ def check(folder, report=None):
     with contextlib.redirect_stdout(buf):
         engine_main(["engine", str(model_path)])
     texts = [buf.getvalue(), (folder / "sources.md").read_text(), model_path.read_text()]
+    texts += cited_files(report.read_text())
+    proj = folder / "projection.csv"
+    if proj.exists():  # the engine's year-by-year output (revenue, cash, shares) counts too
+        texts.append(proj.read_text())
     corpus = corpus_values(texts, json.loads(model_path.read_text()),
                            (ROOT / "config" / "framework.yaml").read_text())
     missing = [(n, raw) for v, dec, unit, n, raw in numbers(report.read_text())
