@@ -7,7 +7,7 @@ Long-horizon underwriting for an ethical investor. Rules in [`CLAUDE.md`](CLAUDE
 CLAUDE.md                     Operating rules for Claude
 config/framework.yaml         Hurdles, exclusions, coverage, data sources, skills
 .claude/skills/               foundation-10y-projection (core method)
-.claude/agents/               Research agents (fundamentals, scanner, quant, risk, planner, writer)
+.claude/agents/               Research agents: fundamentals-analyst, market-scanner, risk-analyst, report-writer
 templates/                    Memo template
 tools/connector_check.md      Start-of-session data source check
 universe/                     Coverage list snapshots and exclusion log (who was excluded, why, until when)
@@ -22,6 +22,7 @@ portfolio/
     watchlist.md                Ratings and price levels, one row per name
     positions.md                Holdings, tranche plans, exit triggers
 reviews/<date>-<TICKER>.md    Post-earnings refreshes (what changed, levels moved or not)
+reports/                      Periodic portfolio reports and charts/<date>/
 logs/                         Connector checks and session notes
 ```
 
