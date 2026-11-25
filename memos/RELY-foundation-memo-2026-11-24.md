@@ -1,6 +1,6 @@
 # Remitly (RELY): foundation memo, 2026-11-24 (SUPERSEDED)
 
-> **Superseded the same day** by the 3-year report [`framework-v2/coverage/RELY/report-2026-11-24.md`](../framework-v2/coverage/RELY/report-2026-11-24.md), after the repo moved to 3-year projections only. On the 3-year model RELY is a **WATCH, buy below $19.16** (expected 10.7% a year at $21.46, below the 15% bar). The 30-year "Foundation Buy" below is kept only as a record and is **not** the current rating.
+> **Superseded the same day** by the 3-year report [`framework-v2/coverage/RELY/report-2026-11-24.md`](../framework-v2/coverage/RELY/report-2026-11-24.md), after the repo moved to 3-year projections only. On the 3-year model RELY is a **WATCH, buy below $21.44** (expected 15.0% a year at $21.46, right at the bar; corrected 2026-11-25 from $19.16 / 10.7% after a growth-model fix). The 30-year "Foundation Buy" below is kept only as a record and is **not** the current rating.
 
 **Verdict: FOUNDATION BUY (staged, small first tranche).** RELY is the top name from the 2026-11-24 Finviz screen when every candidate is ranked on owner FCF (FCF minus stock pay) instead of headline FCF.
 - **Fair value:** probability-weighted, **$33 at a 10% hurdle / $37 at 9%**, against a **$21.46** close. The price is **35–42% below fair value**, the widest margin in any memo in this repo.

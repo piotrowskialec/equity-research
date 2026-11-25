@@ -41,8 +41,30 @@ class Growth(unittest.TestCase):
              "scenarios": {"flat": {"prob": 1.0, "growth_y1": 0, "growth_y3": 0, "margin_y3": 0.5,
                                     "multiple_y3": 20, "share_change": 0}}}
         scen, rows = growth.project(c)
-        self.assertAlmostEqual(scen["flat"]["price"], 10.0, places=9)  # 50 x 20 / 100
+        # 50 x 20 / 100 = 10 from the business, plus 3 years x 50 of kept cash / 100 shares = 1.5.
+        self.assertAlmostEqual(scen["flat"]["price"], 11.5, places=9)
         self.assertEqual(len(rows), 3)
+
+    def test_buyback_at_modelled_price_is_value_neutral(self):
+        base = {"price": 10.0, "shares_mn": 100, "net_debt_mn": 0, "revenue0_mn": 100, "fcf0_mn": 50,
+                "scenarios": {"s": {"prob": 1.0, "growth_y1": 0, "growth_y3": 0, "margin_y3": 0.5,
+                                    "multiple_y3": 20, "share_change": 0}}}
+        bought = json.loads(json.dumps(base))
+        bought["scenarios"]["s"]["share_change"] = -0.05
+        p0 = growth.project(base)[0]["s"]["price"]
+        p1, rows = growth.project(bought)
+        # Year 1 identical: buying at the modelled price neither creates nor destroys value that year.
+        self.assertAlmostEqual(rows[0]["price"], growth.project(base)[1][0]["price"], places=6)
+        # Later years differ only a little (cash spent at 20x, earning nothing here).
+        self.assertLess(abs(p1["s"]["price"] - p0) / p0, 0.02)
+        self.assertLess(rows[-1]["shares_mn"], 100)
+
+    def test_loss_year_burns_cash(self):
+        c = {"price": 10.0, "shares_mn": 10, "net_debt_mn": 0, "revenue0_mn": 100, "fcf0_mn": -10,
+             "scenarios": {"s": {"prob": 1.0, "growth_y1": 0, "growth_y3": 0, "margin_y3": -0.1,
+                                 "multiple_y3": 10, "share_change": 0}}}
+        _, rows = growth.project(c)
+        self.assertAlmostEqual(rows[-1]["net_debt_mn"], 30.0, places=6)
 
     def test_implied_growth_round_trip(self):
         g = growth.implied_growth(ev=1000, fcf0=40, rate=0.10)
@@ -61,7 +83,8 @@ class Growth(unittest.TestCase):
                                  "multiple_y3": 10, "share_change": 0}}}
         scen, _ = growth.project(c)
         self.assertAlmostEqual(scen["s"]["divs"], 15.0, places=9)
-        self.assertAlmostEqual(scen["s"]["price"], 100.0, places=9)
+        # The other half (50 a year) stays as cash: 150 / 10 shares = 15 on top of 100.
+        self.assertAlmostEqual(scen["s"]["price"], 115.0, places=9)
 
 
 class Financial(unittest.TestCase):
@@ -124,7 +147,17 @@ class Earnings(unittest.TestCase):
         self.assertAlmostEqual(earnings.surprise_score(eps), expected)
 
     def test_implied_move(self):
-        self.assertAlmostEqual(earnings.implied_move(100, 5, 5), 0.08)
+        # A straddle pays |S_T - K|, so its price is the average absolute move: 10 / 100.
+        self.assertAlmostEqual(earnings.implied_move(100, 5, 5), 0.10)
+        self.assertAlmostEqual(earnings.one_sd_move(100, 5, 5), 0.10 / math.sqrt(2 / math.pi))
+
+    def test_straddle_matches_normal_average_move(self):
+        # Check against simulation: for normal moves with sd 10, a straddle is worth E|move| = 7.98.
+        import random
+        random.seed(1)
+        n = 200000
+        avg = sum(abs(random.gauss(0, 10)) for _ in range(n)) / n
+        self.assertAlmostEqual(earnings.one_sd_move(100, avg / 2, avg / 2), 0.10, places=3)
 
 
 class Examples(unittest.TestCase):

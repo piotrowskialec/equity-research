@@ -2,7 +2,8 @@
 
 Each scenario sets revenue growth (year 1 and year 3), the FCF margin reached in year 3,
 the EV / FCF multiple the market pays in year 3, and yearly share-count change.
-Price in year t = (FCF_t x multiple_t - net debt) / shares_t.
+Price in year t = (FCF_t x multiple_t - net debt_t) / shares_t, where net debt falls by the FCF
+the company keeps each year (interest earned on that cash is ignored: a small understatement).
 Optional "dividend_payout_of_fcf" (default 0): share of each year's FCF paid as dividends,
 added to the return as cash (not reinvested). Added 2026-11-24 for dividend payers (TROW).
 """
@@ -37,19 +38,31 @@ def project(c):
 
     scenarios, rows = {}, []
     for name, s in c["scenarios"].items():
-        rev, sh, divs = rev0, shares, 0.0
+        rev, sh, nd, divs = rev0, shares, net_debt, 0.0
         payout = s.get("dividend_payout_of_fcf", c.get("dividend_payout_of_fcf", 0.0))
+        sc = s.get("share_change", 0.0)
         for t in range(1, HORIZON + 1):
             rev *= 1 + interp(s["growth_y1"], s["growth_y3"], t, 1, HORIZON)
             margin = interp(margin0, s["margin_y3"], t, 0, HORIZON)
             # Cash-burning companies have no meaningful starting multiple: use the end multiple.
             mult = interp(mult0, s["multiple_y3"], t, 0, HORIZON) if mult0 else s["multiple_y3"]
-            sh *= 1 + s.get("share_change", 0.0)
             fcf = rev * margin
-            divs += max(fcf, 0.0) * payout / sh
-            px = (fcf * mult - net_debt) / sh
+            # Cash: the year's FCF is kept unless paid out (a loss year burns cash).
+            div_ps = max(fcf, 0.0) * payout / sh
+            nd += div_ps * sh - fcf
+            divs += div_ps
+            # Buybacks (share_change < 0) and issuance (> 0) happen at that year's modelled price:
+            # buybacks spend cash, issuance brings it in. Stock pay is already a cost in FCF, so
+            # dilution from it is not charged twice. Fixed 2026-11-25: before, kept cash was
+            # ignored and buybacks were free. See docs/lessons-learned.md.
+            px = (fcf * mult - nd) / sh
+            if sc and px > 0:
+                nd -= sc * sh * px
+                sh *= 1 + sc
+                px = (fcf * mult - nd) / sh
             rows.append({"scenario": name, "year": t, "revenue_mn": round(rev, 1),
                          "fcf_margin": round(margin, 4), "fcf_mn": round(fcf, 1),
-                         "multiple": round(mult, 2), "shares_mn": round(sh, 2), "price": round(px, 2)})
+                         "multiple": round(mult, 2), "net_debt_mn": round(nd, 1),
+                         "shares_mn": round(sh, 2), "dividend": round(div_ps, 2), "price": round(px, 2)})
         scenarios[name] = {"prob": s["prob"], "price": px, "divs": divs}
     return scenarios, rows

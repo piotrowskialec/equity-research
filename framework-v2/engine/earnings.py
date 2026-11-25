@@ -4,10 +4,14 @@
    how much that gap usually moves (Bernard & Thomas, 1989: "seasonal random walk" surprise).
    Stocks with large positive scores have tended to keep drifting up for weeks after the
    report. The effect has shrunk since the 1990s; treat it as a tilt, not a signal to bet on.
-2. Implied move: what the options market already prices for the earnings day.
+2. Implied move: what the options market already prices for the move to expiry.
    Edge exists only if you have evidence the move or direction will differ from that.
 """
+import math
 import statistics
+
+# For a normal distribution the average absolute move is sqrt(2/pi) = 0.798 of one standard deviation.
+ABS_TO_SD = math.sqrt(2 / math.pi)
 
 
 def surprise_score(eps_by_quarter):
@@ -23,10 +27,17 @@ def surprise_score(eps_by_quarter):
 
 
 def implied_move(stock_price, call_price, put_price):
-    """Expected size of the earnings-day move, from the at-the-money call + put (a straddle).
+    """Average size of the move to expiry (up or down) that options price, as a share of price.
 
-    0.8 x straddle / price is a standard approximation of the expected absolute move.
+    An at-the-money call + put (a straddle) pays |S_T - K|, so its price IS the market's average
+    absolute move. Compare this with the average absolute past move.
+    Fixed 2026-11-25: this used to return 0.8 x straddle, which understated every move by 20%.
     """
     if stock_price <= 0:
         raise ValueError("price must be positive")
-    return 0.8 * (call_price + put_price) / stock_price
+    return (call_price + put_price) / stock_price
+
+
+def one_sd_move(stock_price, call_price, put_price):
+    """One standard deviation of the move (about 68% of outcomes fall inside it)."""
+    return implied_move(stock_price, call_price, put_price) / ABS_TO_SD

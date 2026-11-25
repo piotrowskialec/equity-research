@@ -51,11 +51,15 @@ def main(argv):
         if detail["needs_cash_before_horizon"]:
             print("WARNING: runs out of cash before year 3 unless it raises money (dilution).")
 
-    if len(argv) == 3 and isinstance(detail, list):
+    if len(argv) == 3:
+        # Growth and financial models give year-by-year rows; biotech gives one row per outcome.
+        rows = detail if isinstance(detail, list) else [
+            {"scenario": k, "chance": round(s["prob"], 4), "price_year_3": round(s["price"], 2)}
+            for k, s in scenarios.items()]
         with open(argv[2], "w", newline="") as fh:
-            w = csv.DictWriter(fh, fieldnames=list(detail[0]))
+            w = csv.DictWriter(fh, fieldnames=list(rows[0]))
             w.writeheader()
-            w.writerows(detail)
+            w.writerows(rows)
         print(f"\nWrote {argv[2]}")
 
 
