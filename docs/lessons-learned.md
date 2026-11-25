@@ -214,3 +214,11 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 | Calendar and scorecard rows were appended with one-off snippets. | `tools/csvrow.py` keeps `\r\n` and checks the column count. |
 | `prices.csv` and `worst_drawdown_2y` could disagree. | `tools/drawdown.py` computes both; `check_coverage.py` compares them. |
 
+
+## 2026-11-25: daily watchlist built from all past research
+
+| What happened | Rule |
+|---|---|
+| Past research lived in four places: October memos, the old watchlist, the 3-year coverage and two screens. Names like INTU and DECK were still "Foundation Buy" on the old page after the method changed and their growth fell below 15%. | One master list (`framework-v2/watchlist/master.csv`) with a status per name; old pages point to it. Re-check universe rules (growth, size, listing) for every legacy name before carrying a rating forward. |
+| Watchlist levels were typed into a page and went stale when prices or the engine changed. | `tools/daily_watch.py` re-prices every valued model daily through the engine; levels are never typed. `history.csv` keeps every day for measuring ourselves. |
+| A dated event on an unvalued name (HALO's 2026-11-30 patent trial) produced no alert in the first draft of the tool. | Alerts cover every tracked name with a dated event, valued or not (test added). |

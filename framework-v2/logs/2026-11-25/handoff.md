@@ -70,3 +70,8 @@
   - `check_report.py` reads `projection.csv` and cited files.
   - All reports trace and all coverage matches the engine; both checks run in CI.
 - **Still to do:** pull 5-year drawdowns for MSFT, RELY, AII, HCI, SEIC, MIAX, TROW, SLDE. Each now fails gate 4 on 2 years of history.
+- **Daily watchlist (same day):**
+  - `framework-v2/watchlist/` holds `master.csv` (37 names ever researched), daily prices, daily reports and `history.csv`.
+  - Run with `python3 tools/daily_watch.py`; the routine is in `watchlist/README.md`.
+  - First run (2026-11-24 closes): no BUY. Nearest: RELY +0.1%, MIAX +4.0% and AII +8.4% above buy-below, all blocked by the drawdown gate (2 years of history).
+  - HALO's patent trial is 2026-11-30.

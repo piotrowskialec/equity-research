@@ -442,6 +442,64 @@ class CodeFixes20261125(unittest.TestCase):
                 self.assertEqual(check_report.check(f.parent, f)[1], [])
 
 
+class DailyWatch(unittest.TestCase):
+    """tools/daily_watch.py (added 2026-11-25)."""
+    ROOT = EXAMPLES.parent.parent
+
+    def setUp(self):
+        import sys
+        if str(self.ROOT / "tools") not in sys.path:
+            sys.path.insert(0, str(self.ROOT / "tools"))
+        import daily_watch
+        self.dw = daily_watch
+        self.model = json.loads((self.ROOT / "coverage" / "NMIH" / "model.json").read_text())
+
+    def test_revalue_changes_only_the_price(self):
+        r_same = self.dw.revalue(self.model, self.model["price"], date(2026, 11, 24))
+        _, _, r0 = run(self.model, today="2026-11-24")
+        self.assertAlmostEqual(r_same["buy_below"], r0["buy_below"], places=9)
+        r_low = self.dw.revalue(self.model, 30.0, date(2026, 11, 24))
+        self.assertGreater(r_low["expected_return_per_year"], r0["expected_return_per_year"])
+
+    def test_alerts(self):
+        d = date(2026, 11, 24)
+        r = self.dw.revalue(self.model, 30.0, d)
+        a = " ".join(self.dw.alerts_for("NMIH", self.model, r, 30.0, d))
+        self.assertTrue("BUY" in a)                      # at or under buy-below
+        self.assertIn("BIG MOVE", a)                     # 30 vs 39.33 is -24%
+        r = self.dw.revalue(self.model, 39.33, date(2027, 3, 1))
+        a = " ".join(self.dw.alerts_for("NMIH", self.model, r, 39.33, date(2027, 3, 1)))
+        self.assertIn("EVENT PASSED", a)
+        self.assertIn("STALE RESEARCH", a)
+
+    def test_same_day_price_mismatch_is_a_data_problem(self):
+        d = date.fromisoformat(self.model["price_date"])
+        self.assertIsNone(self.dw.consistency("NMIH", self.model, self.model["price"], d))
+        self.assertIsNotNone(self.dw.consistency("NMIH", self.model, self.model["price"] + 1, d))
+
+    def test_unvalued_event_alerts(self):
+        row = {"ticker": "X", "status": "CANDIDATE", "next_event_date": "2026-12-01", "next_event": "data"}
+        self.assertTrue(self.dw.unvalued_alerts(row, date(2026, 11, 24)))
+        row["status"] = "OUT_OF_UNIVERSE"
+        self.assertEqual(self.dw.unvalued_alerts(row, date(2026, 11, 24)), [])
+
+    def test_master_list_matches_coverage(self):
+        master = {r["ticker"]: r for r in self.dw.load_master()}
+        for p in (self.ROOT / "coverage").iterdir():
+            if (p / "model.json").exists():
+                with self.subTest(p.name):
+                    self.assertIn(p.name, master)
+                    self.assertIn(master[p.name]["status"], ("RATED", "FIRST_PASS"))
+        allowed = {"RATED", "FIRST_PASS", "NOT_ENOUGH_EVIDENCE", "CANDIDATE", "LEGACY_REVALUE",
+                   "OUT_OF_UNIVERSE", "EXCLUDED"}
+        self.assertFalse({r["status"] for r in master.values()} - allowed)
+
+    def test_latest_daily_run_has_no_data_problems(self):
+        _, valued, _, problems = self.dw.build(self.dw.latest_prices_file())
+        self.assertEqual(problems, [])
+        self.assertTrue(valued)
+
+
 class Examples(unittest.TestCase):
     def test_all_examples_run(self):
         for f in EXAMPLES.glob("*.json"):

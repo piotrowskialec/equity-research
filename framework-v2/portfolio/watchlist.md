@@ -1,5 +1,7 @@
 # Watchlist (3-year framework)
 
+> **Daily view:** `watchlist/daily/<date>.md` (from `tools/daily_watch.py`) re-prices every name each day; `watchlist/master.csv` lists every name ever researched. This page keeps the levels as of each report and is checked against the engine by `tools/check_coverage.py`.
+
 One row per company. Levels come from each report and go stale after 30 days. Growth-model rows (RELY, MIAX, SEIC, TROW) corrected 2026-11-25 after the engine fix in `docs/lessons-learned.md`.
 
 | Ticker | Rating | Price (date) | Buy below | Trim above | Expected / compounded per yr | Worst case | Next event | Report |
