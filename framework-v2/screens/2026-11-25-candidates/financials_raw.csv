@@ -1,0 +1,31 @@
+ticker,roe_ttm,pe_period_end,pe_at_close_2026_11_23,pb_period_end,mcap_period_end_mn,data_through,first_pass,source
+TIPT,0.6290,1.54,1.59,0.69,627.11,2026-09-30,exclude: P/E 1.5 and revenue $3K point to a one-off sale gain,MetricDuck screen_companies
+LNC,0.3125,2.40,2.41,0.81,7660,2026-09-30,exclude: life insurer; earnings swing with derivative and reserve marks,same
+FG,0.2230,2.78,2.86,0.65,2850,2026-09-30,exclude: life/annuity; same,same
+HG,0.3268,3.56,4.15,1.11,3260,2026-09-30,reinsurer: catastrophe-driven,same
+SLDE,0.5119,4.49,5.15,2.01,2620,2026-09-30,already covered (WATCH),same
+HRTG,0.4092,4.54,4.46,1.64,980.83,2026-09-30,Florida homeowners: single-event,same
+ALL,0.3700,4.80,5.74,1.71,55270,2026-09-30,check ROE history,same
+UVE,0.3970,5.00,5.86,1.80,1160,2026-09-30,Florida homeowners: single-event,same
+WTM,0.1824,5.07,5.57,0.89,4790,2026-09-30,holding company: book misprices,same
+CARE,0.2708,5.12,4.86,1.25,661.20,2026-09-30,check ROE history,same
+SPNT,0.2165,5.64,6.20,1.25,2790,2026-09-30,reinsurer,same
+CRBG,0.1967,6.68,6.83,2.17,14590,2026-09-30,exclude: life/annuity,same
+HCI,0.3141,6.85,7.55,1.93,2160,2026-09-30,already covered (WATCH),same
+AXS,0.1582,6.92,7.85,1.08,6790,2026-09-30,check ROE history,same
+ACGL,0.1828,6.93,8.15,1.31,30070,2026-09-30,check ROE history,same
+HIG,0.2420,7.16,8.02,1.74,32860,2026-09-30,check ROE history,same
+ZION,0.1647,7.57,7.54,1.18,9080,2026-09-30,check ROE history,same
+TMP,0.1945,7.69,7.64,1.48,1390,2026-09-30,check ROE history,same
+ORI,0.1833,8.12,8.72,1.52,8950,2026-09-30,second tier,same
+EEFT,0.2230,8.24,8.80,1.80,2310,2026-09-30,payments: belongs in growth model,same
+MCY,0.2481,8.53,7.17,1.95,5480,2026-09-30,California wildfire exposure: single-event,same
+UNTY,0.1715,8.88,9.17,1.41,547.20,2026-09-30,second tier,same
+HBNC,0.1527,9.07,9.64,1.38,967.39,2026-09-30,second tier,same
+ROOT,0.2625,9.14,7.88,2.16,705.71,2026-09-30,second tier,same
+CINF,0.1663,9.18,10.82,1.51,24470,2026-09-30,second tier,same
+OFG,0.1632,9.34,9.08,1.57,2100,2026-09-30,check ROE history,same
+NRIM,0.1660,9.64,9.15,1.51,538.55,2026-09-30,second tier,same
+AX,0.1664,9.69,9.63,1.50,4920,2026-09-30,check ROE history,same
+BPOP,0.1590,9.79,9.14,1.57,9780,2026-09-30,check ROE history,same
+THG,0.2104,9.83,11.22,2.14,7370,2026-09-30,second tier,same

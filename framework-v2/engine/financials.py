@@ -47,6 +47,8 @@ def project(c):
 
 def warnings(c, scenarios, rows):
     out = []
+    if "payout_ratio" not in c:
+        out.append("CRITICAL: payout_ratio missing; the engine would assume 30%, an invented number. Enter it from the filings.")
     for name, s in c["scenarios"].items():
         if s["price_to_book_y3"] <= 0:
             out.append(f"CRITICAL: {name}: price / book must be positive")

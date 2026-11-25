@@ -31,11 +31,12 @@ If Massive fails, use MetricDuck `get_stock_price` and label prices end-of-day. 
 3. **Moves.** Flag 1-day moves ≥ 5% (≥ 15% for biotech) and find the cause, or write "cause not found."
 4. **Filings.** List new material filings: results, guidance, financing or share sales, deals, management or auditor changes, regulator actions.
 5. **Out of date.** Reports older than 30 days, or with an event since the report.
-6. **New names** (when asked). Screen `screens/<date>/`: allowed sector, size and volume limits, then
-   - growth: revenue growth ≥ 15% two years running, FCF after stock pay positive or improving;
-   - financial: return on tangible equity ≥ 12%, price / tangible book below its 5-year average;
-   - biotech: a dated catalyst in 3–12 months and cash runway past it plus 12 months.
-   Up to 5 names, each with the screen values and sources.
+6. **New names** (when asked). Write to `screens/<date>-candidates/`; save each raw pull there as it arrives. Follow `screens/2026-11-25-candidates/README.md` as the worked example.
+   - **Growth:** `screen_companies` revenue growth ≥ 15% TTM and ≥ 15% 3-year average, FCF yield ≥ 5%, market value ≥ $500M; leave out FIN and RE. Drop banned categories, commodity producers, one-off cash flow, customer money in cash flow and construction advances, each with its reason. Pull stock pay per name (`get_metric_history stock_comp`, TTM) and debt and cash (`screen_companies(tickers=[...])`); rank on (FCF − stock pay) ÷ EV. A name with growth from acquisitions (goodwill jump) is not a growth company unless organic growth is shown.
+   - **Financial:** ROE ≥ 15%, P/E 0–10, P/B ≤ 2.5, market value ≥ $500M; drop one-offs, life insurers, holding companies, single-event insurers. Pull six years of ROE for the cheapest ten; rank on average ROE ÷ P/B at the latest close.
+   - **Biotech:** HEALTH with `pharmaceutical_discovery`, cash ≥ $200M, FCF < 0; rank on market value ÷ cash; keep only names with a dated catalyst in 3–12 months (company guidance, linked) and runway past it plus 12 months.
+   - **Shortlist checks, every name:** 20-day average trading ≥ $5M (Massive, one workspace); 20-day price change, with the cause of any move over 15%; next event date and its basis in `event_dates.csv`; no reason or risk from memory.
+   - Up to 3 names per sector, each with the screen values, sources and main risk. No ratings: the engine rates after `valuation-3y`.
 
 ## Output
 `logs/<date>/market-scan.md`: levels table, events in next 30 days (with implied move), moves and causes, filings, out-of-date reports, new names, `MISSING` items. Facts only; no forecasts.

@@ -1,0 +1,31 @@
+# Handoff: end of 2026-11-25, start here next session
+
+## Where things stand
+- **Engine:** audited and fixed (PR #22, merged): implied-move formula, growth-model cash and buybacks, decision gates in the engine, biotech and financial model fixes. 32 tests pass.
+- **Screen:** `screens/2026-11-25-candidates/` on branch `claude/cool-brown-mganav` (not yet merged to `main`). Shortlist of 9, no ratings yet.
+- **Watchlist:** 7 names from 2026-11-24, all WATCH (`portfolio/watchlist.md`). RELY and MIAX are blocked until their bad cases are rebuilt.
+- **Lessons:** `../docs/lessons-learned.md` now opens with 20 standing rules. Read them first.
+
+## Late update (2026-11-25): valuation-3y audited before its first run
+- The engine now has 7 gates: added `hold_reason` (HCI is held until a sum-of-parts check) and "implied move known before an event within 30 days". It prints the 20%-lower-multiples run automatically. A missing `payout_ratio` is critical. Biotech defaults come only from the config. 36 tests pass.
+- Every model file now needs `next_event_date` and `next_event_basis` (added to the 7 existing models).
+- The skill and the report template were rewritten to match. The first full run should follow the skill exactly.
+
+## Start-of-session steps
+1. Run `tools/connector_check.md` (MetricDuck, Massive).
+2. Merge or open a PR for the 2026-11-25 screen branch if the user wants it on `main`.
+3. Refresh prices for the 9 shortlisted names: the screen used 2026-11-23/24 closes.
+
+## Next work, in order
+1. **KURA first:** ASH 2026 oral presentations are in early December (inside 30 days). Pull the options-implied move and value it before the data.
+2. **Full 3-year valuations** (`valuation-3y`) for the other 8: EVER, QNST, HALO, ACGL, AX, ZION, JANX, WVE. For each: rebuild FCF from the company reconciliation, `worst_drawdown_2y` from Massive closes, tangible book for the financials, ethics check, then `python3 -m engine`.
+3. **Rebuild the bad cases** for RELY (−45% vs a real −55% fall) and MIAX (−34% vs −48%).
+
+## Open decisions for the user
+- Confirm the 5%/yr compounded-return floor in `config/framework.yaml`.
+- Confirm the screen's judgment calls: commodity producers treated as cyclical, not growth; pawn and buy-now-pay-later lenders banned.
+
+## Known gaps
+- Debt and cash missing from the screen for NBIX, DUOL, FRSH.
+- Organic growth not measured for the acquisition names (OMC could be revisited).
+- No analyst-estimate source connected; ClinicalTrials.gov and FDA site access untested.

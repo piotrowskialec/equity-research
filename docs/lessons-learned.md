@@ -1,6 +1,38 @@
 # Lessons learned
 
-Mistakes made, or nearly made, while doing the work, and the rule that prevents each one. Read this before screening, pulling market data or scoring events. Add a dated entry at the end of every session that teaches something. Valuation-specific lessons stay in [`.claude/skills/foundation-30y-projection/references/method.md`](../.claude/skills/foundation-30y-projection/references/method.md).
+Mistakes made, or nearly made, while doing the work, and the rule that prevents each one. The **standing rules** below are the digest: read them before any screen, data pull, valuation or event score. The dated logs underneath are the evidence behind each rule. At the end of every session, add a dated log entry and, if it changes how work is done, update the digest and the agent or skill that does that work.
+
+## Standing rules (digest, updated 2026-11-25)
+
+**Sources and evidence**
+1. No figure, fact or reason from memory. If it isn't checked, write "not yet checked" or `MISSING`.
+2. Every exclusion needs data. Example: "growth was bought" needs a goodwill jump (`get_metric_history(ticker, "goodwill", "Q")`).
+3. Every date carries its basis (last year's release 8-K via `list_filings(form_subtype="8-K-earnings")`, or company guidance) and is labelled an estimate until the company confirms it.
+4. Save raw pulls to the screen folder as each batch arrives.
+
+**Screening**
+5. Prefilters must be looser than the real gates; test them on names known to pass.
+6. Growth: rank on (FCF − stock pay) ÷ EV, never headline FCF yield. Leave out financials, real estate and commodity producers.
+7. Financials: rank on six-year average ROE ÷ P/B at the latest close; flag current ROE above 1.5× its average or any one-off gain.
+8. Biotech: needs a dated catalyst in 3–12 months and cash runway past it plus 12 months. An approved product moves it to the growth model.
+9. Measure the $5M trading floor on a 20-day average for every shortlisted name, large or small.
+10. Explain any price move over 15% in the last 20 days before a name goes forward. A pinned price with very low volatility means check for a pending deal.
+
+**Valuation**
+11. The engine decides (`python3 -m engine`); never set a rating by hand. Targets live only in `config/framework.yaml`.
+12. Rebuild FCF from the company's own reconciliation; subtract stock pay; strip interest on cash that is counted as net cash.
+13. The bad case must be at least as bad as the stock's real worst 2-year fall (`worst_drawdown_2y`).
+14. Always run year-3 multiples 20% lower and report the change.
+15. Holding companies with a listed stake, life insurers and capital-light financials don't fit the book model: say so.
+
+**Engine and records**
+16. Check every model with a case simple enough to work out by hand; when fixing a bug, run the new test against the old code.
+17. Never overwrite a logged prediction: mark it superseded with the reason and add a corrected row.
+18. Generated text takes every number from the model run.
+
+**Tools**
+19. MetricDuck: stock pay is `stock_comp` via `get_metric_history` (not in `compare_companies`); debt and cash for many names at once via `screen_companies(tickers=[...])`.
+20. Massive: about 5 calls a minute; pass one workspace handle to every `store_as` call; options chain snapshots and the earnings calendar are not on the plan.
 
 ## 2026-11-24: Finviz screen → implied-move scores → first pick
 
@@ -91,3 +123,27 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 | Growth: negative year-3 FCF times a multiple gave a negative price that was quietly floored at zero. | Operations count at zero and the case is flagged critical: an FCF multiple can't value a cash-burning year. |
 | Probabilities of −20% and 120% were accepted because they summed to 100%. | Each probability must be between 0 and 1. |
 | New tests were checked against the old code: 6 of 7 fail there, so they catch the bugs they were written for. | When fixing a bug, run the new test against the old code before trusting it. |
+
+## 2026-11-25: candidate screen
+
+| What happened | Rule |
+|---|---|
+| `compare_companies` does not serve `stock_comp`. | Pull stock pay per name with `get_metric_history(ticker, "stock_comp", period_type="TTM", window=1)`; debt and cash for many names at once with `screen_companies(tickers=[...])`. |
+| Headline FCF yield put PINS (13%) near the top; after stock pay it was 2%. HUBS 8.5% → 3.8%. | Rank growth names on (FCF − stock pay) ÷ EV, never on FCF ÷ market value. |
+| The cheapest financials by P/E were earning at a peak: ALL 37% ROE vs a 14% six-year average; CARE 27% vs 5%. | Rank financials on six-year average ROE ÷ P/B at the latest close, and flag any name whose current ROE is above 1.5× its average. |
+| A wide growth screen pulled in banks, insurers, oil, gold and memory producers. | Exclude FIN and RE from the growth screen, and drop commodity producers as cyclical. |
+| Each Massive `store_as` call without a workspace creates a new workspace. | Pass the first call's workspace handle to every later call so one SQL query covers all tickers. |
+| A risk note for AX was written from memory. | Write "not yet checked" instead; the full report does the ethics check from sources. |
+| Names were left out as "growth by acquisition" from memory, and large caps were waved through the trading floor as "obviously liquid". | Every exclusion needs data: a goodwill jump in `get_metric_history(ticker, "goodwill", "Q")` shows a deal (OMC +71%, DNOW +163% in one quarter). Measure the 20-day trading floor for every shortlisted name, large or small. |
+| Event dates were written as "~late Feb (estimate)" with no basis. | Put each date and its basis (last year's release 8-K via `list_filings(form_subtype="8-K-earnings")`, or company guidance) in the screen's `event_dates.csv`. |
+| HALO fell 27% in the 20 days before the screen and the screen didn't say why. | Check the 20-day price change of every shortlisted name; explain any move over 15% before it goes forward. |
+
+## 2026-11-25: valuation-3y audit before its first run
+
+| What happened | Rule |
+|---|---|
+| The skill told the analyst to use the Massive options chain, which the plan doesn't allow, and to "run" a 20%-lower-multiples case with no command for it. | A skill step must name a tool or command that works on our plan. The engine now prints the 20%-lower run automatically. |
+| Blocks the analyst was told to apply by hand (HCI "don't rate", "implied move before every event") had no effect on the engine's rating. | If a rule should block a BUY, it must be an engine gate: `hold_reason` and the near-event implied-move gate now exist, with tests. |
+| The financial model silently assumed a 30% payout when the field was missing. | No invented defaults for company inputs: a missing input is a critical warning. |
+| Biotech pass rates, discount rate and sales multiple were in both the config and the engine code. | One source of truth: the engine reads `biotech_defaults` from the config; a test checks they agree. |
+| The skill didn't say the financial model's ROE is on tangible equity, and didn't cover approved-but-loss-making biotech. | Every model input is defined in the skill, with the case each model fits and the cases it doesn't. |

@@ -18,9 +18,13 @@ when you have better evidence.
 """
 from datetime import date
 
-from .common import HORIZON
+from .common import HORIZON, load_config
 
-PASS_RATE = {"phase1": 0.520, "phase2": 0.289, "phase3": 0.578, "filed": 0.906, "approved": 1.0}
+# Single source: config/framework.yaml (biotech_defaults). Edit the numbers there, not here.
+_DEFAULTS = load_config()["biotech_defaults"]
+PASS_RATE = {**_DEFAULTS["pass_rate"], "approved": 1.0}
+DEFAULT_DISCOUNT_RATE = _DEFAULTS["discount_rate"]
+DEFAULT_SALES_MULTIPLE = _DEFAULTS["sales_multiple"]
 NEXT_STAGE = {"phase1": "phase2", "phase2": "phase3", "phase3": "filed", "filed": "approved", "approved": "approved"}
 
 
@@ -49,7 +53,7 @@ def drug_value(d, rate, years_ahead=0.0, chance=None):
     """
     p = chance if chance is not None else chance_now(d)
     years_left = max(d["years_to_approval"] - years_ahead, 0.0)
-    gross = d["peak_sales_mn"] * d.get("sales_multiple", 3.0) * (1 - d.get("royalty", 0.0)) * p / (1 + rate) ** years_left
+    gross = d["peak_sales_mn"] * d.get("sales_multiple", DEFAULT_SALES_MULTIPLE) * (1 - d.get("royalty", 0.0)) * p / (1 + rate) ** years_left
     return gross - d.get("cost_after_year3_mn", 0.0)
 
 
@@ -64,7 +68,7 @@ def project(c):
     Success: that drug moves one stage on. Failure: its value goes to zero.
     Each outcome is then shifted by c["market"] (scenario multipliers on all drug values).
     """
-    rate, shares = c.get("discount_rate", 0.12), c["shares_mn"]
+    rate, shares = c.get("discount_rate", DEFAULT_DISCOUNT_RATE), c["shares_mn"]
     burn = c["burn_per_year_mn"]
     raise_mn = c.get("planned_raise_mn", 0.0)
     raise_price = c.get("raise_price", c["price"])

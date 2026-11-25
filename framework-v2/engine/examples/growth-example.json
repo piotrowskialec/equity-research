@@ -43,5 +43,6 @@
       "share_change": 0.0
     }
   },
-  "single_event": false
+  "single_event": false,
+  "next_event_date": "2027-02-20"
 }

@@ -1,0 +1,11 @@
+ticker,next_event,date_estimate,basis,source
+EVER,Q4 2026 results,~2027-02-22 (est.),last year's Q4 call 2026-02-23,MetricDuck get_company_events
+QNST,FQ2 2027 results,~2027-02-04 (est.),last year's FQ2 8-K filed 2026-02-05,MetricDuck list_filings 8-K-earnings
+HALO,Q4 2026 results,~2027-02-16 (est.),last year's Q4 8-K filed 2026-02-17,same
+ACGL,Q4 2026 results,~2027-02-08 (est.),last year's Q4 8-K filed 2026-02-09,same
+AX,FQ2 2027 results,~2027-01-28 (est.),last year's FQ2 8-K filed 2026-01-29,same
+ZION,Q4 2026 results,~2027-01-19 (est.),last year's Q4 8-K filed 2026-01-20,same
+KURA,ASH 2026 oral presentations (KOMET-007 and KOMET-008),early Dec 2026 (company guidance),Kura Q3 2026 release: two ASH oral presentations,Kura IR (finviz copy of Q3 release)
+KURA,Q4 2026 results,~2027-03-04 (est.),last year's Q4 8-K filed 2026-03-05,MetricDuck list_filings 8-K-earnings
+JANX,JANX007 additional clinical data,1H 2027 (company guidance),company Q3 2026 update,247wallst / Zacks summaries of the release
+WVE,WVE-007 six-month Phase 2a data,2027 (company guidance; half not given),ObesityWeek 2026 update,Wave release (finviz copy)
