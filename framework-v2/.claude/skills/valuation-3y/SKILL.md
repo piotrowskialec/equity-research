@@ -19,7 +19,8 @@ Sector, size, trading volume, banned categories and the deceptive-practice check
 ## 2. Pick the model
 | The company… | Type |
 |---|---|
-| is a bank, insurer, broker, asset manager or lender | `financial` |
+| is a bank, insurer, broker or lender (book value drives earnings) | `financial` |
+| is a capital-light financial: asset manager, exchange, platform (price above ~3x tangible book) | `growth` (FCF after stock pay; set `dividend_payout_of_fcf` for dividend payers) |
 | has no approved product, or one drug or trial drives most of its value | `biotech` |
 | otherwise (including commercial-stage biotech with positive cash flow) | `growth` |
 
@@ -38,6 +39,8 @@ Sector, size, trading volume, banned categories and the deceptive-practice check
 - Don't count cash twice: if net cash is added to value, remove interest earned on it from cash flow.
 - Adjust for deals that closed or close within 3 months.
 - Don't double a seasonal half-year.
+- Holding companies with a listed stake (HCI owns 83.6% of Exzeo): book value misprices them. Say so and don't rate until a sum-of-parts check is done.
+- Strip one-off gains (investment, derivative, business-sale) from ROE before using it (MIAX).
 - Biotech: check the cash runway against the event date. Running out before year 3 means a share sale: put it in `planned_raise_mn`.
 
 ## 4. Write `model.json` and run

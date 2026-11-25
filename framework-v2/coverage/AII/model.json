@@ -1,0 +1,39 @@
+{
+ "type": "financial",
+ "ticker": "AII",
+ "_sources": "coverage/AII/sources.md; scenarios are judgment",
+ "price": 29.79,
+ "price_date": "2026-11-24",
+ "tangible_book_per_share": 19.9775,
+ "payout_ratio": 0.19,
+ "scenarios": {
+  "Bad": {
+   "prob": 0.25,
+   "roe_y1": 0.03,
+   "roe_y3": 0.08,
+   "price_to_book_y3": 0.75,
+   "share_change": 0.0
+  },
+  "Weak": {
+   "prob": 0.25,
+   "roe_y1": 0.15,
+   "roe_y3": 0.12,
+   "price_to_book_y3": 1.2,
+   "share_change": 0.0
+  },
+  "Expected": {
+   "prob": 0.35,
+   "roe_y1": 0.24,
+   "roe_y3": 0.18,
+   "price_to_book_y3": 1.5,
+   "share_change": 0.0
+  },
+  "Strong": {
+   "prob": 0.15,
+   "roe_y1": 0.3,
+   "roe_y3": 0.25,
+   "price_to_book_y3": 1.9,
+   "share_change": 0.0
+  }
+ }
+}

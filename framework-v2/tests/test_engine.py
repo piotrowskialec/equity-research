@@ -53,6 +53,16 @@ class Growth(unittest.TestCase):
         v += f * 1.03 / 0.07 / 1.1 ** 10
         self.assertAlmostEqual(v, 1000, places=3)
 
+    def test_growth_dividends_from_fcf(self):
+        # Flat revenue 1000, margin 10%, 10 shares, 50% payout: 5 per share a year, 15 over 3 years.
+        c = {"price": 100.0, "shares_mn": 10, "net_debt_mn": 0, "revenue0_mn": 1000, "fcf0_mn": 100,
+             "dividend_payout_of_fcf": 0.5,
+             "scenarios": {"s": {"prob": 1.0, "growth_y1": 0.0, "growth_y3": 0.0, "margin_y3": 0.10,
+                                 "multiple_y3": 10, "share_change": 0}}}
+        scen, _ = growth.project(c)
+        self.assertAlmostEqual(scen["s"]["divs"], 15.0, places=9)
+        self.assertAlmostEqual(scen["s"]["price"], 100.0, places=9)
+
 
 class Financial(unittest.TestCase):
     def test_book_grows_by_retained_earnings(self):
@@ -61,6 +71,22 @@ class Financial(unittest.TestCase):
         scen, _ = financials.project(c)
         self.assertAlmostEqual(scen["s"]["price"], 10 * 1.05 ** 3, places=9)
         self.assertAlmostEqual(scen["s"]["divs"], 0.5 * (1 + 1.05 + 1.05 ** 2), places=9)
+
+    def test_buyback_at_book_leaves_book_per_share_unchanged(self):
+        # ROE 0, P/B 1 throughout: a 5% buyback at book must not change book per share.
+        c = {"price": 10.0, "tangible_book_per_share": 10.0, "payout_ratio": 0.0,
+             "scenarios": {"s": {"prob": 1.0, "roe_y1": 0.0, "roe_y3": 0.0, "price_to_book_y3": 1.0,
+                                 "share_change": -0.05}}}
+        scen, rows = financials.project(c)
+        self.assertAlmostEqual(rows[-1]["tangible_book"], 10.0, places=2)
+
+    def test_buyback_above_book_shrinks_book_per_share(self):
+        # P/B 3 throughout, ROE 0, 10% buyback in year 1: book per share = (10 - 0.1*30) / 0.9.
+        c = {"price": 30.0, "tangible_book_per_share": 10.0, "payout_ratio": 0.0,
+             "scenarios": {"s": {"prob": 1.0, "roe_y1": 0.0, "roe_y3": 0.0, "price_to_book_y3": 3.0,
+                                 "share_change": -0.10}}}
+        _, rows = financials.project(c)
+        self.assertAlmostEqual(rows[0]["tangible_book"], (10 - 3.0) / 0.9, places=2)
 
     def test_fair_price_to_book(self):
         self.assertAlmostEqual(financials.fair_price_to_book(0.15, 0.10, 0.05), 2.0)

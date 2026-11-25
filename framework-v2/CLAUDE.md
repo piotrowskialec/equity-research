@@ -32,7 +32,8 @@ python3 -m engine coverage/<TICKER>/model.json coverage/<TICKER>/projection.csv
 | Type | Value comes from | Model |
 |---|---|---|
 | Growth | Free cash flow after stock pay, priced at a year-3 multiple | `engine/growth.py` |
-| Financial | Tangible book value grown by retained earnings, priced at a year-3 price / book | `engine/financials.py` |
+| Financial (banks, insurers, brokers, lenders) | Tangible book value grown by retained earnings, priced at a year-3 price / book; buybacks at market price | `engine/financials.py` |
+| Capital-light financial (asset managers, exchanges) | As growth: FCF after stock pay, with dividends from FCF | `engine/growth.py` |
 | Biotech | Each drug: peak sales × chance of approval, discounted; plus cash, minus burn | `engine/biotech.py` |
 
 Every model needs 3–4 scenarios whose chances add to 100%, starting with the bad one. The engine prints the expected return, compounded return, chance of loss, worst case, buy-below and trim-above prices.

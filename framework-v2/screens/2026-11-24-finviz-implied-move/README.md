@@ -78,4 +78,4 @@ python3 screens/2026-11-24-finviz-implied-move/implied_move_score.py
 ```
 
 ## Follow-up (2026-11-24)
-Ranked on FCF after stock pay, RELY was the strongest growth name and got a full 3-year report: **WATCH, buy below $19.16** at $21.46 ([report](../../coverage/RELY/report-2026-11-24.md)). The financial names (SLDE, AII, HCI, XZO, MIAX, SEIC, TROW, ETOR, SII) have not been valued on the 3-year financial model yet.
+Ranked on FCF after stock pay, RELY was the strongest growth name and got a full 3-year report: **WATCH, buy below $19.16** at $21.46 ([report](../../coverage/RELY/report-2026-11-24.md)). The financial names were then valued on 3-year models: **none clears 15% a year today.** Closest to a buy level: AII (buy below $27.49, price $29.79). See `portfolio/watchlist.md`. XZO fails the liquidity floor; ETOR and SII have stale (2025) data; MKTX is being bought for cash.

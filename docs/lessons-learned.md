@@ -55,3 +55,15 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 | The first pick was underwritten with the legacy 30-year foundation memo, because that skill was the only one visible from the repo root. It said "Foundation Buy at $21.46". Rerun on the 3-year engine, the same inputs gave 10.7% a year, below the 15% bar: **WATCH, buy below $19.16**. | **Use the 3-year framework (`framework-v2/`, `valuation-3y`, `python3 -m engine`) for every new valuation.** The 30-year skill is now marked legacy, and `valuation-3y` is linked into the root `.claude/skills/` so it's the one that loads. |
 | The long horizon hid the downside. Over 30 years a 15%-weight severe bear is diluted; over 3 years a −58% bad case and a 45% chance of loss dominate. | Report the chance of loss and the worst case next to the expected return, and buy only at the buy-below price. |
 | The 3-year answer depends heavily on the year-3 multiple: 20% lower multiples cut the expected return from 10.7% to 3.7% a year. | Always print the multiple-minus-20% run and keep a tranche at that buy-below level. |
+
+### Valuing the financial names (2026-11-24)
+| What happened | Rule |
+|---|---|
+| `engine/financials.py` divided book per share by (1 + share change). That raised book per share even for a buyback at book, and ignored that buybacks above book shrink it. | **Fixed:** buybacks and issuance happen at that year's modelled price. Two tests pin it, one at book and one at 3x book. |
+| On the book model, SEIC (5.8x tangible book) showed its Strong case *below* its Weak case, because heavy buybacks at 6x book destroy tangible book on paper. | Value capital-light financials (asset managers, exchanges) on the growth model (FCF after stock pay). Keep the book model for banks, insurers, brokers and lenders. The skill and `framework-v2/CLAUDE.md` now say so. |
+| The growth model had no dividends, which would have understated TROW (pays ~90% of FCF) by ~5% a year. | **Added** `dividend_payout_of_fcf` to `engine/growth.py`, with a test. |
+| MIAX's 29% ROE came from investment, derivative and business-sale gains. | Strip one-off gains before using ROE or earnings. |
+| HCI owns 83.6% of Exzeo. The stake is worth ~$1.10bn at market but carried near book, so a book model misprices HCI. | Flag a listed stake and hold the rating until a sum-of-parts check is done. |
+| The first AII and MIAX bad cases were milder than their real 2-year drawdowns (−37.5%, −48%). | Run the drawdown check for every name before writing. The bad case must be at least as bad as the worst actual drawdown. |
+| XZO passed the screen but its 20-day average trading was $4.3M. | Check the $5M floor on a 20-day average, not one day. |
+| Report text for six names was written by hand at first. | `framework-v2/tools/gen_reports_2026-11-24.py` builds the reports from the models, so the numbers and the text can't drift apart. |
