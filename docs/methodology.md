@@ -1,5 +1,7 @@
 # Methodology
 
+> **2026-11-24: the repo uses 3-year projections only** (`framework-v2/`). The 10- and 30-year valuation rules below are kept for the legacy memos in `memos/`.
+
 These rules apply to every memo and screen in this repo. Read [`lessons-learned.md`](lessons-learned.md) first: it records past mistakes and the rule that prevents each. The investor profile and exclusions are in [`CLAUDE.md`](../CLAUDE.md).
 
 ## 1. Data sources and how much to trust them

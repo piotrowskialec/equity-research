@@ -39,15 +39,10 @@ From the [DECK memo](../memos/DECK-foundation-memo-2026-10-16.md). Funded from n
 - Inventory growth more than 10pp above revenue growth for 2 quarters, or funded debt taken on for buybacks
 - Ethics gate: a credible forced- or child-labour finding in the supplier base means immediate exit
 
-## RELY: target 4% of portfolio (2026-11-24)
-From the [RELY memo](../memos/RELY-foundation-memo-2026-11-24.md). Diversifies the book away from semiconductors (fintech / payments). The severe bear loses ~67%, so the position is capped well under the ~7.5% ruin limit.
-- [ ] **Tranche 1 (1.5%)**: price ≤ $23 (no company event before mid-February 2027)
-- [ ] **Tranche 2 (1%)**: Q4 FY26 (~Feb 2027) revenue growth ≥ 18%, take rate down ≤ 10bp YoY, FY27 revenue guide ≥ 15%; CEO-change and legal-proceedings checks done
-- [ ] **Tranche 3 (1%)**: price ≤ $18 with the thesis intact
-- [ ] **Tranche 4 (0.5%)**: price ≤ $15 with all of the above still holding
+## RELY: WATCH (3-year model, 2026-11-24)
+Replaces the same-day 30-year plan. From the [3-year report](../framework-v2/coverage/RELY/report-2026-11-24.md). No buy at $21.46 (expected 10.7%/yr < 15%).
+- [ ] **Tranche 1 (2%)**: price ≤ $19.16
+- [ ] **Tranche 2 (1.5%)**: after Q4 FY26 (~Feb 2027), FY27 guide ≥ 15% growth and take rate down ≤ 10bp YoY; CEO-change and legal-proceedings checks done
+- [ ] **Tranche 3 (1.5%)**: price ≤ $15.73 (buy-below with year-3 multiples 20% lower)
 
-**Exit triggers (any one):**
-- Revenue growth below 12% for 2 quarters, or active customers down YoY
-- Transaction margin below 62% for 2 quarters, or owner-FCF margin below 8% for a year
-- Net share count rising > 3% a year, or debt-funded buybacks
-- Ethics gate: any regulator finding of deceptive fee or FX disclosure means immediate exit
+**Exit triggers (any one):** revenue growth < 12%; transaction margin < 62% or FCF after stock pay < 8% of revenue for a year; net share count still rising at the FY26 10-K; any regulator finding of deceptive fee or FX disclosure.

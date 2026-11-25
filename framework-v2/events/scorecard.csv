@@ -1,1 +1,2 @@
 event_date,ticker,event,predicted_scenario,predicted_chance,price_before,price_after_1d,price_after_30d,actual_outcome,hit,notes
+2027-02-17 (est.),RELY,Q4 FY26 results,Bad 9.11 / Weak 19.24 / Expected 34.07 / Strong 59.26 (3-yr prices),20/25/40/15,21.46,,,,,prediction made 2026-11-24; fill in after the report

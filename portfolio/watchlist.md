@@ -27,4 +27,4 @@ For the live brokerage portfolio's FCF review and monthly DCA plan, see [fcf-dca
 | PTC | Being bought by Schneider Electric for $205 a share in cash; upside capped |
 | MU, SNDK | Free cash flow at a memory-cycle peak |
 | LVS, SEZL, GEN, FICO, MSCI | Gambling, consumer lending, or too much debt |
-| **RELY** | **Foundation Buy** (staged; top pick of the 2026-11-24 Finviz screen) | $21.46 (2026-11-24) | $33 / $37 probability-weighted | T1 ≤ $23, T3 ≤ $18, T4 ≤ $15 | $18–33 | $37 | Q4 FY26 results, ~2027-02-17 (estimated) | [memo](../memos/RELY-foundation-memo-2026-11-24.md) |
+| **RELY** | **WATCH** (3-year model; see framework-v2) | $21.46 (2026-11-24) | 3-year: expected 10.7%/yr; buy below $19.16 | Buy ≤ $19.16 (2%), add after Q4 FY26 if guide ≥ 15%, add ≤ $15.73 | — | $25.18 | Q4 FY26 results, ~2027-02-17 (estimated) | [3-year report](../framework-v2/coverage/RELY/report-2026-11-24.md) |

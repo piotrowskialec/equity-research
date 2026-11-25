@@ -48,3 +48,10 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 | MetricDuck's TTM capex counted only PP&E and missed capitalized software, so its FCF was ~$14M above the company's definition. | Rebuild FCF from the release's own reconciliation when it exists. |
 | For a payments company, customer-fund flows could have inflated operating cash flow. | Check where customer funds sit (RELY: financing) before trusting OCF. |
 | The top-ranked name also had the fattest tail (a severe bear of −10%/yr). | Size from the ruin check (severe-bear loss × position ≤ 5% of the portfolio), not from upside. |
+
+### Horizon: 3 years only (2026-11-24)
+| What happened | Rule |
+|---|---|
+| The first pick was underwritten with the legacy 30-year foundation memo, because that skill was the only one visible from the repo root. It said "Foundation Buy at $21.46". Rerun on the 3-year engine, the same inputs gave 10.7% a year, below the 15% bar: **WATCH, buy below $19.16**. | **Use the 3-year framework (`framework-v2/`, `valuation-3y`, `python3 -m engine`) for every new valuation.** The 30-year skill is now marked legacy, and `valuation-3y` is linked into the root `.claude/skills/` so it's the one that loads. |
+| The long horizon hid the downside. Over 30 years a 15%-weight severe bear is diluted; over 3 years a −58% bad case and a 45% chance of loss dominate. | Report the chance of loss and the worst case next to the expected return, and buy only at the buy-below price. |
+| The 3-year answer depends heavily on the year-3 multiple: 20% lower multiples cut the expected return from 10.7% to 3.7% a year. | Always print the multiple-minus-20% run and keep a tranche at that buy-below level. |

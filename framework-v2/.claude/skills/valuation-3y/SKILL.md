@@ -5,6 +5,8 @@ description: Build a 3-year company report for one biotech, financial or growth 
 
 # Company report, 3-year horizon
 
+Run everything from `framework-v2/` (`cd framework-v2`): every path below is relative to it. This is the repo's only valuation method since 2026-11-24. Read `../docs/lessons-learned.md` first.
+
 Output, in `coverage/<TICKER>/`:
 - `model.json`: inputs for the engine, each with its source
 - `projection.csv`: engine output

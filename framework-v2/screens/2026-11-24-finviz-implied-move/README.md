@@ -76,3 +76,6 @@ Rerun from `framework-v2/`:
 ```
 python3 screens/2026-11-24-finviz-implied-move/implied_move_score.py
 ```
+
+## Follow-up (2026-11-24)
+Ranked on FCF after stock pay, RELY was the strongest growth name and got a full 3-year report: **WATCH, buy below $19.16** at $21.46 ([report](../../coverage/RELY/report-2026-11-24.md)). The financial names (SLDE, AII, HCI, XZO, MIAX, SEIC, TROW, ETOR, SII) have not been valued on the 3-year financial model yet.
