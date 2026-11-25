@@ -1,0 +1,15 @@
+# Start-of-session connector check
+
+Run before any session that produces numbers. Log the result in `logs/<date>-connectors.md`.
+
+| # | Call | Pass if |
+|---|---|---|
+| 1 | MetricDuck `get_stock_price("MSFT")` | Returns a close dated within 3 trading days |
+| 2 | MetricDuck `get_financials("MSFT", statements=["cashflow"], years=1)` | Returns cash flow with filing links |
+| 3 | Massive `call_api("/v2/aggs/ticker/MSFT/prev")` | Returns the previous day's bar |
+| 4 | Web search for "MSFT investor relations" | Returns results |
+
+If 1–2 fail: no new fundamentals this session; say so in every output.
+If 3 fails: use MetricDuck closes and label them end-of-day.
+
+Last result (2026-11-25): MetricDuck ✅, Massive ✅, Bigdata.com ❌ (credits), FMP ❌ (plan).

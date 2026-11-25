@@ -1,0 +1,54 @@
+# Single source of settings. CLAUDE.md states the rules; this file holds the values.
+
+investor_profile:
+  motto: "an ethical investor, not a gambler"
+  horizon_years: 10                    # projections stop at year 10
+  instruments: [equities, etfs]        # no options, leverage, crypto or shorts in this framework
+
+hurdles:
+  discount_rates: [0.09, 0.10, 0.11]
+  terminal_growth: 0.03
+  add_up_to_expected_return: 0.10      # buy at or below the price giving this 10-year return
+  trim_expected_return: 0.06
+  exit_multiples_true_fcf: {bear: 12, base: 16.7, bull: 22}
+  max_position_at_cost: 0.07
+  min_market_cap_usd_bn: 2
+  stale_data_days: 30
+
+exclusions:
+  tickers: [BRK.A, BRK.B, COST, LLY]
+  categories:
+    - low-margin retail
+    - conglomerates
+    - pharmaceuticals
+    - pre-revenue binary biotech
+    - gambling, casinos and sports betting
+    - predatory or high-cost consumer lending
+    - tobacco
+    - controversial weapons
+  ethics_gate_years: 3                 # regulator finding of deceptive practice
+
+coverage:                              # DECIDE: confirm or edit this list
+  focus: [NVDA, AMD, MSFT, GOOGL, META, AAPL, IBM, PLTR, IONQ, TSLA, MP, VRT, RIOT]
+  carried_over: [INTU, ADSK, DECK, VEEV, LONN.SW, DHR, GRBK, GNTX]   # from the old repo; keep or drop
+
+data_sources:
+  primary:
+    fundamentals: MetricDuck           # SEC EDGAR, filing-linked
+    prices: Massive
+  secondary: [web_search, web_fetch]
+  disabled:                            # failed on 2026-11-25; re-test before re-enabling
+    Bigdata.com: out of credits
+    FMP: plan too low for quotes
+    metricduck_standalone: blocked by network policy
+  optional_hosts_to_allow: [www.sec.gov, data.sec.gov, api.stlouisfed.org]   # direct backup only
+
+skills:
+  core: [foundation-10y-projection]
+  supporting:
+    - anthropic-skills:deep-research   # industry and competitor work
+    - dataviz                          # scenario fans, FCF bridges
+    - anthropic-skills:xlsx            # spreadsheet versions of models
+    - anthropic-skills:pdf             # annual reports, third-party research
+    - artifact-design                  # publishing finished memos
+    - loop                             # recurring level checks
