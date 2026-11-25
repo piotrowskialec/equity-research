@@ -5,3 +5,10 @@
 - Output: `screens/2026-11-25-candidates/` (README and 6 data files).
 - Shortlist: EVER, QNST, HALO, ACGL, AX, ZION, JANX, WVE, KURA. No ratings: models not built yet.
 - Gaps: debt and cash missing for NBIX, DUOL, FRSH; options-implied moves and 2-year drawdowns not pulled; earnings dates estimated.
+
+## Corrections (same day)
+- Trading floor now measured over 20 days for all nine shortlisted names (was 18 days for JANX, unmeasured for HALO, ACGL, AX, ZION).
+- Acquisition-driven exclusions (OMC, EVTC, LYTS, DNOW, ALSN, GVA, JBTM) now backed by goodwill history (`goodwill_checks.csv`).
+- Event dates now carry a basis (`event_dates.csv`); KURA's next event identified (ASH 2026 oral presentations, early December).
+- HALO's 27% fall in 20 days explained in the README (Q3 reaction, downgrade, Merck patent dispute).
+- AX risk note written from memory replaced with "not yet checked".

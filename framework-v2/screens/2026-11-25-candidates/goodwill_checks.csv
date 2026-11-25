@@ -1,0 +1,8 @@
+ticker,quarter_before,goodwill_before_mn,quarter_after,goodwill_after_mn,change,reading,source
+OMC,2025-09-30,10915.2,2025-12-31,18641.4,+71%,large acquisition in Q4 2025,MetricDuck get_metric_history goodwill (10-Q/10-K linked)
+DNOW,2025-09-30,235,2025-12-31,617,+163%,large acquisition in Q4 2025,same
+EVTC,2025-09-30,779.7,2026-06-30,1070.5,+37%,acquisitions Q4 2025 and Q2 2026,same
+LYTS,2025-12-31,64.1,2026-03-31,208.4,+225%,large acquisition in Q1 2026,same
+ALSN,2025-12-31,2075,2026-03-31,2827,+36%,large acquisition in Q1 2026,same
+GVA,2025-06-30,215.2,2025-09-30,391.7,+82%,acquisition in Q3 2025,same
+JBTM,2024-12-31,769.1,2025-03-31,2834.1,+268%,merger in Q1 2025,same

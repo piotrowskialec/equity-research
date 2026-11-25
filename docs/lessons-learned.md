@@ -102,3 +102,6 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 | A wide growth screen pulled in banks, insurers, oil, gold and memory producers. | Exclude FIN and RE from the growth screen, and drop commodity producers as cyclical. |
 | Each Massive `store_as` call without a workspace creates a new workspace. | Pass the first call's workspace handle to every later call so one SQL query covers all tickers. |
 | A risk note for AX was written from memory. | Write "not yet checked" instead; the full report does the ethics check from sources. |
+| Names were left out as "growth by acquisition" from memory, and large caps were waved through the trading floor as "obviously liquid". | Every exclusion needs data: a goodwill jump in `get_metric_history(ticker, "goodwill", "Q")` shows a deal (OMC +71%, DNOW +163% in one quarter). Measure the 20-day trading floor for every shortlisted name, large or small. |
+| Event dates were written as "~late Feb (estimate)" with no basis. | Put each date and its basis (last year's release 8-K via `list_filings(form_subtype="8-K-earnings")`, or company guidance) in the screen's `event_dates.csv`. |
+| HALO fell 27% in the 20 days before the screen and the screen didn't say why. | Check the 20-day price change of every shortlisted name; explain any move over 15% before it goes forward. |
