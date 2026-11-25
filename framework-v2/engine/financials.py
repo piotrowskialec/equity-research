@@ -24,10 +24,15 @@ def project(c):
             roe = interp(s["roe_y1"], s["roe_y3"], t, 1, HORIZON)
             eps = roe * tbv
             div = eps * payout
-            # share_change < 0 (buybacks at book) spreads the same book over fewer shares.
-            tbv = (tbv + eps - div) / (1 + s.get("share_change", 0.0))
-            divs += div
             ptb = interp(c["price"] / tbv0, s["price_to_book_y3"], t, 0, HORIZON)
+            # Buybacks (share_change < 0) or issuance (> 0) happen at that year's market price,
+            # not at book: buying back above book shrinks tangible book per share.
+            # Fixed 2026-11-24; the old formula divided book by (1 + share_change), which
+            # raised book per share even for a buyback at book. See docs/lessons-learned.md.
+            sc = s.get("share_change", 0.0)
+            tbv_pre = tbv + eps - div
+            tbv = (tbv_pre + sc * ptb * tbv_pre) / (1 + sc)
+            divs += div
             rows.append({"scenario": name, "year": t, "roe": round(roe, 4), "eps": round(eps, 2),
                          "dividend": round(div, 2), "tangible_book": round(tbv, 2),
                          "price_to_book": round(ptb, 2), "price": round(tbv * ptb, 2)})

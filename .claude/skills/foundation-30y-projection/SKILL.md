@@ -1,9 +1,11 @@
 ---
 name: foundation-30y-projection
-description: Build an institutional foundation underwriting memo for one listed company. It covers an owner-FCF reverse DCF, four scenarios (severe bear / bear / base / bull) with multiple compression, a 30-year year-by-year price projection CSV, probability-weighted fair value, sizing, a tranche plan, exit triggers and an ethics gate, following this repo's templates/foundation-memo-template.md. Use it whenever the user asks for a "30-year projection", "same projection as Veeva/Danaher/Lonza", a "foundation memo", a fair value or "what is X worth", a reverse DCF, bull/base/bear scenarios, or a "deep dive" on a single stock in the coverage universe, even if they don't say "memo". Do not use it for pre-revenue binary biotechs (use an rNPV/catalyst model instead, like models/eikn_model.py) or for multi-stock screens.
+description: LEGACY (retired 2026-11-24). Builds a 30-year foundation memo. Do not use for new work; the repo moved to 3-year projections. For "what is X worth", fair value, scenarios, a deep dive or a first pick, use the valuation-3y skill in framework-v2 instead. Use this only when the user explicitly asks to re-run or read an old 30-year memo.
 ---
 
-# Foundation memo with 30-year projection
+# Foundation memo with 30-year projection (LEGACY)
+
+> Retired 2026-11-24: the repo uses 3-year projections only. New work goes through `framework-v2/.claude/skills/valuation-3y`. See `docs/lessons-learned.md`.
 
 This skill turns one ticker into three files, the same way the VEEV, DHR and LONN memos were built:
 - `memos/<TICKER>-foundation-memo-<date>.md`

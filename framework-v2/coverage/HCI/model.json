@@ -1,0 +1,39 @@
+{
+ "type": "financial",
+ "ticker": "HCI",
+ "_sources": "coverage/HCI/sources.md; scenarios are judgment",
+ "price": 189.69,
+ "price_date": "2026-11-24",
+ "tangible_book_per_share": 90.1498,
+ "payout_ratio": 0.06,
+ "scenarios": {
+  "Bad": {
+   "prob": 0.25,
+   "roe_y1": 0.05,
+   "roe_y3": 0.1,
+   "price_to_book_y3": 1.1,
+   "share_change": 0.0
+  },
+  "Weak": {
+   "prob": 0.25,
+   "roe_y1": 0.18,
+   "roe_y3": 0.14,
+   "price_to_book_y3": 1.5,
+   "share_change": -0.02
+  },
+  "Expected": {
+   "prob": 0.35,
+   "roe_y1": 0.26,
+   "roe_y3": 0.2,
+   "price_to_book_y3": 2.0,
+   "share_change": -0.03
+  },
+  "Strong": {
+   "prob": 0.15,
+   "roe_y1": 0.32,
+   "roe_y3": 0.27,
+   "price_to_book_y3": 2.5,
+   "share_change": -0.03
+  }
+ }
+}

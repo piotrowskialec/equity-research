@@ -21,6 +21,10 @@ The active system is **[`framework-v2/`](framework-v2/)**.
 | Folder map and weekly routine | [`framework-v2/README.md`](framework-v2/README.md) |
 | Valuation models | [`framework-v2/engine/`](framework-v2/engine/) |
 | Upcoming events and prediction scorecard | [`framework-v2/events/`](framework-v2/events/) |
+| Company reports (one folder per ticker) | [`framework-v2/coverage/`](framework-v2/coverage/) |
+| Watchlist: rating, buy-below, trim-above | [`framework-v2/portfolio/watchlist.md`](framework-v2/portfolio/watchlist.md) |
+| Screens | [`framework-v2/screens/`](framework-v2/screens/) |
+| **Lessons learned (read first)** | [`docs/lessons-learned.md`](docs/lessons-learned.md) |
 
 ```bash
 cd framework-v2
@@ -32,7 +36,8 @@ python3 -m unittest discover tests                       # check the models
 | Type | Value comes from |
 |---|---|
 | Growth | Free cash flow after stock pay, priced at a year-3 multiple |
-| Financial | Tangible book value grown by kept earnings, priced at a year-3 price / book |
+| Financial (banks, insurers, brokers, lenders) | Tangible book value grown by kept earnings, priced at a year-3 price / book; buybacks at market price |
+| Capital-light financial (asset managers, exchanges) | As growth: free cash flow after stock pay, plus dividends |
 | Biotech | Each drug: peak sales × chance of approval (industry pass rates by trial stage), plus cash, minus spending |
 
 Each model gives the same answer: expected return per year, chance of loss, worst case, buy-below and trim-above prices.
@@ -47,11 +52,13 @@ Each model gives the same answer: expected return per year, chance of loss, wors
 | Order | Source | Status | Used for |
 |---|---|---|---|
 | 1 | **MetricDuck** | ✅ Working | SEC financial statements, filing text, earnings dates and call transcripts, screens. Every figure links to its filing. |
-| 1 | **Massive** | ✅ Working | Prices, price history, options (for the market's expected move before an event) |
+| 1 | **Massive** | ✅ Working (about 5 calls a minute; no options-chain snapshot, IV history or earnings calendar on this plan) | Prices, price history, option contract lists and daily option closes (for the market's expected move before an event) |
 | 2 | Web search and fetch | ✅ Working | Company releases, trial details (ClinicalTrials.gov), FDA dates, news. Cited with link and date. |
 | — | Bigdata.com | ❌ Off: out of credits | — |
 | — | FMP | ❌ Off: plan too low | — |
 | — | Standalone `metricduck` server, Slack, BigQuery | ❌ Not connecting | — |
+
+**Legacy:** the 30-year foundation memos in [`memos/`](memos/) were retired on 2026-11-24 and are kept only as a record.
 
 **Known gaps:**
 - No source for analyst estimates is connected, so "beat or miss versus expectations" can't be measured yet.

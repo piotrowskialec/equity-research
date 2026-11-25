@@ -3,6 +3,8 @@
 Each scenario sets revenue growth (year 1 and year 3), the FCF margin reached in year 3,
 the EV / FCF multiple the market pays in year 3, and yearly share-count change.
 Price in year t = (FCF_t x multiple_t - net debt) / shares_t.
+Optional "dividend_payout_of_fcf" (default 0): share of each year's FCF paid as dividends,
+added to the return as cash (not reinvested). Added 2026-11-24 for dividend payers (TROW).
 """
 from .common import HORIZON, interp
 
@@ -35,7 +37,8 @@ def project(c):
 
     scenarios, rows = {}, []
     for name, s in c["scenarios"].items():
-        rev, sh = rev0, shares
+        rev, sh, divs = rev0, shares, 0.0
+        payout = s.get("dividend_payout_of_fcf", c.get("dividend_payout_of_fcf", 0.0))
         for t in range(1, HORIZON + 1):
             rev *= 1 + interp(s["growth_y1"], s["growth_y3"], t, 1, HORIZON)
             margin = interp(margin0, s["margin_y3"], t, 0, HORIZON)
@@ -43,9 +46,10 @@ def project(c):
             mult = interp(mult0, s["multiple_y3"], t, 0, HORIZON) if mult0 else s["multiple_y3"]
             sh *= 1 + s.get("share_change", 0.0)
             fcf = rev * margin
+            divs += max(fcf, 0.0) * payout / sh
             px = (fcf * mult - net_debt) / sh
             rows.append({"scenario": name, "year": t, "revenue_mn": round(rev, 1),
                          "fcf_margin": round(margin, 4), "fcf_mn": round(fcf, 1),
                          "multiple": round(mult, 2), "shares_mn": round(sh, 2), "price": round(px, 2)})
-        scenarios[name] = {"prob": s["prob"], "price": px, "divs": 0.0}
+        scenarios[name] = {"prob": s["prob"], "price": px, "divs": divs}
     return scenarios, rows

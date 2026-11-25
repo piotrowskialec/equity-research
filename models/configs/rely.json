@@ -1,0 +1,14 @@
+{
+ "ticker": "RELY", "currency": "USD", "price": 21.46, "shares_bn": 0.223553,
+ "net_debt_bn": -0.666144, "non_operating_assets_bn": 0.0,
+ "owner_fcf0_bn": 0.2323, "revenue0_bn": 1.9000, "first_projection_year": 2027,
+ "dividend_payout_of_fcf": 0.0, "terminal_growth": 0.03,
+ "discount_rates": [0.08, 0.09, 0.10, 0.11], "fair_value_hurdles": [0.09, 0.10], "risk_free": 0.04,
+ "sensitivity_multiples": [10, 14, 18, 22, 26],
+ "scenarios": {
+  "Severe bear": {"prob": 0.15, "growth": [0.03, 0.01, 0.01], "margin10": 0.06, "margin30": 0.06, "mult10": 8,  "mult30": 7,  "share_change": 0.010},
+  "Bear":        {"prob": 0.20, "growth": [0.12, 0.04, 0.02], "margin10": 0.10, "margin30": 0.10, "mult10": 12, "mult30": 10, "share_change": 0.000},
+  "Base":        {"prob": 0.45, "growth": [0.19, 0.08, 0.03], "margin10": 0.15, "margin30": 0.15, "mult10": 18, "mult30": 14, "share_change": -0.010},
+  "Bull":        {"prob": 0.20, "growth": [0.22, 0.11, 0.04], "margin10": 0.19, "margin30": 0.20, "mult10": 22, "mult30": 16, "share_change": -0.015}
+ }
+}

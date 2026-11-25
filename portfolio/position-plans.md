@@ -38,3 +38,11 @@ From the [DECK memo](../memos/DECK-foundation-memo-2026-10-16.md). Funded from n
 - Gross margin below 52% for 2 quarters (measured excluding any one-off IEEPA tariff refund)
 - Inventory growth more than 10pp above revenue growth for 2 quarters, or funded debt taken on for buybacks
 - Ethics gate: a credible forced- or child-labour finding in the supplier base means immediate exit
+
+## RELY: WATCH (3-year model, 2026-11-24)
+Replaces the same-day 30-year plan. From the [3-year report](../framework-v2/coverage/RELY/report-2026-11-24.md). No buy at $21.46 (expected 10.7%/yr < 15%).
+- [ ] **Tranche 1 (2%)**: price ≤ $19.16
+- [ ] **Tranche 2 (1.5%)**: after Q4 FY26 (~Feb 2027), FY27 guide ≥ 15% growth and take rate down ≤ 10bp YoY; CEO-change and legal-proceedings checks done
+- [ ] **Tranche 3 (1.5%)**: price ≤ $15.73 (buy-below with year-3 multiples 20% lower)
+
+**Exit triggers (any one):** revenue growth < 12%; transaction margin < 62% or FCF after stock pay < 8% of revenue for a year; net share count still rising at the FY26 10-K; any regulator finding of deceptive fee or FX disclosure.
