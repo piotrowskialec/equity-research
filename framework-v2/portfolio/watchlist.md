@@ -13,3 +13,19 @@ One row per company. Levels come from each report and go stale after 30 days. Gr
 | SLDE | WATCH | $25.09 (2026-11-24) | $18.95 (+32% away) | $24.89 | 4.7% / 1.4% | -46% | Q4 FY26, 2027-02-23 (est.) | [report](../coverage/SLDE/report-2026-11-24.md) |
 
 Not valued: XZO (fails the $5M daily-trading floor: $4.3M 20-day average), ETOR and SII (foreign filers; latest full data 2025-12-31, older than the 30-day rule), MKTX (pending $167 cash takeover by ICE).
+
+## Candidates from the 2026-11-25 screen (not rated yet)
+Found by the screen; the engine rates them only after a full `valuation-3y` report. Details and sources: [`screens/2026-11-25-candidates/README.md`](../screens/2026-11-25-candidates/README.md).
+
+| Sector | Ticker | Why it's here | Next event (basis in `event_dates.csv`) |
+|---|---|---|---|
+| Growth | EVER | FCF after stock pay 12.5% of EV, revenue +24%, no debt | Q4 results ~2027-02-22 (est.) |
+| Growth | QNST | FCF after stock pay 9.6% of EV, revenue +29% | FQ2 results ~2027-02-04 (est.) |
+| Growth | HALO | FCF after stock pay 6.3% of EV, revenue +45%; fell 27% in 20 days | Q4 results ~2027-02-16 (est.) |
+| Financial | ACGL | ROE at its 6-year average (18%); 11.8% normalized earnings yield | Q4 results ~2027-02-08 (est.) |
+| Financial | AX | ROE 15.8–21.4% for 6 years; 11.7% normalized earnings yield | FQ2 results ~2027-01-28 (est.) |
+| Financial | ZION | P/B 1.18; 10.8% normalized earnings yield | Q4 results ~2027-01-19 (est.) |
+| Biotech | JANX | Trades below cash ($645M value vs $946M cash) | JANX007 data, 1H 2027 (guidance) |
+| Biotech | WVE | Value near cash; obesity readout | WVE-007 Phase 2a data, 2027 (guidance) |
+| Biotech → growth | KURA | Approved drug; value near cash | **ASH 2026, early December** (guidance) |
+

@@ -1,6 +1,12 @@
 # What this is
 Research for one investor: "an ethical investor, not a gambler." Find biotech, financial and growth stocks worth owning **before** a known event (earnings, trial results, FDA decisions, rate decisions) and estimate what they are worth **3 years** out. Research only. Nothing here places orders or is investment advice.
 
+# Start of every session
+1. Read the latest `logs/<date>/handoff.md`: where things stand and what's next.
+2. Read the standing rules at the top of `../docs/lessons-learned.md`.
+3. Run `tools/connector_check.md`.
+At the end of a session: add a dated entry to the lessons log, fold any new rule into the digest and into the agent or skill that does that work, and write a new handoff note.
+
 # The goal, in numbers
 - Buy only when the expected return is at least **15% a year over 3 years** and the worst case is survivable.
 - Rank ideas by **compounded return** (average of log returns, which punishes big losses), then by **worst-case loss**.

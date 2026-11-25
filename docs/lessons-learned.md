@@ -1,6 +1,38 @@
 # Lessons learned
 
-Mistakes made, or nearly made, while doing the work, and the rule that prevents each one. Read this before screening, pulling market data or scoring events. Add a dated entry at the end of every session that teaches something. Valuation-specific lessons stay in [`.claude/skills/foundation-30y-projection/references/method.md`](../.claude/skills/foundation-30y-projection/references/method.md).
+Mistakes made, or nearly made, while doing the work, and the rule that prevents each one. The **standing rules** below are the digest: read them before any screen, data pull, valuation or event score. The dated logs underneath are the evidence behind each rule. At the end of every session, add a dated log entry and, if it changes how work is done, update the digest and the agent or skill that does that work.
+
+## Standing rules (digest, updated 2026-11-25)
+
+**Sources and evidence**
+1. No figure, fact or reason from memory. If it isn't checked, write "not yet checked" or `MISSING`.
+2. Every exclusion needs data. Example: "growth was bought" needs a goodwill jump (`get_metric_history(ticker, "goodwill", "Q")`).
+3. Every date carries its basis (last year's release 8-K via `list_filings(form_subtype="8-K-earnings")`, or company guidance) and is labelled an estimate until the company confirms it.
+4. Save raw pulls to the screen folder as each batch arrives.
+
+**Screening**
+5. Prefilters must be looser than the real gates; test them on names known to pass.
+6. Growth: rank on (FCF − stock pay) ÷ EV, never headline FCF yield. Leave out financials, real estate and commodity producers.
+7. Financials: rank on six-year average ROE ÷ P/B at the latest close; flag current ROE above 1.5× its average or any one-off gain.
+8. Biotech: needs a dated catalyst in 3–12 months and cash runway past it plus 12 months. An approved product moves it to the growth model.
+9. Measure the $5M trading floor on a 20-day average for every shortlisted name, large or small.
+10. Explain any price move over 15% in the last 20 days before a name goes forward. A pinned price with very low volatility means check for a pending deal.
+
+**Valuation**
+11. The engine decides (`python3 -m engine`); never set a rating by hand. Targets live only in `config/framework.yaml`.
+12. Rebuild FCF from the company's own reconciliation; subtract stock pay; strip interest on cash that is counted as net cash.
+13. The bad case must be at least as bad as the stock's real worst 2-year fall (`worst_drawdown_2y`).
+14. Always run year-3 multiples 20% lower and report the change.
+15. Holding companies with a listed stake, life insurers and capital-light financials don't fit the book model: say so.
+
+**Engine and records**
+16. Check every model with a case simple enough to work out by hand; when fixing a bug, run the new test against the old code.
+17. Never overwrite a logged prediction: mark it superseded with the reason and add a corrected row.
+18. Generated text takes every number from the model run.
+
+**Tools**
+19. MetricDuck: stock pay is `stock_comp` via `get_metric_history` (not in `compare_companies`); debt and cash for many names at once via `screen_companies(tickers=[...])`.
+20. Massive: about 5 calls a minute; pass one workspace handle to every `store_as` call; options chain snapshots and the earnings calendar are not on the plan.
 
 ## 2026-11-24: Finviz screen → implied-move scores → first pick
 

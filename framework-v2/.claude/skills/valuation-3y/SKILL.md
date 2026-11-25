@@ -42,6 +42,11 @@ Sector, size, trading volume, banned categories and the deceptive-practice check
 - Holding companies with a listed stake (HCI owns 83.6% of Exzeo): book value misprices them. Say so and don't rate until a sum-of-parts check is done.
 - Strip one-off gains (investment, derivative, business-sale) from ROE before using it (MIAX).
 - Biotech: check the cash runway against the event date. Running out before year 3 means a share sale: put it in `planned_raise_mn`.
+- Stock pay comes from `get_metric_history(ticker, "stock_comp", period_type="TTM")`; `compare_companies` does not serve it.
+- Financials: use six years of ROE, not the latest year. A current ROE above 1.5× its average is a peak; the Expected case should not assume it lasts.
+- Growth from acquisitions (a goodwill jump in `get_metric_history(ticker, "goodwill", "Q")`) is not organic: base the growth path on organic growth.
+- `worst_drawdown_2y`: compute it from Massive daily closes (worst peak-to-trough fall inside any 2-year window) and save the series in `coverage/<TICKER>/`.
+- If the stock moved more than 15% in the last 20 days, find and cite the cause before writing scenarios.
 
 ## 4. Write `model.json` and run
 Format: see `engine/examples/<type>-example.json`. Required in every file: `price_date`, `worst_drawdown_2y` (real worst 2-year fall from Massive closes) and `single_event`. Biotech also: catalyst `date`, `cost_after_year3_mn` per drug, `chance_source` for any overridden chance. Never put targets (buy or trim returns) in a model file: the engine refuses them. Rules:
