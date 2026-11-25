@@ -1,0 +1,26 @@
+ticker,sector,price,next_event_est,implied_event_move_pct,move_band_low,move_band_high,near_term_implied_move_pct,hist_avg_abs_move_pct,score_implied_vs_hist,read,quality,notes
+MU,Technology,629.79,2026-12-16,3.7,606.59,652.99,12.9 (to 2026-12-11),7.4,0.50,options cheaper than history,A,
+PATH,Technology,11.98,2026-12-03,8.8,10.92,13.04,3.5 (to 2026-11-27),9.8,0.90,in line with history,A,
+INFY,Technology,12.49,2027-01-15,4.8,11.89,13.09,6.9 (to 2026-12-18),MISSING,,,C,C thin (2 contracts)
+SKHY,Technology,111.98,2027-01-28,0.0,,,20.6 (to 2027-01-15),MISSING,,,B,post-event straddle does not exceed normal variance: no event premium visible
+NXT,Technology,65.76,2027-01-26,8.3,60.28,71.24,18.5 (to 2027-01-15),10.5,0.80,options cheaper than history,C,C stale 2026-11-20: delta-adjusted; C thin (2 contracts); C thin (1 contracts)
+LOGI,Technology,100.16,2027-01-26,5.1,95.05,105.27,8.5 (to 2027-01-15),5.0,1.03,in line with history,C,C stale 2026-11-23: delta-adjusted; C thin (2 contracts); C stale 2026-11-23: delta-adjusted; P stale 2026-11-23: delta-adjusted
+SEIC,Financial,102.80,2027-01-27,,,,,3.8,,,n/a,no trades in the January ATM legs
+SNDK,Technology,77.95,2027-01-28,0.0,,,25.2 (to 2027-01-15),10.7,,,A,post-event straddle does not exceed normal variance: no event premium visible
+CRUS,Technology,115.72,2027-02-02,,,,,5.2,,,n/a,no trades in 3 of 4 ATM legs
+CTSH,Technology,60.98,2027-02-03,6.1,57.23,64.73,9.4 (to 2027-01-15),4.2,1.46,options richer than history,D,C stale 2026-11-23: delta-adjusted; P thin (4 contracts); C stale 2026-11-23: delta-adjusted; P stale 2026-11-23: delta-adjusted; P thin (2 contracts)
+TROW,Financial,103.09,2027-02-03,4.9,98.07,108.11,6.5 (to 2027-01-15),3.8,1.28,options richer than history,C,P stale 2026-11-20: delta-adjusted; P thin (3 contracts); P thin (2 contracts)
+MKTX,Financial,165.42,2027-02-05,,,,,3.7,,,n/a,"pending cash takeover: ICE pays $167/share, close expected H1 2027 (ICE release 2026-07-30); $165.42 = 0.95% spread; earnings move not meaningful"
+MNTN,Technology,4.88,2027-02-09,,,,19.7 (to 2027-01-15),22.9,,,n/a,C stale 2026-11-23: delta-adjusted; P from put-call parity; no listed expiry spans the next earnings date yet
+FRSH,Technology,12.76,2027-02-09,11.8,11.26,14.26,12.9 (to 2027-01-15),4.5,2.61,options richer than history,C,C thin (4 contracts); P thin (1 contracts); C thin (1 contracts); P from put-call parity
+ETOR,Financial,18.92,2027-02-10,7.6,17.48,20.36,12.2 (to 2027-01-15),MISSING,,,D,"C from put-call parity; P stale 2026-11-19, stock close that day not on file: unadjusted; C from put-call parity"
+RELY,Technology,21.46,2027-02-17,,,,7.2 (to 2026-12-18),14.0,,,n/a,C stale 2026-11-23: delta-adjusted; P thin (1 contracts); no listed expiry spans the next earnings date yet
+SLDE,Financial,25.09,2027-02-23,,,,,7.5,,,n/a,single stale leg; parity gave a negative put
+AII,Financial,29.79,2027-02-24,,,,,9.0,,,n/a,no listed options
+XZO,Financial,14.64,2027-02-24,,,,9.4 (to 2026-12-18),9.9,,,n/a,P from put-call parity; no listed expiry spans the next earnings date yet
+HCI,Financial,189.69,2027-02-24,,,,,6.1,,,n/a,no trades in 3 of 4 ATM legs
+MIAX,Financial,37.75,2027-02-24,,,,,4.3,,,n/a,no trades in the ATM legs
+INOD,Technology,31.38,2027-02-25,,,,14.2 (to 2026-12-18),16.2,,,n/a,C thin (2 contracts); P from put-call parity; no listed expiry spans the next earnings date yet
+ZM,Technology,88.40,2027-02-25,2.4,86.31,90.49,12.9 (to 2027-02-19),9.3,0.25,options cheaper than history,D,"C stale 2026-11-23: delta-adjusted; C thin (4 contracts); P stale 2026-11-19: delta-adjusted; C thin (1 contracts); P stale 2026-11-17, stock close that day not on file: unadjusted"
+SII,Financial,96.03,2027-02-25,,,,,MISSING,,,n/a,no trades in the ATM legs
+ITRN,Technology,45.01,,,,,,MISSING,,,n/a,"two single-contract trades, inconsistent with parity; next date unknown"
