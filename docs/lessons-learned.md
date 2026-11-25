@@ -192,3 +192,11 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 | The user asked for the single best ticker. Every name valued was WATCH. | Say so: no buy today, with buy-below prices. Ranking by compounded return still names the one to watch first (rule 26). |
 | The report checker passed a loose claim ("about 3x normal volume"); a hand check gave 3.6x. | Re-read headline claims by hand even when the checker passes (already in the skill). |
 
+
+## 2026-11-25: "diamond in the rough" screen (NMIH)
+
+| What happened | Rule |
+|---|---|
+| A financials screen for ROE > 14% at price ÷ book < 1.3 found NMIH, the first name of the day to pass the compounded-return gate (6.0%/yr). Quality near book value beat cheap-looking cash-flow yields. | When the growth screen comes up empty, screen financials for steady ROE near book value before giving up. |
+| MetricDuck `dividends_paid` showed $98.4M a year for NMIH, but the 10-Q had no shareholder-dividend fact; the figure matched the insurance subsidiary's statutory dividend capacity to its parent. | For insurers and banks, check a dividend figure against the 10-Q's common-dividend fact before entering `payout_ratio`. |
+| The 2-year drawdown again understated the 5-year one (NMIH −18.8% vs −41.8%). Third name of the day. | Rule 20 stands: fill years 3–5 from MetricDuck every time. |

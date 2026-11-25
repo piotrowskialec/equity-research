@@ -13,6 +13,7 @@ One row per company. Levels come from each report and go stale after 30 days. Gr
 | SLDE | WATCH | $25.09 (2026-11-24) | $18.95 (+32% away) | $24.89 | 4.7% / 1.4% | -46% | Q4 FY26, 2027-02-23 (est.) | [report](../coverage/SLDE/report-2026-11-24.md) |
 | MSFT | WATCH | $496.13 (2026-11-24) | $232.19 (+114% away) | $305.05 | −10.7% / −13.1% | −60% | Q2 FY27, ~2027-01-27 (est.) | [report](../coverage/MSFT/report-2026-11-25.md) |
 | EVER | WATCH | $27.53 (2026-11-24) | $23.19 (+19% away) | $30.47 | 8.6% / 1.3% | −70% | Q4 2026, ~2027-02-22 (est.) | [report](../coverage/EVER/report-2026-11-25.md) |
+| NMIH | WATCH | $39.33 (2026-11-24) | $32.89 (+20% away) | $43.21 | 8.3% / 6.0% | −43% | Q4 2026, ~2027-02-09 (est.) | [report](../coverage/NMIH/report-2026-11-25.md) |
 
 Not valued: XZO (fails the $5M daily-trading floor: $4.3M 20-day average), ETOR and SII (foreign filers; latest full data 2025-12-31, older than the 30-day rule), MKTX (pending $167 cash takeover by ICE).
 

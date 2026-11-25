@@ -58,3 +58,7 @@
   - JANX, WVE and KURA (biotech);
   - RELY and MIAX: their 2026-11-24 reports show higher compounded returns (9.9%, 10.3%), but their Bad cases still fail the drawdown gate. Rebuild before trusting.
 - **User decisions:** classify the Arch $5M NY penalty once its date and type are found (the Violation Tracker host is blocked here).
+- **"Diamond" screen (same day):**
+  - NMIH (mortgage insurer) is the best name found: WATCH, but it passes 6 of 7 gates, including compounded return (6.0%/yr).
+  - Buy below $32.89 vs $39.33.
+  - Watch: FHFA guidance on the 2026-10-22 mortgage-insurance cancellation Executive Order, and Q4 results ~2027-02-09.
