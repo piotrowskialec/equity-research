@@ -1,0 +1,51 @@
+"""Growth companies: value from free cash flow after stock pay.
+
+Each scenario sets revenue growth (year 1 and year 3), the FCF margin reached in year 3,
+the EV / FCF multiple the market pays in year 3, and yearly share-count change.
+Price in year t = (FCF_t x multiple_t - net debt) / shares_t.
+"""
+from .common import HORIZON, interp
+
+
+def implied_growth(ev, fcf0, rate, terminal=0.03, years=10):
+    """FCF growth per year for 10 years that today's EV assumes, at a given required return."""
+    def value(g):
+        v, f = 0.0, fcf0
+        for t in range(1, years + 1):
+            f *= 1 + g
+            v += f / (1 + rate) ** t
+        return v + f * (1 + terminal) / (rate - terminal) / (1 + rate) ** years
+
+    lo, hi = -0.5, 1.5
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if value(mid) < ev else (lo, mid)
+    return mid
+
+
+def project(c):
+    """Returns (scenarios for summarize, year-by-year rows)."""
+    price, shares = c["price"], c["shares_mn"]
+    net_debt = c.get("net_debt_mn", 0.0)
+    rev0, fcf0 = c["revenue0_mn"], c["fcf0_mn"]
+    if rev0 <= 0:
+        raise ValueError("growth model needs positive revenue")
+    ev = price * shares + net_debt
+    margin0, mult0 = fcf0 / rev0, (ev / fcf0 if fcf0 > 0 else None)
+
+    scenarios, rows = {}, []
+    for name, s in c["scenarios"].items():
+        rev, sh = rev0, shares
+        for t in range(1, HORIZON + 1):
+            rev *= 1 + interp(s["growth_y1"], s["growth_y3"], t, 1, HORIZON)
+            margin = interp(margin0, s["margin_y3"], t, 0, HORIZON)
+            # Cash-burning companies have no meaningful starting multiple: use the end multiple.
+            mult = interp(mult0, s["multiple_y3"], t, 0, HORIZON) if mult0 else s["multiple_y3"]
+            sh *= 1 + s.get("share_change", 0.0)
+            fcf = rev * margin
+            px = (fcf * mult - net_debt) / sh
+            rows.append({"scenario": name, "year": t, "revenue_mn": round(rev, 1),
+                         "fcf_margin": round(margin, 4), "fcf_mn": round(fcf, 1),
+                         "multiple": round(mult, 2), "shares_mn": round(sh, 2), "price": round(px, 2)})
+        scenarios[name] = {"prob": s["prob"], "price": px, "divs": 0.0}
+    return scenarios, rows

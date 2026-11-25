@@ -1,0 +1,63 @@
+---
+name: valuation-3y
+description: Build a 3-year company report for one biotech, financial or growth stock, before its next event (earnings, trial result, FDA decision). Gathers sourced data, writes the model file, runs the engine (growth, financial or biotech model), and writes the report with scenarios, buy and trim prices, event plan and position size. Use for "value X", "what is X worth", "report on X", "should I buy X before earnings / the readout", or any single-stock deep dive in this framework. Not for multi-stock screens.
+---
+
+# Company report, 3-year horizon
+
+Output, in `coverage/<TICKER>/`:
+- `model.json`: inputs for the engine, each with its source
+- `projection.csv`: engine output
+- `sources.md`: every figure, its link and date
+- `report-<YYYY-MM-DD>.md`: from `templates/company-report.md`
+
+## 1. Check the name is allowed
+Sector, size, trading volume, banned categories and the deceptive-practice check in `CLAUDE.md`. If it fails, stop and say why.
+
+## 2. Pick the model
+| The company… | Type |
+|---|---|
+| is a bank, insurer, broker, asset manager or lender | `financial` |
+| has no approved product, or one drug or trial drives most of its value | `biotech` |
+| otherwise (including commercial-stage biotech with positive cash flow) | `growth` |
+
+## 3. Gather data (load tools with ToolSearch: `+MetricDuck`, `+Massive`)
+- **Price:** Massive previous-day bar (`/v2/aggs/ticker/{T}/prev`). Write the date. Fallback: MetricDuck `get_stock_price`, labelled end-of-day.
+- **Statements:** MetricDuck `get_financials` (annual 3 years + last 4 quarters). Quote from `raw_data`, not the rounded table.
+- **Shares, cash, debt:** latest balance sheet; diluted share count including options and warrants for biotech.
+- **Next event:** MetricDuck `get_company_events`; for biotech also the trial (ClinicalTrials.gov ID, end point, size) and any FDA decision date from the company's filings or releases.
+- **What the market expects:** Massive options chain → at-the-money call + put nearest after the event → `engine.earnings.implied_move`. For earnings, also MetricDuck `get_earnings` history and `engine.earnings.surprise_score`.
+- **Guidance and risks:** MetricDuck `get_filing_index` → `get_filing_section` (risk factors, MD&A, debt, legal).
+- Write each figure into `sources.md` as you go.
+
+### Traps seen before
+- News-site prices differ from the closing price. Use the feed.
+- Stock pay is a real cost. Subtract it from free cash flow.
+- Don't count cash twice: if net cash is added to value, remove interest earned on it from cash flow.
+- Adjust for deals that closed or close within 3 months.
+- Don't double a seasonal half-year.
+- Biotech: check the cash runway against the event date. Running out before year 3 means a share sale: put it in `planned_raise_mn`.
+
+## 4. Write `model.json` and run
+Format: see `engine/examples/<type>-example.json`. Rules:
+- 3–4 scenarios (biotech: success / fail × market conditions). Chances add to 100%. Start from the bad case.
+- Biotech pass rates default to industry averages (see `engine/biotech.py`). Change one only with a cited reason (e.g. the same drug class has a better record).
+- Year-3 multiples: justify from what similar companies trade at today, with sources. They are judgment: say so.
+
+```bash
+python3 -m engine coverage/<TICKER>/model.json coverage/<TICKER>/projection.csv
+```
+
+Check before writing:
+- Does the expected scenario match the company's own guidance? If it beats it, say why.
+- Does the answer flip if the year-3 multiple is 20% lower? Run it and report.
+- Is the bad case bad enough? Compare it with the company's worst past drawdown (Massive price history).
+
+## 5. Write the report
+Use `templates/company-report.md`. Plain words. Bad case first. Every number linked or marked as an estimate.
+
+## 6. Finish
+- Add the event to `events/calendar.csv` and the prediction (scenario prices and chances) to `events/scorecard.csv`.
+- Update `portfolio/watchlist.md`.
+- Commit model, CSV, sources and report together.
+- Tell the user: rating, price vs buy-below, the scenario table, the event date and plan, size, and the weakest data point.

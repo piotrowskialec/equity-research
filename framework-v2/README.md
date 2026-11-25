@@ -1,36 +1,42 @@
-# Equity research framework (v2 draft)
+# Equity research: 3-year, event-aware
 
-Long-horizon underwriting for an ethical investor. Rules in [`CLAUDE.md`](CLAUDE.md), settings in [`config/framework.yaml`](config/framework.yaml).
+Finds biotech, financial and growth stocks worth owning before their next earnings report, trial result or FDA decision, and values them 3 years out. Rules: [`CLAUDE.md`](CLAUDE.md). Numbers: [`config/framework.yaml`](config/framework.yaml).
 
-## Folder map
+## Folders
 ```
-CLAUDE.md                     Operating rules for Claude
-config/framework.yaml         Hurdles, exclusions, coverage, data sources, skills
-.claude/skills/               foundation-10y-projection (core method)
-.claude/agents/               Research agents: fundamentals-analyst, market-scanner, risk-analyst, report-writer
-templates/                    Memo template
-tools/connector_check.md      Start-of-session data source check
-universe/                     Coverage list snapshots and exclusion log (who was excluded, why, until when)
-screens/<date>/               Batch screens: inputs, scoring, ranking
-coverage/<TICKER>/            Everything about one company:
-    memo-<date>.md              Underwriting memo
-    model/model.py              Regenerates every number in the memo
-    model/projection-10y.csv    Year-by-year price per scenario
-    sources.md                  Every figure with its filing link or dated price
-    killers.md                  Thesis killers and their current readings
+CLAUDE.md               Rules
+config/framework.yaml   Targets, limits, allowed sectors, data sources
+engine/                 The models (growth, financial, biotech, earnings tools) + examples/
+tests/                  Checks the models against hand-worked answers
+.claude/skills/         valuation-3y: how to build a company report
+.claude/agents/         market-scanner, fundamentals-analyst, risk-analyst, report-writer
+templates/              Company report template
+events/
+    calendar.csv        Upcoming events: date, ticker, event, market expectation, source
+    scorecard.csv       Every prediction next to what happened
+screens/<date>/         Screens for new names
+coverage/<TICKER>/      One folder per company:
+    report-<date>.md      The report
+    model.json            Inputs, each with a source
+    projection.csv        Year-by-year output from the engine
+    sources.md            Every figure with its link and date
 portfolio/
-    watchlist.md                Ratings and price levels, one row per name
-    positions.md                Holdings, tranche plans, exit triggers
-reviews/<date>-<TICKER>.md    Post-earnings refreshes (what changed, levels moved or not)
-reports/                      Periodic portfolio reports and charts/<date>/
-logs/                         Connector checks and session notes
+    watchlist.md        One row per company: rating, price, buy-below, trim-above, next event
+    positions.md        What is owned and why
+reports/                Periodic portfolio reports
+logs/                   Data-source checks and run notes
+tools/connector_check.md  Start-of-session data check
 ```
 
-## Workflow
-1. **Screen** → `screens/<date>/`
-2. **Underwrite** → `coverage/<TICKER>/` using the skill and template
-3. **Rate and set levels** → `portfolio/watchlist.md`
-4. **Review after each earnings report** → `reviews/`, then update the memo and watchlist
+## Run
+```bash
+python3 -m engine engine/examples/biotech-example.json
+python3 -m unittest discover tests
+```
 
-## Status
-Draft created 2026-11-25. Open decisions are marked `DECIDE` in `config/framework.yaml`.
+## Weekly loop
+1. **Scan** (market-scanner): update the event calendar, check prices against buy and trim levels, screen for new names.
+2. **Value** (valuation-3y skill): report on anything new or with an event in the next 30 days.
+3. **Check** (risk-analyst): limits, worst cases, overlap between holdings.
+4. **Score** (fundamentals-analyst): after each event, record what happened next to what we predicted.
+5. **Report** (report-writer): decisions needed, first.
