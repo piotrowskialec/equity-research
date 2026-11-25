@@ -1,0 +1,19 @@
+date,volume,vwap,open,close,high,low,source
+2026-10-30,540038.2087,17.4407,17.925,17.47,18.17,17.13,Massive /v2/aggs/ticker/JANX/range/1/day
+2026-11-02,412771.653429,17.5508,17.5,17.46,17.82,17.4,Massive /v2/aggs/ticker/JANX/range/1/day
+2026-11-03,769312.001685,17.7915,17.6,17.82,18.0,17.59,Massive /v2/aggs/ticker/JANX/range/1/day
+2026-11-04,976177.710921,17.8676,18.19,18.18,18.33,17.43,Massive /v2/aggs/ticker/JANX/range/1/day
+2026-11-05,893134.669938,16.7458,18.18,16.06,18.24,16.02,Massive /v2/aggs/ticker/JANX/range/1/day
+2026-11-06,852278.869374,17.2846,16.77,17.63,17.81,16.1422,Massive /v2/aggs/ticker/JANX/range/1/day
+2026-11-09,4848775.465225,13.3846,17.95,12.76,17.95,12.43,Massive /v2/aggs/ticker/JANX/range/1/day
+2026-11-10,2354815.549906,12.0736,12.75,12.04,12.76,11.585,Massive /v2/aggs/ticker/JANX/range/1/day
+2026-11-11,1189495.502789,12.3666,12.05,12.39,12.77,11.97,Massive /v2/aggs/ticker/JANX/range/1/day
+2026-11-12,1169154.004726,11.6102,11.86,11.495,11.99,11.45,Massive /v2/aggs/ticker/JANX/range/1/day
+2026-11-13,717853.778796,11.3742,11.5,11.37,11.56,11.155,Massive /v2/aggs/ticker/JANX/range/1/day
+2026-11-16,788685.679417,10.9361,11.28,10.92,11.32,10.73,Massive /v2/aggs/ticker/JANX/range/1/day
+2026-11-17,735262.357727,10.7056,10.9,10.71,11.006,10.5,Massive /v2/aggs/ticker/JANX/range/1/day
+2026-11-18,980521.018566,10.3609,10.69,10.31,10.815,10.2,Massive /v2/aggs/ticker/JANX/range/1/day
+2026-11-19,651274.450482,10.3168,10.31,10.29,10.51,10.16,Massive /v2/aggs/ticker/JANX/range/1/day
+2026-11-20,1114796.055527,10.209,10.11,10.08,10.54,10.05,Massive /v2/aggs/ticker/JANX/range/1/day
+2026-11-23,732924.193707,10.5561,10.495,10.54,10.765,10.31,Massive /v2/aggs/ticker/JANX/range/1/day
+2026-11-24,786141.920026,11.253,10.53,11.42,11.425,10.51,Massive /v2/aggs/ticker/JANX/range/1/day

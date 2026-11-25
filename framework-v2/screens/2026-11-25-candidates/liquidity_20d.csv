@@ -1,0 +1,6 @@
+ticker,days,avg_daily_value_usd_mn,from,to,last_close,source
+EVER,20,22.07,2026-10-28,2026-11-24,27.53,Massive daily bars (v x vwap)
+QNST,20,18.37,2026-10-28,2026-11-24,18.46,same
+WVE,20,9.80,2026-10-28,2026-11-24,3.10,same
+KURA,20,21.36,2026-10-28,2026-11-24,8.38,same
+JANX,18,14.92,2026-10-30,2026-11-24,11.42,Massive daily bars (v x vwap); includes the 2026-11-09 selloff day

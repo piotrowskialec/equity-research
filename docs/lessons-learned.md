@@ -91,3 +91,14 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 | Growth: negative year-3 FCF times a multiple gave a negative price that was quietly floored at zero. | Operations count at zero and the case is flagged critical: an FCF multiple can't value a cash-burning year. |
 | Probabilities of −20% and 120% were accepted because they summed to 100%. | Each probability must be between 0 and 1. |
 | New tests were checked against the old code: 6 of 7 fail there, so they catch the bugs they were written for. | When fixing a bug, run the new test against the old code before trusting it. |
+
+## 2026-11-25: candidate screen
+
+| What happened | Rule |
+|---|---|
+| `compare_companies` does not serve `stock_comp`. | Pull stock pay per name with `get_metric_history(ticker, "stock_comp", period_type="TTM", window=1)`; debt and cash for many names at once with `screen_companies(tickers=[...])`. |
+| Headline FCF yield put PINS (13%) near the top; after stock pay it was 2%. HUBS 8.5% → 3.8%. | Rank growth names on (FCF − stock pay) ÷ EV, never on FCF ÷ market value. |
+| The cheapest financials by P/E were earning at a peak: ALL 37% ROE vs a 14% six-year average; CARE 27% vs 5%. | Rank financials on six-year average ROE ÷ P/B at the latest close, and flag any name whose current ROE is above 1.5× its average. |
+| A wide growth screen pulled in banks, insurers, oil, gold and memory producers. | Exclude FIN and RE from the growth screen, and drop commodity producers as cyclical. |
+| Each Massive `store_as` call without a workspace creates a new workspace. | Pass the first call's workspace handle to every later call so one SQL query covers all tickers. |
+| A risk note for AX was written from memory. | Write "not yet checked" instead; the full report does the ethics check from sources. |
