@@ -3,7 +3,7 @@
  "ticker": "SEIC",
  "_sources": "coverage/SEIC/sources.md; scenarios are judgment. Asset managers / exchanges valued on FCF after stock pay (lessons-learned 2026-11-24).",
  "price": 102.8,
- "price_date": "2026-11-24",
+ "price_date": "2026-11-24", "worst_drawdown_2y": -0.233, "single_event": false,
  "shares_mn": 118.942181,
  "net_debt_mn": -363.07,
  "revenue0_mn": 2530.0,

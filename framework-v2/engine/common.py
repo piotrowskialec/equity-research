@@ -1,10 +1,33 @@
-"""Shared maths for every company type: turn scenarios into one answer.
+"""Shared maths for every company type: turn scenarios into one answer, then one decision.
 
 A scenario is (probability, price at the horizon, dividends paid per share over the horizon).
+Settings come from config/framework.yaml, the single source for targets and limits.
 """
 import math
+import os
+from datetime import date
+
+import yaml
 
 HORIZON = 3  # years
+CONFIG_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config", "framework.yaml")
+
+
+def load_config(path=CONFIG_PATH):
+    with open(path) as fh:
+        cfg = yaml.safe_load(fh)
+    if cfg["investor"]["horizon_years"] != HORIZON:
+        raise ValueError("config horizon_years and engine HORIZON disagree")
+    return cfg
+
+
+def validate_scenarios(scenarios):
+    for k, s in scenarios.items():
+        if not 0 <= s["prob"] <= 1:
+            raise ValueError(f"scenario {k!r} has probability {s['prob']}, outside 0-1")
+    total_p = sum(s["prob"] for s in scenarios.values())
+    if abs(total_p - 1) > 1e-6:
+        raise ValueError(f"scenario probabilities sum to {total_p:.4f}, not 1")
 
 
 def summarize(price_now, scenarios, years=HORIZON, buy_return=0.15, trim_return=0.05):
@@ -13,13 +36,12 @@ def summarize(price_now, scenarios, years=HORIZON, buy_return=0.15, trim_return=
     scenarios: {name: {"prob": p, "price": price at horizon, "divs": dividends per share}}
     buy_return / trim_return: required annual return to buy / below which to trim.
     """
-    total_p = sum(s["prob"] for s in scenarios.values())
-    if abs(total_p - 1) > 1e-6:
-        raise ValueError(f"scenario probabilities sum to {total_p:.4f}, not 1")
+    validate_scenarios(scenarios)
     if price_now <= 0:
         raise ValueError("price must be positive")
 
-    # Value at the horizon per scenario: price plus dividends (not reinvested).
+    # Value at the horizon per scenario: price plus dividends (dividends counted at the horizon,
+    # not reinvested: a small understatement). A share can't be worth less than zero.
     end = {k: max(s["price"], 0.0) + s.get("divs", 0.0) for k, s in scenarios.items()}
     expected_end = sum(scenarios[k]["prob"] * v for k, v in end.items())
 
@@ -40,6 +62,55 @@ def summarize(price_now, scenarios, years=HORIZON, buy_return=0.15, trim_return=
             k: (max(v, 1e-9) / price_now) ** (1 / years) - 1 for k, v in end.items()
         },
     }
+
+
+def decide(c, result, warnings, cfg, today=None):
+    """BUY only if every gate passes; otherwise WATCH, with the reasons.
+
+    Gates (all from config/framework.yaml):
+      1. price is dated and no older than out_of_date_days
+      2. price at or below buy-below (expected return >= buy_return_per_year)
+      3. compounded return >= min_compounded_return_per_year (blocks long-shot bets whose
+         average looks good only because of a rare big win)
+      4. the bad case is at least as bad as the stock's real worst 2-year drawdown
+      5. no critical model warning
+    Also returns the size limit and what the worst case would cost the portfolio.
+    """
+    t, lim = cfg["targets"], cfg["limits"]
+    today = today or date.today()
+    gates = []
+
+    pd = c.get("price_date")
+    try:
+        age = (today - date.fromisoformat(pd)).days
+        gates.append(("price fresh", age <= t["out_of_date_days"], f"price dated {pd}, {age} days old"))
+    except (TypeError, ValueError):
+        gates.append(("price fresh", False, "MISSING or bad price_date"))
+
+    gates.append(("price at or below buy-below", c["price"] <= result["buy_below"],
+                  f"price {c['price']:.2f} vs buy-below {result['buy_below']:.2f} "
+                  f"(expected {result['expected_return_per_year']:.1%}/yr vs {t['buy_return_per_year']:.0%})"))
+
+    gates.append(("compounded return high enough",
+                  result["compounded_return_per_year"] >= t["min_compounded_return_per_year"],
+                  f"compounded {result['compounded_return_per_year']:.1%}/yr vs "
+                  f"{t['min_compounded_return_per_year']:.0%} floor"))
+
+    dd = c.get("worst_drawdown_2y")
+    if dd is None:
+        gates.append(("bad case at least as bad as history", False, "MISSING worst_drawdown_2y in model.json"))
+    else:
+        gates.append(("bad case at least as bad as history", result["worst_total_return"] <= dd + 1e-9,
+                      f"bad case {result['worst_total_return']:.0%} vs real worst 2-year drawdown {dd:.0%}"))
+
+    critical = [w for w in warnings if w.startswith("CRITICAL")]
+    gates.append(("no critical model warning", not critical, "; ".join(critical) or "none"))
+
+    single = bool(c.get("single_event", c["type"] == "biotech"))
+    max_size = lim["max_per_single_event_company"] if single else lim["max_per_company"]
+    rating = "BUY" if all(ok for _, ok, _ in gates) else "WATCH"
+    return {"rating": rating, "gates": gates, "single_event": single, "max_size": max_size,
+            "portfolio_loss_at_worst": max_size * result["worst_total_return"]}
 
 
 def interp(a, b, t, t0, t1):

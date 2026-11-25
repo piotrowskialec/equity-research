@@ -67,3 +67,27 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 | The first AII and MIAX bad cases were milder than their real 2-year drawdowns (−37.5%, −48%). | Run the drawdown check for every name before writing. The bad case must be at least as bad as the worst actual drawdown. |
 | XZO passed the screen but its 20-day average trading was $4.3M. | Check the $5M floor on a 20-day average, not one day. |
 | Report text for six names was written by hand at first. | `framework-v2/tools/gen_reports_2026-11-24.py` builds the reports from the models, so the numbers and the text can't drift apart. |
+
+## 2026-11-25: audit before the next screen
+
+| What happened | Rule |
+|---|---|
+| `engine/earnings.implied_move` returned 0.8 × straddle ÷ price. A straddle pays the size of the move, so its price already *is* the average absolute move. Every implied move in the 2026-11-24 screen was 20% too small; NXT read "cheap" and LOGI "in line" when they were "in line" and "rich". | **Fixed:** `implied_move` = straddle ÷ price; `one_sd_move` added. A simulation test pins it. Compare implied moves with past *average absolute* moves only. |
+| `engine/growth.py` ignored the cash a company keeps (net debt stayed at today's level for 3 years) and let buybacks shrink the share count for free. Results moved by up to 5 points a year: RELY 10.7% → 15.0%, MIAX 8.5% → 13.5%, TROW 6.2% → 4.8%. | **Fixed:** kept FCF lowers net debt each year; buybacks and issuance happen at that year's modelled price. Tests pin a flat company, a loss year and a value-neutral buyback. Before trusting any model, check it with a case simple enough to work out by hand. |
+| The report generator's one-line summaries had return figures typed in; AII's said 12.7% while its own table said 12.0%. | Every number in generated text comes from the model run. No typed figures in templates. |
+| After the fix, the RELY and MIAX Bad cases became milder than the stocks' real worst falls (−45% vs −55%; −34% vs −48%). | The generator now checks Bad case against the real drawdown and blocks a buy in the report when it is too soft. |
+| Predictions logged in the scorecard on 2026-11-24 came from the buggy engine. | Never overwrite a logged prediction: mark it superseded with the reason and add a corrected row. |
+| The root `.claude/agents/` still held the six old trading-desk agents (Bigdata.com), so the new ones never loaded from the repo root. | Root `.claude/agents/` now links to `framework-v2/.claude/agents/`, like the skill. When a framework moves, check what actually loads from the root. |
+
+## 2026-11-25: engine audit, part 2 (decision and models)
+
+| What happened | Rule |
+|---|---|
+| A long shot (20% chance of 9x, 80% chance of −90%) cleared the buy price: its *average* return was 23% a year while its compounded return was −37% a year. | **Fixed:** the engine decides. BUY needs every gate: fresh price, at or below buy-below, compounded return ≥ 5% a year, bad case at least as bad as the real worst 2-year fall, no critical warning. |
+| The buy rule lived in the report generator, and `config/framework.yaml` was never read, so targets existed in two places. | The engine reads the config; a model file that sets targets is refused. |
+| Financial model: a loss year paid a *negative* dividend, which put money back into book value. | No dividend is paid out of a loss. |
+| Biotech: entering a *lower*, evidence-based chance of approval made a drug worth ~3x *more*, because the success branch fell back to the industry average. | The success branch now uses chance ÷ chance of passing, so the two branches always average back to the drug's own value. A test checks this for three chances. |
+| Biotech: a company running out of cash had the shortfall ignored (cash floored at zero). | The shortfall is subtracted, as if raised at fair value, and flagged as critical. Development cost after year 3 is now an input. |
+| Growth: negative year-3 FCF times a multiple gave a negative price that was quietly floored at zero. | Operations count at zero and the case is flagged critical: an FCF multiple can't value a cash-burning year. |
+| Probabilities of −20% and 120% were accepted because they summed to 100%. | Each probability must be between 0 and 1. |
+| New tests were checked against the old code: 6 of 7 fail there, so they catch the bugs they were written for. | When fixing a bug, run the new test against the old code before trusting it. |

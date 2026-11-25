@@ -13,7 +13,8 @@ Method
 1. Straddle per expiry = ATM call + put (Massive last daily close).
    - A leg whose last trade is older than 2026-11-24 is moved by delta 0.5 for the stock's change since.
    - A missing leg is filled by put-call parity at r = 4%, no dividends. The row is flagged.
-2. Move to expiry m = engine.earnings.implied_move(S, C, P) = 0.8 x straddle / S.
+2. Move to expiry m = engine.earnings.implied_move(S, C, P) = straddle / S (the average absolute move;
+   before 2026-11-25 this was 0.8 x straddle / S, which understated every move by 20%).
 3. Earnings-only move: take the expiry just before the estimated event as the "normal" variance per day,
    then  m_event^2 = m_post^2 - (m_pre^2 / N_pre) x (N_post - 1)   (N = trading days from 2026-11-24).
 4. Score = implied earnings move / average absolute past earnings move.

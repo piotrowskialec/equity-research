@@ -26,6 +26,8 @@ portfolio/
 reports/                Periodic portfolio reports
 logs/                   Data-source checks and run notes
 tools/connector_check.md  Start-of-session data check
+tools/gen_reports_*.py    Builds reports from the models, so text and numbers can't drift
+../docs/lessons-learned.md  Mistakes made and the rule for each: read before screening
 ```
 
 ## Run

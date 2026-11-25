@@ -3,7 +3,7 @@
  "ticker": "TROW",
  "_sources": "coverage/TROW/sources.md; scenarios are judgment. Asset managers / exchanges valued on FCF after stock pay (lessons-learned 2026-11-24).",
  "price": 103.09,
- "price_date": "2026-11-24",
+ "price_date": "2026-11-24", "worst_drawdown_2y": -0.356, "single_event": false,
  "shares_mn": 213.325929,
  "net_debt_mn": -3770.0,
  "revenue0_mn": 7700.0,

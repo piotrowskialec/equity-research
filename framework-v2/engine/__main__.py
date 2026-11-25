@@ -7,16 +7,24 @@ import json
 import sys
 
 from . import biotech, financials, growth
-from .common import HORIZON, summarize
+from .common import HORIZON, decide, load_config, summarize
 
 MODELS = {"growth": growth, "financial": financials, "biotech": biotech}
 
 
-def run(c):
+def run(c, cfg=None, today=None):
+    """Value one company and decide. Targets come from config/framework.yaml, never the model file."""
+    cfg = cfg or load_config()
+    for key in ("buy_return", "trim_return"):
+        if key in c:
+            raise ValueError(f"{key} in a model file is not allowed: targets live in config/framework.yaml")
     model = MODELS[c["type"]]
     scenarios, detail = model.project(c)
-    result = summarize(c["price"], scenarios, buy_return=c.get("buy_return", 0.15),
-                       trim_return=c.get("trim_return", 0.05))
+    t = cfg["targets"]
+    result = summarize(c["price"], scenarios, buy_return=t["buy_return_per_year"],
+                       trim_return=t["trim_return_per_year"])
+    result["warnings"] = model.warnings(c, scenarios, detail)
+    result["decision"] = decide(c, result, result["warnings"], cfg, today)
     if c["type"] == "growth":
         ev = c["price"] * c["shares_mn"] + c.get("net_debt_mn", 0.0)
         if c["fcf0_mn"] > 0:
@@ -44,6 +52,16 @@ def main(argv):
     if "growth_price_assumes_10y" in r:
         print("FCF growth the price assumes for 10 years: " +
               ", ".join(f"{g:.1%} at {k:.0%}" for k, g in r["growth_price_assumes_10y"].items()))
+    if r["warnings"]:
+        print("\nWarnings:")
+        for w in r["warnings"]:
+            print(f"  - {w}")
+    d = r["decision"]
+    print(f"\nDecision: {d['rating']}")
+    for name, ok, why in d["gates"]:
+        print(f"  [{'pass' if ok else 'FAIL'}] {name}: {why}")
+    print(f"  Size limit {d['max_size']:.0%} ({'single-event' if d['single_event'] else 'normal'}); "
+          f"worst case at that size costs the portfolio {d['portfolio_loss_at_worst']:.1%}")
     if c["type"] == "biotech":
         print(f"\nCatalyst success chance: {detail['catalyst_success_chance']:.0%}; "
               f"cash runway now: {detail['runway_quarters_now']:.1f} quarters; "
@@ -51,11 +69,15 @@ def main(argv):
         if detail["needs_cash_before_horizon"]:
             print("WARNING: runs out of cash before year 3 unless it raises money (dilution).")
 
-    if len(argv) == 3 and isinstance(detail, list):
+    if len(argv) == 3:
+        # Growth and financial models give year-by-year rows; biotech gives one row per outcome.
+        rows = detail if isinstance(detail, list) else [
+            {"scenario": k, "chance": round(s["prob"], 4), "price_year_3": round(s["price"], 2)}
+            for k, s in scenarios.items()]
         with open(argv[2], "w", newline="") as fh:
-            w = csv.DictWriter(fh, fieldnames=list(detail[0]))
+            w = csv.DictWriter(fh, fieldnames=list(rows[0]))
             w.writeheader()
-            w.writerows(detail)
+            w.writerows(rows)
         print(f"\nWrote {argv[2]}")
 
 

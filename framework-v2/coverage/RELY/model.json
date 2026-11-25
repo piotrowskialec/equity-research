@@ -2,7 +2,7 @@
   "type": "growth",
   "ticker": "RELY",
   "_sources": "Every input is in coverage/RELY/sources.md. Scenario chances, margins and multiples are judgment.",
-  "price": 21.46, "price_date": "2026-11-24", "shares_mn": 223.553, "net_debt_mn": -666.144,
+  "price": 21.46, "price_date": "2026-11-24", "worst_drawdown_2y": -0.55, "single_event": false, "shares_mn": 223.553, "net_debt_mn": -666.144,
   "revenue0_mn": 1900.0, "fcf0_mn": 232.3,
   "scenarios": {
     "Bad":      {"prob": 0.20, "growth_y1": 0.05, "growth_y3": 0.00, "margin_y3": 0.07, "multiple_y3": 10, "share_change": 0.010},

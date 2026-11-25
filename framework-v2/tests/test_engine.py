@@ -6,7 +6,9 @@ import unittest
 
 from engine import biotech, earnings, financials, growth
 from engine.__main__ import run
-from engine.common import summarize
+from datetime import date
+
+from engine.common import decide, load_config, summarize
 
 EXAMPLES = pathlib.Path(__file__).resolve().parent.parent / "engine" / "examples"
 
@@ -41,8 +43,30 @@ class Growth(unittest.TestCase):
              "scenarios": {"flat": {"prob": 1.0, "growth_y1": 0, "growth_y3": 0, "margin_y3": 0.5,
                                     "multiple_y3": 20, "share_change": 0}}}
         scen, rows = growth.project(c)
-        self.assertAlmostEqual(scen["flat"]["price"], 10.0, places=9)  # 50 x 20 / 100
+        # 50 x 20 / 100 = 10 from the business, plus 3 years x 50 of kept cash / 100 shares = 1.5.
+        self.assertAlmostEqual(scen["flat"]["price"], 11.5, places=9)
         self.assertEqual(len(rows), 3)
+
+    def test_buyback_at_modelled_price_is_value_neutral(self):
+        base = {"price": 10.0, "shares_mn": 100, "net_debt_mn": 0, "revenue0_mn": 100, "fcf0_mn": 50,
+                "scenarios": {"s": {"prob": 1.0, "growth_y1": 0, "growth_y3": 0, "margin_y3": 0.5,
+                                    "multiple_y3": 20, "share_change": 0}}}
+        bought = json.loads(json.dumps(base))
+        bought["scenarios"]["s"]["share_change"] = -0.05
+        p0 = growth.project(base)[0]["s"]["price"]
+        p1, rows = growth.project(bought)
+        # Year 1 identical: buying at the modelled price neither creates nor destroys value that year.
+        self.assertAlmostEqual(rows[0]["price"], growth.project(base)[1][0]["price"], places=6)
+        # Later years differ only a little (cash spent at 20x, earning nothing here).
+        self.assertLess(abs(p1["s"]["price"] - p0) / p0, 0.02)
+        self.assertLess(rows[-1]["shares_mn"], 100)
+
+    def test_loss_year_burns_cash(self):
+        c = {"price": 10.0, "shares_mn": 10, "net_debt_mn": 0, "revenue0_mn": 100, "fcf0_mn": -10,
+             "scenarios": {"s": {"prob": 1.0, "growth_y1": 0, "growth_y3": 0, "margin_y3": -0.1,
+                                 "multiple_y3": 10, "share_change": 0}}}
+        _, rows = growth.project(c)
+        self.assertAlmostEqual(rows[-1]["net_debt_mn"], 30.0, places=6)
 
     def test_implied_growth_round_trip(self):
         g = growth.implied_growth(ev=1000, fcf0=40, rate=0.10)
@@ -61,7 +85,8 @@ class Growth(unittest.TestCase):
                                  "multiple_y3": 10, "share_change": 0}}}
         scen, _ = growth.project(c)
         self.assertAlmostEqual(scen["s"]["divs"], 15.0, places=9)
-        self.assertAlmostEqual(scen["s"]["price"], 100.0, places=9)
+        # The other half (50 a year) stays as cash: 150 / 10 shares = 15 on top of 100.
+        self.assertAlmostEqual(scen["s"]["price"], 115.0, places=9)
 
 
 class Financial(unittest.TestCase):
@@ -124,7 +149,121 @@ class Earnings(unittest.TestCase):
         self.assertAlmostEqual(earnings.surprise_score(eps), expected)
 
     def test_implied_move(self):
-        self.assertAlmostEqual(earnings.implied_move(100, 5, 5), 0.08)
+        # A straddle pays |S_T - K|, so its price is the average absolute move: 10 / 100.
+        self.assertAlmostEqual(earnings.implied_move(100, 5, 5), 0.10)
+        self.assertAlmostEqual(earnings.one_sd_move(100, 5, 5), 0.10 / math.sqrt(2 / math.pi))
+
+    def test_straddle_matches_normal_average_move(self):
+        # Check against simulation: for normal moves with sd 10, a straddle is worth E|move| = 7.98.
+        import random
+        random.seed(1)
+        n = 200000
+        avg = sum(abs(random.gauss(0, 10)) for _ in range(n)) / n
+        self.assertAlmostEqual(earnings.one_sd_move(100, avg / 2, avg / 2), 0.10, places=3)
+
+
+class AuditFixes(unittest.TestCase):
+    """One test per defect found in the 2026-11-25 engine audit (docs/lessons-learned.md)."""
+
+    def test_loss_year_pays_no_dividend(self):
+        c = {"price": 10.0, "tangible_book_per_share": 10.0, "payout_ratio": 0.5,
+             "scenarios": {"s": {"prob": 1.0, "roe_y1": -0.2, "roe_y3": -0.2, "price_to_book_y3": 1.0}}}
+        scen, rows = financials.project(c)
+        self.assertEqual(scen["s"]["divs"], 0.0)
+        self.assertAlmostEqual(rows[0]["tangible_book"], 8.0, places=6)
+
+    def test_biotech_cash_shortfall_reduces_value(self):
+        c = {"price": 10.0, "shares_mn": 10, "cash_mn": 50, "burn_per_year_mn": 100,
+             "drugs": [{"name": "A", "stage": "phase3", "peak_sales_mn": 500, "years_to_approval": 3}],
+             "catalyst": {"drug": "A", "date": "2027-06-01"}}
+        scen, facts = biotech.project(c)
+        # (-250 cash + 500 x 3 x 0.906 pipeline) / 10 shares
+        self.assertAlmostEqual(scen["success / Base"]["price"], (-250 + 1359) / 10, places=6)
+        self.assertEqual(scen["fail / Base"]["price"], 0.0)
+        self.assertTrue(any(w.startswith("CRITICAL") for w in biotech.warnings(c, scen, facts)))
+
+    def test_biotech_tree_averages_to_unconditional_value(self):
+        for chance in (None, 0.05, 0.12):
+            d = {"name": "A", "stage": "phase2", "peak_sales_mn": 1000, "years_to_approval": 5}
+            if chance:
+                d["chance"] = chance
+            c = {"price": 10.0, "shares_mn": 100, "cash_mn": 0, "burn_per_year_mn": 0,
+                 "drugs": [d], "catalyst": {"drug": "A", "date": "2027-06-01"}}
+            scen, _ = biotech.project(c)
+            tree = sum(s["prob"] * s["price"] for s in scen.values()) * 100
+            with self.subTest(chance=chance):
+                self.assertAlmostEqual(tree, biotech.drug_value(d, 0.12, 3), places=6)
+
+    def test_lower_evidence_chance_lowers_value(self):
+        def value(chance):
+            d = {"name": "A", "stage": "phase2", "peak_sales_mn": 1000, "years_to_approval": 5, "chance": chance}
+            c = {"price": 10.0, "shares_mn": 100, "cash_mn": 0, "burn_per_year_mn": 0,
+                 "drugs": [d], "catalyst": {"drug": "A", "date": "2027-06-01"}}
+            return sum(s["prob"] * s["price"] for s in biotech.project(c)[0].values())
+        self.assertLess(value(0.05), value(0.151))
+
+    def test_development_cost_after_year3_is_subtracted(self):
+        d = {"name": "A", "stage": "phase2", "peak_sales_mn": 1000, "years_to_approval": 5, "cost_after_year3_mn": 200}
+        self.assertAlmostEqual(biotech.drug_value(d, 0.12, 3),
+                               biotech.drug_value(dict(d, cost_after_year3_mn=0), 0.12, 3) - 200, places=9)
+
+    def test_negative_probability_rejected(self):
+        with self.assertRaises(ValueError):
+            summarize(10, {"a": {"prob": 1.2, "price": 20}, "b": {"prob": -0.2, "price": 1}})
+
+    def test_negative_year3_fcf_is_flagged_not_priced(self):
+        c = {"price": 10.0, "shares_mn": 10, "net_debt_mn": -50, "revenue0_mn": 100, "fcf0_mn": -5,
+             "scenarios": {"s": {"prob": 1.0, "growth_y1": 0.3, "growth_y3": 0.3, "margin_y3": -0.02, "multiple_y3": 30}}}
+        scen, rows = growth.project(c)
+        self.assertGreaterEqual(scen["s"]["price"], 0.0)
+        self.assertTrue(any(w.startswith("CRITICAL") for w in growth.warnings(c, scen, rows)))
+
+
+class Decision(unittest.TestCase):
+    CFG = load_config()
+    TODAY = date(2026, 11, 25)
+
+    def model(self, **kw):
+        c = {"type": "growth", "price": 10.0, "price_date": "2026-11-24", "worst_drawdown_2y": -0.30}
+        c.update(kw)
+        return c
+
+    def test_long_shot_is_not_a_buy(self):
+        # 20% chance of 9x, 80% chance of -90%: average 23%/yr, compounded -37%/yr.
+        r = summarize(10, {"win": {"prob": 0.2, "price": 90}, "lose": {"prob": 0.8, "price": 1}})
+        d = decide(self.model(), r, [], self.CFG, self.TODAY)
+        self.assertLess(10, r["buy_below"])
+        self.assertEqual(d["rating"], "WATCH")
+        self.assertFalse(dict((n, ok) for n, ok, _ in d["gates"])["compounded return high enough"])
+
+    def test_all_gates_pass_gives_buy(self):
+        r = summarize(10, {"bad": {"prob": 0.2, "price": 6}, "good": {"prob": 0.8, "price": 20}})
+        d = decide(self.model(worst_drawdown_2y=-0.35), r, [], self.CFG, self.TODAY)
+        self.assertEqual(d["rating"], "BUY")
+        self.assertEqual(d["max_size"], self.CFG["limits"]["max_per_company"])
+
+    def test_each_gate_can_block(self):
+        r = summarize(10, {"bad": {"prob": 0.2, "price": 6}, "good": {"prob": 0.8, "price": 20}})
+        cases = {
+            "stale price": (self.model(price_date="2026-09-01"), []),
+            "missing drawdown": (self.model(worst_drawdown_2y=None), []),
+            "soft bad case": (self.model(worst_drawdown_2y=-0.60), []),
+            "critical warning": (self.model(), ["CRITICAL: test"]),
+        }
+        for label, (c, w) in cases.items():
+            with self.subTest(label):
+                self.assertEqual(decide(c, r, w, self.CFG, self.TODAY)["rating"], "WATCH")
+
+    def test_single_event_size_limit(self):
+        r = summarize(10, {"bad": {"prob": 0.2, "price": 6}, "good": {"prob": 0.8, "price": 20}})
+        d = decide(self.model(type="biotech"), r, [], self.CFG, self.TODAY)
+        self.assertEqual(d["max_size"], self.CFG["limits"]["max_per_single_event_company"])
+
+    def test_targets_cannot_be_overridden_in_a_model_file(self):
+        c = json.loads((EXAMPLES / "growth-example.json").read_text())
+        c["buy_return"] = 0.05
+        with self.assertRaises(ValueError):
+            run(c)
 
 
 class Examples(unittest.TestCase):

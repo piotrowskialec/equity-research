@@ -8,6 +8,7 @@ investor:
 targets:
   buy_return_per_year: 0.15             # buy below the price that gives this expected return
   trim_return_per_year: 0.05            # trim above the price where expected return falls to this
+  min_compounded_return_per_year: 0.05  # loss-weighted floor: blocks long shots whose average hides an 80% chance of loss
   out_of_date_days: 30
 
 limits:

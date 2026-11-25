@@ -1,4 +1,9 @@
-"""Banks, insurers, brokers, asset managers: value from book value and return on equity.
+"""Banks, insurers, brokers and lenders: value from tangible book value and return on it.
+
+Inputs roe_y1 / roe_y3 are returns on TANGIBLE equity (net income / tangible book). Using return
+on total equity for a company with goodwill understates earnings. Capital-light financials
+(asset managers, exchanges) belong in the growth model.
+
 
 Free cash flow means little for a bank, so the model grows tangible book value per share
 by the earnings it keeps, and prices it in year 3 at a price / tangible-book multiple.
@@ -23,7 +28,7 @@ def project(c):
         for t in range(1, HORIZON + 1):
             roe = interp(s["roe_y1"], s["roe_y3"], t, 1, HORIZON)
             eps = roe * tbv
-            div = eps * payout
+            div = max(eps, 0.0) * payout     # no dividend is paid out of a loss
             ptb = interp(c["price"] / tbv0, s["price_to_book_y3"], t, 0, HORIZON)
             # Buybacks (share_change < 0) or issuance (> 0) happen at that year's market price,
             # not at book: buying back above book shrinks tangible book per share.
@@ -38,3 +43,13 @@ def project(c):
                          "price_to_book": round(ptb, 2), "price": round(tbv * ptb, 2)})
         scenarios[name] = {"prob": s["prob"], "price": tbv * s["price_to_book_y3"], "divs": divs}
     return scenarios, rows
+
+
+def warnings(c, scenarios, rows):
+    out = []
+    for name, s in c["scenarios"].items():
+        if s["price_to_book_y3"] <= 0:
+            out.append(f"CRITICAL: {name}: price / book must be positive")
+        if min(s["roe_y1"], s["roe_y3"]) < 0 and c.get("payout_ratio", 0.3) > 0:
+            out.append(f"{name}: loss years pay no dividend (payout applied to profits only)")
+    return out

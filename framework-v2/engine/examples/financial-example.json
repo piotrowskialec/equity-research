@@ -2,11 +2,40 @@
   "type": "financial",
   "ticker": "EXAMPLE-BANK",
   "_note": "Made-up numbers to show the format. Replace every input with a sourced figure.",
-  "price": 60.0, "price_date": "YYYY-MM-DD", "tangible_book_per_share": 40.0, "payout_ratio": 0.35,
+  "price": 60.0,
+  "price_date": "2026-11-24",
+  "worst_drawdown_2y": -0.5,
+  "tangible_book_per_share": 40.0,
+  "payout_ratio": 0.35,
   "scenarios": {
-    "Bad":      {"prob": 0.20, "roe_y1": 0.06, "roe_y3": 0.05, "price_to_book_y3": 0.9, "share_change": 0.00},
-    "Weak":     {"prob": 0.25, "roe_y1": 0.11, "roe_y3": 0.10, "price_to_book_y3": 1.2, "share_change": -0.01},
-    "Expected": {"prob": 0.40, "roe_y1": 0.14, "roe_y3": 0.15, "price_to_book_y3": 1.7, "share_change": -0.02},
-    "Strong":   {"prob": 0.15, "roe_y1": 0.16, "roe_y3": 0.18, "price_to_book_y3": 2.1, "share_change": -0.03}
-  }
+    "Bad": {
+      "prob": 0.2,
+      "roe_y1": 0.06,
+      "roe_y3": 0.05,
+      "price_to_book_y3": 0.9,
+      "share_change": 0.0
+    },
+    "Weak": {
+      "prob": 0.25,
+      "roe_y1": 0.11,
+      "roe_y3": 0.1,
+      "price_to_book_y3": 1.2,
+      "share_change": -0.01
+    },
+    "Expected": {
+      "prob": 0.4,
+      "roe_y1": 0.14,
+      "roe_y3": 0.15,
+      "price_to_book_y3": 1.7,
+      "share_change": -0.02
+    },
+    "Strong": {
+      "prob": 0.15,
+      "roe_y1": 0.16,
+      "roe_y3": 0.18,
+      "price_to_book_y3": 2.1,
+      "share_change": -0.03
+    }
+  },
+  "single_event": false
 }
