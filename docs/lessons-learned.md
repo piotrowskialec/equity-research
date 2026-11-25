@@ -34,13 +34,15 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 
 **Tools**
 19. MetricDuck: stock pay is `stock_comp` via `get_metric_history` (not in `compare_companies`); debt and cash for many names at once via `screen_companies(tickers=[...])`.
-20. Massive: about 5 calls a minute; daily bars go back only about 2 years on our plan; pass one workspace handle to every `store_as` call; options chain snapshots and the earnings calendar are not on the plan.
+20. Massive: about 5 calls a minute; daily bars go back only about 2 years on our plan, so fill years 3–5 from MetricDuck `get_stock_price` before setting `worst_drawdown_2y`; pass one workspace handle to every `store_as` call; options chain snapshots and the earnings calendar are not on the plan.
 
 **Process (from the first valuation run, MSFT)**
 21. Write the scenario build sheet (the arithmetic behind each input) before the first engine run. After it, inputs are frozen: log every change with old → new, why and its effect.
 22. Compare multiples only on the same basis: convert headline EV/FCF to FCF after stock pay (and leases) before citing it.
 23. `python3 tools/check_report.py coverage/<TICKER>` must report 0 untraced numbers before a report is committed.
 24. Ethics: run every search in the skill and log each, including foreign regulators named in the legal note. An unclear finding is a `hold_reason` and a question for the user, never the analyst's call.
+25. Screens rank on reported FCF; check what flatters it before trusting the rank: an expiring tax shield (tax losses running out), patents behind royalties expiring inside 3 years, a one-off. The top screen name (EVER) dropped from 12.5% to 9.1% once fully taxed.
+26. If the engine says WATCH for every name, the answer is "no buy today", with each name's buy-below. Never pick the least-bad name as a buy.
 
 ## 2026-11-24: Finviz screen → implied-move scores → first pick
 
@@ -178,3 +180,15 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 | Dividends (~$29bn) were larger than FCF after stock pay ($26.7bn), and the payout setting can't exceed 1. | Set the payout to 0 (all FCF kept as cash; total value is the same) and say the dividend is partly paid from the balance sheet. |
 | `prices.csv` was written by pasting 500 rows. | Compute from the Massive table with SQL and write the file with a script (`date,close,source`). |
 | The event was 64 days out, so no implied move was needed yet, but nothing would remind us to measure it. | The calendar row says `measure implied move by <event − 30 days>`. |
+
+## 2026-11-25: "best ticker now" run (EVER full; ACGL, AX first pass; HALO checked)
+
+| What happened | Rule |
+|---|---|
+| The screen's top name, EVER (12.5% FCF yield), was paying almost no cash tax: federal tax losses of $52.9M run out in 2026, and $12.9M of 2026 tax was booked but not paid. Fully taxed, the yield is 9.1%, and the engine rated it WATCH (8.6% expected, 1.3% compounded). | Check deferred tax in OCF and the tax-loss balance; rebuild FCF at full tax when the losses run out within 3 years (skill trap added; rule 25). |
+| First-pass drawdowns for ACGL (−15.9%) and AX (−34.9%) came from Massive's 2 years only. MetricDuck closes back to 2021 showed −26.2% and −46.3%, so both Bad cases failed the drawdown gate and were rebuilt (logged). | Fill years 3–5 from MetricDuck before setting `worst_drawdown_2y`, and check highs before Massive's first date (rule 20 updated; skill step 3). |
+| HALO looked cheap (6.3% FCF yield, +39% growth), but its core ENHANZE patents expire in 2027 and 2029, when royalty rates drop by an undisclosed amount, inside our 3-year window. | Royalty businesses: find patent expiry and royalty step-down before valuing; if the size is unknown, "not enough evidence". |
+| An ethics search found a $5M New York penalty against an Arch unit on Violation Tracker; the site is blocked from this session and no other source dated it. | Unclassified finding → `hold_reason` and a question for the user (rule 24, applied). |
+| The user asked for the single best ticker. Every name valued was WATCH. | Say so: no buy today, with buy-below prices. Ranking by compounded return still names the one to watch first (rule 26). |
+| The report checker passed a loose claim ("about 3x normal volume"); a hand check gave 3.6x. | Re-read headline claims by hand even when the checker passes (already in the skill). |
+

@@ -11,3 +11,4 @@ event_date,ticker,event,predicted_scenario,predicted_chance,price_before,price_a
 2027-01-27 (est.),SEIC,Q4 FY26 results,Bad 71.24 / Weak 106.39 / Expected 148.60 / Strong 207.52 (3-yr prices),20/25/40/15,102.8,,,,,"corrected prediction 2026-11-25 (same inputs, fixed engine); fill in after the report"
 2027-02-03 (est.),TROW,Q4 FY26 results,Bad 54.74 / Weak 87.01 / Expected 116.41 / Strong 152.40 (3-yr prices),20/25/40/15,103.09,,,,,"corrected prediction 2026-11-25 (same inputs, fixed engine); fill in after the report"
 2027-01-27 (est.),MSFT,Q2 FY27 results,Bad 197.88 / Weak 236.66 / Expected 391.72 / Strong 651.38 (3-yr prices),20/25/40/15,496.13,,,,,prediction made 2026-11-25; fill in after the report
+2027-02-22 (est.),EVER,Q4 2026 results,Bad 8.29 / Weak 23.03 / Expected 43.65 / Strong 69.27 (3-yr prices),20/25/40/15,27.53,,,,,prediction made 2026-11-25; fill in after the report

@@ -1,0 +1,33 @@
+# AX: first-pass sources (2026-11-25)
+
+**First pass for ranking, not a full valuation-3y report.** Missing:
+- ethics searches;
+- credit-loss and commercial-real-estate detail for the Bad case;
+- deposit mix.
+
+## Inputs
+| Figure | Value | Source |
+|---|---|---|
+| Price | $87.10, close 2026-11-24 | Massive grouped daily bar |
+| Equity / goodwill / intangibles | $3.288794bn (2026-09-30) / $0.144534bn / $0.104987bn (2026-06-30, latest tagged) | [10-Q Q1 FY27](https://www.sec.gov/Archives/edgar/data/1299709/000129970926000083/ax-20260930.htm), 10-K FY2026 |
+| Shares | 56.777418M | 10-Q Q1 FY27 |
+| Tangible book per share | $53.53 | computed; price ÷ tangible book 1.63x |
+| Net income TTM | $507.668M | 10-Qs / 10-K |
+| ROE on tangible equity TTM | 18.2% (approximate: start-of-year intangibles taken at the 2026-06-30 level) | computed |
+| ROE (total equity) FY2019–2026 | 15.3%, 15.9%, 16.4%, 15.8%, 17.3%, 21.4%, 17.4%, 16.8% | MetricDuck `roe` FY |
+| Dividends | none (FY2023–FY2026: 0) | MetricDuck `dividends_paid` |
+| Worst 2-year fall, 5 years | −46.25%: $62.165 (2021-11-24) → $33.415 (2023-11-13) | MetricDuck/IEX closes. Massive's 2 years alone showed −34.92% ($86.60 → $56.36, 2024-11-25 → 2025-04-08) |
+
+## Scenarios (judgment)
+| | Chance | ROE y1 → y3 | Price ÷ tangible book y3 | Shares / yr |
+|---|---|---|---|---|
+| Bad | 20% | 4% → 6% | 0.70 | 0% |
+| Weak | 25% | 14% → 12% | 1.15 | 0% |
+| Expected | 40% | 17% → 15% | 1.40 | 0% |
+| Strong | 15% | 18% → 18% | 1.80 | −1% |
+
+## Changes after the first run
+| Date | Field | Old → new | Why | Effect |
+|---|---|---|---|---|
+| 2026-11-25 | `worst_drawdown_2y` | −0.3492 → −0.4625 | Data error: Massive's 2 years miss the 2021–2023 fall | — |
+| 2026-11-25 | Bad `roe_y1`, `roe_y3`, `price_to_book_y3` | 0.06, 0.08, 0.85 → 0.04, 0.06, 0.70 | The Bad case (−36%) was no longer as bad as the real fall (−46%). Changed away from a BUY | Bad $55.74 → $43.37; expected 5.9% → 5.0%/yr; buy below $67.96 → $66.33; WATCH both times |

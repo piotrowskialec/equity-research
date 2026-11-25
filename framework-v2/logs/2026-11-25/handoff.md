@@ -46,3 +46,15 @@
 - **User decisions:**
   - classify the Irish DPC / LinkedIn GDPR finding;
   - whether to finish MSFT's SEC, CFPB and state ethics searches (the rating is WATCH on price either way).
+
+## Later on 2026-11-25: "best ticker now" run
+- **Answer given: no BUY today.**
+  - **EVER (full report):** WATCH, buy below $23.19 vs $27.53. Expected 8.6% a year, compounded 1.3%. The screen's 12.5% yield was flattered by an expiring tax shield.
+  - **ACGL (first pass):** WATCH, buy below $81.79; compounded 3.2%. Ethics hold: an undated $5M NY penalty needs classifying.
+  - **AX (first pass):** WATCH, buy below $66.33; compounded 2.3%.
+  - **HALO:** not enough evidence. Patents behind its royalties expire in 2027 and 2029, and the royalty step-down size is undisclosed.
+- **Not valued:**
+  - QNST and ZION;
+  - JANX, WVE and KURA (biotech);
+  - RELY and MIAX: their 2026-11-24 reports show higher compounded returns (9.9%, 10.3%), but their Bad cases still fail the drawdown gate. Rebuild before trusting.
+- **User decisions:** classify the Arch $5M NY penalty once its date and type are found (the Violation Tracker host is blocked here).
