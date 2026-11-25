@@ -1,0 +1,138 @@
+"""Check every coverage folder against a fresh engine run.
+
+    python3 tools/check_coverage.py [TICKER ...]
+
+For each coverage/<TICKER>/model.json:
+  1. the engine runs;
+  2. a model with no report is a first pass: it must say so ("_note" starting "FIRST PASS")
+     and carry a hold_reason, so it can never read as a BUY;
+  3. the latest report's title matches the engine's rating and buy-below, and its
+     "Engine decision" section names every gate the engine fails today;
+  4. if prices.csv exists, worst_drawdown_2y and drawdown_since match what tools/drawdown.py
+     computes from it;
+  5. the row in portfolio/watchlist.md matches the engine: price, buy-below and how far away,
+     trim-above, expected and compounded return, worst case, rating.
+Prints each discrepancy; exit code 1 if any. Added 2026-11-25: watchlist rows, report titles and
+drawdowns were typed by hand and nothing checked them against the engine.
+"""
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tools"))
+
+from engine.__main__ import run  # noqa: E402
+import drawdown  # noqa: E402
+
+NUM = r"[−\-+]?\d+(?:\.\d+)?"
+
+
+def num(s):
+    return float(s.replace("−", "-").replace(",", ""))
+
+
+def watchlist_rows(text):
+    """Rated rows of the watchlist table: ticker -> list of cells."""
+    rows = {}
+    for line in text.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) >= 8 and cells[1] in ("BUY", "WATCH", "PASS"):
+            rows[cells[0]] = cells
+    return rows
+
+
+def check_watchlist_row(t, cells, c, r):
+    out = []
+    d = r["decision"]
+    if cells[1] != d["rating"]:
+        out.append(f"watchlist rating {cells[1]} vs engine {d['rating']}")
+    m = re.match(r"\$(" + NUM + r")", cells[2])
+    if not m or abs(num(m.group(1)) - c["price"]) > 0.005:
+        out.append(f"watchlist price '{cells[2]}' vs model {c['price']}")
+    m = re.match(r"\$(" + NUM + r")", cells[3])
+    if not m or abs(num(m.group(1)) - r["buy_below"]) > 0.005:
+        out.append(f"watchlist buy-below '{cells[3]}' vs engine {r['buy_below']:.2f}")
+    away = re.search(r"\(([+−\-]\d+)% away\)", cells[3])
+    if away:
+        want = round((c["price"] / r["buy_below"] - 1) * 100)
+        if num(away.group(1)) != want:
+            out.append(f"watchlist '{away.group(0)}' vs computed {want:+d}%")
+    m = re.match(r"\$(" + NUM + r")", cells[4])
+    if not m or abs(num(m.group(1)) - r["trim_above"]) > 0.005:
+        out.append(f"watchlist trim-above '{cells[4]}' vs engine {r['trim_above']:.2f}")
+    m = re.match(r"(" + NUM + r")% / (" + NUM + r")%", cells[5])
+    if not m or abs(num(m.group(1)) - round(r["expected_return_per_year"] * 100, 1)) > 0.051 \
+            or abs(num(m.group(2)) - round(r["compounded_return_per_year"] * 100, 1)) > 0.051:
+        out.append(f"watchlist returns '{cells[5]}' vs engine {r['expected_return_per_year']:.1%} / "
+                   f"{r['compounded_return_per_year']:.1%}")
+    m = re.match(r"(" + NUM + r")%", cells[6])
+    if not m or num(m.group(1)) != round(r["worst_total_return"] * 100):
+        out.append(f"watchlist worst case '{cells[6]}' vs engine {r['worst_total_return']:.0%}")
+    return out
+
+
+def check(ticker, watch):
+    folder = ROOT / "coverage" / ticker
+    c = json.loads((folder / "model.json").read_text())
+    out = []
+    try:
+        _, _, r = run(c)
+    except Exception as e:  # noqa: BLE001 - report any engine failure as a discrepancy
+        return [f"engine error: {e}"]
+    reports = sorted(folder.glob("report-*.md"))
+    first_pass = str(c.get("_note", "")).startswith("FIRST PASS")
+    if not reports:
+        if not first_pass:
+            out.append("no report and _note does not start with 'FIRST PASS'")
+        if not c.get("hold_reason"):
+            out.append("first-pass model without hold_reason could rate BUY")
+    else:
+        title = reports[-1].read_text().splitlines()[0]
+        m = re.search(r":\s*(BUY|WATCH|PASS)\b.*buy below \$(" + NUM + ")", title)
+        if not m:
+            out.append(f"{reports[-1].name}: title has no rating and buy-below")
+        else:
+            if m.group(1) != "PASS" and m.group(1) != r["decision"]["rating"]:
+                out.append(f"{reports[-1].name}: title says {m.group(1)}, engine says {r['decision']['rating']}")
+            if abs(num(m.group(2)) - r["buy_below"]) > 0.005:
+                out.append(f"{reports[-1].name}: title buy-below {m.group(2)} vs engine {r['buy_below']:.2f}")
+        text = reports[-1].read_text()
+        if "Engine decision" not in text:
+            out.append(f"{reports[-1].name}: no 'Engine decision' section listing the gates")
+        else:
+            for name, ok, _ in r["decision"]["gates"]:
+                if not ok and name.lower() not in text.lower():
+                    out.append(f"{reports[-1].name}: engine fails gate '{name}' but the report doesn't say so")
+    prices = folder / "prices.csv"
+    if prices.exists():
+        rows = drawdown.load(prices)
+        f = drawdown.worst_fall(rows)[0]
+        if abs(f - c.get("worst_drawdown_2y", 0)) > 0.0005:
+            out.append(f"worst_drawdown_2y {c.get('worst_drawdown_2y')} vs prices.csv {f:.4f}")
+        if c.get("drawdown_since") != rows[0][0].isoformat():
+            out.append(f"drawdown_since {c.get('drawdown_since')} vs prices.csv first date {rows[0][0]}")
+    if ticker in watch:
+        out += check_watchlist_row(ticker, watch[ticker], c, r)
+    elif reports:
+        out.append("has a report but no rated row in portfolio/watchlist.md")
+    return out
+
+
+def main(argv):
+    tickers = argv[1:] or sorted(p.name for p in (ROOT / "coverage").iterdir() if (p / "model.json").exists())
+    watch = watchlist_rows((ROOT / "portfolio" / "watchlist.md").read_text())
+    total = 0
+    for t in tickers:
+        problems = check(t, watch)
+        total += len(problems)
+        for p in problems:
+            print(f"{t}: {p}")
+    print(f"{total} discrepancy(ies) in {len(tickers)} coverage folder(s)")
+    return 1 if total else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

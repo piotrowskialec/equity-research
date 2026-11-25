@@ -1,39 +1,46 @@
 {
- "type": "financial",
- "ticker": "HCI",
- "_sources": "coverage/HCI/sources.md; scenarios are judgment",
- "price": 189.69,
- "price_date": "2026-11-24", "worst_drawdown_2y": -0.278, "single_event": true, "next_event_date": "2027-02-24", "next_event_basis": "8-K last year 2026-02-25 + 1 year (estimate)", "hold_reason": "HCI owns 83.6% of Exzeo; book value misprices the stake; sum-of-parts check not done",
- "tangible_book_per_share": 90.1498,
- "payout_ratio": 0.06,
- "scenarios": {
-  "Bad": {
-   "prob": 0.25,
-   "roe_y1": 0.05,
-   "roe_y3": 0.1,
-   "price_to_book_y3": 1.1,
-   "share_change": 0.0
-  },
-  "Weak": {
-   "prob": 0.25,
-   "roe_y1": 0.18,
-   "roe_y3": 0.14,
-   "price_to_book_y3": 1.5,
-   "share_change": -0.02
-  },
-  "Expected": {
-   "prob": 0.35,
-   "roe_y1": 0.26,
-   "roe_y3": 0.2,
-   "price_to_book_y3": 2.0,
-   "share_change": -0.03
-  },
-  "Strong": {
-   "prob": 0.15,
-   "roe_y1": 0.32,
-   "roe_y3": 0.27,
-   "price_to_book_y3": 2.5,
-   "share_change": -0.03
+  "type": "financial",
+  "ticker": "HCI",
+  "_sources": "coverage/HCI/sources.md; scenarios are judgment",
+  "price": 189.69,
+  "price_date": "2026-11-24",
+  "worst_drawdown_2y": -0.278,
+  "drawdown_since": "2024-11-25",
+  "_drawdown_note": "Estimate: drawdown came from Massive daily bars (about 2 years on our plan); first date not recorded in sources.md. Fill years 3-5 from MetricDuck before trusting gate 4.",
+  "single_event": true,
+  "next_event_date": "2027-02-24",
+  "next_event_basis": "8-K last year 2026-02-25 + 1 year (estimate)",
+  "hold_reason": "HCI owns 83.6% of Exzeo; book value misprices the stake; sum-of-parts check not done",
+  "tangible_book_per_share": 90.1498,
+  "payout_ratio": 0.06,
+  "scenarios": {
+    "Bad": {
+      "prob": 0.25,
+      "roe_y1": 0.05,
+      "roe_y3": 0.1,
+      "price_to_book_y3": 1.1,
+      "share_change": 0.0
+    },
+    "Weak": {
+      "prob": 0.25,
+      "roe_y1": 0.18,
+      "roe_y3": 0.14,
+      "price_to_book_y3": 1.5,
+      "share_change": -0.02
+    },
+    "Expected": {
+      "prob": 0.35,
+      "roe_y1": 0.26,
+      "roe_y3": 0.2,
+      "price_to_book_y3": 2.0,
+      "share_change": -0.03
+    },
+    "Strong": {
+      "prob": 0.15,
+      "roe_y1": 0.32,
+      "roe_y3": 0.27,
+      "price_to_book_y3": 2.5,
+      "share_change": -0.03
+    }
   }
- }
 }

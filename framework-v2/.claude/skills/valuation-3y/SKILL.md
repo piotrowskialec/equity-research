@@ -106,7 +106,7 @@ Check each scenario hangs together. A Bad case with weak demand but capex still 
 
 **Required in every file:**
 - `type`, `ticker`, `price`, `price_date`
-- `worst_drawdown_2y`
+- `worst_drawdown_2y` and `drawdown_since` (first close behind it). The engine fails gate 4 unless the history covers 5 years, or the stock listed later and you set `listed_on`. Run `python3 tools/drawdown.py coverage/<TICKER>/prices.csv` to get both.
 - `next_event_date`, `next_event_basis`
 - `single_event`: true when one event decides the value, e.g. hurricane-exposed insurers or a single-asset biotech
 - `implied_move`, when the event is within 30 days
@@ -152,10 +152,11 @@ Use `templates/company-report.md`:
 - **Then run `python3 tools/check_report.py coverage/<TICKER>`.** Each UNTRACED number is either wrong (fix it) or computed in your head (write the computation into `sources.md`). Repeat until it reports 0. A pass means a matching number exists in the sources; it doesn't prove it's the right one, so still re-read the headline numbers.
 
 ## 6. Finish
+- **Append event rows with `python3 tools/csvrow.py <file> '<row>'`** (keeps `\r\n`, checks the column count).
 - **`events/calendar.csv`:** add the event (columns `date,ticker,event,market_expects,our_view,source,added`). The file uses Windows line endings (`\r\n`): keep them. If the event is more than 30 days out, `market_expects` says `measure implied move by <event date − 30 days>` so the scanner picks it up.
 - **`events/scorecard.csv`:** add the prediction (scenario prices and chances). Never edit an existing row: a correction is a new row, with the old one marked superseded.
 - **`portfolio/watchlist.md`:** update the row, or move the name out of the candidates section.
-- **Commit** the model, CSVs, sources and report together. Run `python3 -m unittest discover tests` and `python3 tools/check_report.py coverage/<TICKER>` first.
+- **Commit** the model, CSVs, sources and report together. Run `python3 -m unittest discover tests`, `python3 tools/check_report.py coverage/<TICKER>` and `python3 tools/check_coverage.py` first; all must be clean. A first-pass model with no report needs `_note` starting "FIRST PASS" and a `hold_reason`.
 - **Tell the user:**
   - the engine's rating and its failed gates;
   - price vs buy-below;

@@ -62,3 +62,11 @@
   - NMIH (mortgage insurer) is the best name found: WATCH, but it passes 6 of 7 gates, including compounded return (6.0%/yr).
   - Buy below $32.89 vs $39.33.
   - Watch: FHFA guidance on the 2026-10-22 mortgage-insurance cancellation Executive Order, and Q4 results ~2027-02-09.
+- **Code fixes (same day):**
+  - drawdown gate needs 5 years of history;
+  - string dates in `decide()`;
+  - `tools/check_coverage.py`, `tools/drawdown.py`, `tools/csvrow.py`;
+  - engine prints dividends;
+  - `check_report.py` reads `projection.csv` and cited files.
+  - All reports trace and all coverage matches the engine; both checks run in CI.
+- **Still to do:** pull 5-year drawdowns for MSFT, RELY, AII, HCI, SEIC, MIAX, TROW, SLDE. Each now fails gate 4 on 2 years of history.

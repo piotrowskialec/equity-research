@@ -225,7 +225,7 @@ class Decision(unittest.TestCase):
 
     def model(self, **kw):
         c = {"type": "growth", "price": 10.0, "price_date": "2026-11-24", "worst_drawdown_2y": -0.30,
-             "next_event_date": "2027-02-20"}
+             "drawdown_since": "2021-11-24", "next_event_date": "2027-02-20"}
         c.update(kw)
         return c
 
@@ -248,6 +248,7 @@ class Decision(unittest.TestCase):
         cases = {
             "stale price": (self.model(price_date="2026-09-01"), []),
             "missing drawdown": (self.model(worst_drawdown_2y=None), []),
+            "drawdown on 2 years only": (self.model(drawdown_since="2024-11-25"), []),
             "soft bad case": (self.model(worst_drawdown_2y=-0.60), []),
             "critical warning": (self.model(), ["CRITICAL: test"]),
             "analyst hold": (self.model(hold_reason="sum-of-parts check not done"), []),
@@ -278,7 +279,7 @@ class SkillAudit(unittest.TestCase):
     def test_near_event_passes_once_implied_move_recorded(self):
         r = summarize(10, {"bad": {"prob": 0.2, "price": 6}, "good": {"prob": 0.8, "price": 20}})
         c = {"type": "growth", "price": 10.0, "price_date": "2026-11-24", "worst_drawdown_2y": -0.35,
-             "next_event_date": "2026-12-05", "implied_move": 0.09}
+             "drawdown_since": "2021-11-24", "next_event_date": "2026-12-05", "implied_move": 0.09}
         self.assertEqual(decide(c, r, [], self.CFG, self.TODAY)["rating"], "BUY")
 
     def test_missing_payout_ratio_is_critical(self):
@@ -350,6 +351,95 @@ class MsftRunLessons(unittest.TestCase):
         folder = EXAMPLES.parent.parent / "coverage" / "MSFT"
         if folder.exists():
             self.assertEqual(check_report.check(folder)[1], [])
+
+
+class CodeFixes20261125(unittest.TestCase):
+    """Fixes from the 2026-11-25 runs: string dates, drawdown history, CSV rows, coverage checks."""
+    TOOLS = EXAMPLES.parent.parent / "tools"
+
+    def _model(self, **kw):
+        c = json.loads((EXAMPLES / "financial-example.json").read_text())
+        c.update(price_date="2026-11-24", next_event_date="2027-02-01", next_event_basis="t",
+                 single_event=False, drawdown_since="2021-11-24", worst_drawdown_2y=-0.01)
+        c.update(kw)
+        return c
+
+    def _gate(self, r, name):
+        return next(ok for n, ok, _ in r["decision"]["gates"] if n == name)
+
+    def test_string_today_is_accepted(self):
+        _, _, r = run(self._model(), today="2026-11-25")
+        self.assertTrue(self._gate(r, "price fresh"))
+
+    def test_two_years_of_history_fails_the_drawdown_gate(self):
+        _, _, r = run(self._model(drawdown_since="2024-11-25"), today="2026-11-25")
+        self.assertFalse(self._gate(r, "bad case at least as bad as history"))
+        _, _, r = run(self._model(), today="2026-11-25")
+        self.assertTrue(self._gate(r, "bad case at least as bad as history"))
+
+    def test_missing_drawdown_since_fails(self):
+        c = self._model(); del c["drawdown_since"]
+        _, _, r = run(c, today="2026-11-25")
+        self.assertFalse(self._gate(r, "bad case at least as bad as history"))
+
+    def test_young_listing_passes_with_full_history(self):
+        c = self._model(drawdown_since="2024-06-03", listed_on="2024-06-01")
+        _, _, r = run(c, today="2026-11-25")
+        self.assertTrue(self._gate(r, "bad case at least as bad as history"))
+
+    def _tools(self):
+        import sys
+        if str(self.TOOLS) not in sys.path:
+            sys.path.insert(0, str(self.TOOLS))
+
+    def test_worst_fall_respects_two_year_window(self):
+        self._tools()
+        import drawdown
+        from datetime import date as d
+        rows = [(d(2020, 1, 1), 100.0), (d(2021, 1, 1), 60.0), (d(2023, 6, 1), 30.0)]
+        f, hd, _, ld, _ = drawdown.worst_fall(rows)
+        self.assertAlmostEqual(f, -0.4)  # 100 -> 30 is more than 730 days apart, so 100 -> 60
+        self.assertEqual((hd, ld), (d(2020, 1, 1), d(2021, 1, 1)))
+
+    def test_csvrow_keeps_crlf_and_checks_columns(self):
+        self._tools()
+        import csvrow, tempfile, os
+        with tempfile.TemporaryDirectory() as tmp:
+            p = os.path.join(tmp, "x.csv")
+            open(p, "wb").write(b"a,b\r\n1,2\r\n")
+            csvrow.append(p, '3,"x, y"')
+            self.assertEqual(open(p, "rb").read(), b'a,b\r\n1,2\r\n3,"x, y"\r\n')
+            with self.assertRaises(ValueError):
+                csvrow.append(p, "1,2,3")
+
+    def test_watchlist_row_mismatch_is_reported(self):
+        self._tools()
+        import check_coverage
+        c = self._model()
+        _, _, r = run(c)
+        good = ["T", r["decision"]["rating"], f"${c['price']:.2f} (2026-11-24)", f"${r['buy_below']:.2f}",
+                f"${r['trim_above']:.2f}",
+                f"{r['expected_return_per_year']:.1%} / {r['compounded_return_per_year']:.1%}",
+                f"{r['worst_total_return']*100:.0f}%", "x"]
+        self.assertEqual(check_coverage.check_watchlist_row("T", good, c, r), [])
+        bad = list(good); bad[3] = "$1.00"
+        self.assertTrue(check_coverage.check_watchlist_row("T", bad, c, r))
+
+    def test_all_coverage_matches_engine(self):
+        self._tools()
+        import check_coverage
+        watch = check_coverage.watchlist_rows((EXAMPLES.parent.parent / "portfolio" / "watchlist.md").read_text())
+        for t in sorted(p.name for p in (EXAMPLES.parent.parent / "coverage").iterdir()
+                        if (p / "model.json").exists()):
+            with self.subTest(t):
+                self.assertEqual(check_coverage.check(t, watch), [])
+
+    def test_every_report_traces(self):
+        self._tools()
+        import check_report
+        for f in sorted((EXAMPLES.parent.parent / "coverage").glob("*/report-*.md")):
+            with self.subTest(f.parent.name):
+                self.assertEqual(check_report.check(f.parent, f)[1], [])
 
 
 class Examples(unittest.TestCase):

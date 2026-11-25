@@ -66,9 +66,14 @@ def main(argv):
     scenarios, detail, r = run(c)
 
     print(f"{c['ticker']} ({c['type']}) at {c['price']} on {c.get('price_date', 'DATE MISSING')}, horizon {HORIZON} years\n")
-    print(f"{'Scenario':24s} {'Chance':>7s} {'Price yr 3':>11s} {'Return / yr':>12s}")
+    # Dividends paid over the 3 years are part of each scenario's return; print them when any are paid
+    # so report figures like "$17.07 + $0.65 div" trace to the engine (added 2026-11-25).
+    divs = any(v.get("divs", 0) for v in scenarios.values())
+    print(f"{'Scenario':24s} {'Chance':>7s} {'Price yr 3':>11s}" + (f" {'Dividends':>10s}" if divs else "")
+          + f" {'Return / yr':>12s}")
     for k, s in sorted(scenarios.items(), key=lambda kv: kv[1]["price"]):
-        print(f"{k:24s} {s['prob']:7.0%} {s['price']:11.2f} {r['per_scenario_return_per_year'][k]:12.1%}")
+        print(f"{k:24s} {s['prob']:7.0%} {s['price']:11.2f}" + (f" {s.get('divs', 0):10.2f}" if divs else "")
+              + f" {r['per_scenario_return_per_year'][k]:12.1%}")
     print(f"\nExpected return per year:   {r['expected_return_per_year']:.1%}")
     print(f"Compounded (loss-weighted): {r['compounded_return_per_year']:.1%}")
     print(f"Chance of losing money:     {r['chance_of_loss']:.0%}")

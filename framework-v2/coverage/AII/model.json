@@ -1,39 +1,45 @@
 {
- "type": "financial",
- "ticker": "AII",
- "_sources": "coverage/AII/sources.md; scenarios are judgment",
- "price": 29.79,
- "price_date": "2026-11-24", "worst_drawdown_2y": -0.375, "single_event": true, "next_event_date": "2027-02-24", "next_event_basis": "IR calendar last year 2026-02-25 + 1 year (estimate)",
- "tangible_book_per_share": 19.9775,
- "payout_ratio": 0.19,
- "scenarios": {
-  "Bad": {
-   "prob": 0.25,
-   "roe_y1": 0.03,
-   "roe_y3": 0.08,
-   "price_to_book_y3": 0.75,
-   "share_change": 0.0
-  },
-  "Weak": {
-   "prob": 0.25,
-   "roe_y1": 0.15,
-   "roe_y3": 0.12,
-   "price_to_book_y3": 1.2,
-   "share_change": 0.0
-  },
-  "Expected": {
-   "prob": 0.35,
-   "roe_y1": 0.24,
-   "roe_y3": 0.18,
-   "price_to_book_y3": 1.5,
-   "share_change": 0.0
-  },
-  "Strong": {
-   "prob": 0.15,
-   "roe_y1": 0.3,
-   "roe_y3": 0.25,
-   "price_to_book_y3": 1.9,
-   "share_change": 0.0
+  "type": "financial",
+  "ticker": "AII",
+  "_sources": "coverage/AII/sources.md; scenarios are judgment",
+  "price": 29.79,
+  "price_date": "2026-11-24",
+  "worst_drawdown_2y": -0.375,
+  "drawdown_since": "2024-11-25",
+  "_drawdown_note": "Estimate: drawdown came from Massive daily bars (about 2 years on our plan); first date not recorded in sources.md. Fill years 3-5 from MetricDuck before trusting gate 4.",
+  "single_event": true,
+  "next_event_date": "2027-02-24",
+  "next_event_basis": "IR calendar last year 2026-02-25 + 1 year (estimate)",
+  "tangible_book_per_share": 19.9775,
+  "payout_ratio": 0.19,
+  "scenarios": {
+    "Bad": {
+      "prob": 0.25,
+      "roe_y1": 0.03,
+      "roe_y3": 0.08,
+      "price_to_book_y3": 0.75,
+      "share_change": 0.0
+    },
+    "Weak": {
+      "prob": 0.25,
+      "roe_y1": 0.15,
+      "roe_y3": 0.12,
+      "price_to_book_y3": 1.2,
+      "share_change": 0.0
+    },
+    "Expected": {
+      "prob": 0.35,
+      "roe_y1": 0.24,
+      "roe_y3": 0.18,
+      "price_to_book_y3": 1.5,
+      "share_change": 0.0
+    },
+    "Strong": {
+      "prob": 0.15,
+      "roe_y1": 0.3,
+      "roe_y3": 0.25,
+      "price_to_book_y3": 1.9,
+      "share_change": 0.0
+    }
   }
- }
 }

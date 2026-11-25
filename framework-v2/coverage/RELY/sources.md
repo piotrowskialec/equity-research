@@ -25,3 +25,26 @@
 | CEO | Sebastian Gunningham (per filing); co-founder Matt Oppenheimer was CEO at Investor Day | MetricDuck overview; [transcript](https://ir.remitly.com/static-files/63704777-1208-4262-8cb9-712d7a9cc4f7) | **MISSING:** change date and reason |
 | Next report | ~2027-02-17 (**estimate**, last year 2026-02-18) | 8-K cadence | |
 | Options-implied move for that report | **MISSING:** no listed expiry spans it yet | Massive contract list | 2026-11-24 |
+
+## Added 2026-11-25 (coverage audit): figures the report used but this file did not hold
+| Figure | Value | Source |
+|---|---|---|
+| Revenue FY2022 / FY2023 / FY2024 / FY2025 | 653.560 / 944.285 / 1,263.963 / 1,635.147 ($M) | MetricDuck `revenues` FY ([FY25 10-K](https://www.sec.gov/Archives/edgar/data/1782170/000162828026009038/rely-20251231.htm)) |
+| Growth FY2023 / FY2024 / FY2025 | +44.5% / +33.9% / +29.4% | computed |
+| FCF (OCF − PP&E) FY2023 / FY2024 / FY2025 | 63.949 / 105.598 / 295.651 | MetricDuck `get_financials` annual cash flow |
+| Stock pay FY2023 / FY2024 / FY2025 | 136.967 / 152.137 / 155.114 | same |
+| FCF after stock pay FY2023 / FY2024 / FY2025 | −73.018 / −46.539 / +140.537 | computed |
+| Diluted shares FY2023 / FY2024 / FY2025 | 180.818M / 194.646M / 217.570M | same (income statement) |
+| TTM FCF, company definition | 380.6 = 9M-26 290.6 + Q4-25 ~90.0 | computed from the rows above |
+| US revenue FY2025 | 1,083.109 of 1,635.147 = **66%** ($1.08bn of $1.64bn) | XBRL geographic revenue, FY25 10-K |
+| Q3-25 / Q3-26 revenue; transaction expenses | 419.494 / 509.839; 146.725 / 162.433 | [8-K Q3 2026](https://www.sec.gov/Archives/edgar/data/1782170/000162828026070130/rely-20261104.htm) |
+| Transaction margin Q3-25 / Q3-26 | 65.0% / 68.1% ((revenue − transaction expenses) ÷ revenue) | computed |
+| Operating income Q3-25 → Q3-26 | 11.777 → 69.402 (+57.625) | same 8-K |
+| Bridge: volume / rate / other costs | +58.7 (revenue +90.345 × 65.0%) / +15.9 (3.1 points × 509.839) / −17.0 (support +1.411, marketing +12.193, tech −0.318, G&A +3.430, D&A +0.296) | computed |
+| Send volume Q3-25 / Q3-26; take rate | $19.5bn / $24.4bn; 2.15% / 2.09% (revenue ÷ send volume) | same 8-K; computed |
+| P/E on reported earnings | **13.0x** = $21.46 ÷ TTM diluted EPS $1.65 (9M-26 1.46 + Q4-25 0.19, i.e. FY25 0.31 − 9M-25 0.12). The first report said 12.8x, which could not be reproduced; corrected | computed |
+| EV ÷ FCF after stock pay today | 17.8x = (21.46 × 223.553 − 666.1) ÷ 232.3 | computed |
+| Expected case, year 3: net cash and per share | $1,468.8M; $6.77 a share (÷ 216.91M shares) | `projection.csv` |
+| Portfolio cost of the real worst fall at 5% | 2.8% (−55% × 5%) | computed |
+| "Prove us wrong" thresholds | revenue growth 12%, transaction margin 62%, FCF after stock pay 8% of revenue | judgment |
+| Superseded first-version results (2026-11-24, before the engine fix) | 10.7% a year; buy below $19.16 | first report version, see the correction note |

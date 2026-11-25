@@ -43,6 +43,7 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 24. Ethics: run every search in the skill and log each, including foreign regulators named in the legal note. An unclear finding is a `hold_reason` and a question for the user, never the analyst's call.
 25. Screens rank on reported FCF; check what flatters it before trusting the rank: an expiring tax shield (tax losses running out), patents behind royalties expiring inside 3 years, a one-off. The top screen name (EVER) dropped from 12.5% to 9.1% once fully taxed.
 26. If the engine says WATCH for every name, the answer is "no buy today", with each name's buy-below. Never pick the least-bad name as a buy.
+27. Anything typed twice is checked by code. The engine enforces 5 years of drawdown history (`drawdown_since`); `tools/check_coverage.py` re-runs the engine against every report title, gate list, watchlist row and `prices.csv`; `tools/check_report.py` traces every report number. All three run in the test suite and CI.
 
 ## 2026-11-24: Finviz screen → implied-move scores → first pick
 
@@ -200,3 +201,16 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 | A financials screen for ROE > 14% at price ÷ book < 1.3 found NMIH, the first name of the day to pass the compounded-return gate (6.0%/yr). Quality near book value beat cheap-looking cash-flow yields. | When the growth screen comes up empty, screen financials for steady ROE near book value before giving up. |
 | MetricDuck `dividends_paid` showed $98.4M a year for NMIH, but the 10-Q had no shareholder-dividend fact; the figure matched the insurance subsidiary's statutory dividend capacity to its parent. | For insurers and banks, check a dividend figure against the 10-Q's common-dividend fact before entering `payout_ratio`. |
 | The 2-year drawdown again understated the 5-year one (NMIH −18.8% vs −41.8%). Third name of the day. | Rule 20 stands: fill years 3–5 from MetricDuck every time. |
+
+## 2026-11-25: code fixes from the day's mistakes
+
+| Discrepancy | Fix (code, with a test that fails on the old code) |
+|---|---|
+| Three models' drawdowns came from 2 years of prices; the engine accepted them. | Gate 4 now needs `drawdown_since` with 5 years of history (`drawdown_history_years` in config) or `listed_on`. Seven older models and MSFT now fail gate 4 with the reason shown; their 5-year drawdowns are still to be pulled. |
+| `decide()` given today's date as a string failed the freshness gate silently ("MISSING or bad price_date"); a test passed it that way without checking. | `decide()` accepts ISO strings; test checks the gate result. |
+| Watchlist rows, report titles and gate lists were typed by hand; nothing compared them with the engine. | `tools/check_coverage.py` (in the test suite). It found 8 problems: seven 2026-11-24 reports had no gate list (each now has an engine re-run block) and MSFT's report missed the new gate. |
+| Report numbers from the engine could not be traced: per-scenario dividends were computed but not printed; year-by-year cash and revenue lived only in `projection.csv`; "75M" didn't match "75,000,000". | Engine prints a dividends column; `check_report.py` reads `projection.csv` and files the report cites in backticks, and matches raw units. Untraced numbers in older reports fell from 64 to 39 (all RELY). |
+| RELY's report held 39 numbers never written to its `sources.md`; one (P/E 12.8x) was wrong. | Re-pulled from the filings and recorded; the P/E corrected to 13.0x. Every report now traces (a test enforces it). |
+| Calendar and scorecard rows were appended with one-off snippets. | `tools/csvrow.py` keeps `\r\n` and checks the column count. |
+| `prices.csv` and `worst_drawdown_2y` could disagree. | `tools/drawdown.py` computes both; `check_coverage.py` compares them. |
+

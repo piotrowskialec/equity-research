@@ -64,6 +64,38 @@ def summarize(price_now, scenarios, years=HORIZON, buy_return=0.15, trim_return=
     }
 
 
+def history_years(c):
+    """Years of price history behind worst_drawdown_2y, or None if drawdown_since is missing or bad."""
+    try:
+        return (date.fromisoformat(c["price_date"]) - date.fromisoformat(c["drawdown_since"])).days / 365.25
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def _history_gate(c, result, t):
+    """(passed, reason) for gate 4: bad case vs the real worst fall, on enough history."""
+    dd = c.get("worst_drawdown_2y")
+    if dd is None:
+        return False, "MISSING worst_drawdown_2y in model.json"
+    need = t.get("drawdown_history_years", 5)
+    yrs = history_years(c)
+    if yrs is None:
+        return False, "MISSING or bad drawdown_since (first close behind worst_drawdown_2y)"
+    listed = c.get("listed_on")
+    young = False
+    if listed:
+        try:
+            young = (date.fromisoformat(c["drawdown_since"]) - date.fromisoformat(listed)).days <= 31
+        except (TypeError, ValueError):
+            return False, "bad listed_on date"
+    if yrs < need - 0.02 and not young:
+        return False, (f"drawdown measured on {yrs:.1f} years of prices (since {c['drawdown_since']}); "
+                       f"need {need} or since listing")
+    ok = result["worst_total_return"] <= dd + 1e-9
+    return ok, (f"bad case {result['worst_total_return']:.0%} vs real worst 2-year drawdown {dd:.0%} "
+                f"({yrs:.1f} years of prices)")
+
+
 def decide(c, result, warnings, cfg, today=None):
     """BUY only if every gate passes; otherwise WATCH, with the reasons.
 
@@ -72,7 +104,10 @@ def decide(c, result, warnings, cfg, today=None):
       2. price at or below buy-below (expected return >= buy_return_per_year)
       3. compounded return >= min_compounded_return_per_year (blocks long-shot bets whose
          average looks good only because of a rare big win)
-      4. the bad case is at least as bad as the stock's real worst 2-year drawdown
+      4. the bad case is at least as bad as the stock's real worst 2-year drawdown, measured on
+         at least drawdown_history_years of prices (model field "drawdown_since": first close used;
+         "listed_on" for younger stocks). Added 2026-11-25: three models used 2 years only and
+         understated the real fall (ACGL, AX, NMIH).
       5. no critical model warning
       6. no analyst hold (model field "hold_reason", e.g. a sum-of-parts check still to do)
       7. an event within 30 days of the price date has its options-implied move recorded
@@ -81,6 +116,8 @@ def decide(c, result, warnings, cfg, today=None):
     """
     t, lim = cfg["targets"], cfg["limits"]
     today = today or date.today()
+    if isinstance(today, str):  # fixed 2026-11-25: a string silently failed the freshness gate
+        today = date.fromisoformat(today)
     gates = []
 
     pd = c.get("price_date")
@@ -99,12 +136,7 @@ def decide(c, result, warnings, cfg, today=None):
                   f"compounded {result['compounded_return_per_year']:.1%}/yr vs "
                   f"{t['min_compounded_return_per_year']:.0%} floor"))
 
-    dd = c.get("worst_drawdown_2y")
-    if dd is None:
-        gates.append(("bad case at least as bad as history", False, "MISSING worst_drawdown_2y in model.json"))
-    else:
-        gates.append(("bad case at least as bad as history", result["worst_total_return"] <= dd + 1e-9,
-                      f"bad case {result['worst_total_return']:.0%} vs real worst 2-year drawdown {dd:.0%}"))
+    gates.append(("bad case at least as bad as history",) + _history_gate(c, result, t))
 
     hold = c.get("hold_reason")
     gates.append(("no analyst hold", not hold, hold or "none"))

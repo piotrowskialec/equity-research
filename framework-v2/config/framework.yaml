@@ -10,6 +10,7 @@ targets:
   trim_return_per_year: 0.05            # trim above the price where expected return falls to this
   min_compounded_return_per_year: 0.05  # loss-weighted floor: blocks long shots whose average hides an 80% chance of loss
   out_of_date_days: 30
+  drawdown_history_years: 5               # worst_drawdown_2y must come from at least this much price history (or since listing)
 
 limits:
   max_per_company: 0.05                 # share of portfolio at cost
