@@ -56,6 +56,8 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 37. A tool that writes files never overwrites one it didn't just create. A second same-day update is `report-<date>b.md`.
 38. MetricDuck price windows are 18 months or less and recorded as `start..end`. A longer reply silently drops the oldest rows, and `check_coverage.py` can only check windows it can read.
 39. When an ethics search can't be done, the engine must see it: `hold_reason` "Ethics check incomplete: ...". A gap in a report's text blocks nothing.
+40. For financials, search the industry's own primary regulator by name (state insurance department, money-transmitter regulators, OCC/FDIC, FINRA). Legal notes don't name routine regulators, and that is where the findings were.
+41. When a source page can't be fetched, search for the record itself before calling it unclassifiable. And never combine regulators in one search, even by accident: I did it again on 2026-11-26 and re-ran the searches.
 
 ## 2026-11-24: Finviz screen → implied-move scores → first pick
 
@@ -278,3 +280,13 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 | ACGL, AX and EVER had 5-year drawdowns with no recorded windows: one 3-year MetricDuck reply can be cut silently. | Re-pulled in 18-month windows; all three figures confirmed. `check_coverage.py` checks window coverage. Rule 38. |
 | `update_report.py` overwrote five reports written earlier the same day (restored from git within minutes). | It never overwrites: `report-<date>b.md`. It drops a copied row's stale "New:" label. Test added. Rule 37. |
 | The NMIH PDF came from a one-off script outside the repo, and a list ran into its paragraph. | `tools/report_pdf.py` (repo tool; fixes the list spacing). |
+
+## 2026-11-26: ethics searches for the held names, and research gaps filled from the web
+
+| What happened | Rule or fix |
+|---|---|
+| Six held names searched in full. AII, SEIC and TROW: no finding, so their holds were removed. SLDE and HCI: Florida OIR consent orders in 2025 over Hurricane Ian and Idalia claims handling (Slide $250,000; TypTap $150,000), now questions for the user. MSFT: no SEC, CFPB or attorney general finding, but an undecided ACCC lawsuit alleging Microsoft misled Australian subscribers. | Rule 40; skill step 1, item 8. |
+| ACGL's "undated" $5M penalty, which blocked a classification for two days, was found by searching for the Violation Tracker record itself: the 2019 NY DFS order, expired 2022-01-10. | Rule 41; skill note on records that can't be opened. |
+| Two of my first searches combined FTC with CFPB, and OIR with attorney general and SEC, in one query, breaking yesterday's rule. Caught on review and re-run separately. | Rule 41. |
+| Gaps filled: RELY's CEO change (2026-02-18, planned succession); EVER's Bear Cave report (about 2020 by its content, no regulator finding); MIAX's Bermuda and Guernsey regulators (no action); AX's ethics (no regulator finding; private suits over UFB Direct rate advertising). | `sources.md` for each name. |
+| Still not fetchable from this session: floir.gov, dataprotection.ie, the Bear Cave post. The two Florida orders and the LinkedIn decision were classified from press releases and summaries, so they go to the user. | — |

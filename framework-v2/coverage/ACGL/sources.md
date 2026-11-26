@@ -1,8 +1,8 @@
 # ACGL: first-pass sources (2026-11-25)
 
 **First pass for ranking, not a full valuation-3y report.** Missing before any rating can be trusted:
-- a classification of the $5M New York penalty;
-- full ethics searches (SEC, FTC, state);
+- ~~a classification of the $5M New York penalty~~ (resolved 2026-11-26: 2019, expired);
+- ~~full ethics searches~~ (done 2026-11-26: no finding within 3 years);
 - a catastrophe-loss history for the Bad case;
 - evidence on reinsurance pricing.
 
@@ -43,9 +43,24 @@
 | 10-K FY2025 legal proceedings | No material litigation | 2026-02-26 | — |
 | CFPB (`"Arch Capital" OR "Arch Mortgage Insurance" site:consumerfinance.gov enforcement`) | None found | — | — |
 | Web (`"Arch Capital Group" SEC OR FTC OR "attorney general" OR "insurance commissioner" ...`) | Texas workers' comp consent orders vs Arch Insurance Co. (2026-01-07) and Arch Indemnity (2026-07-01): late action on medical-bill requests | 2026 | No (claims-handling timeliness) |
-| Violation Tracker | $5,000,000 penalty, Arch Insurance Company (NY): date and type not readable | unknown | **Not classified: question for the user** |
+| Violation Tracker | $5,000,000 penalty, Arch Insurance Company (NY): **resolved 2026-11-26** (row below) | 2019 | No longer counts |
 | Web search 2026-11-26 (`"Arch Insurance Company" New York "$5 million" penalty settlement`, extended) | No record of a $5,000,000 penalty against Arch Insurance Company in New York. The only NY action found is the Jan 2019 DFS order ([Insurance Journal](https://www.insurancejournal.com/news/east/2019/01/11/514506.htm)). Violation Tracker, the DFS enforcement list and the DFS site could not be fetched from this session | — | **Still not classified: question for the user.** An unread record can't be cleared |
 | NY DFS | Jan 2019 consent order: $1M fine and rebates to volunteer firefighter companies (loss-ratio shortfall) | 2019 | No; older than 3 years |
 
 ## 5-year drawdown check (2026-11-26)
 Re-checked 2026-11-26 in two contiguous MetricDuck windows (2021-11-24..2023-05-31, 2023-06-01..2024-11-27; 18 months each so the reply cannot drop the oldest rows): the worst earlier fall is −16.6% ($49.96 on 2022-04-20 → $41.665 on 2022-09-26); −26.24% stands. Window extremes in `watchlist/drawdowns/ACGL.csv`.
+
+| Date | Field | Old → new | Why | Effect |
+|---|---|---|---|---|
+| 2026-11-26 | `hold_reason` | “Ethics not cleared: an undated $5,000,000 penalty …” → “First pass only (full report not built). Ethics: t…” | Ethics searches done | Rating unchanged (WATCH) |
+
+## Ethics searches (2026-11-26, all required searches)
+| Where (search words, date 2026-11-26) | Finding | Date | Deceptive practice? | Counts until |
+|---|---|---|---|---|
+| Violation Tracker, via web search (`violationtracker "Arch Insurance Company" New York penalty`, extended) | The $5,000,000 record is a **2019** NY DFS insurance penalty against Arch Insurance Company. DFS lists a 2019-01-10 consent order for the same company (firefighter policies: $1M fine plus rebates on a $5.3M loss-ratio shortfall; the $5M is most likely fine plus rebates, an inference). ([Violation Tracker parent page](https://violationtracker.goodjobsfirst.org/parent/arch-capital); [DFS enforcement list](https://www.dfs.ny.gov/industry_guidance/enforcement_actions_Insurance); [Insurance Journal](https://www.insurancejournal.com/news/east/2019/01/11/514506.htm)) | 2019-01-10 | Older than 3 years either way | 2022-01-10 (expired) |
+| SEC (`"Arch Capital" OR "Arch Insurance" site:sec.gov litigation OR "administrative proceeding"`) | None; filings say no material litigation | — | — | — |
+| FTC (`... site:ftc.gov`) | None | — | — | — |
+| State attorneys general (`... "attorney general" settlement deceptive`) | None. A 2004 NY attorney general subpoena (no action found); small state insurance-department fines (Connecticut 2022, $6,500; Washington 2011; Texas 2016, 2026: claims-timing orders) | — | No: filing and timing violations | — |
+| CFPB | None (earlier row) | — | — | — |
+
+No finding of deceptive practice within 3 years. ACGL stays on hold only as a first pass.

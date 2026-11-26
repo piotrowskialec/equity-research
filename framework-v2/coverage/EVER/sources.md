@@ -107,3 +107,14 @@ Result: no regulator finding of deceptive practice in the last 3 years. Not a `h
 
 ## 5-year drawdown check (2026-11-26)
 Re-checked 2026-11-26 in two contiguous MetricDuck windows (2021-11-24..2023-05-31, 2023-06-01..2024-11-27): −69.49% ($18.16 on 2023-01-19 → $5.54 on 2023-08-25) stands. Window extremes in `watchlist/drawdowns/EVER.csv`.
+
+## Bear Cave short report (filled 2026-11-26)
+| Item | Value | Source |
+|---|---|---|
+| Report | "Problems at EverQuote (EVER)", The Bear Cave (Edwin Dorsey) | [Substack](https://thebearcave.substack.com/p/problems-at-everquote-ever) |
+| Date | **Not shown in search results; the page can't be fetched from here.** It is most likely from 2020 (an inference: it says ad prices may rebound "post-coronavirus", and the newsletter began in 2020) | — |
+| Allegations | EverQuote runs 100+ lead-generation sites under other brands, disclosed only in its latest 10-K at the time; consumers rarely get actual quotes and are referred on; spam calls after using its sites (citing online and state attorney general complaints); 1.1-star SiteJabber average | search summary of the page |
+| Regulator action | None alleged (complaints filed with attorneys general are not findings) | — |
+| Short position | The Bear Cave states its author does not take positions against companies it profiles | [About](https://thebearcave.substack.com/about) |
+
+The report is about 6 years old and names no regulator finding: it doesn't change the model.

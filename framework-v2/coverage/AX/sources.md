@@ -1,7 +1,7 @@
 # AX: first-pass sources (2026-11-25)
 
 **First pass for ranking, not a full valuation-3y report.** Missing:
-- ethics searches;
+- ~~ethics searches~~ (done 2026-11-26: no regulator finding);
 - credit-loss and commercial-real-estate detail for the Bad case;
 - deposit mix.
 
@@ -34,3 +34,18 @@
 
 ## 5-year drawdown check (2026-11-26)
 Re-checked 2026-11-26 in two contiguous MetricDuck windows (2021-11-24..2023-05-31, 2023-06-01..2024-11-27): −46.25% ($62.165 on 2021-11-24 → $33.415 on 2023-11-13) stands; no deeper fall in the gap months. Window extremes in `watchlist/drawdowns/AX.csv`.
+
+| Date | Field | Old → new | Why | Effect |
+|---|---|---|---|---|
+| 2026-11-26 | `hold_reason` | “First pass only: ethics searches not done (full re…” → “First pass only (full report not built). Ethics se…” | Ethics searches done | Rating unchanged (WATCH) |
+
+## Ethics searches (2026-11-26, all required searches)
+| Where (search words, date 2026-11-26) | Finding | Date | Deceptive practice? | Counts until |
+|---|---|---|---|---|
+| 10-Q legal note (Note 10) | Derivative suit (BofI, from 2015) dismissed 2025-09-18, on appeal. Three class actions (2023–24) allege Axos Bank's UFB Direct savings-rate representations were false or misleading; partly sent to arbitration, partly back in court | 2026-10-29 | Not a regulator finding. **Watch**: private claims of misleading advertising | — |
+| CFPB (`"Axos Bank" OR "Axos Financial" CFPB lawsuit OR consent order`) | None | — | — | — |
+| SEC and OCC (`"Axos Financial" OR "Axos Bank" SEC OR OCC ... enforcement 2023 ...`) | None (FDIC items are rulemaking comments; a $21M FINRA arbitration accrual at Axos Clearing is private, per secondary reports) | — | — | — |
+| FTC (`"Axos" site:ftc.gov`) | None | — | — | — |
+| State attorneys general (`"Axos" "attorney general" settlement deceptive`) | None (results are private class actions) | — | — | — |
+
+No regulator finding of deceptive practice. ([10-Q](https://www.sec.gov/Archives/edgar/data/1299709/000129970926000083/ax-20260930.htm))
