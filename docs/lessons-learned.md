@@ -58,6 +58,7 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 39. When an ethics search can't be done, the engine must see it: `hold_reason` "Ethics check incomplete: ...". A gap in a report's text blocks nothing.
 40. For financials, search the industry's own primary regulator by name (state insurance department, money-transmitter regulators, OCC/FDIC, FINRA). Legal notes don't name routine regulators, and that is where the findings were.
 41. When a source page can't be fetched, search for the record itself before calling it unclassifiable. And never combine regulators in one search, even by accident: I did it again on 2026-11-26 and re-ran the searches.
+42. User precedent (2026-11-26): claims-handling procedure violations and data-protection legal-basis or transparency findings are not deceptive practice unless the decision says the company misled people. Classify such findings by this precedent; don't hold the name or ask again.
 
 ## 2026-11-24: Finviz screen → implied-move scores → first pick
 
@@ -290,3 +291,10 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 | Two of my first searches combined FTC with CFPB, and OIR with attorney general and SEC, in one query, breaking yesterday's rule. Caught on review and re-run separately. | Rule 41. |
 | Gaps filled: RELY's CEO change (2026-02-18, planned succession); EVER's Bear Cave report (about 2020 by its content, no regulator finding); MIAX's Bermuda and Guernsey regulators (no action); AX's ethics (no regulator finding; private suits over UFB Direct rate advertising). | `sources.md` for each name. |
 | Still not fetchable from this session: floir.gov, dataprotection.ie, the Bear Cave post. The two Florida orders and the LinkedIn decision were classified from press releases and summaries, so they go to the user. | — |
+
+## 2026-11-26: the user's ethics decisions
+
+| What happened | Rule or fix |
+|---|---|
+| The user decided that none of the three open findings counts: Florida OIR's orders against Slide ($250,000) and TypTap ($150,000), and the Irish DPC's LinkedIn decision. Holds removed on SLDE and MSFT; HCI keeps only its sum-of-parts hold. All stay WATCH on price. | Rule 42; precedent written into the skill. |
+| Once SLDE's latest report recorded only the decision and pointed back to the search table, `check_coverage.py` flagged its ethics as incomplete: it read only the newest ethics section. | It now reads every ethics section in the reports and `sources.md`; regression test added. |

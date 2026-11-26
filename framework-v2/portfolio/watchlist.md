@@ -8,12 +8,12 @@ One row per company. Levels come from each report and go stale after 30 days. Gr
 |---|---|---|---|---|---|---|---|---|
 | RELY | WATCH | $21.46 (2026-11-24) | $20.57 (+4% away) | $27.03 | 13.4% / 4.1% | −76% | Q4 FY26, ~2027-02-17 (est.) | [report](../coverage/RELY/report-2026-11-26b.md) |
 | AII | WATCH | $29.79 (2026-11-24) | $27.49 (+8% away) | $36.12 | 12.0% / 7.9% | −41% | Q4 FY26, 2027-02-24 (est.) | [report](../coverage/AII/report-2026-11-26b.md) |
-| HCI | WATCH | $189.69 (2026-11-24) | $149.76 (+27% away) | $196.75 | 6.3% / -2.8% | −78% | Q4 FY26, 2027-02-24 (est.) | [report](../coverage/HCI/report-2026-11-26c.md) |
+| HCI | WATCH | $189.69 (2026-11-24) | $149.76 (+27% away) | $196.75 | 6.3% / -2.8% | −78% | Q4 FY26, 2027-02-24 (est.) | [report](../coverage/HCI/report-2026-11-26d.md) |
 | SEIC | WATCH | $102.80 (2026-11-24) | $88.97 (+16% away) | $116.89 | 9.6% / 7.6% | −28% | Q4 FY26, 2027-01-27 (est.) | [report](../coverage/SEIC/report-2026-11-26b.md) |
 | MIAX | WATCH | $37.75 (2026-11-24) | $35.21 (+7% away) | $46.26 | 12.4% / 7.4% | −55% | Q4 FY26, 2027-02-24 (est.) | [report](../coverage/MIAX/report-2026-11-26c.md) |
 | TROW | WATCH | $103.09 (2026-11-24) | $74.61 (+38% away) | $98.03 | 3.3% / -0.2% | −61% | Q4 FY26, 2027-02-03 (est.) | [report](../coverage/TROW/report-2026-11-26c.md) |
-| SLDE | WATCH | $25.09 (2026-11-24) | $18.95 (+32% away) | $24.89 | 4.7% / 1.4% | −46% | Q4 FY26, 2027-02-23 (est.) | [report](../coverage/SLDE/report-2026-11-26b.md) |
-| MSFT | WATCH | $496.13 (2026-11-24) | $232.19 (+114% away) | $305.05 | -10.7% / -13.1% | −60% | Q2 FY27, ~2027-01-27 (est.) | [report](../coverage/MSFT/report-2026-11-26c.md) |
+| SLDE | WATCH | $25.09 (2026-11-24) | $18.95 (+32% away) | $24.89 | 4.7% / 1.4% | −46% | Q4 FY26, 2027-02-23 (est.) | [report](../coverage/SLDE/report-2026-11-26c.md) |
+| MSFT | WATCH | $496.13 (2026-11-24) | $232.19 (+114% away) | $305.05 | -10.7% / -13.1% | −60% | Q2 FY27, ~2027-01-27 (est.) | [report](../coverage/MSFT/report-2026-11-26d.md) |
 | EVER | WATCH | $27.53 (2026-11-24) | $23.19 (+19% away) | $30.47 | 8.6% / 1.3% | −70% | Q4 2026, ~2027-02-22 (est.) | [report](../coverage/EVER/report-2026-11-26.md) |
 | NMIH | WATCH | $39.46 (2026-11-25) | $32.88 (+20% away) | $43.19 | 8.2% / 5.8% | −43% | Q4 2026, ~2027-02-09 (est.) | [report](../coverage/NMIH/report-2026-11-26.md) |
 

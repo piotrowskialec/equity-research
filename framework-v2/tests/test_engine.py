@@ -663,6 +663,13 @@ class ReportTools(unittest.TestCase):
             r.write_text("# X\n\n## 6. Ethics check\n| SEC | | FTC | | CFPB | | attorney general |\n")
             self.assertEqual(check_coverage.check_ethics({"type": "growth"}, [r]), [])
             self.assertTrue(check_coverage.check_ethics({"type": "biotech"}, [r]))   # biotech also needs FDA
+        with tempfile.TemporaryDirectory() as tmp:          # a later decision-only section still passes
+            r1, r2 = pathlib.Path(tmp) / "report-2026-11-26.md", pathlib.Path(tmp) / "report-2026-11-26b.md"
+            r1.write_text("# X\n\n## 6. Ethics check\n| SEC | | FTC | | CFPB | | attorney general |\n\n## 7. Gaps\n")
+            r2.write_text("# X\n\n## 6. Ethics check (user decision)\nNot deceptive practice.\n")
+            self.assertEqual(check_coverage.check_ethics({"type": "growth"}, [r1, r2]), [])
+            r1.write_text("# X\n\n## 6. Ethics check\nNone searched.\n")
+            self.assertTrue(check_coverage.check_ethics({"type": "growth"}, [r1, r2]))
 
 
 class Examples(unittest.TestCase):

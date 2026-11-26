@@ -151,3 +151,10 @@
   - the Rubicon custody suits against SEI.
 - **Gaps filled:** RELY's CEO change, EVER's Bear Cave report, MIAX's Bermuda and Guernsey regulators.
 - **Next steps:** the user's three ethics answers; KURA before ASH; the NMIH implied move by 2027-01-10; HCI's sum-of-parts.
+
+## 2026-11-26 (later): user ethics decisions
+- **User decision:** the Slide and TypTap OIR orders and the LinkedIn DPC decision are not deceptive practice. This is now a precedent in the skill (rule 42).
+- **Holds left:** HCI (sum-of-parts), ACGL and AX (first pass).
+- **No open ethics questions remain.**
+- **Watch:** the ACCC case against Microsoft; Remitly's AUSTRAC investigation; the Axos UFB Direct suits; the SEI Rubicon suits.
+- **Next steps:** KURA before ASH; the NMIH implied move by 2027-01-10; HCI's sum-of-parts; full reports for ACGL and AX.

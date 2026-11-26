@@ -43,3 +43,10 @@ One regulator finding within 3 years; whether it counts is a question for the us
 | Date | Field | Old → new | Why | Effect |
 |---|---|---|---|---|
 | 2026-11-26 | `hold_reason` | “HCI owns 83.6% of Exzeo; book value misprices the …” → “HCI owns 83.6% of Exzeo; book value misprices the …” | Ethics searches done | Rating unchanged (WATCH) |
+
+## User decision (2026-11-26): not deceptive practice
+The user decided that Florida OIR's $150,000 consent order against TypTap (2025-08-18) is **not** a deceptive-practice finding. The rule's precedent: claims-handling procedure violations (late acknowledgements, required disclosures left out) and GDPR legal-basis or transparency findings do not count unless the decision says the company misled people.
+
+| Date | Field | Old → new | Why | Effect |
+|---|---|---|---|---|
+| 2026-11-26 | `hold_reason` | ethics question → sum-of-parts check only | User decision | Rating unchanged (WATCH) |

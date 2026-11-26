@@ -43,6 +43,12 @@ Save each pull to `sources.md` or `prices.csv` as it arrives.
   - **A record you can't open:** search for the record itself (e.g. `violationtracker "<subsidiary>" <state> penalty`). Search engines index Violation Tracker and regulators' lists even when this session can't fetch them; ACGL's "undated" $5M penalty turned out to be a 2019 order that way.
   - If any search can't be done, set `hold_reason` starting "Ethics check incomplete:" and name the missing searches. `check_coverage.py` fails a report whose ethics section lacks an SEC, FTC, CFPB or state attorney general row (and FDA for biotech) unless that hold is set.
 - **Classify each finding within 3 years:** is it a finding (a decision, order or settlement, not just a charge) of **deceptive practice** (misleading customers, investors or regulators)? Privacy, antitrust or safety findings are not deceptive practice unless the decision says the company misled people. If you can't tell without reading the decision, or the call is close, **don't decide it yourself**: set `hold_reason` naming the finding, and put the question to the user in your final message. Record the date it stops counting (decision date + 3 years).
+  - **Precedents set by the user (2026-11-26): these are not deceptive practice.**
+    - Claims-handling procedure violations: late acknowledgements, unappointed adjusters, and required disclosure statements left out (Florida OIR orders against Slide and TypTap, 2025).
+    - Data-protection findings on legal basis, transparency or fairness (the Irish DPC's LinkedIn decision, 2024).
+    - Each of these counts only if the decision itself says the company misled people.
+    - Classify such findings yourself, cite this precedent in the ethics table, and don't hold the name.
+  - **A lawsuit or investigation is not a finding.** Example: the ACCC's suit against Microsoft. Write it in the ethics table as "watch". If it ends in a finding or an admission that the company misled people, it counts from that date.
 
 ## 2. Pick the model
 | The company… | Type |

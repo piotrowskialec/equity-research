@@ -184,12 +184,13 @@ def check_ethics(c, reports):
     """Rule 10: every required search has a row, or hold_reason says ethics is incomplete."""
     if "ethic" in str(c.get("hold_reason", "")).lower():
         return []
-    section = ""
-    for rep in reversed(reports):
-        m = re.search(r"^## \d\. Ethics.*$", rep.read_text(), re.M)
-        if m:
-            section = rep.read_text()[m.start():].split("\n## ")[0]
-            break
+    # Every ethics section counts: a later report may record only a decision and point back to the
+    # search table (fixed 2026-11-26: the check read only the newest section and missed earlier rows).
+    texts = [r.read_text() for r in reports]
+    if reports and (reports[0].parent / "sources.md").exists():
+        texts.append((reports[0].parent / "sources.md").read_text())
+    section = "\n".join(m.group(0) for t in texts
+                        for m in re.finditer(r"^## (?:\d\. )?Ethics.*?(?=\n## |\Z)", t, re.M | re.S))
     need = dict(ETHICS_ROWS, **({"FDA": r"\bFDA\b"} if c.get("type") == "biotech" else {}))
     missing = [k for k, pat in need.items() if not re.search(pat, section)]
     return [f"ethics check has no row for: {', '.join(missing)} (do the searches or set hold_reason)"] if missing else []
