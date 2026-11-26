@@ -2,7 +2,8 @@
 
     python3 tools/update_report.py TICKER "<what changed, one sentence>" ["<new Bad case text>"] [--section FILE]
 
-Writes coverage/<TICKER>/report-<today>.md from a fresh engine run:
+Writes coverage/<TICKER>/report-<today>.md (or <today>b, c, ... if one exists; never overwrites)
+from a fresh engine run:
   - title, summary table, failed gates and warnings straight from the engine;
   - the next-event rows and the Weak / Expected / Strong rows copied from the previous report
     (their numbers must not have changed: the script refuses if a copied row's price disagrees
@@ -42,8 +43,10 @@ def build(t, what_changed, bad_text=None, today=None, section=None):
     folder = ROOT / "coverage" / t
     c = json.loads((folder / "model.json").read_text())
     s, _, r = run(c, today=today)
-    # The report being updated is the latest one before today's (a re-run must not update itself).
-    reports = sorted(q for q in folder.glob("report-*.md") if q.name != f"report-{today}.md")
+    # The report being updated is the latest one, today's included. Never overwrite a report: a
+    # second update on the same day is report-<today>b.md, then c, ... (fixed 2026-11-26: a second
+    # same-day update overwrote five reports written earlier that day).
+    reports = sorted(folder.glob("report-*.md"))
     if not reports:
         raise SystemExit(f"{t}: no earlier report to update; write a full report with the valuation-3y skill")
     prev = reports[-1]
@@ -70,7 +73,8 @@ def build(t, what_changed, bad_text=None, today=None, section=None):
     old_bad_price = re.search(r"\| \$([\d,]+\.\d\d)", old_bad or "")
     bad_same = (bad_text is None and old_bad_price is not None
                 and abs(float(old_bad_price.group(1).replace(",", "")) - s["Bad"]["price"]) <= 0.005)
-    bad_row = old_bad if bad_same else (f"| Bad | {bad['prob']:.0%} | **New:** {bad_desc} | {bad_price} | "
+    # A copied, unchanged Bad row is not new in this update: drop an earlier update's "New:" label.
+    bad_row = old_bad.replace("**New:** ", "") if bad_same else (f"| Bad | {bad['prob']:.0%} | **New:** {bad_desc} | {bad_price} | "
                                         f"{pct(r['per_scenario_return_per_year']['Bad'])} |")
     L = [f"# {name} ({t}): {d['rating']} (engine), buy below {money(r['buy_below'])}",
          f"*Update of [`{prev.name}`]({prev.name}), made {today}. Price {money(c['price'])} on {c['price_date']} (Massive). "
@@ -90,6 +94,7 @@ def build(t, what_changed, bad_text=None, today=None, section=None):
           f"**Engine decision: {d['rating']}.**" + (" Gates that failed:" if failed else " Every gate passes.")]
     L += [f"- {n}: {why}" + (";" if i < len(failed) - 1 else ".") for i, (n, why) in enumerate(failed)]
     L += ["", f"Warnings: {'; '.join(r['warnings']) or 'none'}.", "",
+          f"**Buy window:** {d['buy_window']['why']}.", "",
           "## 1. Next event (unchanged)"] + ev_rows + ["",
           "## 2. Scenarios (bad case first)", "",
           "| Scenario | Chance | What has to happen | Price in 3 years | Return / yr |", "|---|---|---|---|---|",
@@ -109,6 +114,12 @@ def build(t, what_changed, bad_text=None, today=None, section=None):
         L += [section.strip(), ""]
     L += ["*Research, not personal financial advice.*", ""]
     out = folder / f"report-{today}.md"
+    for suffix in "bcdefghijklmnopqrstuvwxyz":
+        if not out.exists():
+            break
+        out = folder / f"report-{today}{suffix}.md"
+    else:
+        raise SystemExit(f"{t}: too many reports dated {today}")
     out.write_text("\n".join(L))
     return out
 

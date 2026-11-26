@@ -21,3 +21,8 @@ Worst 2-year fall -75.92% since 2021-11-24: key closes in `prices.csv` (MetricDu
 |---|---|---|---|---|
 | 2026-11-26 | worst_drawdown_2y, drawdown_since | measured on 2 years of Massive closes -> -0.7592 since 2021-11-24 | 5-year history now required by gate 4 | — |
 | 2026-11-26 | Bad roe_y1, roe_y3, price_to_book_y3, share_change | roe_y1 0.05, roe_y3 0.1, price_to_book_y3 1.1, share_change 0.0 -> roe_y1 -0.15, roe_y3 0.05, price_to_book_y3 0.55, share_change 0.0 | The real worst 2-year fall is -75.9% (2021-11-24 -> 2022-10-24, the 2022 Florida hurricane and reinsurance crisis), not -27.8%. New Bad case: a major Florida hurricane gives a loss year (ROE -15%), returns stay low (5%) and the market prices the book at 0.55x | Bad price $121.59 -> $41.92; expected 9.3% -> 6.3%/yr; compounded 6.3% -> -2.8%/yr; buy below $163.03 -> $149.76; rating WATCH -> WATCH (a change away from BUY) |
+
+## Audit 2026-11-26: ethics hold
+| Date | Field | Old → new | Why | Effect |
+|---|---|---|---|---|
+| 2026-11-26 | `hold_reason` | “HCI owns 83.6% of Exzeo; book value misprices the stake; sum…” → adds the incomplete ethics check | The skill requires separate SEC, FTC, CFPB and state attorney general searches; this name's ethics section has none of them | Blocks a BUY until done; rating unchanged (WATCH) |

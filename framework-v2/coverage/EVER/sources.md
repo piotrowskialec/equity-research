@@ -104,3 +104,6 @@ Q4 2025 includes a deferred-tax valuation-allowance release (FY2025 deferred tax
 | Short-seller allegation | [The Bear Cave, "Problems at EverQuote"](https://thebearcave.substack.com/p/problems-at-everquote-ever) (paywalled; date not found): spam calls after using EverQuote sites, complaints to state AGs | unknown | Allegation, not a finding | — |
 
 Result: no regulator finding of deceptive practice in the last 3 years. Not a `hold_reason`.
+
+## 5-year drawdown check (2026-11-26)
+Re-checked 2026-11-26 in two contiguous MetricDuck windows (2021-11-24..2023-05-31, 2023-06-01..2024-11-27): −69.49% ($18.16 on 2023-01-19 → $5.54 on 2023-08-25) stands. Window extremes in `watchlist/drawdowns/EVER.csv`.

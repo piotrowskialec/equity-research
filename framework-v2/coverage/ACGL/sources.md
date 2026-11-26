@@ -46,3 +46,6 @@
 | Violation Tracker | $5,000,000 penalty, Arch Insurance Company (NY): date and type not readable | unknown | **Not classified: question for the user** |
 | Web search 2026-11-26 (`"Arch Insurance Company" New York "$5 million" penalty settlement`, extended) | No record of a $5,000,000 penalty against Arch Insurance Company in New York. The only NY action found is the Jan 2019 DFS order ([Insurance Journal](https://www.insurancejournal.com/news/east/2019/01/11/514506.htm)). Violation Tracker, the DFS enforcement list and the DFS site could not be fetched from this session | — | **Still not classified: question for the user.** An unread record can't be cleared |
 | NY DFS | Jan 2019 consent order: $1M fine and rebates to volunteer firefighter companies (loss-ratio shortfall) | 2019 | No; older than 3 years |
+
+## 5-year drawdown check (2026-11-26)
+Re-checked 2026-11-26 in two contiguous MetricDuck windows (2021-11-24..2023-05-31, 2023-06-01..2024-11-27; 18 months each so the reply cannot drop the oldest rows): the worst earlier fall is −16.6% ($49.96 on 2022-04-20 → $41.665 on 2022-09-26); −26.24% stands. Window extremes in `watchlist/drawdowns/ACGL.csv`.

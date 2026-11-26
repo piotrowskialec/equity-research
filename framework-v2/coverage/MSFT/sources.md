@@ -115,3 +115,8 @@ Diluted EPS, 12 quarters (Q2 FY24 to Q1 FY27): 2.93, 2.94, 2.95, 3.30, 3.23, 3.4
 
 ## 5-year drawdown (2026-11-26)
 Worst 2-year fall -37.40% since 2021-11-24: key closes in `prices.csv` (MetricDuck/IEX before 2024-11-26, Massive after); `python3 tools/drawdown.py coverage/MSFT/prices.csv` reproduces it. The Bad case was already at least this bad; no scenario changed.
+
+## Audit 2026-11-26: ethics hold
+| Date | Field | Old → new | Why | Effect |
+|---|---|---|---|---|
+| 2026-11-26 | `hold_reason` | “Ethics question for the user: is the Irish DPC's October 202…” → adds the incomplete ethics check | The skill requires separate SEC, FTC, CFPB and state attorney general searches; this name's ethics section has none of them | Blocks a BUY until done; rating unchanged (WATCH) |

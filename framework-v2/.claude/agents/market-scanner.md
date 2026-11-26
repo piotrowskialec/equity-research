@@ -29,7 +29,7 @@ If Massive fails, use MetricDuck `get_stock_price` and label prices end-of-day. 
 
 ## Tasks
 1. **Calendar.** Add every event in the next 90 days for covered names to `events/calendar.csv`, with source. For events in the next 30 days, add the implied move.
-2. **Levels.** Each watchlist name: dated price, distance to buy-below and trim-above in %. Flag names below buy-below, above trim-above, or within 5% of either.
+2. **Levels.** Each watchlist name: dated price, distance to buy-below and trim-above in %. Flag names inside or near their buy window (the engine's range; often none), above trim-above, or within 5% of it. A name below buy-below with no buy window is not a buy: say "no buy price" and why.
 3. **Moves.** Flag 1-day moves ≥ 5% (≥ 15% for biotech) and find the cause, or write "cause not found."
 4. **Filings.** List new material filings: results, guidance, financing or share sales, deals, management or auditor changes, regulator actions.
 5. **Out of date.** Reports older than 30 days, or with an event since the report.

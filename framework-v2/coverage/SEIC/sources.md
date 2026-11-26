@@ -18,3 +18,8 @@
 
 ## 5-year drawdown (2026-11-26)
 Worst 2-year fall -25.58% since 2021-11-24: key closes in `prices.csv` (MetricDuck/IEX before 2024-11-26, Massive after); `python3 tools/drawdown.py coverage/SEIC/prices.csv` reproduces it. The Bad case was already at least this bad; no scenario changed.
+
+## Audit 2026-11-26: ethics hold
+| Date | Field | Old → new | Why | Effect |
+|---|---|---|---|---|
+| 2026-11-26 | `hold_reason` | none → adds the incomplete ethics check | The skill requires separate SEC, FTC, CFPB and state attorney general searches; this name's ethics section has none of them | Blocks a BUY until done; rating unchanged (WATCH) |

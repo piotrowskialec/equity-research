@@ -6,6 +6,7 @@
   "price_date": "2026-11-24",
   "worst_drawdown_2y": -0.4532,
   "drawdown_since": "2025-06-18",
+  "hold_reason": "Ethics check incomplete: the SEC, FTC, CFPB and state attorney general searches were not done (the 2026-11-24 report predates the seven-search rule); do them before any buy",
   "single_event": true,
   "next_event_date": "2027-02-23",
   "next_event_basis": "8-K last year 2026-02-24 + 1 year (estimate)",
