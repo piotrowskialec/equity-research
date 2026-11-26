@@ -11,6 +11,8 @@ targets:
   min_compounded_return_per_year: 0.05  # loss-weighted floor: blocks long shots whose average hides an 80% chance of loss
   out_of_date_days: 30
   drawdown_history_years: 5               # worst_drawdown_2y must come from at least this much price history (or since listing)
+  # Gate 4 stays strict (user decision 2026-11-26): the Bad case's loss from the price being rated must be at
+  # least the real worst 2-year fall. It is not measured from a lower "fall already happened" base.
 
 limits:
   max_per_company: 0.05                 # share of portfolio at cost

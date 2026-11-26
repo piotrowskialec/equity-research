@@ -44,7 +44,7 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 25. Screens rank on reported FCF; check what flatters it before trusting the rank: an expiring tax shield (tax losses running out), patents behind royalties expiring inside 3 years, a one-off. The top screen name (EVER) dropped from 12.5% to 9.1% once fully taxed.
 26. If the engine says WATCH for every name, the answer is "no buy today", with each name's buy-below. Never pick the least-bad name as a buy.
 27. Anything typed twice is checked by code. The engine enforces 5 years of drawdown history (`drawdown_since`); `tools/check_coverage.py` re-runs the engine against every report title, gate list, watchlist row and `prices.csv`; `tools/check_report.py` traces every report number. All three run in the test suite and CI.
-28. A "near buy level" is meaningless without the buy window: the drawdown gate's floor (worst scenario value ÷ (1 + drawdown)) can sit above buy-below, and then no price can make the stock a BUY. The engine prints the window; the daily report uses it.
+28. A "near buy level" is meaningless without the buy window: the drawdown gate's floor (worst scenario value ÷ (1 + drawdown)) can sit above buy-below, and then no price can make the stock a BUY. The engine prints the window; the daily report uses it. **Gate 4 stays strict (user decision 2026-11-26):** don't loosen a Bad case to open a window.
 29. When a model changes after its report, every number that changed must come from the engine: `tools/update_report.py`, `tools/sync_watchlist.py`, and a superseding scorecard row. Only each folder's latest report is held to today's engine.
 
 ## 2026-11-24: Finviz screen → implied-move scores → first pick

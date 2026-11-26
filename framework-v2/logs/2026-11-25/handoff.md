@@ -88,3 +88,7 @@
   - classify the ACGL and MSFT ethics questions (user);
   - value KURA before ASH;
   - find the cause of the NVDA and KLIC falls before re-valuing them.
+- **User decision (2026-11-26): the drawdown gate (gate 4) stays strict.**
+  - Only MIAX and RELY have buy windows.
+  - The other 10 stay WATCH until new evidence changes their Bad case.
+  - Bad cases are never loosened to open a window.
