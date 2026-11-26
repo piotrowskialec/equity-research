@@ -92,3 +92,14 @@
   - Only MIAX and RELY have buy windows.
   - The other 10 stay WATCH until new evidence changes their Bad case.
   - Bad cases are never loosened to open a window.
+
+## 2026-11-26 (later): the open agenda
+- **Ethics: both questions are with the user. Neither is decided here.**
+  - **MSFT / LinkedIn:** Irish DPC decision IN-18-08-3, notified 2024-10-22, under appeal. Summaries describe no valid legal basis (Article 6), unclear information to users (Articles 13 and 14) and a fairness breach (Article 5(1)(a)). None says LinkedIn misled anyone. The decision text could not be fetched. `hold_reason` restated as the question; update report `coverage/MSFT/report-2026-11-26.md`. Rating unchanged (WATCH on price).
+  - **ACGL:** extended search found no record of the $5M NY penalty. Violation Tracker and NY DFS could not be fetched. Hold kept.
+  - **To finish either:** someone reads the decision (DPC summary PDF, linked in `coverage/MSFT/sources.md`) or the Violation Tracker record, or the user decides.
+- **Environment:** a personal `equity-research` environment allowing dataprotection.ie, www.dfs.ny.gov and violationtracker.goodjobsfirst.org was created, and this session moved onto it. The fetch tool still could not resolve those hosts, and a direct download was refused.
+- **Stale rows fixed:** 7 `master.csv` rows still asked for finished drawdowns, and 4 pointed at superseded reports. `check_coverage.py` now checks `master.csv` rows.
+- **`update_report.py`:** supports updates with no scenario change (`--section`), and same-day re-runs no longer update themselves.
+- **Connectors on the daily task:** still none. Only the user can add them (see the final message of this session).
+- **Next steps:** the user's two ethics answers; value KURA before ASH; find the causes of the NVDA and KLIC falls.

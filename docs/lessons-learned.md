@@ -2,7 +2,7 @@
 
 Mistakes made, or nearly made, while doing the work, and the rule that prevents each one. The **standing rules** below are the digest: read them before any screen, data pull, valuation or event score. The dated logs underneath are the evidence behind each rule. At the end of every session, add a dated log entry and, if it changes how work is done, update the digest and the agent or skill that does that work.
 
-## Standing rules (digest, updated 2026-11-25)
+## Standing rules (digest, updated 2026-11-26)
 
 **Sources and evidence**
 1. No figure, fact or reason from memory. If it isn't checked, write "not yet checked" or `MISSING`.
@@ -46,6 +46,9 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 27. Anything typed twice is checked by code. The engine enforces 5 years of drawdown history (`drawdown_since`); `tools/check_coverage.py` re-runs the engine against every report title, gate list, watchlist row and `prices.csv`; `tools/check_report.py` traces every report number. All three run in the test suite and CI.
 28. A "near buy level" is meaningless without the buy window: the drawdown gate's floor (worst scenario value ÷ (1 + drawdown)) can sit above buy-below, and then no price can make the stock a BUY. The engine prints the window; the daily report uses it. **Gate 4 stays strict (user decision 2026-11-26):** don't loosen a Bad case to open a window.
 29. When a model changes after its report, every number that changed must come from the engine: `tools/update_report.py`, `tools/sync_watchlist.py`, and a superseding scorecard row. Only each folder's latest report is held to today's engine.
+30. Python's `read_text()` turns CRLF into LF without saying so. Edit CRLF files (`watchlist/master.csv`, `events/*.csv`) with `tools/csvrow.py` or byte-level writes, and check that `git diff --stat` shows only the rows you meant to change.
+31. When a step is done, clear it from `master.csv` the same day. `tools/check_coverage.py` now fails if a row points at a superseded report or still asks for a 5-year drawdown the model already has.
+32. An ethics finding whose decision text can't be read stays a `hold_reason` and a question for the user, even when every summary points one way. Summaries are recorded with links, and are not a classification.
 
 ## 2026-11-24: Finviz screen → implied-move scores → first pick
 
@@ -238,3 +241,11 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 | Massive's workspace expired when the worker restarted and its 2-year window rolled forward a day. | Save extracted extremes to files as soon as they're read (`watchlist/drawdowns/`); re-fetch Massive tables on restart. |
 | Unvalued names carried no risk figure; several fell 50–88% in two years (WVE, JANX, DUOL, FICO, KLIC, and NVDA −47.5% in six weeks to 2026-11-20). | 2-year drawdowns in `master.csv` (5-year when valued); the daily report shows them and flags day moves on every tracked name. |
 
+## 2026-11-26: the open agenda (ethics questions, stale rows, update tool)
+
+| What happened | Rule or fix |
+|---|---|
+| The two ethics questions (MSFT/LinkedIn, ACGL's $5M NY penalty) needed the regulators' own pages. The Irish DPC, NY DFS and Violation Tracker hosts were blocked. A personal `equity-research` environment allowing them was created, but the fetch tool still could not reach them and a direct download was refused. | Evidence from summaries recorded in `sources.md` with links. Both holds stay, each with a precise question for the user (rule 32). |
+| Seven `master.csv` rows still asked for 5-year drawdowns finished the day before, and four pointed at superseded reports. Nothing checked them. | `check_coverage.py` checks each covered name's `master.csv` row (rule 31). It found 15 discrepancies, all fixed. |
+| Editing `master.csv` with `read_text()`/`write_text()` silently turned its CRLF endings into LF, so the diff showed all 38 rows changed. | Endings restored. Rule 30. |
+| `update_report.py` could only mark the Bad case "New", said ethics was only in the earlier report, and, when re-run the same day, made a report that was an "update of" itself. | No-change updates copy the Bad row; `--section` adds an updated section after Position; the earlier report is the latest one before today's. Regression test added. |

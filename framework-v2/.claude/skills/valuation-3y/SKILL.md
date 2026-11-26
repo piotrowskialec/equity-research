@@ -150,6 +150,8 @@ If a gate fails because an input is wrong, fix the input and say so in `sources.
 
 **Changing a model after its report:**
 - Only the Bad case changed: `python3 tools/update_report.py <T> "<what changed>" "<new Bad case>"` writes a dated update report from the engine and refuses if any other scenario's price changed.
+- No scenario changed (for example, an ethics hold restated): `python3 tools/update_report.py <T> "<what changed>" --section <file.md>`. It copies every scenario row and adds your section (e.g. "## 6. Ethics check (updated)") after Position.
+- Then update the name's `watchlist/master.csv` row (research, date, next step); `check_coverage.py` fails if it is stale.
 - Then `python3 tools/sync_watchlist.py` rewrites the watchlist row, and `tools/csvrow.py` adds a scorecard row that supersedes the old one.
 
 ## 5. Write the report

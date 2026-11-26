@@ -568,6 +568,48 @@ class ReportTools(unittest.TestCase):
                 update_report.ROOT = old_root
 
 
+    def _fake(self, tmp, t):
+        import shutil, pathlib
+        root = pathlib.Path(tmp)
+        shutil.copytree(self.ROOT / "coverage" / t, root / "coverage" / t)
+        return root
+
+    def test_update_report_with_no_scenario_change(self):
+        """An update that changes no scenario (e.g. an ethics hold) copies the Bad row, adds the
+        section after Position, and a same-day re-run updates the earlier report, not itself."""
+        import update_report, tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            old_root, update_report.ROOT = update_report.ROOT, self._fake(tmp, "MSFT")
+            try:
+                for q in (update_report.ROOT / "coverage" / "MSFT").glob("report-2026-11-27.md"):
+                    q.unlink()
+                out = update_report.build("MSFT", "test", today=date(2026, 11, 27), section="## 6. Ethics check (updated)\n- x")
+                again = update_report.build("MSFT", "test", today=date(2026, 11, 27), section="## 6. Ethics check (updated)\n- x")
+                text = out.read_text()
+            finally:
+                update_report.ROOT = old_root
+        self.assertNotIn("**New:**", text)
+        self.assertIn("no scenario changed", text)
+        self.assertNotIn("report-2026-11-27.md", text.splitlines()[1])    # never an update of itself
+        self.assertLess(text.index("## 5. Position"), text.index("## 6. Ethics check"))
+        self.assertNotIn("(the numbers, ethics, gaps)", text)
+        self.assertEqual(again, out)
+
+
+    def test_master_row_flags_stale_research_and_finished_drawdown(self):
+        import check_coverage, pathlib
+        c = {"price_date": "2026-11-24", "drawdown_since": "2021-11-24"}
+        reports = [pathlib.Path("report-2026-11-24.md"), pathlib.Path("report-2026-11-26.md")]
+        row = {"research": "coverage/X/report-2026-11-24.md", "last_researched": "2026-11-24",
+               "next_step": "Pull 5-year drawdown"}
+        self.assertEqual(len(check_coverage.check_master_row("X", row, c, reports, 5)), 3)
+        row = {"research": "coverage/X/report-2026-11-26.md", "last_researched": "2026-11-26",
+               "next_step": "Pull 5-year drawdown"}
+        c2 = dict(c, drawdown_since="2024-11-26")                    # only 2 years: the step is still open
+        self.assertEqual(check_coverage.check_master_row("X", row, c2, reports, 5), [])
+        self.assertEqual(check_coverage.check_master_row("X", dict(row, next_step="Revisit"), c, reports, 5), [])
+
+
 class Examples(unittest.TestCase):
     def test_all_examples_run(self):
         for f in EXAMPLES.glob("*.json"):
