@@ -25,7 +25,7 @@ Save each pull to `sources.md` or `prices.csv` as it arrives.
 - **Banned categories and tickers** in `config/framework.yaml` (`universe`).
 - **Size:** market value ≥ $500M at the latest close.
 - **Trading:** average daily value ≥ $5M over the last 20 trading days (Massive daily bars, volume × VWAP).
-- **Deceptive practice in the last 3 years.** Do every search below and write each one in the `sources.md` ethics table, even when nothing is found. A row says where you looked, the search words and the date.
+- **Deceptive practice in the last 3 years.** Do every search below and write each one in the `sources.md` ethics table, even when nothing is found. A row says where you looked, the search words and the date. One combined search for several regulators does not count (NMIH, 2026-11-25: the FTC search was skipped that way).
   1. **The 10-K/10-Q legal note** (`get_filing_section(..., "legal_proceedings")` and the contingencies note). List every regulator it names, **foreign ones included** (MSFT: the Irish Data Protection Commission).
   2. **SEC:** web search `"<company name>" site:sec.gov litigation OR "administrative proceeding"`.
   3. **FTC:** web search `"<company name>" site:ftc.gov cases`.
@@ -51,6 +51,7 @@ The growth model refuses to price a year with FCF ≤ 0 (critical warning). If a
 - **Price:** Massive previous-day bar `/v2/aggs/ticker/{T}/prev`. Record its date as `price_date`. Fallback: MetricDuck `get_stock_price`, labelled end-of-day.
 - **Price history:** Massive `/v2/aggs/ticker/{T}/range/1/day/{from}/{to}`, 5 years (or since listing). Our plan returns only about 2 years. Pass one workspace handle to every `store_as` call. Compute the drawdown, 20-day move and 20-day trading with `query_data` SQL.
   - **Always fill the first 3 years from MetricDuck** `get_stock_price(ticker, start_date, end_date, limit=800)` (IEX closes; split the window if the reply is cut). On 2026-11-25 the 2-year figure understated the real worst fall for 2 of 3 names: ACGL −16% vs −26%, AX −35% vs −46%.
+  - **No gap:** the MetricDuck windows must run all the way to the day before Massive's first bar, and `watchlist/drawdowns/<T>.csv` records the last MetricDuck close before it. NMIH's first run stopped at 2023-06-30 and left 17 months unchecked, including the stock's highest close.
   - A high before the Massive window can pair with a low inside it: check highs in the 2 years before Massive's first date.
   - **Exact method (2026-11-26):** from each MetricDuck window, save the window's first close and its extreme closes (each high and the lowest close after it) to `watchlist/drawdowns/<T>.csv`. Then compute the worst fall in one Massive `query_data` over the Massive table plus those points as a `VALUES` list. Save the pair, the first close and the last close in `prices.csv`; `tools/drawdown.py` must reproduce `worst_drawdown_2y`.
   - A stock listed less than 5 years ago: set `listed_on` and `drawdown_since` to its first close.
@@ -61,10 +62,10 @@ The growth model refuses to price a year with FCF ≤ 0 (critical warning). If a
 - **Stock pay:** `get_metric_history(ticker, "stock_comp", period_type="TTM")`. `compare_companies` does not serve it.
 - **FCF:** rebuild from the company's own reconciliation in the earnings release when it has one (`get_filing_section(..., "earnings_gaap_reconciliation")`). MetricDuck's capex can miss capitalized software.
 - **Shares, cash, debt:** latest balance sheet. For biotech, the diluted share count including options and warrants.
-- **Financials only:** **tangible** book per share (equity − goodwill − intangibles) ÷ shares, and ROE on tangible equity. The model's `roe_y1`/`roe_y3` are returns on tangible equity. Pull 6 years of ROE (`get_metric_history(ticker, "roe", "FY", window=6)`). Enter `payout_ratio` from the filings; the engine refuses to assume one.
+- **Financials only:** **tangible** book per share (equity − goodwill − intangibles) ÷ shares, with goodwill and intangibles from the **latest 10-Q** (`get_xbrl_facts(ticker, "goodwill,intangible", form_type="10-Q")`; often one fact, `IntangibleAssetsNetIncludingGoodwill`), not goodwill alone from the 10-K (NMIH: 3.244 → 3.634), and ROE on tangible equity. The model's `roe_y1`/`roe_y3` are returns on tangible equity. Pull 6 years of ROE (`get_metric_history(ticker, "roe", "FY", window=6)`). Enter `payout_ratio` from the filings; the engine refuses to assume one. Take dividends from the consolidated cash flow statement (`get_financials`, quarterly). MetricDuck's FY `dividends_paid` can be a subsidiary paying its parent, a fact tagged to a legal-entity member (NMIH: $98.4M a year to the parent, $0 to shareholders).
 - **Organic growth:** check goodwill (`get_metric_history(ticker, "goodwill", "Q")`). A jump means acquired revenue: base the growth path on organic growth.
 - **Next event and its basis:**
-  - Earnings: last year's release date from `list_filings(ticker, form_subtype="8-K-earnings")`, plus one year, labelled "(est.)" until the company confirms it.
+  - Earnings: last year's release date from `list_filings(ticker, form_subtype="8-K-earnings")`, plus one year, labelled "(est.)" until the company confirms it. The basis must produce the date written: if you move it to the same weekday, say so ("the Tuesday one year after ...").
   - Biotech: the trial (ClinicalTrials.gov ID, endpoint, size) and any FDA date, from the company's filings or releases.
   - Record `next_event_date` and `next_event_basis` in the model.
 - **What the market expects:** Massive's options chain snapshot is not on our plan. Use:
@@ -152,18 +153,19 @@ If a gate fails because an input is wrong, fix the input and say so in `sources.
 - Only the Bad case changed: `python3 tools/update_report.py <T> "<what changed>" "<new Bad case>"` writes a dated update report from the engine and refuses if any other scenario's price changed.
 - No scenario changed (for example, an ethics hold restated): `python3 tools/update_report.py <T> "<what changed>" --section <file.md>`. It copies every scenario row and adds your section (e.g. "## 6. Ethics check (updated)") after Position.
 - Then update the name's `watchlist/master.csv` row (research, date, next step); `check_coverage.py` fails if it is stale.
-- Then `python3 tools/sync_watchlist.py` rewrites the watchlist row, and `tools/csvrow.py` adds a scorecard row that supersedes the old one.
+- Then `python3 tools/sync_watchlist.py` rewrites the watchlist row and the calendar's "our view", and `tools/csvrow.py` adds a scorecard row that supersedes the old one.
 
 ## 5. Write the report
 Use `templates/company-report.md`:
 - Plain words. Bad case first.
 - Copy the engine's numbers, gates and warnings exactly; no number in the text that the engine run didn't produce or `sources.md` doesn't hold.
+- **Never write "it becomes a buy at <buy-below>".** The price at which a name becomes a buy is the engine's buy window, and it is often none: below buy-below the Bad case can be a smaller fall than the real drawdown. Quote the buy window line (NMIH's 2026-11-25 report said "a buy at $32.89"; the engine's window was empty).
 - Mark every estimate and every `MISSING` item.
 - **Then run `python3 tools/check_report.py coverage/<TICKER>`.** Each UNTRACED number is either wrong (fix it) or computed in your head (write the computation into `sources.md`). Repeat until it reports 0. A pass means a matching number exists in the sources; it doesn't prove it's the right one, so still re-read the headline numbers.
 
 ## 6. Finish
 - **Append event rows with `python3 tools/csvrow.py <file> '<row>'`** (keeps `\r\n`, checks the column count).
-- **`events/calendar.csv`:** add the event (columns `date,ticker,event,market_expects,our_view,source,added`). The file uses Windows line endings (`\r\n`): keep them. If the event is more than 30 days out, `market_expects` says `measure implied move by <event date − 30 days>` so the scanner picks it up.
+- **`events/calendar.csv`:** add the event (columns `date,ticker,event,market_expects,our_view,source,added`). The file uses Windows line endings (`\r\n`): keep them. If the event is more than 30 days out, `market_expects` says `measure implied move by <event date − 30 days>` so the scanner picks it up. Fill `our_view` with `python3 tools/sync_watchlist.py` ("<rating>, buy below <x> (coverage/<T>/<report>)"); `check_coverage.py` fails if it goes stale.
 - **`events/scorecard.csv`:** add the prediction (scenario prices and chances). Never edit an existing row: a correction is a new row, with the old one marked superseded.
 - **`portfolio/watchlist.md`:** update the row, or move the name out of the candidates section.
 - **Commit** the model, CSVs, sources and report together. Run `python3 -m unittest discover tests`, `python3 tools/check_report.py coverage/<TICKER>` and `python3 tools/check_coverage.py` first; all must be clean. A first-pass model with no report needs `_note` starting "FIRST PASS" and a `hold_reason`.

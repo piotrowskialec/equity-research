@@ -14,7 +14,9 @@ For each coverage/<TICKER>/model.json:
      trim-above, expected and compounded return, worst case, rating;
   6. the row in watchlist/master.csv points at the latest report, is dated no earlier than it, and
      its next step doesn't ask for a 5-year drawdown the model already has (added 2026-11-26:
-     eight rows still asked for finished drawdowns and four pointed at superseded reports).
+     eight rows still asked for finished drawdowns and four pointed at superseded reports);
+  7. each events/calendar.csv row for the name that carries a rating quotes the engine's rating,
+     buy-below and latest report (added 2026-11-26: six rows were stale).
 Prints each discrepancy; exit code 1 if any. Added 2026-11-25: watchlist rows, report titles and
 drawdowns were typed by hand and nothing checked them against the engine.
 """
@@ -101,7 +103,28 @@ def check_master_row(t, row, c, reports, need_years):
     return out
 
 
-def check(ticker, watch, master=None):
+def calendar_rows(path=ROOT / "events" / "calendar.csv"):
+    with open(path, newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
+def check_calendar(t, rows, r, reports):
+    out = []
+    for row in rows:
+        if row["ticker"] != t or not row["our_view"].startswith(("BUY", "WATCH")):
+            continue
+        view = row["our_view"]
+        if not view.startswith(r["decision"]["rating"]):
+            out.append(f"calendar {row['date']}: '{view}' vs engine rating {r['decision']['rating']}")
+        m = re.search(r"buy below \$?(" + NUM + ")", view)
+        if not m or abs(num(m.group(1)) - r["buy_below"]) > 0.005:
+            out.append(f"calendar {row['date']}: '{view}' vs engine buy-below {r['buy_below']:.2f}")
+        if reports and f"coverage/{t}/{reports[-1].name}" not in view:
+            out.append(f"calendar {row['date']}: '{view}' does not cite the latest report {reports[-1].name}")
+    return out
+
+
+def check(ticker, watch, master=None, calendar=None):
     folder = ROOT / "coverage" / ticker
     c = json.loads((folder / "model.json").read_text())
     out = []
@@ -154,6 +177,8 @@ def check(ticker, watch, master=None):
             out += check_master_row(ticker, master[ticker], c, reports, need)
         else:
             out.append("coverage folder has no row in watchlist/master.csv")
+    if calendar is not None:
+        out += check_calendar(ticker, calendar, r, reports)
     if ticker in watch:
         out += check_watchlist_row(ticker, watch[ticker], c, r)
     elif reports:
@@ -165,9 +190,10 @@ def main(argv):
     tickers = argv[1:] or sorted(p.name for p in (ROOT / "coverage").iterdir() if (p / "model.json").exists())
     watch = watchlist_rows((ROOT / "portfolio" / "watchlist.md").read_text())
     master = master_rows()
+    calendar = calendar_rows()
     total = 0
     for t in tickers:
-        problems = check(t, watch, master)
+        problems = check(t, watch, master, calendar)
         total += len(problems)
         for p in problems:
             print(f"{t}: {p}")

@@ -610,6 +610,25 @@ class ReportTools(unittest.TestCase):
         self.assertEqual(check_coverage.check_master_row("X", dict(row, next_step="Revisit"), c, reports, 5), [])
 
 
+    def test_calendar_is_in_sync_and_sync_keeps_bytes(self):
+        import sync_watchlist, tempfile, shutil, pathlib
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = pathlib.Path(tmp) / "calendar.csv"
+            shutil.copy(self.ROOT / "events" / "calendar.csv", copy)
+            before = copy.read_bytes()
+            self.assertEqual(sync_watchlist.sync_calendar(copy), 0)   # every rated row matches the engine
+            self.assertEqual(copy.read_bytes(), before)               # untouched rows stay byte for byte
+
+    def test_calendar_check_flags_stale_view(self):
+        import check_coverage, pathlib
+        r = {"decision": {"rating": "WATCH"}, "buy_below": 20.57}
+        reports = [pathlib.Path("report-2026-11-26.md")]
+        stale = [{"ticker": "X", "date": "2027-02-17", "our_view": "WATCH, buy below 21.44 (coverage/X/report-2026-11-24.md)"}]
+        self.assertEqual(len(check_coverage.check_calendar("X", stale, r, reports)), 2)
+        good = [{"ticker": "X", "date": "2027-02-17", "our_view": "WATCH, buy below 20.57 (coverage/X/report-2026-11-26.md)"}]
+        self.assertEqual(check_coverage.check_calendar("X", good, r, reports), [])
+
+
 class Examples(unittest.TestCase):
     def test_all_examples_run(self):
         for f in EXAMPLES.glob("*.json"):
