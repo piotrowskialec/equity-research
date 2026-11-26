@@ -52,7 +52,7 @@ Every model needs 3–4 scenarios whose chances add to 100%, starting with the b
 1. The price is dated and no older than 30 days.
 2. The price is at or below buy-below (expected return ≥ 15% a year).
 3. The compounded return is ≥ 5% a year. This blocks long shots whose average looks good only because of a rare big win.
-4. The bad case is at least as bad as the stock's real worst 2-year fall, measured on at least 5 years of prices (or since listing).
+4. The bad case is at least as bad as the stock's real worst 2-year fall, measured on at least 5 years of prices (or since listing). **Strict by the user's decision (2026-11-26):** the Bad case's loss is measured from the price being rated, so a stock can't become a BUY just by falling; when no buy window exists, only new evidence or a rebuilt Bad case changes that.
 5. No critical model warning (for example: cash runs out before year 3, FCF not positive in year 3, a catalyst with no date, a missing payout ratio).
 6. No analyst hold (`hold_reason`).
 7. An event within 30 days has its options-implied move recorded.

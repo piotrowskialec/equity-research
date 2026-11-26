@@ -146,7 +146,7 @@ The engine prints the scenarios, expected and compounded return, chance of loss,
 
 If a gate fails because an input is wrong, fix the input and say so in `sources.md`. Never fix it by bending the inputs toward a BUY.
 
-**Buy window.** The engine also prints the prices at which the three price gates (buy-below, compounded floor, drawdown) pass together. "No price passes" means the Bad case is too mild to stay as bad as the real drawdown at any price that also returns 15%: say so in the report. The stock cannot become a BUY by falling; only new evidence or a rebuilt Bad case can change that.
+**Buy window.** The engine also prints the prices at which the three price gates (buy-below, compounded floor, drawdown) pass together. "No price passes" means the Bad case is too mild to stay as bad as the real drawdown at any price that also returns 15%: say so in the report. The stock cannot become a BUY by falling; only new evidence or a rebuilt Bad case can change that. This is deliberate: the user chose (2026-11-26) to keep gate 4 strict. Never loosen a Bad case to open a window; rebuild it only for a reason that has nothing to do with the result, and log it.
 
 **Changing a model after its report:**
 - Only the Bad case changed: `python3 tools/update_report.py <T> "<what changed>" "<new Bad case>"` writes a dated update report from the engine and refuses if any other scenario's price changed.
