@@ -1,4 +1,7 @@
 date,close,source
+2021-11-24,337.95,MetricDuck get_stock_price (IEX closes)
+2021-12-10,342.41,MetricDuck get_stock_price (IEX closes)
+2022-11-03,214.36,MetricDuck get_stock_price (IEX closes)
 2024-11-25,418.79,Massive /v2/aggs/ticker/MSFT/range/1/day (adjusted)
 2024-11-26,427.99,Massive /v2/aggs/ticker/MSFT/range/1/day (adjusted)
 2024-11-27,422.99,Massive /v2/aggs/ticker/MSFT/range/1/day (adjusted)

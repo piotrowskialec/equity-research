@@ -4,8 +4,8 @@
   "_sources": "Every input is in coverage/MSFT/sources.md. Scenario chances, growth paths, margins and multiples are judgment.",
   "price": 496.13,
   "price_date": "2026-11-24",
-  "worst_drawdown_2y": -0.3491,
-  "drawdown_since": "2024-11-25",
+  "worst_drawdown_2y": -0.374,
+  "drawdown_since": "2021-11-24",
   "next_event_date": "2027-01-27",
   "next_event_basis": "last year's Q2 8-K filed 2026-01-28 + 1 year (estimate)",
   "single_event": false,
@@ -48,5 +48,6 @@
       "multiple_y3": 36,
       "share_change": -0.005
     }
-  }
+  },
+  "_drawdown_note": "Worst 2-year fall over 5 years, measured 2026-11-26 from MetricDuck (IEX) and Massive closes; key closes in prices.csv"
 }

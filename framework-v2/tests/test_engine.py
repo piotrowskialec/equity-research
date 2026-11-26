@@ -434,12 +434,16 @@ class CodeFixes20261125(unittest.TestCase):
             with self.subTest(t):
                 self.assertEqual(check_coverage.check(t, watch), [])
 
-    def test_every_report_traces(self):
+    def test_every_latest_report_traces(self):
+        """Each folder's latest report must trace to the current model. Older reports are the record of
+        what we said then (superseded by a dated update), so they are not held to today's engine."""
         self._tools()
         import check_report
-        for f in sorted((EXAMPLES.parent.parent / "coverage").glob("*/report-*.md")):
-            with self.subTest(f.parent.name):
-                self.assertEqual(check_report.check(f.parent, f)[1], [])
+        for folder in sorted(p for p in (EXAMPLES.parent.parent / "coverage").iterdir() if p.is_dir()):
+            reports = sorted(folder.glob("report-*.md"))
+            if reports:
+                with self.subTest(folder.name):
+                    self.assertEqual(check_report.check(folder, reports[-1])[1], [])
 
 
 class DailyWatch(unittest.TestCase):
@@ -498,6 +502,70 @@ class DailyWatch(unittest.TestCase):
         _, valued, _, problems = self.dw.build(self.dw.latest_prices_file())
         self.assertEqual(problems, [])
         self.assertTrue(valued)
+
+
+class BuyWindow(unittest.TestCase):
+    """engine.common.buy_window (added 2026-11-26)."""
+    CFG = load_config()
+
+    def _c(self, dd):
+        return {"type": "growth", "price": 10.0, "price_date": "2026-11-24", "worst_drawdown_2y": dd,
+                "drawdown_since": "2021-11-24", "next_event_date": "2027-02-20"}
+
+    def test_window_edges_pass_and_fail_the_gates(self):
+        sc = {"bad": {"prob": 0.2, "price": 5}, "good": {"prob": 0.8, "price": 30}}
+        c = self._c(-0.5)
+        w = decide(c, summarize(10, sc), [], self.CFG, date(2026, 11, 25))["buy_window"]
+        self.assertTrue(w["exists"])
+        gate = lambda p: dict((n, ok) for n, ok, _ in decide(dict(c, price=p), summarize(p, sc), [], self.CFG,
+                                                              date(2026, 11, 25))["gates"])
+        for p in (w["low"] * 1.001, w["high"] * 0.999):
+            g = gate(p)
+            self.assertTrue(g["price at or below buy-below"] and g["compounded return high enough"]
+                            and g["bad case at least as bad as history"], p)
+        self.assertFalse(gate(w["low"] * 0.99)["bad case at least as bad as history"])
+        self.assertFalse(gate(w["high"] * 1.01)["price at or below buy-below"]
+                         and gate(w["high"] * 1.01)["compounded return high enough"])
+
+    def test_no_window_when_bad_case_too_mild_at_buy_prices(self):
+        sc = {"bad": {"prob": 0.2, "price": 9}, "good": {"prob": 0.8, "price": 20}}
+        w = decide(self._c(-0.5), summarize(10, sc), [], self.CFG, date(2026, 11, 25))["buy_window"]
+        self.assertFalse(w["exists"])
+        self.assertIn("no price", w["why"])
+
+
+class ReportTools(unittest.TestCase):
+    """tools/update_report.py and tools/sync_watchlist.py (added 2026-11-26)."""
+    ROOT = EXAMPLES.parent.parent
+
+    def setUp(self):
+        import sys
+        if str(self.ROOT / "tools") not in sys.path:
+            sys.path.insert(0, str(self.ROOT / "tools"))
+
+    def test_watchlist_is_already_in_sync(self):
+        import sync_watchlist, tempfile, shutil, pathlib
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = pathlib.Path(tmp) / "watchlist.md"
+            shutil.copy(self.ROOT / "portfolio" / "watchlist.md", copy)
+            self.assertEqual(sync_watchlist.sync(copy), 0)   # every rated row already matches the engine
+
+    def test_update_report_refuses_when_more_than_bad_case_changed(self):
+        import update_report, json, tempfile, shutil, pathlib
+        src = self.ROOT / "coverage" / "MIAX"
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_root = pathlib.Path(tmp)
+            shutil.copytree(src, fake_root / "coverage" / "MIAX")
+            m = json.loads((fake_root / "coverage" / "MIAX" / "model.json").read_text())
+            m["scenarios"]["Expected"]["multiple_y3"] += 5      # Expected changed: an update report is not enough
+            (fake_root / "coverage" / "MIAX" / "model.json").write_text(json.dumps(m))
+            old_root = update_report.ROOT
+            update_report.ROOT = fake_root
+            try:
+                with self.assertRaises(SystemExit):
+                    update_report.build("MIAX", "test", today=date(2026, 11, 27))
+            finally:
+                update_report.ROOT = old_root
 
 
 class Examples(unittest.TestCase):

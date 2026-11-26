@@ -1,0 +1,5 @@
+date,close,source
+2021-11-26,20.5,MetricDuck get_stock_price (IEX closes)
+2022-02-08,26.58,MetricDuck get_stock_price (IEX closes)
+2022-06-16,15.465,MetricDuck get_stock_price (IEX closes)
+2026-11-24,39.33,Massive daily bars

@@ -13,3 +13,6 @@
 | Worst 2-year drawdown | -37.5% | Massive daily bars |
 | Next report | ~2027-02-24 (est.) | IR calendar: last year 2026-02-25 |
 | Filing | [latest 10-Q](https://www.sec.gov/Archives/edgar/data/2007587/000200758726000136/aii-20260930.htm) | SEC |
+
+## 5-year drawdown (2026-11-26)
+Worst 2-year fall -37.53% since 2025-05-08 (listed 2025-05-08): key closes in `prices.csv` (MetricDuck/IEX before 2024-11-26, Massive after); `python3 tools/drawdown.py coverage/AII/prices.csv` reproduces it. The Bad case was already at least this bad; no scenario changed.

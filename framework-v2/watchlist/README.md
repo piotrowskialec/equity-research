@@ -27,10 +27,12 @@ Scheduled: weekdays at 6:17pm New York time, as the scheduled task "Equity resea
 
 1. **Connectors:** `tools/connector_check.md` (MetricDuck and Massive).
 2. **Prices:** Massive `call_api("/v2/aggs/grouped/locale/us/market/stocks/<date>", store_as="grouped")`, then `query_data` for the master tickers (`T, c, v*vw/1e6`). Save as `prices/<date>.csv` (columns `ticker,close,day_value_mn,source`).
-3. **Run:** `python3 tools/daily_watch.py`. It exits 1 on a data problem (missing price, or a model priced that day that disagrees with the file): fix it first.
+3. **Run:** `python3 tools/daily_watch.py` (and `python3 tools/sync_watchlist.py` after any model change). It exits 1 on a data problem (missing price, or a model priced that day that disagrees with the file): fix it first.
 4. **Work the alerts, top down:**
-   - **BUY / AT BUY LEVEL:** re-read the report, check the blocking gates, size from the engine. Nothing is bought without the user.
-   - **NEAR BUY LEVEL:** clear what's blocking (often gate 4: pull the 5-year drawdown).
+   - **BUY / IN BUY WINDOW:** re-read the report, check the blocking gates, size from the engine. Nothing is bought without the user.
+   - **NEAR BUY WINDOW:** within 10% of the top of the buy window. Check what else is blocking.
+   - **NO BUY PRICE:** close to buy-below, but no price passes every price gate (the Bad case is too mild for the real drawdown at buy prices). Don't wait for the price; the Bad case or the evidence has to change.
+   - **BELOW BUY WINDOW:** the price fell under the window's floor; rebuild the Bad case.
    - **BIG MOVE / DAY MOVE:** find and cite the cause before trusting the levels; a changed story means a new valuation.
    - **EVENT IN N DAYS:** measure the options-implied move (`valuation-3y` step 3).
    - **EVENT PASSED:** record the outcome in `events/scorecard.csv` (`tools/csvrow.py`), then refresh the model.

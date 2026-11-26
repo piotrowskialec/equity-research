@@ -75,3 +75,16 @@
   - Run with `python3 tools/daily_watch.py`; the routine is in `watchlist/README.md`.
   - First run (2026-11-24 closes): no BUY. Nearest: RELY +0.1%, MIAX +4.0% and AII +8.4% above buy-below, all blocked by the drawdown gate (2 years of history).
   - HALO's patent trial is 2026-11-30.
+
+## 2026-11-26: 5-year drawdowns, buy windows
+- **5-year drawdowns for all 12 valued names.**
+  - Bad cases rebuilt for RELY, HCI, TROW and MIAX; update reports `report-2026-11-26.md`.
+  - AII, MIAX and SLDE use their listing dates.
+- **Buy windows:** only **MIAX ($32.51–35.21)** and **RELY ($19.58–20.57)** can become a BUY at some price. The other 10 can't with today's Bad cases.
+  - **Question for the user:** should gate 4 compare the Bad case to the historical fall from today's price, or stay strict?
+- **Daily run 2026-11-25 done:** no BUY. RELY and MIAX are 5–7% above their windows. HALO's patent trial is 2026-11-30.
+- **Unvalued names have 2-year drawdowns in `master.csv`.** Big recent falls (NVDA −47.5% in six weeks to 2026-11-20, KLIC −59%, WVE −88%): causes not yet checked.
+- **Next steps:**
+  - classify the ACGL and MSFT ethics questions (user);
+  - value KURA before ASH;
+  - find the cause of the NVDA and KLIC falls before re-valuing them.

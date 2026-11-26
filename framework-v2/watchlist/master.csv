@@ -1,38 +1,38 @@
-ticker,status,sector,research,last_researched,next_event_date,next_event,next_step
-RELY,RATED,growth,coverage/RELY/report-2026-11-24.md,2026-11-24,,,Pull 5-year drawdown (gate 4 fails on 2 years); rebuild Bad case to at least the real fall
-AII,RATED,financial,coverage/AII/report-2026-11-24.md,2026-11-24,,,Pull 5-year drawdown (gate 4 fails on 2 years)
-HCI,RATED,financial,coverage/HCI/report-2026-11-24.md,2026-11-24,,,Sum-of-parts for the Exzeo stake; pull 5-year drawdown
-SEIC,RATED,growth,coverage/SEIC/report-2026-11-24.md,2026-11-24,,,Pull 5-year drawdown
-MIAX,RATED,growth,coverage/MIAX/report-2026-11-24.md,2026-11-24,,,Pull 5-year drawdown; rebuild Bad case (-34% vs a real -48% fall)
-TROW,RATED,growth,coverage/TROW/report-2026-11-24.md,2026-11-24,,,Pull 5-year drawdown
-SLDE,RATED,financial,coverage/SLDE/report-2026-11-24.md,2026-11-24,,,Pull 5-year drawdown; check the listing date (set listed_on if under 5 years)
-MSFT,RATED,growth,coverage/MSFT/report-2026-11-25.md,2026-11-25,,,Classify the LinkedIn GDPR finding (user); pull 5-year drawdown
-EVER,RATED,growth,coverage/EVER/report-2026-11-25.md,2026-11-25,,,Measure implied move by 2027-01-23
-NMIH,RATED,financial,coverage/NMIH/report-2026-11-25.md,2026-11-25,,,Watch FHFA guidance on the MI-cancellation Executive Order; FTC search
-ACGL,FIRST_PASS,financial,coverage/ACGL/sources.md,2026-11-25,,,Classify the undated $5M NY penalty (user); full report
-AX,FIRST_PASS,financial,coverage/AX/sources.md,2026-11-25,,,Ethics searches; full report
-HALO,NOT_ENOUGH_EVIDENCE,growth,framework-v2 watchlist note 2026-11-25,2026-11-25,2026-11-30,European patent trial vs Merck (Merck 10-Q),Find the royalty step-down size on 2027/2029 patent expiry; then value
-QNST,CANDIDATE,growth,screens/2026-11-25-candidates/README.md,2026-11-25,2027-02-04,FQ2 results (est.),Value (check for an expiring tax shield first; same ad cycle as EVER)
-ZION,CANDIDATE,financial,screens/2026-11-25-candidates/README.md,2026-11-25,2027-01-19,Q4 results (est.),Value (regional bank: deposits and commercial real estate)
-JANX,CANDIDATE,biotech,screens/2026-11-25-candidates/README.md,2026-11-25,,JANX007 data 1H 2027 (company guidance),Value (trades below cash; 2-year drawdown likely about -80%)
-WVE,CANDIDATE,biotech,screens/2026-11-25-candidates/README.md,2026-11-25,,WVE-007 Phase 2a data 2027 (company guidance),Value (runway about 8 quarters)
-KURA,CANDIDATE,biotech,screens/2026-11-25-candidates/README.md,2026-11-25,,ASH 2026 oral presentations early December (company guidance),Confirm the ASH date; measure implied move; value before the data
-FICO,CANDIDATE,growth,Diamond screen 2026-11-25 (chat),2026-11-25,,,Value: revenue +27% at about 20x FCF after stock pay; old 2026-10-12 screen excluded it for debt
-NVDA,LEGACY_REVALUE,growth,../memos/NVDA-foundation-memo-2026-10-12.md,2026-10-12,,,Re-value on 3 years (TTM revenue +83%; check the second TTM period)
-ADSK,LEGACY_REVALUE,growth,../memos/ADSK-foundation-memo-2026-10-12.md,2026-10-12,,,Re-value on 3 years (TTM revenue +17.9%)
-VEEV,LEGACY_REVALUE,growth,../memos/VEEV-foundation-memo-2026-10-15.md,2026-10-15,,,Re-value on 3 years (TTM revenue +16.5%)
-KLIC,LEGACY_REVALUE,growth,../memos/KLIC-expansion-trade-2026-10-15.md,2026-10-15,,,Check whether +81% growth is a semiconductor-cycle peak before valuing
-DUOL,LEGACY_REVALUE,growth,../screens/2026-10-12/README.md,2026-10-12,,,Screened out 2026-10-12 on slowing growth; TTM revenue +22.6% now: re-check
-INTU,OUT_OF_UNIVERSE,growth,../memos/INTU-foundation-memo-2026-10-12.md,2026-10-12,,,TTM revenue growth 12.8% < 15%; recheck each quarter
-NFLX,OUT_OF_UNIVERSE,growth,../screens/2026-10-12/README.md,2026-10-12,,,TTM revenue growth 14.7% < 15%; recheck each quarter
-PCTY,OUT_OF_UNIVERSE,growth,../screens/2026-10-12/README.md,2026-10-12,,,TTM revenue growth 10.6% < 15%
-DECK,OUT_OF_UNIVERSE,growth,../memos/DECK-foundation-memo-2026-10-16.md,2026-10-16,,,TTM revenue growth 6.3% < 15%
-DHR,OUT_OF_UNIVERSE,other,../memos/DHR-foundation-memo-2026-10-15.md,2026-10-15,,,TTM revenue growth 5.5%; tools maker not biotech
-GNTX,OUT_OF_UNIVERSE,other,../reports/Bulletproof balance sheet screen.md,2026-10-15,,,TTM revenue growth 7.7% < 15%
-GRBK,OUT_OF_UNIVERSE,other,../screens/small-cap-2026-10-13/README.md,2026-10-13,,,TTM revenue -7.3%; homebuilder
-LONN,OUT_OF_UNIVERSE,other,../memos/LONN-foundation-memo-2026-10-15.md,2026-10-15,,,Not US-listed (SIX Swiss Exchange)
-EIKN,OUT_OF_UNIVERSE,biotech,../reports/Eikon Therapeutics EIKN deep dive.md,2026-10-13,,,Market value $299.9M < $500M floor
-XZO,EXCLUDED,financial,portfolio/watchlist.md,2026-11-24,,,20-day trading $4.3M < $5M floor
-ETOR,EXCLUDED,financial,portfolio/watchlist.md,2026-11-24,,,Foreign filer; latest full data older than 30 days
-SII,EXCLUDED,financial,portfolio/watchlist.md,2026-11-24,,,Foreign filer; latest full data older than 30 days
-MKTX,EXCLUDED,financial,portfolio/watchlist.md,2026-11-24,,,Pending $167 cash takeover by ICE
+ticker,status,sector,research,last_researched,next_event_date,next_event,next_step,worst_drawdown_2y,drawdown_since,drawdown_note
+RELY,RATED,growth,coverage/RELY/report-2026-11-24.md,2026-11-24,,,Pull 5-year drawdown (gate 4 fails on 2 years); rebuild Bad case to at least the real fall,-0.7316,2021-11-24,from the model (5 years or since listing)
+AII,RATED,financial,coverage/AII/report-2026-11-24.md,2026-11-24,,,Pull 5-year drawdown (gate 4 fails on 2 years),-0.3753,2025-05-08,from the model (5 years or since listing)
+HCI,RATED,financial,coverage/HCI/report-2026-11-24.md,2026-11-24,,,Sum-of-parts for the Exzeo stake; pull 5-year drawdown,-0.7592,2021-11-24,from the model (5 years or since listing)
+SEIC,RATED,growth,coverage/SEIC/report-2026-11-24.md,2026-11-24,,,Pull 5-year drawdown,-0.2558,2021-11-24,from the model (5 years or since listing)
+MIAX,RATED,growth,coverage/MIAX/report-2026-11-24.md,2026-11-24,,,Pull 5-year drawdown; rebuild Bad case (-34% vs a real -48% fall),-0.4801,2025-08-14,from the model (5 years or since listing)
+TROW,RATED,growth,coverage/TROW/report-2026-11-24.md,2026-11-24,,,Pull 5-year drawdown,-0.5741,2021-11-24,from the model (5 years or since listing)
+SLDE,RATED,financial,coverage/SLDE/report-2026-11-24.md,2026-11-24,,,Pull 5-year drawdown; check the listing date (set listed_on if under 5 years),-0.4532,2025-06-18,from the model (5 years or since listing)
+MSFT,RATED,growth,coverage/MSFT/report-2026-11-25.md,2026-11-25,,,Classify the LinkedIn GDPR finding (user); pull 5-year drawdown,-0.374,2021-11-24,from the model (5 years or since listing)
+EVER,RATED,growth,coverage/EVER/report-2026-11-25.md,2026-11-25,,,Measure implied move by 2027-01-23,-0.6949,2021-11-24,from the model (5 years or since listing)
+NMIH,RATED,financial,coverage/NMIH/report-2026-11-25.md,2026-11-25,,,Watch FHFA guidance on the MI-cancellation Executive Order; FTC search,-0.4182,2021-11-26,from the model (5 years or since listing)
+ACGL,FIRST_PASS,financial,coverage/ACGL/sources.md,2026-11-25,,,Classify the undated $5M NY penalty (user); full report,-0.2624,2021-11-24,from the model (5 years or since listing)
+AX,FIRST_PASS,financial,coverage/AX/sources.md,2026-11-25,,,Ethics searches; full report,-0.4625,2021-11-24,from the model (5 years or since listing)
+HALO,NOT_ENOUGH_EVIDENCE,growth,framework-v2 watchlist note 2026-11-25,2026-11-25,2026-11-30,European patent trial vs Merck (Merck 10-Q),Find the royalty step-down size on 2027/2029 patent expiry; then value,-0.3169,2024-11-26,"2 years only (Massive, 2025-05-07 70.14 -> 2025-05-14 47.91); fill years 3-5 from MetricDuck when valued"
+QNST,CANDIDATE,growth,screens/2026-11-25-candidates/README.md,2026-11-25,2027-02-04,FQ2 results (est.),Value (check for an expiring tax shield first; same ad cycle as EVER),-0.5805,2024-11-26,"2 years only (Massive, 2025-02-06 25.17 -> 2026-02-12 10.56); fill years 3-5 from MetricDuck when valued"
+ZION,CANDIDATE,financial,screens/2026-11-25-candidates/README.md,2026-11-25,2027-01-19,Q4 results (est.),Value (regional bank: deposits and commercial real estate),-0.3227,2024-11-26,"2 years only (Massive, 2024-11-26 61.11 -> 2025-04-04 41.39); fill years 3-5 from MetricDuck when valued"
+JANX,CANDIDATE,biotech,screens/2026-11-25-candidates/README.md,2026-11-25,,JANX007 data 1H 2027 (company guidance),Value (trades below cash; measured 2-year fall -85%),-0.8492,2024-11-26,"2 years only (Massive, 2024-12-04 66.835 -> 2026-11-20 10.08); fill years 3-5 from MetricDuck when valued"
+WVE,CANDIDATE,biotech,screens/2026-11-25-candidates/README.md,2026-11-25,,WVE-007 Phase 2a data 2027 (company guidance),Value (runway about 8 quarters),-0.8799,2024-11-26,"2 years only (Massive, 2025-12-09 21.31 -> 2026-11-20 2.56); fill years 3-5 from MetricDuck when valued"
+KURA,CANDIDATE,biotech,screens/2026-11-25-candidates/README.md,2026-11-25,,ASH 2026 oral presentations early December (company guidance),Confirm the ASH date; measure implied move; value before the data,-0.5054,2024-11-26,"2 years only (Massive, 2024-12-02 11.2 -> 2025-08-08 5.54); fill years 3-5 from MetricDuck when valued"
+FICO,CANDIDATE,growth,Diamond screen 2026-11-25 (chat),2026-11-25,,,Value: revenue +27% at about 20x FCF after stock pay; old 2026-10-12 screen excluded it for debt,-0.7513,2024-11-26,"2 years only (Massive, 2024-11-26 2382.4 -> 2026-09-30 592.47); fill years 3-5 from MetricDuck when valued"
+NVDA,LEGACY_REVALUE,growth,../memos/NVDA-foundation-memo-2026-10-12.md,2026-10-12,,,Re-value on 3 years (TTM revenue +83%; check the second TTM period),-0.4753,2024-11-26,"2 years only (Massive, 2026-10-06 239.24 -> 2026-11-20 125.53); fill years 3-5 from MetricDuck when valued"
+ADSK,LEGACY_REVALUE,growth,../memos/ADSK-foundation-memo-2026-10-12.md,2026-10-12,,,Re-value on 3 years (TTM revenue +17.9%),-0.4256,2024-11-26,"2 years only (Massive, 2025-09-08 326.79 -> 2026-06-22 187.72); fill years 3-5 from MetricDuck when valued"
+VEEV,LEGACY_REVALUE,growth,../memos/VEEV-foundation-memo-2026-10-15.md,2026-10-15,,,Re-value on 3 years (TTM revenue +16.5%),-0.5055,2024-11-26,"2 years only (Massive, 2025-10-07 306.22 -> 2026-04-10 151.43); fill years 3-5 from MetricDuck when valued"
+KLIC,LEGACY_REVALUE,growth,../memos/KLIC-expansion-trade-2026-10-15.md,2026-10-15,,,Check whether +81% growth is a semiconductor-cycle peak before valuing,-0.5911,2024-11-26,"2 years only (Massive, 2026-07-01 133.81 -> 2026-11-20 54.71); fill years 3-5 from MetricDuck when valued"
+DUOL,LEGACY_REVALUE,growth,../screens/2026-10-12/README.md,2026-10-12,,,Screened out 2026-10-12 on slowing growth; TTM revenue +22.6% now: re-check,-0.8335,2024-11-26,"2 years only (Massive, 2025-05-14 540.68 -> 2026-04-10 90.03); fill years 3-5 from MetricDuck when valued"
+INTU,OUT_OF_UNIVERSE,growth,../memos/INTU-foundation-memo-2026-10-12.md,2026-10-12,,,TTM revenue growth 12.8% < 15%; recheck each quarter,,,not tracked (out of universe or excluded)
+NFLX,OUT_OF_UNIVERSE,growth,../screens/2026-10-12/README.md,2026-10-12,,,TTM revenue growth 14.7% < 15%; recheck each quarter,,,not tracked (out of universe or excluded)
+PCTY,OUT_OF_UNIVERSE,growth,../screens/2026-10-12/README.md,2026-10-12,,,TTM revenue growth 10.6% < 15%,,,not tracked (out of universe or excluded)
+DECK,OUT_OF_UNIVERSE,growth,../memos/DECK-foundation-memo-2026-10-16.md,2026-10-16,,,TTM revenue growth 6.3% < 15%,,,not tracked (out of universe or excluded)
+DHR,OUT_OF_UNIVERSE,other,../memos/DHR-foundation-memo-2026-10-15.md,2026-10-15,,,TTM revenue growth 5.5%; tools maker not biotech,,,not tracked (out of universe or excluded)
+GNTX,OUT_OF_UNIVERSE,other,../reports/Bulletproof balance sheet screen.md,2026-10-15,,,TTM revenue growth 7.7% < 15%,,,not tracked (out of universe or excluded)
+GRBK,OUT_OF_UNIVERSE,other,../screens/small-cap-2026-10-13/README.md,2026-10-13,,,TTM revenue -7.3%; homebuilder,,,not tracked (out of universe or excluded)
+LONN,OUT_OF_UNIVERSE,other,../memos/LONN-foundation-memo-2026-10-15.md,2026-10-15,,,Not US-listed (SIX Swiss Exchange),,,not tracked (out of universe or excluded)
+EIKN,OUT_OF_UNIVERSE,biotech,../reports/Eikon Therapeutics EIKN deep dive.md,2026-10-13,,,Market value $299.9M < $500M floor,,,not tracked (out of universe or excluded)
+XZO,EXCLUDED,financial,portfolio/watchlist.md,2026-11-24,,,20-day trading $4.3M < $5M floor,,,not tracked (out of universe or excluded)
+ETOR,EXCLUDED,financial,portfolio/watchlist.md,2026-11-24,,,Foreign filer; latest full data older than 30 days,,,not tracked (out of universe or excluded)
+SII,EXCLUDED,financial,portfolio/watchlist.md,2026-11-24,,,Foreign filer; latest full data older than 30 days,,,not tracked (out of universe or excluded)
+MKTX,EXCLUDED,financial,portfolio/watchlist.md,2026-11-24,,,Pending $167 cash takeover by ICE,,,not tracked (out of universe or excluded)

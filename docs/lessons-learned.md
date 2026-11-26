@@ -44,6 +44,8 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 25. Screens rank on reported FCF; check what flatters it before trusting the rank: an expiring tax shield (tax losses running out), patents behind royalties expiring inside 3 years, a one-off. The top screen name (EVER) dropped from 12.5% to 9.1% once fully taxed.
 26. If the engine says WATCH for every name, the answer is "no buy today", with each name's buy-below. Never pick the least-bad name as a buy.
 27. Anything typed twice is checked by code. The engine enforces 5 years of drawdown history (`drawdown_since`); `tools/check_coverage.py` re-runs the engine against every report title, gate list, watchlist row and `prices.csv`; `tools/check_report.py` traces every report number. All three run in the test suite and CI.
+28. A "near buy level" is meaningless without the buy window: the drawdown gate's floor (worst scenario value ÷ (1 + drawdown)) can sit above buy-below, and then no price can make the stock a BUY. The engine prints the window; the daily report uses it.
+29. When a model changes after its report, every number that changed must come from the engine: `tools/update_report.py`, `tools/sync_watchlist.py`, and a superseding scorecard row. Only each folder's latest report is held to today's engine.
 
 ## 2026-11-24: Finviz screen → implied-move scores → first pick
 
@@ -222,3 +224,17 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 | Past research lived in four places: October memos, the old watchlist, the 3-year coverage and two screens. Names like INTU and DECK were still "Foundation Buy" on the old page after the method changed and their growth fell below 15%. | One master list (`framework-v2/watchlist/master.csv`) with a status per name; old pages point to it. Re-check universe rules (growth, size, listing) for every legacy name before carrying a rating forward. |
 | Watchlist levels were typed into a page and went stale when prices or the engine changed. | `tools/daily_watch.py` re-prices every valued model daily through the engine; levels are never typed. `history.csv` keeps every day for measuring ourselves. |
 | A dated event on an unvalued name (HALO's 2026-11-30 patent trial) produced no alert in the first draft of the tool. | Alerts cover every tracked name with a dated event, valued or not (test added). |
+
+## 2026-11-26: 5-year drawdowns for the whole watchlist
+
+| What happened | Rule or fix |
+|---|---|
+| The 5-year drawdowns were much deeper than the 2-year ones for RELY (−73.2% vs −55%), HCI (−75.9% vs −27.8%) and TROW (−57.4% vs −35.6%); MIAX's Bad case (−34%) was milder than its −48% fall since listing. Their buy-below prices were overstated, so the daily report called RELY 0.1% from a buy. | Bad cases rebuilt around the cause of each real fall, logged in `sources.md`; update reports, watchlist rows and superseding scorecard rows written from the engine. |
+| With honest drawdowns, the engine showed that 10 of 12 valued names have **no price** at which every price gate passes: the Bad case is a fixed value, so at lower prices it is a smaller fall than history. | Engine `buy_window`; the daily alerts use it ("NO BUY PRICE" instead of "near buy level"). The design question (should gate 4 compare to a fall from today's price?) is for the user. |
+| AII, MIAX and SLDE listed in 2025; their "2-year" drawdowns were really since-listing. | `listed_on` set from the first close. |
+| Old reports failed the number tracer after their models changed, although they were right when written. | Only each folder's latest report is held to today's engine (test changed); older reports are the record. |
+| A report generator copied the wrong row: "\| Expected return / yr" starts like the Expected scenario row. Its own guard caught it and refused. | Scenario rows matched as "\| Name \| NN% \|"; guards that refuse are worth writing. |
+| The tracer couldn't see the closes behind a drawdown, and stale gate lists in reports went unchecked. | `check_report.py` reads `prices.csv`; `check_coverage.py` flags gates a report lists as failed but the engine passes. |
+| Massive's workspace expired when the worker restarted and its 2-year window rolled forward a day. | Save extracted extremes to files as soon as they're read (`watchlist/drawdowns/`); re-fetch Massive tables on restart. |
+| Unvalued names carried no risk figure; several fell 50–88% in two years (WVE, JANX, DUOL, FICO, KLIC, and NVDA −47.5% in six weeks to 2026-11-20). | 2-year drawdowns in `master.csv` (5-year when valued); the daily report shows them and flags day moves on every tracked name. |
+

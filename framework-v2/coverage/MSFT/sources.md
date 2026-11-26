@@ -110,3 +110,6 @@ Diluted EPS, 12 quarters (Q2 FY24 to Q1 FY27): 2.93, 2.94, 2.95, 3.30, 3.23, 3.4
 | 10-Q Note 13 | Irish Data Protection Commission final decision against LinkedIn for GDPR violations in targeted advertising; under appeal | October 2024 | 2027-10 if it counts. **Not yet classified** as deceptive practice or not → `hold_reason` |
 | 10-Q Note 13 | Accrued legal liabilities $582M; reasonably possible further losses ~$400M | 2026-09-30 | — |
 | Not searched | SEC, CFPB and state actions individually | — | `MISSING` |
+
+## 5-year drawdown (2026-11-26)
+Worst 2-year fall -37.40% since 2021-11-24: key closes in `prices.csv` (MetricDuck/IEX before 2024-11-26, Massive after); `python3 tools/drawdown.py coverage/MSFT/prices.csv` reproduces it. The Bad case was already at least this bad; no scenario changed.

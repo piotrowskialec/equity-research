@@ -67,12 +67,17 @@ def alerts_for(t, model, r, price, day, prev_price=None):
     d = r["decision"]
     failed = [n for n, ok, _ in d["gates"] if not ok]
     gap = price / r["buy_below"] - 1
+    w = d["buy_window"]
     if d["rating"] == "BUY":
         out.append("BUY: every gate passes at today's price. Re-check the report and size before acting")
-    elif price <= r["buy_below"]:
-        out.append("AT BUY LEVEL, blocked by: " + "; ".join(failed))
-    elif gap <= NEAR:
-        out.append(f"NEAR BUY LEVEL: {gap:.1%} above buy-below {r['buy_below']:.2f}")
+    elif w["exists"] and w["low"] <= price <= w["high"]:
+        out.append("IN BUY WINDOW, blocked by: " + "; ".join(failed))
+    elif w["exists"] and price > w["high"] and price / w["high"] - 1 <= NEAR:
+        out.append(f"NEAR BUY WINDOW: {price / w['high'] - 1:.1%} above its top ({w['low']:.2f} to {w['high']:.2f})")
+    elif w["exists"] and price < w["low"]:
+        out.append(f"BELOW BUY WINDOW ({w['low']:.2f}): the Bad case is no longer as bad as the real drawdown; rebuild it")
+    elif not w["exists"] and gap <= NEAR:
+        out.append(f"NO BUY PRICE although {gap:.1%} from buy-below: {w['why']}")
     if price >= r["trim_above"]:
         out.append(f"ABOVE TRIM LEVEL: price {price:.2f} >= {r['trim_above']:.2f}, so expected return is under "
                    "5%/yr; trim if held, otherwise nothing to do")
@@ -100,20 +105,31 @@ def alerts_for(t, model, r, price, day, prev_price=None):
     return out
 
 
-def unvalued_alerts(row, day):
-    """Dated events on names we track but haven't valued (out-of-universe names are skipped)."""
-    if row["status"] in ("OUT_OF_UNIVERSE", "EXCLUDED") or not row.get("next_event_date"):
+def unvalued_alerts(row, day, price=None, prev=None):
+    """Day moves and dated events on names we track but haven't valued (out-of-universe names skipped)."""
+    if row["status"] in ("OUT_OF_UNIVERSE", "EXCLUDED"):
         return []
+    out = []
+    if price and prev and abs(price / prev - 1) >= 0.08:
+        out.append(f"DAY MOVE: {price / prev - 1:+.1%} since the last price file; find the cause")
+    if not row.get("next_event_date"):
+        return out
     try:
         days = (date.fromisoformat(row["next_event_date"]) - day).days
     except ValueError:
         return [f"BAD EVENT DATE in master.csv: {row['next_event_date']}"]
     if days < 0:
-        return [f"EVENT PASSED ({row['next_event_date']}, {row['next_event']}): update master.csv"]
-    if days <= EVENT_DAYS:
-        return [f"EVENT IN {days} DAYS ({row['next_event_date']}, {row['next_event']}): not valued, "
-                "so no view; value before it or note why not"]
-    return []
+        out.append(f"EVENT PASSED ({row['next_event_date']}, {row['next_event']}): update master.csv")
+    elif days <= EVENT_DAYS:
+        out.append(f"EVENT IN {days} DAYS ({row['next_event_date']}, {row['next_event']}): not valued, "
+                   "so no view; value before it or note why not")
+    return out
+
+
+def previous_file_prices(day):
+    """Closes from the latest price file before `day` (covers every tracked name, valued or not)."""
+    files = [f for f in sorted((WATCH / "prices").glob("*.csv")) if f.stem < day.isoformat()]
+    return load_prices(files[-1]) if files else {}
 
 
 def previous_prices(day):
@@ -140,6 +156,7 @@ def build(prices_path):
     prices = load_prices(prices_path)
     master = load_master()
     prev = previous_prices(day)
+    prev_all = previous_file_prices(day)
     valued, unvalued, problems = [], [], []
     for row in master:
         t = row["ticker"]
@@ -161,7 +178,7 @@ def build(prices_path):
                            "gap": price / r["buy_below"] - 1,
                            "alerts": alerts_for(t, model, r, price, day, prev.get(t))})
         else:
-            unvalued.append({"row": row, "price": price})
+            unvalued.append({"row": row, "price": price, "prev": prev_all.get(t)})
     valued.sort(key=lambda v: v["gap"])
     for row in master:
         mp = ROOT / "coverage" / row["ticker"] / "model.json"
@@ -206,26 +223,32 @@ def report(day, valued, unvalued, problems):
           (f"**{len(buys)} BUY:** " + ", ".join(v["row"]["ticker"] for v in buys)) if buys
           else "**No BUY today.** Every valued name fails at least one gate.", ""]
     alerts = [(v["row"]["ticker"], a) for v in valued for a in v["alerts"]]
-    alerts += [(u["row"]["ticker"], a) for u in unvalued for a in unvalued_alerts(u["row"], day)]
+    alerts += [(u["row"]["ticker"], a) for u in unvalued
+               for a in unvalued_alerts(u["row"], day, u.get("price"), u.get("prev"))]
     L += ["## Alerts (most actionable first)", ""]
     L += [f"- **{t}**: {a}" for t, a in alerts] or ["- none"]
     L += ["", "## Discrepancies: price vs value, closest to a buy first", "",
-          "| Ticker | Status | Price | Buy below | Gap | Trim above | Expected / compounded per yr | Worst | Failed gates |",
-          "|---|---|---|---|---|---|---|---|---|"]
+          "| Ticker | Status | Price | Buy below | Gap | Buy window | Trim above | Expected / compounded per yr | Worst | Failed gates |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
     for v in valued:
         r = v["r"]
         failed = ", ".join(n for n, ok, _ in r["decision"]["gates"] if not ok) or "none"
+        w = r["decision"]["buy_window"]
+        win = f"{w['low']:.2f}–{w['high']:.2f}" if w["exists"] else "none"
         L.append(f"| {v['row']['ticker']} | {v['row']['status']} | {v['price']:.2f} | {r['buy_below']:.2f} | "
-                 f"{v['gap']:+.1%} | {r['trim_above']:.2f} | {r['expected_return_per_year']:.1%} / "
+                 f"{v['gap']:+.1%} | {win} | {r['trim_above']:.2f} | {r['expected_return_per_year']:.1%} / "
                  f"{r['compounded_return_per_year']:.1%} | {r['worst_total_return']:.0%} | {failed} |")
-    L += ["", "*Gap = price ÷ buy-below − 1. Negative means the price is under our buy level.*", "",
-          "## Not valued yet", "", "| Ticker | Status | Price | Next event | Next step |", "|---|---|---|---|---|"]
+    L += ["", "*Gap = price ÷ buy-below − 1. Buy window = the prices at which buy-below, the compounded-return floor "
+          "and the drawdown gate all pass at once; \"none\" means no price can make it a BUY with today's Bad case.*", "",
+          "## Not valued yet", "", "| Ticker | Status | Price | Worst 2-yr fall (since) | Next event | Next step |", "|---|---|---|---|---|---|"]
     order = {"NOT_ENOUGH_EVIDENCE": 0, "CANDIDATE": 1, "LEGACY_REVALUE": 2, "OUT_OF_UNIVERSE": 3, "EXCLUDED": 4}
     for u in sorted(unvalued, key=lambda u: (order.get(u["row"]["status"], 9), u["row"]["ticker"])):
         row = u["row"]
         ev = " ".join(x for x in (row["next_event_date"], row["next_event"]) if x) or "—"
         px = f"{u['price']:.2f}" if u["price"] is not None else "—"
-        L.append(f"| {row['ticker']} | {row['status']} | {px} | {ev} | {row['next_step']} |")
+        ddv = row.get("worst_drawdown_2y")
+        ddc = f"{float(ddv):.0%} ({row.get('drawdown_since')})" if ddv not in (None, "") else "—"
+        L.append(f"| {row['ticker']} | {row['status']} | {px} | {ddc} | {ev} | {row['next_step']} |")
     L += ["", "## Open items on valued names", ""]
     L += [f"- **{v['row']['ticker']}**: {v['row']['next_step']}" for v in valued if v["row"]["next_step"]]
     L += ["", "## Data problems", ""]

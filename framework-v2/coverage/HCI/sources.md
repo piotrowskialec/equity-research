@@ -13,3 +13,11 @@
 | Worst 2-year drawdown | -27.8% | Massive daily bars |
 | Next report | ~2027-02-24 (est.) | 8-K last year 2026-02-25 |
 | Filing | [latest 10-Q](https://www.sec.gov/Archives/edgar/data/1400810/000119312526449880/hci-20260930.htm) | SEC |
+
+## 5-year drawdown and changes after the first run (2026-11-26)
+Worst 2-year fall -75.92% since 2021-11-24: key closes in `prices.csv` (MetricDuck/IEX before 2024-11-26, Massive after); `python3 tools/drawdown.py coverage/HCI/prices.csv` reproduces it.
+
+| Date | Field | Old -> new | Why | Effect |
+|---|---|---|---|---|
+| 2026-11-26 | worst_drawdown_2y, drawdown_since | measured on 2 years of Massive closes -> -0.7592 since 2021-11-24 | 5-year history now required by gate 4 | — |
+| 2026-11-26 | Bad roe_y1, roe_y3, price_to_book_y3, share_change | roe_y1 0.05, roe_y3 0.1, price_to_book_y3 1.1, share_change 0.0 -> roe_y1 -0.15, roe_y3 0.05, price_to_book_y3 0.55, share_change 0.0 | The real worst 2-year fall is -75.9% (2021-11-24 -> 2022-10-24, the 2022 Florida hurricane and reinsurance crisis), not -27.8%. New Bad case: a major Florida hurricane gives a loss year (ROE -15%), returns stay low (5%) and the market prices the book at 0.55x | Bad price $121.59 -> $41.92; expected 9.3% -> 6.3%/yr; compounded 6.3% -> -2.8%/yr; buy below $163.03 -> $149.76; rating WATCH -> WATCH (a change away from BUY) |

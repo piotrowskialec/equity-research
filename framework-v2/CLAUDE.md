@@ -57,7 +57,7 @@ Every model needs 3–4 scenarios whose chances add to 100%, starting with the b
 6. No analyst hold (`hold_reason`).
 7. An event within 30 days has its options-implied move recorded.
 
-The engine also prints every result again with year-3 multiples 20% lower and, for growth models, the year-3 margin or multiple the Expected path needs to return 15% a year.
+The engine also prints every result again with year-3 multiples 20% lower, the **buy window** (the prices at which buy-below, the compounded floor and the drawdown gate all pass; often none), and, for growth models, the year-3 margin or multiple the Expected path needs to return 15% a year.
 
 Otherwise the rating is WATCH, with the failed gates listed. The engine also gives the size limit (5%, or 2% for single-event companies) and what the worst case would cost the portfolio. PASS (don't follow) is an analyst call, recorded with the reason.
 
