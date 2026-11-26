@@ -11,10 +11,14 @@ For each coverage/<TICKER>/model.json:
   4. if prices.csv exists, worst_drawdown_2y and drawdown_since match what tools/drawdown.py
      computes from it;
   5. the row in portfolio/watchlist.md matches the engine: price, buy-below and how far away,
-     trim-above, expected and compounded return, worst case, rating.
+     trim-above, expected and compounded return, worst case, rating;
+  6. the row in watchlist/master.csv points at the latest report, is dated no earlier than it, and
+     its next step doesn't ask for a 5-year drawdown the model already has (added 2026-11-26:
+     eight rows still asked for finished drawdowns and four pointed at superseded reports).
 Prints each discrepancy; exit code 1 if any. Added 2026-11-25: watchlist rows, report titles and
 drawdowns were typed by hand and nothing checked them against the engine.
 """
+import csv
 import json
 import pathlib
 import re
@@ -25,6 +29,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 
 from engine.__main__ import run  # noqa: E402
+from engine.common import history_years, load_config  # noqa: E402
 import drawdown  # noqa: E402
 
 NUM = r"[−\-+]?\d+(?:\.\d+)?"
@@ -74,7 +79,29 @@ def check_watchlist_row(t, cells, c, r):
     return out
 
 
-def check(ticker, watch):
+def master_rows(path=ROOT / "watchlist" / "master.csv"):
+    with open(path, newline="") as fh:
+        return {r["ticker"]: r for r in csv.DictReader(fh)}
+
+
+def check_master_row(t, row, c, reports, need_years):
+    out = []
+    if reports:
+        want = f"coverage/{t}/{reports[-1].name}"
+        if row["research"] != want:
+            out.append(f"master.csv research '{row['research']}' vs latest report {want}")
+        if row["last_researched"] < reports[-1].stem.removeprefix("report-"):
+            out.append(f"master.csv last_researched {row['last_researched']} is before {reports[-1].name}")
+    elif not row["research"].startswith(f"coverage/{t}/"):
+        out.append(f"master.csv research '{row['research']}' is outside coverage/{t}/")
+    yrs = history_years(c)
+    enough = c.get("listed_on") or (yrs is not None and yrs >= need_years - 0.02)
+    if enough and "5-year drawdown" in row["next_step"].lower():
+        out.append(f"master.csv next step asks for a 5-year drawdown the model already has: '{row['next_step']}'")
+    return out
+
+
+def check(ticker, watch, master=None):
     folder = ROOT / "coverage" / ticker
     c = json.loads((folder / "model.json").read_text())
     out = []
@@ -121,6 +148,12 @@ def check(ticker, watch):
             out.append(f"worst_drawdown_2y {c.get('worst_drawdown_2y')} vs prices.csv {f:.4f}")
         if c.get("drawdown_since") != rows[0][0].isoformat():
             out.append(f"drawdown_since {c.get('drawdown_since')} vs prices.csv first date {rows[0][0]}")
+    if master is not None:
+        if ticker in master:
+            need = load_config()["targets"].get("drawdown_history_years", 5)
+            out += check_master_row(ticker, master[ticker], c, reports, need)
+        else:
+            out.append("coverage folder has no row in watchlist/master.csv")
     if ticker in watch:
         out += check_watchlist_row(ticker, watch[ticker], c, r)
     elif reports:
@@ -131,9 +164,10 @@ def check(ticker, watch):
 def main(argv):
     tickers = argv[1:] or sorted(p.name for p in (ROOT / "coverage").iterdir() if (p / "model.json").exists())
     watch = watchlist_rows((ROOT / "portfolio" / "watchlist.md").read_text())
+    master = master_rows()
     total = 0
     for t in tickers:
-        problems = check(t, watch)
+        problems = check(t, watch, master)
         total += len(problems)
         for p in problems:
             print(f"{t}: {p}")

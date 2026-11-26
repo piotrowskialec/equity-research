@@ -9,7 +9,7 @@
   "next_event_date": "2027-01-27",
   "next_event_basis": "last year's Q2 8-K filed 2026-01-28 + 1 year (estimate)",
   "single_event": false,
-  "hold_reason": "Ethics gate not cleared: the Irish DPC's October 2024 GDPR decision against LinkedIn (under appeal, 10-Q Note 13) has not been classified as a deceptive-practice finding or not",
+  "hold_reason": "Ethics question for the user: is the Irish DPC's October 2024 GDPR decision against LinkedIn (under appeal, 10-Q Note 13) a deceptive-practice finding? Summaries describe no valid legal basis and unclear information to users, not misleading statements; the decision text could not be read (sources.md, Ethics)",
   "shares_mn": 7427,
   "net_debt_mn": 41945,
   "revenue0_mn": 346445,

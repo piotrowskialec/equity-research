@@ -35,6 +35,7 @@
 | 2026-11-25 | `worst_drawdown_2y` | −0.159 → −0.2624 | Data error: the first value used only Massive's 2 years, which miss the 2024-10-04 high. The 5-year check found the deeper fall | — |
 | 2026-11-25 | Bad `roe_y1`, `roe_y3`, `price_to_book_y3` | 0.05, 0.10, 1.10 → 0.02, 0.08, 1.00 | The Bad case (−20%) was no longer as bad as the real fall (−26%). Changed away from a BUY | Bad $88.23 → $74.72; expected 5.0% → 4.3%/yr; buy below $83.57 → $81.79; WATCH both times |
 | 2026-11-25 | `hold_reason` | first-pass note → also the unclassified NY penalty | Ethics search found an undated $5,000,000 penalty against Arch Insurance Company (NY) on Violation Tracker; the page could not be fetched. The only DFS order found is Jan 2019 ($1M fine plus rebates, loss-ratio shortfall; older than 3 years) | — |
+| 2026-11-26 | `hold_reason` | unchanged | Extended web search found no record of the $5,000,000 penalty; the source pages could not be fetched | — |
 
 ## Ethics (partial)
 | Where | Finding | Date | Deceptive? |
@@ -43,4 +44,5 @@
 | CFPB (`"Arch Capital" OR "Arch Mortgage Insurance" site:consumerfinance.gov enforcement`) | None found | — | — |
 | Web (`"Arch Capital Group" SEC OR FTC OR "attorney general" OR "insurance commissioner" ...`) | Texas workers' comp consent orders vs Arch Insurance Co. (2026-01-07) and Arch Indemnity (2026-07-01): late action on medical-bill requests | 2026 | No (claims-handling timeliness) |
 | Violation Tracker | $5,000,000 penalty, Arch Insurance Company (NY): date and type not readable | unknown | **Not classified: question for the user** |
+| Web search 2026-11-26 (`"Arch Insurance Company" New York "$5 million" penalty settlement`, extended) | No record of a $5,000,000 penalty against Arch Insurance Company in New York. The only NY action found is the Jan 2019 DFS order ([Insurance Journal](https://www.insurancejournal.com/news/east/2019/01/11/514506.htm)). Violation Tracker, the DFS enforcement list and the DFS site could not be fetched from this session | — | **Still not classified: question for the user.** An unread record can't be cleared |
 | NY DFS | Jan 2019 consent order: $1M fine and rebates to volunteer firefighter companies (loss-ratio shortfall) | 2019 | No; older than 3 years |

@@ -33,7 +33,7 @@ tools/drawdown.py         Worst 2-year fall and history coverage from a prices.c
 tools/csvrow.py           Appends a row to the CRLF event files, checking the column count
 tools/daily_watch.py      Daily: re-prices every valued name through the engine; alerts and discrepancies
 tools/sync_watchlist.py   Rewrites portfolio/watchlist.md rated rows from the engine
-tools/update_report.py    Dated update report when only a model's Bad case changed
+tools/update_report.py    Dated update report when only a model's Bad case (or no scenario) changed
 watchlist/                master.csv (every name researched), daily prices and reports, history.csv
 ../docs/lessons-learned.md  Mistakes made and the rule for each: read before screening
 ```
