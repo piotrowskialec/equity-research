@@ -33,6 +33,6 @@ Worst 2-year fall -48.01% since 2025-08-14 (listed 2025-08-14): key closes in `p
 | FTC (`... site:ftc.gov cases`) | None | — | — | — |
 | CFPB (`... site:consumerfinance.gov enforcement`) | None (not a CFPB-regulated business) | — | — | — |
 | State attorneys general (`... "attorney general" settlement deceptive`) | None | — | — | — |
-| Bermuda Monetary Authority, GFSC | Not searched separately: the note describes routine reviews only | — | `MISSING` (low risk) | — |
+| Bermuda Monetary Authority (`"Bermuda Stock Exchange" OR "MIAX" Bermuda Monetary Authority ... enforcement OR fine OR sanction`) and Guernsey GFSC (`"The International Stock Exchange" OR TISE Guernsey Financial Services Commission sanction ...`) | None for BSX, MIAX or TISE. GFSC fined the Channel Islands Stock Exchange £190,000 in 2014 (whether TISE is its successor not confirmed; expired either way) | 2014 | No | — |
 
 Links: [10-Q Q3 2026](https://www.sec.gov/Archives/edgar/data/1438472/000162828026068667/miax-20260930.htm); [S-1 (MIAXdx CFTC requests)](https://www.sec.gov/Archives/edgar/data/1438472/000162828025035343/miamiinternationalholdings.htm); [CFTC no-action release 8960-24](https://www.cftc.gov/PressRoom/PressReleases/8960-24); [SEC AP 3-16526](https://www.sec.gov/enforcement-litigation/administrative-proceedings/3-16526).

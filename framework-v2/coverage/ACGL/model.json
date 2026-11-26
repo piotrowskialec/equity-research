@@ -9,7 +9,7 @@
   "next_event_date": "2027-02-08",
   "next_event_basis": "Q4 2026 results: last year's Q4 8-K filed 2026-02-09 + 1 year (estimate)",
   "single_event": false,
-  "hold_reason": "Ethics not cleared: an undated $5,000,000 penalty against Arch Insurance Company (NY) on Violation Tracker could not be read or classified; first pass only (full report not built)",
+  "hold_reason": "First pass only (full report not built). Ethics: the $5,000,000 New York penalty is the 2019-01-10 DFS order, expired 2022-01-10",
   "tangible_book_per_share": 64.6,
   "payout_ratio": 0.0,
   "scenarios": {

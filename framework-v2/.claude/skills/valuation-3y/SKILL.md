@@ -33,6 +33,14 @@ Save each pull to `sources.md` or `prices.csv` as it arrives.
   5. **State attorneys general:** web search `"<company name>" "attorney general" settlement deceptive`.
   6. **FDA (biotech):** warning letters and untitled letters for the company.
   7. **Each regulator named in step 1** that isn't covered above (MIAX: the CFTC; RELY: Australia's AUSTRAC).
+  8. **The industry's own primary regulator, even when the legal note doesn't name it:**
+     - insurers: the home-state insurance department, e.g. Florida's OIR;
+     - payments and remittance companies: state money-transmitter regulators;
+     - banks: OCC, FDIC or the Fed;
+     - brokers: FINRA.
+     This is where most findings against small financials are. The 2026-11-26 searches found Florida OIR consent orders against Slide ($250,000) and HCI's TypTap ($150,000) that the other seven searches missed.
+  - **One search per regulator.** Searching several companies in one query is fine, but never several regulators: `site:ftc.gov OR site:consumerfinance.gov` returns pages from neither.
+  - **A record you can't open:** search for the record itself (e.g. `violationtracker "<subsidiary>" <state> penalty`). Search engines index Violation Tracker and regulators' lists even when this session can't fetch them; ACGL's "undated" $5M penalty turned out to be a 2019 order that way.
   - If any search can't be done, set `hold_reason` starting "Ethics check incomplete:" and name the missing searches. `check_coverage.py` fails a report whose ethics section lacks an SEC, FTC, CFPB or state attorney general row (and FDA for biotech) unless that hold is set.
 - **Classify each finding within 3 years:** is it a finding (a decision, order or settlement, not just a charge) of **deceptive practice** (misleading customers, investors or regulators)? Privacy, antitrust or safety findings are not deceptive practice unless the decision says the company misled people. If you can't tell without reading the decision, or the call is close, **don't decide it yourself**: set `hold_reason` naming the finding, and put the question to the user in your final message. Record the date it stops counting (decision date + 3 years).
 

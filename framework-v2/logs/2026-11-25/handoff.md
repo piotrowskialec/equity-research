@@ -132,3 +132,22 @@
   - the user's two ethics answers (MSFT, ACGL);
   - KURA before ASH;
   - the NMIH implied move by 2027-01-10.
+
+## 2026-11-26 (later): ethics searches done for every held name
+- **Cleared:**
+  - AII, SEIC, TROW: holds removed;
+  - ACGL: the $5M penalty is the 2019 DFS order, expired; still a first pass;
+  - AX: no regulator finding; first pass;
+  - RELY, MIAX: done earlier.
+- **Questions for the user (holds kept):**
+  1. SLDE: Florida OIR's $250,000 consent order, 2025-10-29;
+  2. HCI: the $150,000 order against TypTap, 2025-08-18; the sum-of-parts check is also still open;
+  3. MSFT: the LinkedIn DPC decision.
+  Is any of these deceptive practice?
+- **Watch:**
+  - the ACCC case against Microsoft (Australia);
+  - Remitly's AUSTRAC investigation;
+  - the UFB Direct rate suits against Axos;
+  - the Rubicon custody suits against SEI.
+- **Gaps filled:** RELY's CEO change, EVER's Bear Cave report, MIAX's Bermuda and Guernsey regulators.
+- **Next steps:** the user's three ethics answers; KURA before ASH; the NMIH implied move by 2027-01-10; HCI's sum-of-parts.

@@ -120,3 +120,19 @@ Worst 2-year fall -37.40% since 2021-11-24: key closes in `prices.csv` (MetricDu
 | Date | Field | Old → new | Why | Effect |
 |---|---|---|---|---|
 | 2026-11-26 | `hold_reason` | “Ethics question for the user: is the Irish DPC's October 202…” → adds the incomplete ethics check | The skill requires separate SEC, FTC, CFPB and state attorney general searches; this name's ethics section has none of them | Blocks a BUY until done; rating unchanged (WATCH) |
+
+## Ethics searches (2026-11-26, all required searches)
+| Where (search words, date 2026-11-26) | Finding | Date | Deceptive practice? | Counts until |
+|---|---|---|---|---|
+| SEC (`Microsoft SEC settlement OR "administrative proceeding" OR cease-and-desist 2023 ...`) | None since 2019 (a 2019 bribery books-and-records order, long expired) | 2019 | — | — |
+| CFPB (`"Microsoft" site:consumerfinance.gov enforcement`) | None | — | — | — |
+| State attorneys general (`Microsoft "attorney general" settlement deceptive 2024 ...`) | None. Florida's attorney general sent a demand letter (Nov 2025): not a finding | — | — | — |
+| Australia's ACCC (found in the attorney general search) | **Lawsuit, not yet decided**: the ACCC alleges Microsoft misled about 2.7 million Australians about Microsoft 365 plans after adding Copilot (filed late 2025; no outcome found) ([ACCC](https://www.accc.gov.au/media-release/microsoft-in-court-for-allegedly-misleading-millions-of-australians-over-microsoft-365-subscriptions)) | 2025 | Not yet: a charge, not a finding. **Watch**: a court finding or admission would count for 3 years | — |
+| UK CMA | Consumer-law investigation of Microsoft 365 subscription changes opened 2026-07-27; no finding | 2026 | Not yet | — |
+| FTC (earlier row) | Xbox children's-privacy order: DOJ/FTC announced 2023-06-05 | 2023-06-05 | Expired 2026-06-05 either way | — |
+
+The LinkedIn question (above) is still open, and the ACCC case is the one to watch.
+
+| Date | Field | Old → new | Why | Effect |
+|---|---|---|---|---|
+| 2026-11-26 | `hold_reason` | “Ethics question for the user: is the Irish DPC's O…” → “Ethics question for the user: is the Irish DPC's O…” | Ethics searches done | Rating unchanged (WATCH) |

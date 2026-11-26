@@ -22,7 +22,7 @@
 | Past earnings moves (8 reports) | −2.6, +14.0, +16.0, −23.9, +31.0, −4.0, +5.3, −15.1% (average absolute 14.0%) | Massive closes around 8-K dates | |
 | Remittance tax | 1% only on cash / money order / cashier's check funding | [IRS IR-2026-48](https://www.irs.gov/node/158576) | 2026-04-10 |
 | Regulator findings | None found for Remitly; peers Wise (2025) and Sendwave (2023) | web search, not exhaustive | 2026-11-24 |
-| CEO | Sebastian Gunningham (per filing); co-founder Matt Oppenheimer was CEO at Investor Day | MetricDuck overview; [transcript](https://ir.remitly.com/static-files/63704777-1208-4262-8cb9-712d7a9cc4f7) | **MISSING:** change date and reason |
+| CEO | Sebastian Gunningham (per filing); co-founder Matt Oppenheimer was CEO at Investor Day | MetricDuck overview; [transcript](https://ir.remitly.com/static-files/63704777-1208-4262-8cb9-712d7a9cc4f7) | Announced **2026-02-18** with Q4 results: co-founder Matt Oppenheimer (CEO ~15 years) became board chair; Sebastian Gunningham (from Banco Santander's Openbank) became CEO. Reported as a planned succession; no misconduct reported ([Payments Dive](https://www.paymentsdive.com/news/remitly-hires-santander-openbank-gunningham-ceo-oppenheimer-chair/812575/); [GeekWire](https://www.geekwire.com/2026/remitly-ceo-matt-oppenheimer-steps-down-hands-reins-of-fintech-company-to-former-amazon-exec/)) |
 | Next report | ~2027-02-17 (**estimate**, last year 2026-02-18) | 8-K cadence | |
 | Options-implied move for that report | **MISSING:** no listed expiry spans it yet | Massive contract list | 2026-11-24 |
 

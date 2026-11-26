@@ -26,3 +26,20 @@ Worst 2-year fall -75.92% since 2021-11-24: key closes in `prices.csv` (MetricDu
 | Date | Field | Old → new | Why | Effect |
 |---|---|---|---|---|
 | 2026-11-26 | `hold_reason` | “HCI owns 83.6% of Exzeo; book value misprices the stake; sum…” → adds the incomplete ethics check | The skill requires separate SEC, FTC, CFPB and state attorney general searches; this name's ethics section has none of them | Blocks a BUY until done; rating unchanged (WATCH) |
+
+## Ethics searches (2026-11-26, all required searches)
+| Where (search words, date 2026-11-26) | Finding | Date | Deceptive practice? | Counts until |
+|---|---|---|---|---|
+| 10-Q Q3 2026 legal note (Note 19) | Ordinary litigation, examinations and inquiries; none material | 2026-11-05 | — | — |
+| SEC (`"HCI Group" ... site:sec.gov ...`) | None | — | — | — |
+| FTC (`"HCI Group OR TypTap" site:ftc.gov`) | None | — | — | — |
+| CFPB (`"HCI Group OR TypTap" site:consumerfinance.gov`) | None | — | — | — |
+| State attorneys general (`"HCI Group OR TypTap" "attorney general" settlement deceptive`) | None | — | — | — |
+| Florida OIR (`"HCI Group" OR "Homeowners Choice" OR "TypTap" consent order OR fine OR penalty ...`) | **TypTap Insurance (HCI subsidiary): $150,000 consent order, 2025-08-18**, for Hurricane Ian and Idalia claims: in 27 cases it did not acknowledge claim communications within 14 days, and it left out required disclosures with preliminary or partial estimates ([OIR, 2025-09-02](https://floir.gov/home/2025/09/02/commissioner-yaworsky-penalizes-companies-over--2-million-due-to-misconduct-during-past-hurricanes); [WPTV](https://www.wptv.com/money/real-estate-news/american-coastal-typtap-sutton-national-fined-thousands-by-floridas-office-of-insurance-regulation)). Homeowners Choice: $10,000 in 2010 (reinsurance notice), long expired | 2025-08-18 | **Question for the user**: claims-handling violations, including disclosures left out; the coverage doesn't say TypTap misled anyone; the order couldn't be read | 2028-08-18 if it counts |
+| FDA | Not applicable | — | — | — |
+
+One regulator finding within 3 years; whether it counts is a question for the user.
+
+| Date | Field | Old → new | Why | Effect |
+|---|---|---|---|---|
+| 2026-11-26 | `hold_reason` | “HCI owns 83.6% of Exzeo; book value misprices the …” → “HCI owns 83.6% of Exzeo; book value misprices the …” | Ethics searches done | Rating unchanged (WATCH) |

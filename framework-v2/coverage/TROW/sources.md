@@ -28,3 +28,19 @@ Worst 2-year fall -57.41% since 2021-11-24: key closes in `prices.csv` (MetricDu
 | Date | Field | Old → new | Why | Effect |
 |---|---|---|---|---|
 | 2026-11-26 | `hold_reason` | none → adds the incomplete ethics check | The skill requires separate SEC, FTC, CFPB and state attorney general searches; this name's ethics section has none of them | Blocks a BUY until done; rating unchanged (WATCH) |
+
+## Ethics searches (2026-11-26, all required searches)
+| Where (search words, date 2026-11-26) | Finding | Date | Deceptive practice? | Counts until |
+|---|---|---|---|---|
+| 10-Q Q3 2026 legal note | Ordinary claims, including employment claims; none material | 2026-10-29 | — | — |
+| SEC (`"T. Rowe Price" SEC order OR settlement OR penalty 2023 ...`; also its 2024 off-channel communications sweep) | None found | — | — | — |
+| FTC (`"T. Rowe Price" site:ftc.gov`) | None | — | — | — |
+| CFPB (`"T. Rowe Price" site:consumerfinance.gov`) | None | — | — | — |
+| State attorneys general (`"T. Rowe Price" "attorney general" settlement deceptive`) | None | — | — | — |
+| FDA | Not applicable | — | — | — |
+
+No finding of deceptive practice. (A 2021 401(k) class settlement of $7M was a private suit.)
+
+| Date | Field | Old → new | Why | Effect |
+|---|---|---|---|---|
+| 2026-11-26 | `hold_reason` | “Ethics check incomplete: the SEC, FTC, CFPB and st…” → removed | Ethics searches done | Rating unchanged (WATCH) |
