@@ -4,9 +4,8 @@
   "_sources": "coverage/MIAX/sources.md; scenarios are judgment. Asset managers / exchanges valued on FCF after stock pay (lessons-learned 2026-11-24).",
   "price": 37.75,
   "price_date": "2026-11-24",
-  "worst_drawdown_2y": -0.48,
-  "drawdown_since": "2024-11-25",
-  "_drawdown_note": "Estimate: drawdown came from Massive daily bars (about 2 years on our plan); first date not recorded in sources.md. Fill years 3-5 from MetricDuck before trusting gate 4.",
+  "worst_drawdown_2y": -0.4801,
+  "drawdown_since": "2025-08-14",
   "single_event": false,
   "next_event_date": "2027-02-24",
   "next_event_basis": "8-K last year 2026-02-25 + 1 year (estimate)",
@@ -18,10 +17,10 @@
   "scenarios": {
     "Bad": {
       "prob": 0.2,
-      "growth_y1": 0.0,
+      "growth_y1": -0.15,
       "growth_y3": 0.0,
-      "margin_y3": 0.09,
-      "multiple_y3": 10,
+      "margin_y3": 0.07,
+      "multiple_y3": 8,
       "share_change": 0.02
     },
     "Weak": {
@@ -48,5 +47,7 @@
       "multiple_y3": 22,
       "share_change": 0.0
     }
-  }
+  },
+  "listed_on": "2025-08-14",
+  "_drawdown_note": "Worst 2-year fall over all trading since listing, measured 2026-11-26 from MetricDuck (IEX) and Massive closes; key closes in prices.csv"
 }

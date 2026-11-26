@@ -1,0 +1,8 @@
+date,close,source
+2022-01-11,63.6,MetricDuck get_stock_price (IEX) 2021-11-24..2023-04-28; highest close before 2022-10-20
+2022-10-20,47.33,MetricDuck get_stock_price (IEX); lowest close in that window
+2023-02-02,64.24,MetricDuck get_stock_price (IEX); highest close in that window
+2023-10-26,52.9,MetricDuck get_stock_price (IEX) 2023-05-01..2024-11-25; lowest close in that window
+2023-12-22,64.61,MetricDuck get_stock_price (IEX); high before the 2024 lows
+2024-08-05,63.01,MetricDuck get_stock_price (IEX); lowest close after 2023-12-22
+2024-11-14,81.52,MetricDuck get_stock_price (IEX); highest close in that window

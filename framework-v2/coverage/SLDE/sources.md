@@ -13,3 +13,6 @@
 | Worst 2-year drawdown | -45.3% | Massive daily bars |
 | Next report | ~2027-02-23 (est.) | 8-K last year 2026-02-24 |
 | Filing | [latest 10-Q](https://www.sec.gov/Archives/edgar/data/1886428/000119312526437802/slde-20260930.htm) | SEC |
+
+## 5-year drawdown (2026-11-26)
+Worst 2-year fall -45.32% since 2025-06-18 (listed 2025-06-18): key closes in `prices.csv` (MetricDuck/IEX before 2024-11-26, Massive after); `python3 tools/drawdown.py coverage/SLDE/prices.csv` reproduces it. The Bad case was already at least this bad; no scenario changed.

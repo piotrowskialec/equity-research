@@ -7,7 +7,7 @@ For each coverage/<TICKER>/model.json:
   2. a model with no report is a first pass: it must say so ("_note" starting "FIRST PASS")
      and carry a hold_reason, so it can never read as a BUY;
   3. the latest report's title matches the engine's rating and buy-below, and its
-     "Engine decision" section names every gate the engine fails today;
+     "Engine decision" section names every gate the engine fails today, and no gate it passes;
   4. if prices.csv exists, worst_drawdown_2y and drawdown_since match what tools/drawdown.py
      computes from it;
   5. the row in portfolio/watchlist.md matches the engine: price, buy-below and how far away,
@@ -106,6 +106,13 @@ def check(ticker, watch):
             for name, ok, _ in r["decision"]["gates"]:
                 if not ok and name.lower() not in text.lower():
                     out.append(f"{reports[-1].name}: engine fails gate '{name}' but the report doesn't say so")
+            # The reverse: a gate the report still lists as failed but the engine now passes (stale text).
+            section = text[text.index("Engine decision"):].split("\n\n## ")[0].split("\nWarnings")[0]
+            listed = {name for name, _, _ in r["decision"]["gates"]
+                      if re.search(r"^- " + re.escape(name) + r"\b", section, re.M | re.I)}
+            passing = {name for name, ok, _ in r["decision"]["gates"] if ok}
+            for name in sorted(listed & passing):
+                out.append(f"{reports[-1].name}: lists gate '{name}' as failed but the engine passes it now")
     prices = folder / "prices.csv"
     if prices.exists():
         rows = drawdown.load(prices)

@@ -4,9 +4,8 @@
   "_sources": "coverage/TROW/sources.md; scenarios are judgment. Asset managers / exchanges valued on FCF after stock pay (lessons-learned 2026-11-24).",
   "price": 103.09,
   "price_date": "2026-11-24",
-  "worst_drawdown_2y": -0.356,
-  "drawdown_since": "2024-11-25",
-  "_drawdown_note": "Estimate: drawdown came from Massive daily bars (about 2 years on our plan); first date not recorded in sources.md. Fill years 3-5 from MetricDuck before trusting gate 4.",
+  "worst_drawdown_2y": -0.5741,
+  "drawdown_since": "2021-11-24",
   "single_event": false,
   "next_event_date": "2027-02-03",
   "next_event_basis": "8-K last year 2026-02-04 + 1 year (estimate)",
@@ -18,10 +17,10 @@
   "scenarios": {
     "Bad": {
       "prob": 0.2,
-      "growth_y1": -0.12,
-      "growth_y3": 0.0,
-      "margin_y3": 0.12,
-      "multiple_y3": 10,
+      "growth_y1": -0.2,
+      "growth_y3": -0.05,
+      "margin_y3": 0.08,
+      "multiple_y3": 7,
       "share_change": 0.0
     },
     "Weak": {
@@ -48,5 +47,6 @@
       "multiple_y3": 16,
       "share_change": -0.03
     }
-  }
+  },
+  "_drawdown_note": "Worst 2-year fall over 5 years, measured 2026-11-26 from MetricDuck (IEX) and Massive closes; key closes in prices.csv"
 }

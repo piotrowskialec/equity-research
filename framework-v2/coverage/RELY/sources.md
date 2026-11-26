@@ -48,3 +48,11 @@
 | Portfolio cost of the real worst fall at 5% | 2.8% (−55% × 5%) | computed |
 | "Prove us wrong" thresholds | revenue growth 12%, transaction margin 62%, FCF after stock pay 8% of revenue | judgment |
 | Superseded first-version results (2026-11-24, before the engine fix) | 10.7% a year; buy below $19.16 | first report version, see the correction note |
+
+## 5-year drawdown and changes after the first run (2026-11-26)
+Worst 2-year fall -73.16% since 2021-11-24: key closes in `prices.csv` (MetricDuck/IEX before 2024-11-26, Massive after); `python3 tools/drawdown.py coverage/RELY/prices.csv` reproduces it.
+
+| Date | Field | Old -> new | Why | Effect |
+|---|---|---|---|---|
+| 2026-11-26 | worst_drawdown_2y, drawdown_since | measured on 2 years of Massive closes -> -0.7316 since 2021-11-24 | 5-year history now required by gate 4 | — |
+| 2026-11-26 | Bad growth_y1, growth_y3, margin_y3, multiple_y3, share_change | growth_y1 0.05, growth_y3 0.0, margin_y3 0.07, multiple_y3 10, share_change 0.01 -> growth_y1 -0.1, growth_y3 -0.1, margin_y3 0.02, multiple_y3 8, share_change 0.01 | The real worst 2-year fall is -73.2% (2021-11-24 -> 2022-05-11, after the IPO, while Remitly lost money), not -55%. New Bad case: US immigration enforcement shrinks the sender base and stablecoin and bank rails compress fees; revenue falls 10% a year and FCF after stock pay drops to break-even (2%; FY2024 was -3.7%), 8x; stock pay dilutes 1% a year once buybacks stop | Bad price $11.85 -> $5.25; expected 15.0% -> 13.4%/yr; compounded 9.9% -> 4.1%/yr; buy below $21.44 -> $20.57; rating WATCH -> WATCH (a change away from BUY) |

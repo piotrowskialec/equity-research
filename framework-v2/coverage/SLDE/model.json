@@ -4,9 +4,8 @@
   "_sources": "coverage/SLDE/sources.md; scenarios are judgment",
   "price": 25.09,
   "price_date": "2026-11-24",
-  "worst_drawdown_2y": -0.453,
-  "drawdown_since": "2024-11-25",
-  "_drawdown_note": "Estimate: drawdown came from Massive daily bars (about 2 years on our plan); first date not recorded in sources.md. Fill years 3-5 from MetricDuck before trusting gate 4.",
+  "worst_drawdown_2y": -0.4532,
+  "drawdown_since": "2025-06-18",
   "single_event": true,
   "next_event_date": "2027-02-23",
   "next_event_basis": "8-K last year 2026-02-24 + 1 year (estimate)",
@@ -41,5 +40,7 @@
       "price_to_book_y3": 2.4,
       "share_change": -0.06
     }
-  }
+  },
+  "listed_on": "2025-06-18",
+  "_drawdown_note": "Worst 2-year fall over all trading since listing, measured 2026-11-26 from MetricDuck (IEX) and Massive closes; key closes in prices.csv"
 }

@@ -51,6 +51,10 @@ def summarize(price_now, scenarios, years=HORIZON, buy_return=0.15, trim_return=
     worst = min(end, key=end.get)
     return {
         "expected_value_at_horizon": expected_end,
+        # Price-free summaries used for the buy window: the compounded return at price p is
+        # (geometric_mean_end / p) ** (1/years) - 1, and the worst case is worst_end / p - 1.
+        "geometric_mean_end": math.exp(sum(scenarios[k]["prob"] * math.log(max(v, 1e-9)) for k, v in end.items())),
+        "worst_end": end[worst],
         "expected_return_per_year": (expected_end / price_now) ** (1 / years) - 1,
         "compounded_return_per_year": math.exp(log_mean / years) - 1,
         "worst_scenario": worst,
@@ -94,6 +98,31 @@ def _history_gate(c, result, t):
     ok = result["worst_total_return"] <= dd + 1e-9
     return ok, (f"bad case {result['worst_total_return']:.0%} vs real worst 2-year drawdown {dd:.0%} "
                 f"({yrs:.1f} years of prices)")
+
+
+def buy_window(c, result, cfg, years=HORIZON):
+    """The prices at which the three price-dependent gates pass together, at these scenario values.
+
+    high: the lower of buy-below (gate 2) and the highest price that still compounds at the floor (gate 3);
+    low: the lowest price at which the Bad case is still at least as bad as the real drawdown (gate 4:
+    worst_end / low - 1 = worst_drawdown_2y). Below `low` the Bad case would have to be rebuilt.
+    Added 2026-11-26: AII and NMIH showed "near buy level" although no price could pass every gate.
+    Scenario values move a little with price (buybacks at market price), so re-run at the price.
+    """
+    t = cfg["targets"]
+    high = min(result["buy_below"],
+               result["geometric_mean_end"] / (1 + t["min_compounded_return_per_year"]) ** years)
+    dd = c.get("worst_drawdown_2y")
+    if dd is None or dd <= -1:
+        return {"low": None, "high": high, "exists": False, "why": "MISSING worst_drawdown_2y"}
+    low = result["worst_end"] / (1 + dd)
+    if low > high:
+        return {"low": low, "high": high, "exists": False,
+                "why": (f"no price passes every price gate: the Bad case is as bad as the real drawdown only at "
+                        f"{low:.2f} or above, but the return gates need {high:.2f} or below; "
+                        "rebuild the Bad case or accept WATCH")}
+    return {"low": low, "high": high, "exists": True,
+            "why": f"a price from {low:.2f} to {high:.2f} passes the price gates (other gates permitting)"}
 
 
 def decide(c, result, warnings, cfg, today=None):
@@ -161,7 +190,8 @@ def decide(c, result, warnings, cfg, today=None):
     max_size = lim["max_per_single_event_company"] if single else lim["max_per_company"]
     rating = "BUY" if all(ok for _, ok, _ in gates) else "WATCH"
     return {"rating": rating, "gates": gates, "single_event": single, "max_size": max_size,
-            "portfolio_loss_at_worst": max_size * result["worst_total_return"]}
+            "portfolio_loss_at_worst": max_size * result["worst_total_return"],
+            "buy_window": buy_window(c, result, cfg)}
 
 
 def interp(a, b, t, t0, t1):

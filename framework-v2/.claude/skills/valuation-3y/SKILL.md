@@ -52,6 +52,8 @@ The growth model refuses to price a year with FCF ≤ 0 (critical warning). If a
 - **Price history:** Massive `/v2/aggs/ticker/{T}/range/1/day/{from}/{to}`, 5 years (or since listing). Our plan returns only about 2 years. Pass one workspace handle to every `store_as` call. Compute the drawdown, 20-day move and 20-day trading with `query_data` SQL.
   - **Always fill the first 3 years from MetricDuck** `get_stock_price(ticker, start_date, end_date, limit=800)` (IEX closes; split the window if the reply is cut). On 2026-11-25 the 2-year figure understated the real worst fall for 2 of 3 names: ACGL −16% vs −26%, AX −35% vs −46%.
   - A high before the Massive window can pair with a low inside it: check highs in the 2 years before Massive's first date.
+  - **Exact method (2026-11-26):** from each MetricDuck window, save the window's first close and its extreme closes (each high and the lowest close after it) to `watchlist/drawdowns/<T>.csv`. Then compute the worst fall in one Massive `query_data` over the Massive table plus those points as a `VALUES` list. Save the pair, the first close and the last close in `prices.csv`; `tools/drawdown.py` must reproduce `worst_drawdown_2y`.
+  - A stock listed less than 5 years ago: set `listed_on` and `drawdown_since` to its first close.
   - `prices.csv` (`date,close,source`): Massive closes written by a script; MetricDuck closes can't be scripted, so save only the closes the figures use, with their source.
   - `worst_drawdown_2y` = the worst fall from a closing high to a later closing low within any 2-year window, as a negative decimal (−0.55 = −55%).
   - **20-day move:** if the price moved more than 15% in the last 20 trading days, find and cite the cause before writing scenarios.
@@ -143,6 +145,12 @@ The engine prints the scenarios, expected and compounded return, chance of loss,
 7. implied move known before a near event
 
 If a gate fails because an input is wrong, fix the input and say so in `sources.md`. Never fix it by bending the inputs toward a BUY.
+
+**Buy window.** The engine also prints the prices at which the three price gates (buy-below, compounded floor, drawdown) pass together. "No price passes" means the Bad case is too mild to stay as bad as the real drawdown at any price that also returns 15%: say so in the report. The stock cannot become a BUY by falling; only new evidence or a rebuilt Bad case can change that.
+
+**Changing a model after its report:**
+- Only the Bad case changed: `python3 tools/update_report.py <T> "<what changed>" "<new Bad case>"` writes a dated update report from the engine and refuses if any other scenario's price changed.
+- Then `python3 tools/sync_watchlist.py` rewrites the watchlist row, and `tools/csvrow.py` adds a scorecard row that supersedes the old one.
 
 ## 5. Write the report
 Use `templates/company-report.md`:

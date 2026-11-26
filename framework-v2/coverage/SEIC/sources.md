@@ -15,3 +15,6 @@
 | Worst 2-year drawdown | -23.3% | Massive daily bars |
 | Next report | ~2027-01-27 (est.) | 8-K last year 2026-01-28 |
 | Filing | [latest 10-Q](https://www.sec.gov/Archives/edgar/data/350894/000035089426000058/seic-20260930.htm) | SEC |
+
+## 5-year drawdown (2026-11-26)
+Worst 2-year fall -25.58% since 2021-11-24: key closes in `prices.csv` (MetricDuck/IEX before 2024-11-26, Massive after); `python3 tools/drawdown.py coverage/SEIC/prices.csv` reproduces it. The Bad case was already at least this bad; no scenario changed.

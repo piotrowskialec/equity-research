@@ -116,6 +116,9 @@ def check(folder, report=None):
         engine_main(["engine", str(model_path)])
     texts = [buf.getvalue(), (folder / "sources.md").read_text(), model_path.read_text()]
     texts += cited_files(report.read_text())
+    prices = folder / "prices.csv"
+    if prices.exists():  # closes behind the drawdown and the 20-day move
+        texts.append(prices.read_text())
     proj = folder / "projection.csv"
     if proj.exists():  # the engine's year-by-year output (revenue, cash, shares) counts too
         texts.append(proj.read_text())

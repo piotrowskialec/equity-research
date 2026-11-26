@@ -101,6 +101,7 @@ def main(argv):
     print(f"\nDecision: {d['rating']}")
     for name, ok, why in d["gates"]:
         print(f"  [{'pass' if ok else 'FAIL'}] {name}: {why}")
+    print(f"  Buy window: {d['buy_window']['why']}")
     print(f"  Size limit {d['max_size']:.0%} ({'single-event' if d['single_event'] else 'normal'}); "
           f"worst case at that size costs the portfolio {d['portfolio_loss_at_worst']:.1%}")
     if c["type"] == "biotech":

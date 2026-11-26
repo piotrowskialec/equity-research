@@ -5,6 +5,7 @@ Research for one investor: "an ethical investor, not a gambler." Find biotech, f
 1. Read the latest `logs/<date>/handoff.md`: where things stand and what's next.
 2. Read the standing rules at the top of `../docs/lessons-learned.md`.
 3. Run `tools/connector_check.md`.
+4. On a trading day: run the daily watchlist (`watchlist/README.md`): save the closes, `python3 tools/daily_watch.py`, work the alerts, take one step forward.
 At the end of a session: add a dated entry to the lessons log, fold any new rule into the digest and into the agent or skill that does that work, and write a new handoff note.
 
 # The goal, in numbers
@@ -56,7 +57,7 @@ Every model needs 3–4 scenarios whose chances add to 100%, starting with the b
 6. No analyst hold (`hold_reason`).
 7. An event within 30 days has its options-implied move recorded.
 
-The engine also prints every result again with year-3 multiples 20% lower and, for growth models, the year-3 margin or multiple the Expected path needs to return 15% a year.
+The engine also prints every result again with year-3 multiples 20% lower, the **buy window** (the prices at which buy-below, the compounded floor and the drawdown gate all pass; often none), and, for growth models, the year-3 margin or multiple the Expected path needs to return 15% a year.
 
 Otherwise the rating is WATCH, with the failed gates listed. The engine also gives the size limit (5%, or 2% for single-event companies) and what the worst case would cost the portfolio. PASS (don't follow) is an analyst call, recorded with the reason.
 
