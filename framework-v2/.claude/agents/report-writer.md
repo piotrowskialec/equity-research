@@ -16,7 +16,7 @@ Use today's UTC date as `<date>`. Default: weekly. Load tools with ToolSearch: `
 - `artifact-design`: if the user wants a shareable page.
 
 ## Report: `reports/<date>-portfolio.md`
-1. **Decisions needed** (max 5): below buy-below, above trim-above, event in the next 7 days, a broken "prove us wrong" test, a risk REJECT or ADJUST. Each links its source.
+1. **Decisions needed** (max 5): inside a buy window (`daily_watch.py`'s IN BUY WINDOW; below buy-below alone is not a decision when the engine shows no window), above trim-above, event in the next 7 days, a broken "prove us wrong" test, a risk REJECT or ADJUST. Each links its source.
 2. **Watchlist:** ticker, type, rating, price and date, buy-below, trim-above, distance %, expected return / yr, worst case, next event and date.
 3. **Events, next 30 days:** date, ticker, event, implied move, our view, position size.
 4. **Since last report:** each event that happened: what we predicted, what happened, hit or miss.

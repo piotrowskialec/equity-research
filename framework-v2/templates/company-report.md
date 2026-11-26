@@ -8,6 +8,8 @@
 
 **Engine decision: {BUY | WATCH}.** Gates that failed: {each failed gate and its reason, as printed}. Warnings: {as printed, or none}. {If PASS: the reason this is not worth following.}
 
+**Buy window:** {the engine's "Buy window" line: its range, or that no price passes, with the Bad case's fall at buy-below}. A price below buy-below is not a buy unless it is inside this window.
+
 ## 1. Next event
 | Date (basis) | Event | Market expects (implied move, data grade) | Our view | If good | If bad |
 |---|---|---|---|---|---|
@@ -36,7 +38,7 @@ Price change over the last 20 trading days: {x%}. {If over 15%: the cause, with 
 Three measurable things, each with a number: {metric, level, when we will know}.
 
 ## 5. Position
-Size limit from the engine ({5% or 2% single-event}), buy levels, and what the portfolio loses in the worst case.
+Size limit from the engine ({5% or 2% single-event}), the buy window (the engine's range, or "no price passes every gate"; never "buy at ≤ buy-below"), and what the portfolio loses in the worst case.
 
 ## 6. Ethics check
 | Where (search words, date) | Finding | Date | Deceptive practice? | Counts until |

@@ -25,14 +25,15 @@ Save each pull to `sources.md` or `prices.csv` as it arrives.
 - **Banned categories and tickers** in `config/framework.yaml` (`universe`).
 - **Size:** market value ≥ $500M at the latest close.
 - **Trading:** average daily value ≥ $5M over the last 20 trading days (Massive daily bars, volume × VWAP).
-- **Deceptive practice in the last 3 years.** Do every search below and write each one in the `sources.md` ethics table, even when nothing is found. A row says where you looked, the search words and the date.
+- **Deceptive practice in the last 3 years.** Do every search below and write each one in the `sources.md` ethics table, even when nothing is found. A row says where you looked, the search words and the date. One combined search for several regulators does not count (NMIH, 2026-11-25: the FTC search was skipped that way).
   1. **The 10-K/10-Q legal note** (`get_filing_section(..., "legal_proceedings")` and the contingencies note). List every regulator it names, **foreign ones included** (MSFT: the Irish Data Protection Commission).
   2. **SEC:** web search `"<company name>" site:sec.gov litigation OR "administrative proceeding"`.
   3. **FTC:** web search `"<company name>" site:ftc.gov cases`.
   4. **CFPB:** web search `"<company name>" site:consumerfinance.gov enforcement` (required for financials; do it for all).
   5. **State attorneys general:** web search `"<company name>" "attorney general" settlement deceptive`.
   6. **FDA (biotech):** warning letters and untitled letters for the company.
-  7. **Each regulator named in step 1** that isn't covered above.
+  7. **Each regulator named in step 1** that isn't covered above (MIAX: the CFTC; RELY: Australia's AUSTRAC).
+  - If any search can't be done, set `hold_reason` starting "Ethics check incomplete:" and name the missing searches. `check_coverage.py` fails a report whose ethics section lacks an SEC, FTC, CFPB or state attorney general row (and FDA for biotech) unless that hold is set.
 - **Classify each finding within 3 years:** is it a finding (a decision, order or settlement, not just a charge) of **deceptive practice** (misleading customers, investors or regulators)? Privacy, antitrust or safety findings are not deceptive practice unless the decision says the company misled people. If you can't tell without reading the decision, or the call is close, **don't decide it yourself**: set `hold_reason` naming the finding, and put the question to the user in your final message. Record the date it stops counting (decision date + 3 years).
 
 ## 2. Pick the model
@@ -50,7 +51,9 @@ The growth model refuses to price a year with FCF ≤ 0 (critical warning). If a
 ## 3. Gather data (load tools with ToolSearch: `+MetricDuck`, `+Massive`)
 - **Price:** Massive previous-day bar `/v2/aggs/ticker/{T}/prev`. Record its date as `price_date`. Fallback: MetricDuck `get_stock_price`, labelled end-of-day.
 - **Price history:** Massive `/v2/aggs/ticker/{T}/range/1/day/{from}/{to}`, 5 years (or since listing). Our plan returns only about 2 years. Pass one workspace handle to every `store_as` call. Compute the drawdown, 20-day move and 20-day trading with `query_data` SQL.
-  - **Always fill the first 3 years from MetricDuck** `get_stock_price(ticker, start_date, end_date, limit=800)` (IEX closes; split the window if the reply is cut). On 2026-11-25 the 2-year figure understated the real worst fall for 2 of 3 names: ACGL −16% vs −26%, AX −35% vs −46%.
+  - **Always fill the first 3 years from MetricDuck** `get_stock_price(ticker, start_date, end_date, limit=800)` (IEX closes) in windows of **18 months or less**. A longer reply is cut at about 20K characters and silently keeps the newest rows, so check that each reply's first row is the start date you asked for. On 2026-11-25 the 2-year figure understated the real worst fall for 2 of 3 names: ACGL −16% vs −26%, AX −35% vs −46%.
+  - **No gap:** the MetricDuck windows must run all the way to the day before Massive's first bar. NMIH's first run stopped at 2023-06-30 and left 17 months unchecked, including the stock's highest close.
+  - **Record each window as `start..end`** in the source column of `watchlist/drawdowns/<T>.csv` (e.g. `MetricDuck get_stock_price (IEX) 2023-06-01..2024-11-25; first close of the window`), with each window's first and last close. `check_coverage.py` reads those ranges and fails on a gap over 5 days or windows that stop short of Massive's 2 years.
   - A high before the Massive window can pair with a low inside it: check highs in the 2 years before Massive's first date.
   - **Exact method (2026-11-26):** from each MetricDuck window, save the window's first close and its extreme closes (each high and the lowest close after it) to `watchlist/drawdowns/<T>.csv`. Then compute the worst fall in one Massive `query_data` over the Massive table plus those points as a `VALUES` list. Save the pair, the first close and the last close in `prices.csv`; `tools/drawdown.py` must reproduce `worst_drawdown_2y`.
   - A stock listed less than 5 years ago: set `listed_on` and `drawdown_since` to its first close.
@@ -61,10 +64,10 @@ The growth model refuses to price a year with FCF ≤ 0 (critical warning). If a
 - **Stock pay:** `get_metric_history(ticker, "stock_comp", period_type="TTM")`. `compare_companies` does not serve it.
 - **FCF:** rebuild from the company's own reconciliation in the earnings release when it has one (`get_filing_section(..., "earnings_gaap_reconciliation")`). MetricDuck's capex can miss capitalized software.
 - **Shares, cash, debt:** latest balance sheet. For biotech, the diluted share count including options and warrants.
-- **Financials only:** **tangible** book per share (equity − goodwill − intangibles) ÷ shares, and ROE on tangible equity. The model's `roe_y1`/`roe_y3` are returns on tangible equity. Pull 6 years of ROE (`get_metric_history(ticker, "roe", "FY", window=6)`). Enter `payout_ratio` from the filings; the engine refuses to assume one.
+- **Financials only:** **tangible** book per share (equity − goodwill − intangibles) ÷ shares, with goodwill and intangibles from the **latest 10-Q** (`get_xbrl_facts(ticker, "goodwill,intangible", form_type="10-Q")`; often one fact, `IntangibleAssetsNetIncludingGoodwill`), not goodwill alone from the 10-K (NMIH: 3.244 → 3.634), and ROE on tangible equity. The model's `roe_y1`/`roe_y3` are returns on tangible equity. Pull 6 years of ROE (`get_metric_history(ticker, "roe", "FY", window=6)`). Enter `payout_ratio` from the filings; the engine refuses to assume one. Take dividends from the consolidated cash flow statement (`get_financials`, quarterly). MetricDuck's FY `dividends_paid` can be a subsidiary paying its parent, a fact tagged to a legal-entity member (NMIH: $98.4M a year to the parent, $0 to shareholders).
 - **Organic growth:** check goodwill (`get_metric_history(ticker, "goodwill", "Q")`). A jump means acquired revenue: base the growth path on organic growth.
 - **Next event and its basis:**
-  - Earnings: last year's release date from `list_filings(ticker, form_subtype="8-K-earnings")`, plus one year, labelled "(est.)" until the company confirms it.
+  - Earnings: last year's release date from `list_filings(ticker, form_subtype="8-K-earnings")`, plus one year, labelled "(est.)" until the company confirms it. The basis must produce the date written: if you move it to the same weekday, say so ("the Tuesday one year after ...").
   - Biotech: the trial (ClinicalTrials.gov ID, endpoint, size) and any FDA date, from the company's filings or releases.
   - Record `next_event_date` and `next_event_basis` in the model.
 - **What the market expects:** Massive's options chain snapshot is not on our plan. Use:
@@ -151,25 +154,44 @@ If a gate fails because an input is wrong, fix the input and say so in `sources.
 **Changing a model after its report:**
 - Only the Bad case changed: `python3 tools/update_report.py <T> "<what changed>" "<new Bad case>"` writes a dated update report from the engine and refuses if any other scenario's price changed.
 - No scenario changed (for example, an ethics hold restated): `python3 tools/update_report.py <T> "<what changed>" --section <file.md>`. It copies every scenario row and adds your section (e.g. "## 6. Ethics check (updated)") after Position.
+- The update report always carries the engine's buy window. It never overwrites: a second update on the same day is `report-<date>b.md`, and it updates the first.
 - Then update the name's `watchlist/master.csv` row (research, date, next step); `check_coverage.py` fails if it is stale.
-- Then `python3 tools/sync_watchlist.py` rewrites the watchlist row, and `tools/csvrow.py` adds a scorecard row that supersedes the old one.
+- Then `python3 tools/sync_watchlist.py` rewrites the watchlist row and the calendar's "our view", and `tools/csvrow.py` adds a scorecard row that supersedes the old one.
+
+**Re-running a name that already has a report** (e.g. "value NMIH again, no mistakes"):
+1. Audit the previous report and `sources.md` against this skill as it stands today, item by item:
+   - 5-year price history in contiguous, recorded windows;
+   - tangible book with intangibles from the latest 10-Q;
+   - dividends from the consolidated cash flow statement;
+   - all seven ethics searches, each with date and expiry;
+   - an event basis that gives the date written;
+   - the earnings score;
+   - the buy window stated.
+   Every miss is a finding.
+2. Re-pull anything older than the latest filing or close. Log every input change in "Changes after the first run" (data fixes too).
+3. Write a full new report. Its subtitle says which report it replaces, and it carries a **correction** paragraph for anything the old report said that was wrong.
+4. Add a scorecard row that supersedes the old prediction. Update the `master.csv` row, run `sync_watchlist.py`, and run the checks.
+5. **Then look for the same mistake in every other covered name.** NMIH's errors were in 9 other reports.
 
 ## 5. Write the report
 Use `templates/company-report.md`:
 - Plain words. Bad case first.
 - Copy the engine's numbers, gates and warnings exactly; no number in the text that the engine run didn't produce or `sources.md` doesn't hold.
+- **Never write "it becomes a buy at <buy-below>" or "buy up to X% at ≤ <buy-below> once every gate passes".** The price at which a name becomes a buy is the engine's buy window, and it is often none: below buy-below the Bad case can be a smaller fall than the real drawdown. Quote the engine's "Buy window" line in the report: its range, or that no price passes (with the Bad case's fall at buy-below, which the engine prints). `check_coverage.py` fails a latest report that doesn't state it. (NMIH's 2026-11-25 report said "a buy at $32.89"; AII, SEIC and SLDE said "buy ... at ≤ buy-below once every gate passes"; every window was empty.)
+- **Every computed number comes from the engine or `sources.md`.** The tracer matches whole-number percents loosely, so a figure worked out in your head can pass by coincidence (NMIH's "−32%" did, before the engine printed it). If you compute it, write the computation into `sources.md`.
 - Mark every estimate and every `MISSING` item.
 - **Then run `python3 tools/check_report.py coverage/<TICKER>`.** Each UNTRACED number is either wrong (fix it) or computed in your head (write the computation into `sources.md`). Repeat until it reports 0. A pass means a matching number exists in the sources; it doesn't prove it's the right one, so still re-read the headline numbers.
 
 ## 6. Finish
 - **Append event rows with `python3 tools/csvrow.py <file> '<row>'`** (keeps `\r\n`, checks the column count).
-- **`events/calendar.csv`:** add the event (columns `date,ticker,event,market_expects,our_view,source,added`). The file uses Windows line endings (`\r\n`): keep them. If the event is more than 30 days out, `market_expects` says `measure implied move by <event date − 30 days>` so the scanner picks it up.
+- **`events/calendar.csv`:** add the event (columns `date,ticker,event,market_expects,our_view,source,added`). The file uses Windows line endings (`\r\n`): keep them. If the event is more than 30 days out, `market_expects` says `measure implied move by <event date − 30 days>` so the scanner picks it up. Fill `our_view` with `python3 tools/sync_watchlist.py` ("<rating>, buy below <x> (coverage/<T>/<report>)"); `check_coverage.py` fails if it goes stale.
 - **`events/scorecard.csv`:** add the prediction (scenario prices and chances). Never edit an existing row: a correction is a new row, with the old one marked superseded.
 - **`portfolio/watchlist.md`:** update the row, or move the name out of the candidates section.
+- **PDF, when asked:** `python3 tools/report_pdf.py coverage/<TICKER>` renders the latest report (after the checks pass) and writes the PDF next to it; commit it with the report. Edit the markdown, never the PDF.
 - **Commit** the model, CSVs, sources and report together. Run `python3 -m unittest discover tests`, `python3 tools/check_report.py coverage/<TICKER>` and `python3 tools/check_coverage.py` first; all must be clean. A first-pass model with no report needs `_note` starting "FIRST PASS" and a `hold_reason`.
 - **Tell the user:**
   - the engine's rating and its failed gates;
-  - price vs buy-below;
+  - price vs buy-below, and the buy window (or that there is none);
   - the scenario table;
   - the 20%-lower-multiples result;
   - the event date with its basis, and the implied move;

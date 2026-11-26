@@ -31,3 +31,6 @@
 |---|---|---|---|---|
 | 2026-11-25 | `worst_drawdown_2y` | −0.3492 → −0.4625 | Data error: Massive's 2 years miss the 2021–2023 fall | — |
 | 2026-11-25 | Bad `roe_y1`, `roe_y3`, `price_to_book_y3` | 0.06, 0.08, 0.85 → 0.04, 0.06, 0.70 | The Bad case (−36%) was no longer as bad as the real fall (−46%). Changed away from a BUY | Bad $55.74 → $43.37; expected 5.9% → 5.0%/yr; buy below $67.96 → $66.33; WATCH both times |
+
+## 5-year drawdown check (2026-11-26)
+Re-checked 2026-11-26 in two contiguous MetricDuck windows (2021-11-24..2023-05-31, 2023-06-01..2024-11-27): −46.25% ($62.165 on 2021-11-24 → $33.415 on 2023-11-13) stands; no deeper fall in the gap months. Window extremes in `watchlist/drawdowns/AX.csv`.

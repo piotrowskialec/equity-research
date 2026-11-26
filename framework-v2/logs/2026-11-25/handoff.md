@@ -103,3 +103,32 @@
 - **`update_report.py`:** supports updates with no scenario change (`--section`), and same-day re-runs no longer update themselves.
 - **Connectors on the daily task:** still none. Only the user can add them (see the final message of this session).
 - **Next steps:** the user's two ethics answers; value KURA before ASH; find the causes of the NVDA and KLIC falls.
+
+## 2026-11-26 (later): NMIH re-run
+- **NMIH: WATCH, buy below $32.88, and no buy window.** Price $39.46 (2026-11-25); expected 8.2%/yr; compounded 5.8%/yr. Only the buy-below gate fails. No price passes every gate: the Bad case matches the real −42% fall only above $38.35. Report: `coverage/NMIH/report-2026-11-26.md`.
+- **Fixed:**
+  - the price-history gap (2023-07 → 2024-11);
+  - tangible book with intangibles;
+  - dividends confirmed $0;
+  - all seven ethics searches (none found);
+  - event basis;
+  - earnings score;
+  - a wrong "buy at $32.89" claim.
+- **Calendar:** `our_view` is now synced and checked by tools; 7 rows rewritten.
+- **Next steps:** measure the NMIH implied move by 2027-01-10; watch the FHFA cancellation-pilot details; the user's two ethics answers (MSFT, ACGL).
+
+## 2026-11-26 (later): skill audit after the NMIH report
+- **Same mistakes elsewhere, now fixed:**
+  - Buy window now stated in all 10 latest reports. AII, SEIC, SLDE and EVER implied a buy at buy-below; corrected.
+  - Update reports written: `report-2026-11-26.md` for AII, SEIC, SLDE and EVER; `report-2026-11-26b.md` for TROW, HCI, MSFT, RELY and MIAX.
+- **Ethics:**
+  - RELY and MIAX fully searched: no finding. Watch the AUSTRAC investigation of RELY's Australian arm.
+  - AII, HCI, SEIC, SLDE, TROW: hold until the SEC, FTC, CFPB and attorney general searches are done.
+  - MSFT: still has three searches outstanding.
+- **Drawdowns:** ACGL, AX and EVER re-verified over contiguous windows; figures unchanged.
+- **New checks:** `check_coverage.py` rules 8–10. Update reports never overwrite. PDFs come from `tools/report_pdf.py`.
+- **Next steps:**
+  - the ethics searches for the five held names, then MSFT's;
+  - the user's two ethics answers (MSFT, ACGL);
+  - KURA before ASH;
+  - the NMIH implied move by 2027-01-10.

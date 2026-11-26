@@ -14,7 +14,17 @@ For each coverage/<TICKER>/model.json:
      trim-above, expected and compounded return, worst case, rating;
   6. the row in watchlist/master.csv points at the latest report, is dated no earlier than it, and
      its next step doesn't ask for a 5-year drawdown the model already has (added 2026-11-26:
-     eight rows still asked for finished drawdowns and four pointed at superseded reports).
+     eight rows still asked for finished drawdowns and four pointed at superseded reports);
+  7. each events/calendar.csv row for the name that carries a rating quotes the engine's rating,
+     buy-below and latest report (added 2026-11-26: six rows were stale);
+  8. the latest report states the engine's buy window: its range, or that no price passes
+     (added 2026-11-26: NMIH's report said "a buy at $32.89" when no price passed every gate);
+  9. the MetricDuck windows in watchlist/drawdowns/<T>.csv ("start..end" in the source column)
+     cover drawdown_since up to two years before the price date, with no gap over 5 days, whenever
+     the history reaches back past Massive's 2 years (added 2026-11-26: NMIH skipped 17 months);
+ 10. the ethics check has a row for each required search (SEC, FTC, CFPB, state attorneys general,
+     and FDA for biotech), or the model's hold_reason says the ethics check is incomplete
+     (added 2026-11-26: eight reports had one combined search or none).
 Prints each discrepancy; exit code 1 if any. Added 2026-11-25: watchlist rows, report titles and
 drawdowns were typed by hand and nothing checked them against the engine.
 """
@@ -90,7 +100,7 @@ def check_master_row(t, row, c, reports, need_years):
         want = f"coverage/{t}/{reports[-1].name}"
         if row["research"] != want:
             out.append(f"master.csv research '{row['research']}' vs latest report {want}")
-        if row["last_researched"] < reports[-1].stem.removeprefix("report-"):
+        if row["last_researched"] < reports[-1].stem.removeprefix("report-")[:10]:
             out.append(f"master.csv last_researched {row['last_researched']} is before {reports[-1].name}")
     elif not row["research"].startswith(f"coverage/{t}/"):
         out.append(f"master.csv research '{row['research']}' is outside coverage/{t}/")
@@ -101,7 +111,91 @@ def check_master_row(t, row, c, reports, need_years):
     return out
 
 
-def check(ticker, watch, master=None):
+def calendar_rows(path=ROOT / "events" / "calendar.csv"):
+    with open(path, newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
+def check_calendar(t, rows, r, reports):
+    out = []
+    for row in rows:
+        if row["ticker"] != t or not row["our_view"].startswith(("BUY", "WATCH")):
+            continue
+        view = row["our_view"]
+        if not view.startswith(r["decision"]["rating"]):
+            out.append(f"calendar {row['date']}: '{view}' vs engine rating {r['decision']['rating']}")
+        m = re.search(r"buy below \$?(" + NUM + ")", view)
+        if not m or abs(num(m.group(1)) - r["buy_below"]) > 0.005:
+            out.append(f"calendar {row['date']}: '{view}' vs engine buy-below {r['buy_below']:.2f}")
+        if reports and f"coverage/{t}/{reports[-1].name}" not in view:
+            out.append(f"calendar {row['date']}: '{view}' does not cite the latest report {reports[-1].name}")
+    return out
+
+
+def check_buy_window_stated(name, text, bw):
+    """Rule 8: the latest report says what the engine's buy window is."""
+    low = text.lower()
+    if "buy window" not in low:
+        return [f"{name}: does not state the engine's buy window"]
+    if bw["exists"]:
+        if f"{bw['low']:.2f}" not in text or f"{bw['high']:.2f}" not in text:
+            return [f"{name}: buy window {bw['low']:.2f}-{bw['high']:.2f} not quoted"]
+    elif not re.search(r"no price (passes|at which)|buy window:? ?(\*\*)? ?none|no buy window", low):
+        return [f"{name}: the engine has no buy window but the report doesn't say so"]
+    return []
+
+
+WINDOW = re.compile(r"(\d{4}-\d{2}-\d{2})\.\.(\d{4}-\d{2}-\d{2})")
+
+
+def check_history_windows(t, c, path=None):
+    """Rule 9: MetricDuck windows cover drawdown_since up to Massive's 2 years, no gap over 5 days."""
+    from datetime import date, timedelta
+    try:
+        since, pdate = date.fromisoformat(c["drawdown_since"]), date.fromisoformat(c["price_date"])
+    except (KeyError, TypeError, ValueError):
+        return []                          # the engine's own gate reports a missing drawdown_since
+    massive_from = pdate - timedelta(days=730)
+    if since >= massive_from - timedelta(days=5):
+        return []                          # Massive's 2 years cover it (e.g. listed recently)
+    path = path or ROOT / "watchlist" / "drawdowns" / f"{t}.csv"
+    if not path.exists():
+        return [f"history before {massive_from} needs MetricDuck windows in watchlist/drawdowns/{t}.csv"]
+    spans = sorted((date.fromisoformat(a), date.fromisoformat(b))
+                   for a, b in WINDOW.findall(path.read_text()))
+    if not spans:
+        return [f"watchlist/drawdowns/{t}.csv names no MetricDuck window (start..end)"]
+    out, reach = [], spans[0][1]
+    if spans[0][0] > since:
+        out.append(f"MetricDuck windows start {spans[0][0]}, after drawdown_since {since}")
+    for a, b in spans[1:]:
+        if (a - reach).days > 5:
+            out.append(f"gap in MetricDuck windows: {reach} to {a}")
+        reach = max(reach, b)
+    if (massive_from - reach).days > 5:
+        out.append(f"MetricDuck windows end {reach}; Massive's 2 years start about {massive_from}")
+    return out
+
+
+ETHICS_ROWS = {"SEC": r"\bSEC\b", "FTC": r"\bFTC\b", "CFPB": r"\bCFPB\b", "state attorneys general": r"attorney"}
+
+
+def check_ethics(c, reports):
+    """Rule 10: every required search has a row, or hold_reason says ethics is incomplete."""
+    if "ethic" in str(c.get("hold_reason", "")).lower():
+        return []
+    section = ""
+    for rep in reversed(reports):
+        m = re.search(r"^## \d\. Ethics.*$", rep.read_text(), re.M)
+        if m:
+            section = rep.read_text()[m.start():].split("\n## ")[0]
+            break
+    need = dict(ETHICS_ROWS, **({"FDA": r"\bFDA\b"} if c.get("type") == "biotech" else {}))
+    missing = [k for k, pat in need.items() if not re.search(pat, section)]
+    return [f"ethics check has no row for: {', '.join(missing)} (do the searches or set hold_reason)"] if missing else []
+
+
+def check(ticker, watch, master=None, calendar=None):
     folder = ROOT / "coverage" / ticker
     c = json.loads((folder / "model.json").read_text())
     out = []
@@ -127,6 +221,8 @@ def check(ticker, watch, master=None):
             if abs(num(m.group(2)) - r["buy_below"]) > 0.005:
                 out.append(f"{reports[-1].name}: title buy-below {m.group(2)} vs engine {r['buy_below']:.2f}")
         text = reports[-1].read_text()
+        out += check_buy_window_stated(reports[-1].name, text, r["decision"]["buy_window"])
+        out += check_ethics(c, reports)
         if "Engine decision" not in text:
             out.append(f"{reports[-1].name}: no 'Engine decision' section listing the gates")
         else:
@@ -140,6 +236,7 @@ def check(ticker, watch, master=None):
             passing = {name for name, ok, _ in r["decision"]["gates"] if ok}
             for name in sorted(listed & passing):
                 out.append(f"{reports[-1].name}: lists gate '{name}' as failed but the engine passes it now")
+    out += check_history_windows(ticker, c)
     prices = folder / "prices.csv"
     if prices.exists():
         rows = drawdown.load(prices)
@@ -154,6 +251,8 @@ def check(ticker, watch, master=None):
             out += check_master_row(ticker, master[ticker], c, reports, need)
         else:
             out.append("coverage folder has no row in watchlist/master.csv")
+    if calendar is not None:
+        out += check_calendar(ticker, calendar, r, reports)
     if ticker in watch:
         out += check_watchlist_row(ticker, watch[ticker], c, r)
     elif reports:
@@ -165,9 +264,10 @@ def main(argv):
     tickers = argv[1:] or sorted(p.name for p in (ROOT / "coverage").iterdir() if (p / "model.json").exists())
     watch = watchlist_rows((ROOT / "portfolio" / "watchlist.md").read_text())
     master = master_rows()
+    calendar = calendar_rows()
     total = 0
     for t in tickers:
-        problems = check(t, watch, master)
+        problems = check(t, watch, master, calendar)
         total += len(problems)
         for p in problems:
             print(f"{t}: {p}")

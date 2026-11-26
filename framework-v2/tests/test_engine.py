@@ -576,7 +576,8 @@ class ReportTools(unittest.TestCase):
 
     def test_update_report_with_no_scenario_change(self):
         """An update that changes no scenario (e.g. an ethics hold) copies the Bad row, adds the
-        section after Position, and a same-day re-run updates the earlier report, not itself."""
+        section after Position and the buy window, and a second update the same day never
+        overwrites the first: it is report-<day>b.md and updates report-<day>.md."""
         import update_report, tempfile
         with tempfile.TemporaryDirectory() as tmp:
             old_root, update_report.ROOT = update_report.ROOT, self._fake(tmp, "MSFT")
@@ -585,7 +586,8 @@ class ReportTools(unittest.TestCase):
                     q.unlink()
                 out = update_report.build("MSFT", "test", today=date(2026, 11, 27), section="## 6. Ethics check (updated)\n- x")
                 again = update_report.build("MSFT", "test", today=date(2026, 11, 27), section="## 6. Ethics check (updated)\n- x")
-                text = out.read_text()
+                text, first_after = out.read_text(), out.read_text()
+                second = again.read_text()
             finally:
                 update_report.ROOT = old_root
         self.assertNotIn("**New:**", text)
@@ -593,7 +595,10 @@ class ReportTools(unittest.TestCase):
         self.assertNotIn("report-2026-11-27.md", text.splitlines()[1])    # never an update of itself
         self.assertLess(text.index("## 5. Position"), text.index("## 6. Ethics check"))
         self.assertNotIn("(the numbers, ethics, gaps)", text)
-        self.assertEqual(again, out)
+        self.assertIn("**Buy window:**", text)
+        self.assertEqual(again.name, "report-2026-11-27b.md")             # never overwrites
+        self.assertEqual(first_after, text)                                # first report untouched
+        self.assertIn("Update of [`report-2026-11-27.md`]", second)        # second updates the first
 
 
     def test_master_row_flags_stale_research_and_finished_drawdown(self):
@@ -608,6 +613,56 @@ class ReportTools(unittest.TestCase):
         c2 = dict(c, drawdown_since="2024-11-26")                    # only 2 years: the step is still open
         self.assertEqual(check_coverage.check_master_row("X", row, c2, reports, 5), [])
         self.assertEqual(check_coverage.check_master_row("X", dict(row, next_step="Revisit"), c, reports, 5), [])
+
+
+    def test_calendar_is_in_sync_and_sync_keeps_bytes(self):
+        import sync_watchlist, tempfile, shutil, pathlib
+        with tempfile.TemporaryDirectory() as tmp:
+            copy = pathlib.Path(tmp) / "calendar.csv"
+            shutil.copy(self.ROOT / "events" / "calendar.csv", copy)
+            before = copy.read_bytes()
+            self.assertEqual(sync_watchlist.sync_calendar(copy), 0)   # every rated row matches the engine
+            self.assertEqual(copy.read_bytes(), before)               # untouched rows stay byte for byte
+
+    def test_calendar_check_flags_stale_view(self):
+        import check_coverage, pathlib
+        r = {"decision": {"rating": "WATCH"}, "buy_below": 20.57}
+        reports = [pathlib.Path("report-2026-11-26.md")]
+        stale = [{"ticker": "X", "date": "2027-02-17", "our_view": "WATCH, buy below 21.44 (coverage/X/report-2026-11-24.md)"}]
+        self.assertEqual(len(check_coverage.check_calendar("X", stale, r, reports)), 2)
+        good = [{"ticker": "X", "date": "2027-02-17", "our_view": "WATCH, buy below 20.57 (coverage/X/report-2026-11-26.md)"}]
+        self.assertEqual(check_coverage.check_calendar("X", good, r, reports), [])
+
+
+    def test_check_coverage_new_rules(self):
+        """Rules 8-10 (added 2026-11-26): buy window stated, MetricDuck windows without gaps,
+        every ethics search present or an ethics hold."""
+        import check_coverage, pathlib, tempfile
+        none = {"exists": False, "low": 38.35, "high": 32.88}
+        self.assertTrue(check_coverage.check_buy_window_stated("r", "it becomes a buy at $32.88", none))
+        self.assertEqual(check_coverage.check_buy_window_stated("r", "**Buy window:** no price passes every gate", none), [])
+        some = {"exists": True, "low": 19.58, "high": 20.57}
+        self.assertTrue(check_coverage.check_buy_window_stated("r", "Buy window: from 19.58", some))
+        self.assertEqual(check_coverage.check_buy_window_stated("r", "Buy window: 19.58 to 20.57", some), [])
+        c = {"price_date": "2026-11-25", "drawdown_since": "2021-11-26"}
+        with tempfile.TemporaryDirectory() as tmp:
+            f = pathlib.Path(tmp) / "X.csv"
+            f.write_text("date,close,source\n2021-11-26,1,MetricDuck 2021-11-24..2023-06-30; first\n")
+            self.assertTrue(any("end" in m for m in check_coverage.check_history_windows("X", c, f)))   # NMIH's old gap
+            f.write_text("date,close,source\n2021-11-26,1,MetricDuck 2021-11-24..2023-05-31\n2023-06-01,1,MetricDuck 2023-06-01..2024-11-25\n")
+            self.assertEqual(check_coverage.check_history_windows("X", c, f), [])
+            f.write_text("date,close,source\n2021-11-26,1,MetricDuck 2021-11-24..2023-01-31\n2023-06-01,1,MetricDuck 2023-06-01..2024-11-25\n")
+            self.assertTrue(any("gap" in m for m in check_coverage.check_history_windows("X", c, f)))
+        young = {"price_date": "2026-11-25", "drawdown_since": "2025-05-08"}
+        self.assertEqual(check_coverage.check_history_windows("X", young, pathlib.Path("/nonexistent")), [])
+        with tempfile.TemporaryDirectory() as tmp:
+            r = pathlib.Path(tmp) / "report-2026-11-26.md"
+            r.write_text("# X\n\n## 6. Ethics check\n| SEC | none |\n| FTC | none |\n")
+            self.assertTrue(check_coverage.check_ethics({"type": "growth"}, [r]))
+            self.assertEqual(check_coverage.check_ethics({"type": "growth", "hold_reason": "Ethics check incomplete"}, [r]), [])
+            r.write_text("# X\n\n## 6. Ethics check\n| SEC | | FTC | | CFPB | | attorney general |\n")
+            self.assertEqual(check_coverage.check_ethics({"type": "growth"}, [r]), [])
+            self.assertTrue(check_coverage.check_ethics({"type": "biotech"}, [r]))   # biotech also needs FDA
 
 
 class Examples(unittest.TestCase):

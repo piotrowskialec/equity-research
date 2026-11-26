@@ -49,6 +49,13 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 30. Python's `read_text()` turns CRLF into LF without saying so. Edit CRLF files (`watchlist/master.csv`, `events/*.csv`) with `tools/csvrow.py` or byte-level writes, and check that `git diff --stat` shows only the rows you meant to change.
 31. When a step is done, clear it from `master.csv` the same day. `tools/check_coverage.py` now fails if a row points at a superseded report or still asks for a 5-year drawdown the model already has.
 32. An ethics finding whose decision text can't be read stays a `hold_reason` and a question for the user, even when every summary points one way. Summaries are recorded with links, and are not a classification.
+33. Price history has no gaps: MetricDuck windows run up to Massive's first bar. A high in the gap can be the start of the worst fall.
+34. Tangible book takes goodwill **and** intangibles from the latest 10-Q. Dividends come from the consolidated cash flow statement; a metric called "dividends paid" can be a subsidiary paying its parent.
+35. "Buy below" is not "a buy at": the only buy price is the engine's buy window, which is often none. Every number in `events/calendar.csv`'s "our view" comes from `tools/sync_watchlist.py`.
+36. A mistake found in one report is searched for in every report the same day. NMIH's "a buy at buy-below" was in four more reports, and nine never stated the buy window.
+37. A tool that writes files never overwrites one it didn't just create. A second same-day update is `report-<date>b.md`.
+38. MetricDuck price windows are 18 months or less and recorded as `start..end`. A longer reply silently drops the oldest rows, and `check_coverage.py` can only check windows it can read.
+39. When an ethics search can't be done, the engine must see it: `hold_reason` "Ethics check incomplete: ...". A gap in a report's text blocks nothing.
 
 ## 2026-11-24: Finviz screen → implied-move scores → first pick
 
@@ -249,3 +256,25 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 | Seven `master.csv` rows still asked for 5-year drawdowns finished the day before, and four pointed at superseded reports. Nothing checked them. | `check_coverage.py` checks each covered name's `master.csv` row (rule 31). It found 15 discrepancies, all fixed. |
 | Editing `master.csv` with `read_text()`/`write_text()` silently turned its CRLF endings into LF, so the diff showed all 38 rows changed. | Endings restored. Rule 30. |
 | `update_report.py` could only mark the Bad case "New", said ethics was only in the earlier report, and, when re-run the same day, made a report that was an "update of" itself. | No-change updates copy the Bad row; `--section` adds an updated section after Position; the earlier report is the latest one before today's. Regression test added. |
+
+## 2026-11-26: NMIH re-run ("no mistakes or discrepancies")
+
+| What happened | Rule or fix |
+|---|---|
+| The first NMIH run took MetricDuck closes only to 2023-06-30; Massive starts 2024-11-26. 17 months, including the all-time high ($41.73, 2024-09-16), were never checked. The worst fall was unchanged (−41.82%), but only by luck. | Rule 33; skill step 3 ("No gap"); `watchlist/drawdowns/NMIH.csv` now records the last close before Massive. |
+| Tangible book used goodwill alone (3.244); the 10-Q tags goodwill and intangibles together at 3.634. $36.09 → $36.08. | Rule 34; skill: pull both from the latest 10-Q. |
+| "No dividend" was an inference: MetricDuck's FY `dividends_paid` ($98.4M) turned out to be a subsidiary paying its parent (legal-entity member). The consolidated cash flow shows $0. | Rule 34; skill: dividends from the consolidated cash flow statement. |
+| The report said NMIH "becomes a buy at $32.89". Under the strict drawdown gate no price passes: at $32.89 the Bad case is a −32% fall against a real −42%. | Rule 35; skill step 5 forbids "a buy at <buy-below>"; the report carries a correction. |
+| Ethics was one combined search with FTC `MISSING`; the event basis ("+ 1 year") gave a date one day off the one in the model; earnings history was never scored. | All seven searches done as separate rows; basis restated; `surprise_score` 0.14 recorded. |
+| Six `events/calendar.csv` rows quoted superseded buy-below prices or reports (RELY $21.44 vs $20.57; HCI $163.03 vs $149.76). Nothing synced or checked them. | `sync_watchlist.py` rewrites "our view" (changed rows only, bytes kept); `check_coverage.py` fails on a stale row; tests for both. |
+
+## 2026-11-26: audit of the valuation-3y skill after the NMIH report
+
+| What went wrong | Rule or fix |
+|---|---|
+| NMIH's "a buy at $32.89" was not a one-off. AII, SEIC and SLDE said "buy ... at ≤ buy-below once every gate passes", and EVER said its buy-below gate passes at $23.19; all five have no buy window. Nine of ten latest reports never stated the window. The template asked for "buy levels", and two agents flagged "below buy-below" as a decision. | `check_coverage.py` fails a report that doesn't state the engine's buy window. `update_report.py` always prints it. Template and agents now use the window. Nine update reports written. Rule 36. |
+| The report's "−32%" (Bad case at buy-below) was computed by hand and passed the tracer by coincidence. | The engine's no-window line now prints the Bad case's fall at buy-below; the skill says every computed figure comes from the engine or `sources.md`. |
+| Eight of ten names lacked the SEC, FTC, CFPB or attorney general searches, and nothing blocked a BUY. RELY and MIAX have open buy windows. | Full searches for RELY and MIAX: no finding (an AUSTRAC investigation of RELY's Australian arm is open). Explicit ethics holds on AII, HCI, SEIC, SLDE, TROW and MSFT. `check_coverage.py` enforces it. Rule 39. |
+| ACGL, AX and EVER had 5-year drawdowns with no recorded windows: one 3-year MetricDuck reply can be cut silently. | Re-pulled in 18-month windows; all three figures confirmed. `check_coverage.py` checks window coverage. Rule 38. |
+| `update_report.py` overwrote five reports written earlier the same day (restored from git within minutes). | It never overwrites: `report-<date>b.md`. It drops a copied row's stale "New:" label. Test added. Rule 37. |
+| The NMIH PDF came from a one-off script outside the repo, and a list ran into its paragraph. | `tools/report_pdf.py` (repo tool; fixes the list spacing). |

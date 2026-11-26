@@ -108,6 +108,8 @@ def buy_window(c, result, cfg, years=HORIZON):
     worst_end / low - 1 = worst_drawdown_2y). Below `low` the Bad case would have to be rebuilt.
     Added 2026-11-26: AII and NMIH showed "near buy level" although no price could pass every gate.
     Scenario values move a little with price (buybacks at market price), so re-run at the price.
+    The "no window" text also gives the Bad case's fall at the top of the return range, so a report
+    can quote it from the engine (added 2026-11-26: the NMIH report computed "-32%" by hand).
     """
     t = cfg["targets"]
     high = min(result["buy_below"],
@@ -117,9 +119,11 @@ def buy_window(c, result, cfg, years=HORIZON):
         return {"low": None, "high": high, "exists": False, "why": "MISSING worst_drawdown_2y"}
     low = result["worst_end"] / (1 + dd)
     if low > high:
+        fall_at_high = result["worst_end"] / high - 1
         return {"low": low, "high": high, "exists": False,
                 "why": (f"no price passes every price gate: the Bad case is as bad as the real drawdown only at "
-                        f"{low:.2f} or above, but the return gates need {high:.2f} or below; "
+                        f"{low:.2f} or above, but the return gates need {high:.2f} or below "
+                        f"(at {high:.2f} the Bad case is a {fall_at_high:.0%} fall vs the real {dd:.0%}); "
                         "rebuild the Bad case or accept WATCH")}
     return {"low": low, "high": high, "exists": True,
             "why": f"a price from {low:.2f} to {high:.2f} passes the price gates (other gates permitting)"}
