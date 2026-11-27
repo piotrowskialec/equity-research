@@ -2,7 +2,7 @@
 
 Mistakes made, or nearly made, while doing the work, and the rule that prevents each one. The **standing rules** below are the digest: read them before any screen, data pull, valuation or event score. The dated logs underneath are the evidence behind each rule. At the end of every session, add a dated log entry and, if it changes how work is done, update the digest and the agent or skill that does that work.
 
-## Standing rules (digest, updated 2026-11-26)
+## Standing rules (digest, updated 2026-11-27)
 
 **Sources and evidence**
 1. No figure, fact or reason from memory. If it isn't checked, write "not yet checked" or `MISSING`.
@@ -59,6 +59,7 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 40. For financials, search the industry's own primary regulator by name (state insurance department, money-transmitter regulators, OCC/FDIC, FINRA). Legal notes don't name routine regulators, and that is where the findings were.
 41. When a source page can't be fetched, search for the record itself before calling it unclassifiable. And never combine regulators in one search, even by accident: I did it again on 2026-11-26 and re-ran the searches.
 42. User precedent (2026-11-26): claims-handling procedure violations and data-protection legal-basis or transparency findings are not deceptive practice unless the decision says the company misled people. Classify such findings by this precedent; don't hold the name or ask again.
+43. A scheduled run starts from nothing but the repo and the connectors saved on the task. It compounds only through files: it reads the latest handoff and writes a new, standalone one; it puts each mistake in a dated lessons entry; it clears finished steps from `master.csv`. `tools/check_daily.py` fails the commit when any of these is missing.
 
 ## 2026-11-24: Finviz screen → implied-move scores → first pick
 
@@ -298,3 +299,12 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 |---|---|
 | The user decided that none of the three open findings counts: Florida OIR's orders against Slide ($250,000) and TypTap ($150,000), and the Irish DPC's LinkedIn decision. Holds removed on SLDE and MSFT; HCI keeps only its sum-of-parts hold. All stay WATCH on price. | Rule 42; precedent written into the skill. |
 | Once SLDE's latest report recorded only the decision and pointed back to the search table, `check_coverage.py` flagged its ethics as incomplete: it read only the newest ethics section. | It now reads every ethics section in the reports and `sources.md`; regression test added. |
+
+## 2026-11-27: the daily run wasn't running, and wasn't compounding
+
+| What happened | Rule or fix |
+|---|---|
+| The scheduled daily run on 2026-11-26 loaded no MetricDuck or Massive tools and had no repo checkout, so it stopped after 20 seconds. The task had been saved with no connectors: a scheduled task gets only the connectors stored on it, not every connector on the account. No close was missed (Thanksgiving). | Connectors on a scheduled task can only be turned on by the user in claude.ai (the scheduling tool can't attach them in this organization). Task prompt rewritten in place on 2026-11-27; note added to `tools/connector_check.md`. |
+| The daily run read the latest handoff but never wrote one, so its findings stopped at the daily report. Handoffs were written only by hand sessions. | Rule 43; `watchlist/README.md` steps 0, 5 and 8. |
+| Re-running `tools/daily_watch.py` on the same day overwrote the hand-filled "Mistakes found and fixed today" section. The 2026-11-25 report was committed with the placeholder still in it. | The tool keeps hand-written sections on a re-run, and the report gains a "Step taken forward today" section. `tools/check_daily.py` fails on an unfilled section, a mistake with no lessons entry, or a missing handoff. Regression test fails on the old code. |
+| Nothing looked back across days. | Weekly look back on the first trading day of the week (`watchlist/README.md` step 7). |

@@ -253,17 +253,44 @@ def report(day, valued, unvalued, problems):
     L += [f"- **{v['row']['ticker']}**: {v['row']['next_step']}" for v in valued if v["row"]["next_step"]]
     L += ["", "## Data problems", ""]
     L += [f"- {p}" for p in problems] or ["- none"]
-    L += ["", "## Mistakes found and fixed today", "",
-          "- (fill in: what went wrong, the rule or code fix, and the commit; then add it to "
-          "`../docs/lessons-learned.md`)", ""]
-    return "\n".join(L)
+    L += [""]
+    return "\n".join(L) + HAND_TEMPLATE
+
+
+# Sections below this line are written by hand during the run (not by this tool). A re-run on the
+# same day regenerates everything above them and keeps them as they are, so nothing learned is lost.
+PLACEHOLDER = "(fill in"
+HAND_SECTIONS = {
+    "## Step taken forward today":
+        "- (fill in: the one open item done today, what it found, and which files changed; "
+        "update its `next_step` in `master.csv`)",
+    "## Mistakes found and fixed today":
+        "- (fill in: what went wrong, the rule or code fix, and the commit; then add it to "
+        "`../docs/lessons-learned.md`. Write \"none found\" if none)",
+}
+HAND_TEMPLATE = "".join(f"{h}\n\n{body}\n\n" for h, body in HAND_SECTIONS.items())
+
+
+def merge_report(generated, old_text):
+    """Today's generated report, keeping the hand-written sections of an earlier version of it.
+
+    Everything from the first hand heading on is kept as written; a hand heading the old version
+    lacks gets its template placed before it."""
+    starts = [old_text.find(h) for h in HAND_SECTIONS if old_text and h in old_text]
+    if not starts:
+        return generated
+    tail = old_text[min(starts):]
+    head = generated[:generated.index(next(iter(HAND_SECTIONS)))]
+    missing = "".join(f"{h}\n\n{body}\n\n" for h, body in HAND_SECTIONS.items() if h not in tail)
+    return head + missing + tail
 
 
 def main(argv):
     path = pathlib.Path(argv[1]) if len(argv) > 1 else latest_prices_file()
     day, valued, unvalued, problems = build(path)
     out = WATCH / "daily" / f"{day}.md"
-    out.write_text(report(day, valued, unvalued, problems))
+    old = out.read_text() if out.exists() else None
+    out.write_text(merge_report(report(day, valued, unvalued, problems), old))
     n = append_history(history_rows(day, valued))
     print(f"Wrote {out.relative_to(ROOT)} ({len(valued)} valued, {len(unvalued)} not valued, "
           f"{len(problems)} data problem(s)); {n} history row(s) added")

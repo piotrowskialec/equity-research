@@ -9,6 +9,8 @@ Run before any session that produces numbers. Log the result in `logs/<date>-con
 | 3 | Massive `call_api("/v2/aggs/ticker/MSFT/prev")` | Returns the previous day's bar |
 | 4 | Web search for "MSFT investor relations" | Returns results |
 
+In a scheduled task, the tools exist only if the connectors are attached to that task (an account-level connection is not enough). If ToolSearch finds no MetricDuck or Massive tools, the task is missing them: stop and say so. The repo's own `.mcp.json` entry for `mcp.metricduck.com` is blocked by this environment's network; it duplicates the claude.ai connector and isn't needed.
+
 If 1–2 fail: no new fundamentals this session; say so in every output.
 If 3 fails: use MetricDuck closes and label them end-of-day.
 

@@ -498,6 +498,50 @@ class DailyWatch(unittest.TestCase):
                    "OUT_OF_UNIVERSE", "EXCLUDED"}
         self.assertFalse({r["status"] for r in master.values()} - allowed)
 
+    def test_rerun_keeps_hand_written_sections(self):
+        # 2026-11-27: a second run on the same day used to overwrite the filled-in Mistakes section.
+        gen = "# Watchlist\n\n## Data problems\n\n- none\n\n" + self.dw.HAND_TEMPLATE
+        self.assertEqual(self.dw.merge_report(gen, None), gen)
+        filled = gen.replace(self.dw.HAND_TEMPLATE,
+                             "## Step taken forward today\n\n- pulled RELY drawdown\n\n"
+                             "## Mistakes found and fixed today\n\n- none found\n")
+        regen = gen.replace("- none", "- RELY price missing", 1)
+        out = self.dw.merge_report(regen, filled)
+        self.assertIn("RELY price missing", out)              # generated part is fresh
+        self.assertIn("pulled RELY drawdown", out)            # hand part is kept
+        self.assertNotIn(self.dw.PLACEHOLDER, out)
+        # an old report with only the Mistakes section gets the Step template, keeps its mistakes
+        old = gen.split("## Step taken")[0] + "## Mistakes found and fixed today\n\n- typo in AII\n"
+        out = self.dw.merge_report(gen, old)
+        self.assertIn("typo in AII", out)
+        self.assertLess(out.index("## Step taken forward today"), out.index("## Mistakes found"))
+
+    def test_check_daily(self):
+        import sys
+        import tempfile
+        sys.path.insert(0, str(self.ROOT / "tools"))
+        import check_daily
+        with tempfile.TemporaryDirectory() as t:
+            root = pathlib.Path(t) / "framework-v2"
+            (root / "watchlist" / "daily").mkdir(parents=True)
+            (root / "logs" / "2026-11-27").mkdir(parents=True)
+            (root.parent / "docs").mkdir()
+            daily = root / "watchlist" / "daily" / "2026-11-27.md"
+            daily.write_text("# W\n\n" + self.dw.HAND_TEMPLATE)
+            p = check_daily.check("2026-11-27", root)
+            self.assertEqual(len(p), 3)                        # two placeholders, no handoff
+            daily.write_text("# W\n\n## Step taken forward today\n\n- did X\n\n"
+                             "## Mistakes found and fixed today\n\n- wrong date on KURA\n")
+            (root / "logs" / "2026-11-27" / "handoff.md").write_text("# H\n\n## Next work\n\n1. Y\n")
+            lessons = root.parent / "docs" / "lessons-learned.md"
+            lessons.write_text("## 2026-11-26: older\n")
+            self.assertEqual(len(check_daily.check("2026-11-27", root)), 1)  # mistake not in lessons
+            lessons.write_text("## 2026-11-27: daily run\n")
+            self.assertEqual(check_daily.check("2026-11-27", root), [])
+            daily.write_text(daily.read_text().replace("- wrong date on KURA", "- none found"))
+            lessons.write_text("")
+            self.assertEqual(check_daily.check("2026-11-27", root), [])
+
     def test_latest_daily_run_has_no_data_problems(self):
         _, valued, _, problems = self.dw.build(self.dw.latest_prices_file())
         self.assertEqual(problems, [])
