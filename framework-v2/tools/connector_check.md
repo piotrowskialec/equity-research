@@ -14,4 +14,4 @@ In a scheduled task, the tools exist only if the connectors are attached to that
 If 1–2 fail: no new fundamentals this session; say so in every output.
 If 3 fails: use MetricDuck closes and label them end-of-day.
 
-Last result (2026-11-25): MetricDuck ✅, Massive ✅, Bigdata.com ❌ (credits), FMP ❌ (plan).
+Last result (2026-11-27, scheduled run): MetricDuck ✅ (MSFT close 2026-11-25 $489.99; cash flow with filing links), Massive ✅ (MSFT prev bar close 492.85). Web search not run (not needed by the daily routine).
