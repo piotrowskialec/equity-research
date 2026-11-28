@@ -6,6 +6,8 @@ Inputs:
   watchlist/master.csv              every name ever researched, with status and next step
   watchlist/prices/<date>.csv       closes for that day (ticker,close,day_value_mn,source), from
                                     one Massive grouped daily bar; default: the latest file
+  watchlist/compounder_scores.csv   business-quality tier and score (tools/compounder.py); once any
+                                    valued name is scored, the table adds "To window" and "Quality"
   coverage/<TICKER>/model.json      the engine inputs for valued names
 Outputs:
   watchlist/daily/<date>.md         ranked discrepancies, alerts, open items
@@ -26,6 +28,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from engine.__main__ import run  # noqa: E402
+
+sys.path.insert(0, str(ROOT / "tools"))
+import compounder  # noqa: E402
 
 WATCH = ROOT / "watchlist"
 NEAR = 0.10          # within 10% of buy-below
@@ -221,7 +226,23 @@ def append_history(rows):
     return len(new)
 
 
-def report(day, valued, unvalued, problems):
+def window_distance(price, w):
+    """How far the price is from the engine's buy window, in plain words."""
+    if not w["exists"]:
+        return "none"
+    if price > w["high"]:
+        return f"{price / w['high'] - 1:+.1%} above top"
+    if price < w["low"]:
+        return f"{price / w['low'] - 1:+.1%} below floor"
+    return "in window"
+
+
+def load_scores(path=WATCH / "compounder_scores.csv"):
+    """ticker -> current compounder row (empty if the ledger doesn't exist)."""
+    return compounder.latest(compounder.read_rows(path))
+
+
+def report(day, valued, unvalued, problems, scores=None):
     L = [f"# Watchlist: {day}", "",
          f"*Closes from `watchlist/prices/{day}.csv`. Levels from a fresh engine run at that price "
          "(fundamentals as of each model's research date). Research only, not advice.*", ""]
@@ -234,14 +255,25 @@ def report(day, valued, unvalued, problems):
                for a in unvalued_alerts(u["row"], day, u.get("price"), u.get("prev"))]
     L += ["## Alerts (most actionable first)", ""]
     L += [f"- **{t}**: {a}" for t, a in alerts] or ["- none"]
-    L += ["", "## Discrepancies: price vs value, closest to a buy first", "",
-          "| Ticker | Status | Price | Buy below | Gap | Buy window | Trim above | Expected / compounded per yr | Worst | Failed gates |",
-          "|---|---|---|---|---|---|---|---|---|---|"]
+    scores = scores or {}
+    # The quality columns appear only once a valued name is scored, so an all-Unscored ledger leaves
+    # the report exactly as it was (added 2026-11-28; keeps same-day re-runs byte-identical).
+    quality = any(compounder.label(scores.get(v["row"]["ticker"])) for v in valued)
+    L += ["", "## Discrepancies: price vs value, closest to a buy first", ""]
+    if quality:
+        L += ["| Ticker | Status | Price | Buy below | Gap | Buy window | To window | Quality | Trim above | "
+              "Expected / compounded per yr | Worst | Failed gates |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    else:
+        L += ["| Ticker | Status | Price | Buy below | Gap | Buy window | Trim above | Expected / compounded per yr | Worst | Failed gates |",
+              "|---|---|---|---|---|---|---|---|---|---|"]
     for v in valued:
         r = v["r"]
         failed = ", ".join(n for n, ok, _ in r["decision"]["gates"] if not ok) or "none"
         w = r["decision"]["buy_window"]
         win = f"{w['low']:.2f}–{w['high']:.2f}" if w["exists"] else "none"
+        if quality:
+            q = compounder.label(scores.get(v["row"]["ticker"])) or compounder.UNSCORED
+            win += f" | {window_distance(v['price'], w)} | {q}"
         L.append(f"| {v['row']['ticker']} | {v['row']['status']} | {v['price']:.2f} | {r['buy_below']:.2f} | "
                  f"{v['gap']:+.1%} | {win} | {r['trim_above']:.2f} | {r['expected_return_per_year']:.1%} / "
                  f"{r['compounded_return_per_year']:.1%} | {r['worst_total_return']:.0%} | {failed} |")
@@ -297,7 +329,7 @@ def main(argv):
     day, valued, unvalued, problems = build(path)
     out = WATCH / "daily" / f"{day}.md"
     old = out.read_text() if out.exists() else None
-    out.write_text(merge_report(report(day, valued, unvalued, problems), old))
+    out.write_text(merge_report(report(day, valued, unvalued, problems, load_scores()), old))
     n = append_history(history_rows(day, valued))
     print(f"Wrote {out.relative_to(ROOT)} ({len(valued)} valued, {len(unvalued)} not valued, "
           f"{len(problems)} data problem(s)); {n} history row(s) added")

@@ -18,11 +18,11 @@ Use today's UTC date as `<date>`. Load tools with ToolSearch: `+Massive`, `+Metr
 |---|---|
 | Prices for the watchlist | Massive `call_api` `/v2/aggs/ticker/{T}/prev` with `store_as`, then `query_data` (SQL) against the levels |
 | Price history, drawdowns | Massive `/v2/aggs/ticker/{T}/range/1/day/{from}/{to}` |
-| Options-implied move before an event | Massive options chain (find with `search_endpoints`), then `engine.earnings.implied_move` |
+| Options-implied move before an event | Massive option contract reference plus daily option bars (the chain snapshot, Greeks/IV, open interest and unusual trades are not on our plan: `tools/connector_playbook.md`), then `engine.earnings.implied_move` |
 | Earnings dates and company events | MetricDuck `get_company_events` |
-| New filings (8-K, 10-Q, 10-K) | MetricDuck `list_recent_filings` |
+| New filings (8-K, 10-Q, 10-K) | MetricDuck `list_recent_filings`, plus Massive 8-K Disclosures (AI-tagged categories) in one call for the watchlist (`tools/connector_playbook.md`) |
 | Trial and FDA dates | Company filings and releases; ClinicalTrials.gov; FDA pages (web). Link and date each one |
-| Screens | MetricDuck `screen_companies`, `screen_filing_signals` |
+| Screens | MetricDuck `screen_companies`, `screen_filing_signals`; Massive Form 4 (`transaction_code=P`) for cluster insider buying. Check `python3 tools/discovery.py seen <tickers>` first, and log each judged name with `tools/discovery.py add` |
 | Cause of a move | Filings first, then web news (headline, source, time, link) |
 
 If Massive fails, use MetricDuck `get_stock_price` and label prices end-of-day. Never estimate a price.

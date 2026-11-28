@@ -25,6 +25,14 @@ For each coverage/<TICKER>/model.json:
  10. the ethics check has a row for each required search (SEC, FTC, CFPB, state attorneys general,
      and FDA for biotech), or the model's hold_reason says the ethics check is incomplete
      (added 2026-11-26: eight reports had one combined search or none).
+Once per run, not per folder (added 2026-11-28):
+ 11. watchlist/compounder_scores.csv: exact header, CRLF, a row for every master.csv ticker and none
+     for a ticker not in it, valid tiers, total_score = the sum of the five subscores, the tier the
+     total earns, at least 2 kill switches and a source for every scored row, blanks when Unscored;
+ 12. watchlist/discovery_log.csv: exact header, CRLF, lens A-E, a valid status, a reason for every
+     rejected or pruned row, every promoted ticker in master.csv;
+ 13. the CRLF files (master.csv, history.csv, events/calendar.csv, events/scorecard.csv) end every
+     line in CRLF (rule 30).
 Prints each discrepancy; exit code 1 if any. Added 2026-11-25: watchlist rows, report titles and
 drawdowns were typed by hand and nothing checked them against the engine.
 """
@@ -40,6 +48,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from engine.__main__ import run  # noqa: E402
 from engine.common import history_years, load_config  # noqa: E402
+import compounder  # noqa: E402
+import discovery  # noqa: E402
 import drawdown  # noqa: E402
 
 NUM = r"[−\-+]?\d+(?:\.\d+)?"
@@ -261,6 +271,30 @@ def check(ticker, watch, master=None, calendar=None):
     return out
 
 
+CRLF_FILES = ("watchlist/master.csv", "watchlist/history.csv", "events/calendar.csv", "events/scorecard.csv")
+
+
+def crlf_problems(path):
+    """Rule 30: a CRLF file whose lines don't all end in CRLF was rewritten by read_text()/write_text()."""
+    raw = pathlib.Path(path).read_bytes()
+    lines = raw.split(b"\n")
+    if lines[-1] != b"" or any(not ln.endswith(b"\r") for ln in lines[:-1]):
+        return ["not every line ends in CRLF (rule 30)"]
+    return []
+
+
+def check_ledgers(master, root=ROOT):
+    """Rules 11-13: the two ledgers and the CRLF files, checked once per run."""
+    out = [f"watchlist/compounder_scores.csv: {p}"
+           for p in compounder.check(root / "watchlist" / "compounder_scores.csv", master, root)]
+    out += [f"watchlist/discovery_log.csv: {p}"
+            for p in discovery.check(root / "watchlist" / "discovery_log.csv", master)]
+    for f in CRLF_FILES:
+        if (root / f).exists():
+            out += [f"{f}: {p}" for p in crlf_problems(root / f)]
+    return out
+
+
 def main(argv):
     tickers = argv[1:] or sorted(p.name for p in (ROOT / "coverage").iterdir() if (p / "model.json").exists())
     watch = watchlist_rows((ROOT / "portfolio" / "watchlist.md").read_text())
@@ -272,6 +306,9 @@ def main(argv):
         total += len(problems)
         for p in problems:
             print(f"{t}: {p}")
+    for p in check_ledgers(master):
+        total += 1
+        print(p)
     print(f"{total} discrepancy(ies) in {len(tickers)} coverage folder(s)")
     return 1 if total else 0
 

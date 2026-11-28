@@ -10,12 +10,15 @@
 - **Holds left:** HCI (sum-of-parts for the Exzeo stake), ACGL and AX (first pass only).
 - **Daily run:** the scheduled task ran with both connectors on 2026-11-27 (evening): MetricDuck and Massive passed (`logs/2026-11-27/connectors.md`). Its stored prompt was cut off after the date step; the run followed the routine file instead (see Open decisions).
 - **SEC filing watermark:** not set yet. The accession-deduplicated filing sweep (`DAILY_ROUTINE.md` step 4) starts with the next run; that run records the newest accession and its acceptance time here. Latest filing read by hand: HALO Q3 10-Q, accession 0001159036-26-000145 (filed 2026-11-05).
-- **Next Discovery Lens:** A (Hidden Segment Inflection), on the first Tuesday run, 2026-12-01. No lens has run yet.
+- **Next Discovery Lens:** A (Hidden Segment Inflection), on the first Tuesday run, 2026-12-01. No lens has run yet. Check `python3 tools/discovery.py seen <tickers>` first; log each judged name with `tools/discovery.py add`.
+- **Compounder scorecard:** `watchlist/compounder_scores.csv` holds all 37 `master.csv` names as `Unscored` (no numbers until scored from primary sources). Score each name with `tools/compounder.py add` on its next full valuation or material update (`DAILY_ROUTINE.md` step 5).
+- **Pre-flight:** step 0 is now `git fetch origin` then `python3 tools/session_guard.py --expect-branch claude/cool-brown-mganav` (exit 0 = right branch, nothing diverged). Weekly calibration numbers: `python3 tools/calibration_audit.py`.
+- **Connectors (checked 2026-11-28, `logs/2026-11-27/connectors.md`):** Massive 8-K Disclosures, Insider Holdings, Insider Activity and Form 4 are on our plan. Historical Greeks & IV, Open Interest by underlying and Unusual Options Trades are **not** (NOT_ENTITLED). MetricDuck has 20 tools; recipes in `tools/connector_playbook.md`.
 
 ## Next work, in order
 1. **HALO:** UK trial on the '347 patent vs Merck starts Monday 2026-11-30; Halozyme isn't seeking a preliminary injunction (Merck 10-Q). Record the outcome when known (news or company release). HALO isn't valued, so there's no scorecard prediction to score, only a note in `master.csv` and the daily report. The royalty step-down size is still undisclosed (checked 2026-11-27: Q3 10-Q revenue note, FY2025 10-K risk factors, Q3 call Q&A); the US drop is in 2029 per the company, not 2027 (`screens/2026-11-25-candidates/HALO-2026-11-27.md`). Keep it NOT_ENOUGH_EVIDENCE until a size is found.
-2. **KURA:** ASH data dated 2026-12-12 (est., KOMET-008 oral #66; secondary source), so it's EVENT IN 15 DAYS. Measure the options-implied move (Massive contract reference plus daily option bars; snapshots are not on the plan), confirm the date on the ASH program, then value before the data.
-3. **Weekly calibration (Monday 2026-11-30, the first one):** `DAILY_ROUTINE.md` step 7.
+2. **KURA:** ASH data dated 2026-12-12 (est., KOMET-008 oral #66; secondary source), so it's EVENT IN 15 DAYS. Measure the options-implied move (Massive contract reference plus daily option bars; snapshots, Greeks/IV, open interest and unusual trades are not on the plan), confirm the date on the ASH program, then value before the data. Run the Massive 8-K Disclosures sweep (`clinical_trial_results`) from the data date on.
+3. **Weekly calibration (Monday 2026-11-30, the first one):** `DAILY_ROUTINE.md` step 7. Start with `python3 tools/calibration_audit.py` and paste its numbers into "Today". A dry run on 2026-11-27's files shows every one of the five biggest gap moves since 2026-11-24 includes a buy-below change (Bad cases rebuilt 2026-11-26), so cite model changes separately from price moves.
 4. **NVDA and KLIC:** find the causes of their large recent falls before re-valuing them.
 5. **HCI:** sum-of-parts check for the Exzeo stake (its only hold).
 6. **ACGL and AX:** full reports (both are first passes).
@@ -25,9 +28,10 @@
 ## Discovery & Pruning candidates
 - **Discovery (staged, not in `master.csv`):** none yet. The first lens runs 2026-12-01.
 - **Pruning nominations:** none yet. The first Bottom-2 nominations come with the 2026-11-30 calibration.
-- **Rejected screens:** none yet.
+- **Discovery log:** `watchlist/discovery_log.csv` (replaces the planned `screens/rejected-screens.md`): empty; the first lens runs 2026-12-01.
 
 ## Open decisions for the user
+- **Massive options analytics:** Historical Greeks & IV, Open Interest by underlying and Unusual Options Trades are not on the current plan. Without them, catalyst work (HALO, KURA) gets the implied move but not the IV ramp, strike clustering or sweep direction. Upgrade only if you want those; nothing is blocked without them.
 - **Scheduled task prompt:** the stored prompt was cut off after the date step. Re-save it in claude.ai; it can now just say "follow `framework-v2/watchlist/DAILY_ROUTINE.md` on branch `claude/cool-brown-mganav`".
 - Carried from the 2026-11-25 handoff; no later note records an answer:
   - confirm the 5%/yr compounded-return floor in `config/framework.yaml`;
@@ -36,7 +40,8 @@
 ## Known gaps
 - No analyst-estimate source connected; ClinicalTrials.gov and FDA site access untested.
 - Massive options snapshots and the earnings calendar are not on the plan (rule 20); several calendar rows have `MISSING` implied moves.
-- MetricDuck `get_guidance_vs_actual` was not in the tool list on 2026-11-28; use the fallback in `DAILY_ROUTINE.md` (North Star 4) until it appears.
+- Massive Historical Greeks & IV, Open Interest by underlying and Unusual Options Trades are NOT_ENTITLED (checked 2026-11-28). Open Interest by contract and 8-K text are in the catalog but not yet tested.
+- No name has a compounder score yet (all 37 `Unscored`).
 - floir.gov, dataprotection.ie and Violation Tracker pages could not be fetched from these sessions.
 - HALO: the size of the royalty cut at rHuPH20 patent expiry (US drop in 2029 per the company) is not in the filings.
 - A fresh container lacks numpy/pandas: run `python3 -m pip install -r requirements.txt` in the repo root before the root test suite (`tests/test_desk.py`).
@@ -49,3 +54,13 @@
 - Mistakes: KURA's ASH event was undated, so no alert fired (fixed: dated, `UNDATED EVENT` alert and test, rule 44); HALO's US step-down year was read as 2027 (it's 2029); two same-day runs on separate branches (merged; routine step 0 now fetches same-day branches first).
 - Weekly look back: not due (first trading day of the week is Monday 2026-11-30).
 - 2026-11-28 (Saturday, no close): routine moved into `watchlist/DAILY_ROUTINE.md`; `tools/connector_check.md` hardened against future and weekend dates.
+- 2026-11-28, engine upgrades (no new prices or valuations; every number in the files comes from data already in the repo or from the connector checks):
+  - `tools/session_guard.py`: step 0 pre-flight;
+  - `watchlist/compounder_scores.csv` and `tools/compounder.py`: quality scorecard, all names `Unscored`;
+  - `watchlist/discovery_log.csv` and `tools/discovery.py`: discovery log;
+  - `tools/calibration_audit.py`: weekly numbers;
+  - `tools/connector_playbook.md`: verified MetricDuck tools and Massive endpoints, with recipes;
+  - `daily_watch.py` shows tier and score once a valued name is scored, and the report is unchanged while all are `Unscored`; `check_coverage.py` validates both ledgers and the CRLF files;
+  - `DAILY_ROUTINE.md` steps 0, 4, 5, 7 and 9, the market-scanner agent and the `valuation-3y` skill updated;
+  - the routine now uses MetricDuck's verified earnings pipeline (the nonexistent guidance-vs-actual tool is gone from it);
+  - lessons rules 46–48; 32 new tests.

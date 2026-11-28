@@ -32,12 +32,17 @@ tools/check_report.py     Traces every number in a report to the engine output, 
 tools/check_coverage.py   Checks every coverage folder against a fresh engine run (report, watchlist, prices)
 tools/drawdown.py         Worst 2-year fall and history coverage from a prices.csv
 tools/csvrow.py           Appends a row to the CRLF event files, checking the column count
+tools/session_guard.py    Step 0 pre-flight: expected branch, market date, unmerged claude/* branches from the last 48h
+tools/compounder.py       Compounder scorecard: adds scores (computes total and tier), validates the ledger
+tools/discovery.py        Discovery log: `seen` before a lens screens, `add` after it judges a name
+tools/calibration_audit.py  Weekly calibration numbers from the CSVs (read-only, no network)
+tools/connector_playbook.md  Verified MetricDuck tools and Massive endpoints (on plan or not), with recipes
 tools/daily_watch.py      Daily: re-prices every valued name through the engine; alerts and discrepancies
 tools/check_daily.py      Daily: fails unless the report is filled, mistakes are logged and the handoff is written
 tools/sync_watchlist.py   Rewrites portfolio/watchlist.md rated rows and events/calendar.csv views from the engine
 tools/update_report.py    Dated update report when only a model's Bad case (or no scenario) changed; never overwrites
 tools/report_pdf.py       Render a company report to PDF (after the checks pass)
-watchlist/                master.csv (every name researched), daily prices and reports, history.csv; DAILY_ROUTINE.md (the daily run)
+watchlist/                master.csv (every name researched), daily prices and reports, history.csv, compounder_scores.csv, discovery_log.csv; DAILY_ROUTINE.md (the daily run)
 ../docs/lessons-learned.md  Mistakes made and the rule for each: read before screening
 ```
 

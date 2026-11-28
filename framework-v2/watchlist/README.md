@@ -9,6 +9,8 @@ Every name we have ever researched, re-priced each trading day through the engin
 | `daily/<date>.md` | The day's report: alerts, discrepancies ranked closest-to-buy first, open items, data problems, mistakes fixed | `tools/daily_watch.py`, then us (the "Step taken forward today", "Mistakes" and any notes sections, kept on a re-run) |
 | `DAILY_ROUTINE.md` | The daily routine, steps 0–9, and its rules (single source of truth) | Us, by hand, when the routine changes |
 | `history.csv` | One row per valued name per day: price, buy-below, trim-above, returns, rating, gap | `tools/daily_watch.py` (append only; never edit a row) |
+| `compounder_scores.csv` | Business quality, separate from price: five North Star subscores, total, tier (T1-Generational ≥ 80 … Prune < 50, or Unscored), kill switches, source. One row per score, newest last | `tools/compounder.py add` only (append only; it computes total and tier) |
+| `discovery_log.csv` | Every name a discovery lens judged: date, lens A–E, market value, staged / promoted / rejected / pruned, signal, reason, screen | `tools/discovery.py add` only (append only); check it first with `tools/discovery.py seen` |
 
 Levels are never typed: `tools/daily_watch.py` re-runs each `coverage/<TICKER>/model.json` with only the price and date replaced.
 
@@ -34,4 +36,4 @@ Scheduled: weekdays at 6:17pm New York time, as the scheduled task "Equity resea
 Other notes refer to its step numbers. Don't copy steps back here; change them there.
 
 ## Measuring ourselves
-`history.csv` keeps every day's levels, and `events/scorecard.csv` keeps each prediction. Once a quarter, compare where prices went with our buy-below and scenario prices. Were the names we called cheap, cheap? Did the Bad cases happen more often than we said?
+`history.csv` keeps every day's levels, and `events/scorecard.csv` keeps each prediction. `python3 tools/calibration_audit.py` turns them, the compounder scores and the discovery log into the weekly numbers (step 7). Once a quarter, compare where prices went with our buy-below and scenario prices. Were the names we called cheap, cheap? Did the Bad cases happen more often than we said?
