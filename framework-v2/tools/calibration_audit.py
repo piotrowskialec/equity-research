@@ -303,12 +303,43 @@ def section_integrations(root, as_of):
         b = portfolio_stress.build(files[-1], root)
         names = b["names"]
         port = {t["name"]: sum(n["weight"] * max(-1.0, n["beta"] * t["fall"]) for n in names) for t in b["templates"]}
+        port_d = {t["name"]: sum(n["weight"] * max(-1.0, n.get("beta_down", n["beta"]) * t["fall"]) for n in names)
+                  for t in b["templates"]}
         bad = sum(n["weight"] * n["bad"] for n in names)
         L.append(f"- Book: {'hypothetical (no positions)' if b['hypothetical'] else 'positions.md'}, {len(names)} name(s), "
                  f"{sum(n['weight'] for n in names):.0%} weight; engine Bad cases cost {bad:.1%}.")
-        L.append("- Crisis templates (portfolio loss): " + "; ".join(f"{k} {v:.1%}" for k, v in port.items()) + ".")
+        L.append("- Crisis templates (portfolio loss, beta / downside beta): "
+                 + "; ".join(f"{k} {port[k]:.1%} / {port_d[k]:.1%}" for k in port) + ".")
+        # Changed 2026-11-28: betas now come from 2-year daily closes in watchlist/bars_2y/ (monthly fallback).
+        daily = [n for n in names if n.get("basis") == "daily" and not n["beta_assumed"]]
         assumed = sum(1 for n in names if n["beta_assumed"])
-        L.append(f"- Betas assumed 1.0 for {assumed} of {len(names)} name(s) (not enough local closes).")
+        L.append(f"- Betas to SPY: {len(daily)} of {len(names)} from daily closes (watchlist/bars_2y/, "
+                 f"{b.get('spy_days', 0)} SPY days); {assumed} assumed 1.0 (too few closes).")
+        L.append(f"- Return clusters (|rho| >= {portfolio_stress.CORR_FLAG:.2f}): "
+                 + ("; ".join(" + ".join(g) for g in b.get("clusters", [])) or "none") + ".")
+        L.append("")
+    L += ["## 9. Catalyst, velocity and expiry radar (tools/catalyst_radar.py)", ""]
+    try:
+        import catalyst_radar
+        r = catalyst_radar.radar(root, as_of)
+    except Exception as e:  # noqa: BLE001 - a fixture root without the files still audits
+        r, err = None, f"{type(e).__name__}: {e}"
+    if r is None or r.get("as_of") is None:
+        L += [f"- none yet ({err if r is None else 'no watchlist/prices/ file'}).", ""]
+    else:
+        L.append(f"- Next {r['days']} days: " + (", ".join(f"{x['date']} {x['ticker']} ({x['kind']})" for x in r["items"])
+                                                  or "nothing dated") + ".")
+        if r["passed"]:
+            L.append("- Passed events awaiting an outcome: " + ", ".join(f"{x['date']} {x['ticker']}" for x in r["passed"]) + ".")
+        L.append("- Ethics-exclusion expiries: " + (", ".join(f"{x['ticker']} {x['date']} ({x['days']} days)"
+                                                         for x in r["expiries"]) or "none") + ".")
+        mv = [x for x in r["velocity"] if x["change"] is not None]
+        if mv:
+            L.append("- Fastest toward a buy (gap change): " + ", ".join(
+                f"{x['ticker']} {x['change'] * 100:+.1f} pts{' (model changed)' if x['model_changed'] else ''}" for x in mv[:3]) + ".")
+        stale = [x for x in r["freshness"] if x["flag"] != "ok"]
+        L.append("- Research freshness: " + (", ".join(f"{x['ticker']} {x['flag']}" for x in stale) or
+                                             f"all {len(r['freshness'])} model(s) inside 30 days") + ".")
         L.append("")
     return L
 

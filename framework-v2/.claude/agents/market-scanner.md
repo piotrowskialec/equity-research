@@ -28,7 +28,7 @@ Use the market date from `python3 tools/market_date.py` as `<date>` (New York, l
 If Massive fails, use MetricDuck `get_stock_price` and label prices end-of-day. Never estimate a price.
 
 ## Tasks
-1. **Calendar.** Add every event in the next 90 days for covered names to `events/calendar.csv`, with source. For events in the next 30 days, add the implied move.
+1. **Calendar.** Add every event in the next 90 days for covered names to `events/calendar.csv`, with source. For events in the next 30 days, add the implied move. Start from `python3 tools/catalyst_radar.py` (no network; since 2026-11-28): the next 45 days of events and deadlines, passed events awaiting an outcome, ethics-exclusion expiries, buy-window velocity and research freshness. In a screen, a field you did not measure is "not measured", never "none" (rule 56). Start from `python3 tools/catalyst_radar.py` (no network; since 2026-11-28): the next 45 days of events and deadlines, passed events awaiting an outcome, ethics-exclusion expiries, buy-window velocity and research freshness. In a screen, a field you did not measure is "not measured", never "none" (rule 56).
 2. **Levels.** Each watchlist name: dated price, distance to buy-below and trim-above in %. Flag names inside or near their buy window (the engine's range; often none), above trim-above, or within 5% of it. A name below buy-below with no buy window is not a buy: say "no buy price" and why.
 3. **Moves.** Flag 1-day moves ≥ 5% (≥ 15% for biotech) and find the cause, or write "cause not found."
 4. **Filings.** List new material filings: results, guidance, financing or share sales, deals, management or auditor changes, regulator actions.

@@ -44,7 +44,10 @@ TEMPLATES = (                                    # (name, window start, window e
     ("2022 Rate Shock", "2021-10", "2022-12"),
 )
 MIN_MONTHS = 24
-CORR_FLAG = 0.60            # JUDGMENT: a pair this correlated counts as one cluster
+CORR_FLAG = 0.60            # a pair this correlated counts as one cluster (user-approved threshold, 2026-11-28)
+MIN_DAYS = 60               # daily returns needed for a real beta or correlation; fewer -> beta 1.0, labelled
+DOWN_DAY = -0.01            # SPY simple daily return at or below -1% marks a down day (downside beta)
+MIN_DOWN_DAYS = 10          # fewer down days -> downside beta falls back to the headline beta, labelled
 
 
 def template_stats(hist):
@@ -107,9 +110,9 @@ def monthly_returns(cl):
     return {k: math.log(avg[k] / avg[k - 1]) for k in avg if k - 1 in avg}
 
 
-def corr(a, b):
+def corr(a, b, min_n=MIN_MONTHS):
     ks = sorted(set(a) & set(b))
-    if len(ks) < MIN_MONTHS:
+    if len(ks) < min_n:
         return None, len(ks)
     x, y = [a[k] for k in ks], [b[k] for k in ks]
     mx, my = sum(x) / len(x), sum(y) / len(y)
@@ -118,9 +121,9 @@ def corr(a, b):
     return (sxy / (sx * sy) if sx and sy else None), len(ks)
 
 
-def beta(stock, market):
+def beta(stock, market, min_n=MIN_MONTHS):
     ks = sorted(set(stock) & set(market))
-    if len(ks) < MIN_MONTHS:
+    if len(ks) < min_n:
         return None, len(ks)
     x, y = [market[k] for k in ks], [stock[k] for k in ks]
     mx, my = sum(x) / len(x), sum(y) / len(y)
@@ -135,6 +138,55 @@ def risk_tags(path=ROOT / "portfolio" / "risk_tags.csv"):
         return list(csv.DictReader(fh))
 
 
+def bars_closes(ticker, root=ROOT):
+    """[(date, close)] from watchlist/bars_2y/<T>.csv (daily, split-adjusted), or None when there is no file."""
+    p = root / "watchlist" / "bars_2y" / f"{ticker}.csv"
+    if not p.exists():
+        return None
+    with open(p, newline="") as fh:
+        return [(r["date"], float(r["close"])) for r in csv.DictReader(fh)]
+
+
+def daily_returns(rows):
+    """{date: log return vs the previous row} (rows are consecutive trading days)."""
+    return {d1: math.log(c1 / c0) for (d0, c0), (d1, c1) in zip(rows, rows[1:]) if c0 > 0 and c1 > 0}
+
+
+def downside_beta(stock, market, threshold=DOWN_DAY):
+    """Bawa-Lindenberg style downside beta: co-movement on days the market fell at least |threshold|, measured as
+    deviations from each series' full-sample mean. Returns (beta, number of down days) or (None, n)."""
+    ks = sorted(set(stock) & set(market))
+    if len(ks) < MIN_DAYS:
+        return None, 0
+    ms = sum(stock[k] for k in ks) / len(ks)
+    mm = sum(market[k] for k in ks) / len(ks)
+    cut = math.log(1 + threshold)
+    down = [k for k in ks if market[k] <= cut]
+    if len(down) < MIN_DOWN_DAYS:
+        return None, len(down)
+    den = sum((market[k] - mm) ** 2 for k in down)
+    return (sum((stock[k] - ms) * (market[k] - mm) for k in down) / den if den else None), len(down)
+
+
+def clusters(pairs, threshold=CORR_FLAG):
+    """Groups of names linked by |rho| >= threshold (union-find), each sorted, largest first."""
+    parent = {}
+
+    def find(x):
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    for a, b, r, _ in pairs:
+        if r is not None and abs(r) >= threshold:
+            parent[find(a)] = find(b)
+    groups = {}
+    for x in parent:
+        groups.setdefault(find(x), set()).add(x)
+    return sorted((sorted(g) for g in groups.values() if len(g) > 1), key=lambda g: (-len(g), g))
+
+
 def build(prices_path=None, root=ROOT, data_dir=macro_regime.DATA):
     cfg = load_config()
     lim = cfg["limits"]
@@ -144,6 +196,9 @@ def build(prices_path=None, root=ROOT, data_dir=macro_regime.DATA):
     with open(root / "watchlist" / "master.csv", newline="") as fh:
         master = {r["ticker"]: r for r in csv.DictReader(fh)}
     held = positions(root / "portfolio" / "positions.md")
+    spy_rows = bars_closes("SPY", root)
+    spy = daily_returns(spy_rows) if spy_rows else {}
+    mret = {k: math.log(hist.spx[k] / hist.spx[k - 1]) for k in hist.spx if k - 1 in hist.spx}
     names = []
     for folder in sorted(p for p in (root / "coverage").iterdir() if (p / "model.json").exists()):
         c = json.loads((folder / "model.json").read_text())
@@ -153,15 +208,36 @@ def build(prices_path=None, root=ROOT, data_dir=macro_regime.DATA):
         px = prices.get(t, c["price"])
         r = daily_watch.revalue(c, px, day if t in prices else date.fromisoformat(c["price_date"]))
         d = r["decision"]
-        names.append({"ticker": t, "type": c["type"], "sector": master.get(t, {}).get("sector", ""),
-                      "single": d["single_event"], "weight": held.get(t, d["max_size"]), "bad": r["worst_total_return"],
-                      "dd": c.get("worst_drawdown_2y"), "rets": monthly_returns(closes(t, root))})
-    mret = {k: math.log(hist.spx[k] / hist.spx[k - 1]) for k in hist.spx if k - 1 in hist.spx}
-    for n in names:
-        b, months = beta(n["rets"], mret)
-        n["beta"], n["beta_months"], n["beta_assumed"] = (b if b is not None else 1.0), months, b is None
+        n = {"ticker": t, "type": c["type"], "sector": master.get(t, {}).get("sector", ""),
+             "single": d["single_event"], "weight": held.get(t, d["max_size"]), "bad": r["worst_total_return"],
+             "dd": c.get("worst_drawdown_2y")}
+        rows = bars_closes(t, root)
+        if rows and spy:
+            n["daily"] = daily_returns(rows)
+            b, days = beta(n["daily"], spy, MIN_DAYS)
+            n["basis"], n["beta_n"] = "daily", days
+            bd, nd = downside_beta(n["daily"], spy)
+        else:                                   # no 2-year bars: the monthly fallback (sparse coverage prices.csv)
+            n["daily"] = {}
+            b, days = beta(monthly_returns(closes(t, root)), mret)
+            n["basis"], n["beta_n"] = "monthly", days
+            bd, nd = None, 0
+        n["beta_assumed"] = b is None
+        n["beta"] = b if b is not None else 1.0
+        n["beta_months"] = days                  # kept for older readers (calibration_audit)
+        n["beta_down_n"] = nd
+        n["beta_down_assumed"] = bd is None
+        n["beta_down"] = bd if bd is not None else n["beta"]
+        names.append(n)
+    pairs = []
+    have = [n for n in names if n["daily"]]
+    for i, a in enumerate(have):
+        for bb in have[i + 1:]:
+            rho, m = corr(a["daily"], bb["daily"], MIN_DAYS)
+            pairs.append((a["ticker"], bb["ticker"], rho, m))
     return {"day": day, "hypothetical": not held, "names": names, "templates": template_stats(hist),
-            "tags": risk_tags(root / "portfolio" / "risk_tags.csv"), "lim": lim}
+            "tags": risk_tags(root / "portfolio" / "risk_tags.csv"), "lim": lim, "pairs": pairs,
+            "clusters": clusters(pairs), "spy_days": len(spy)}
 
 
 def render(b):
@@ -171,7 +247,8 @@ def render(b):
          ("*HYPOTHETICAL book: portfolio/positions.md is empty (no buy yet), so every valued coverage name is shown at "
           "its engine size limit. Nothing here sizes a position.*" if b["hypothetical"] else
           "*Book from portfolio/positions.md (size at cost).*"),
-         "*tools/portfolio_stress.py; read-only. Research only, not advice.*", "",
+         "*tools/portfolio_stress.py; read-only. Betas and correlations from daily closes in watchlist/bars_2y/ "
+         "(Massive, split-adjusted). Research only, not advice.*", "",
          f"Names: {len(names)}; total weight {total:.0%}.", "", "## 1. Overlap", "",
          "| Group | Names | Weight | Limit / flag |", "|---|---|---|---|"]
     groups = {}
@@ -182,11 +259,10 @@ def render(b):
     seen = set()
     for g, ns in sorted(groups.items(), key=lambda kv: (not kv[0].startswith("type"), kv[0])):
         key = tuple(n["ticker"] for n in ns)
-        if key in seen:                                    # a sector group identical to a type group: shown once
+        if key in seen:
             continue
         seen.add(key)
-        w = sum(n["weight"] for n in ns)
-        L.append(f"| {g} | {', '.join(n['ticker'] for n in ns)} | {w:.0%} | — |")
+        L.append(f"| {g} | {', '.join(n['ticker'] for n in ns)} | {sum(n['weight'] for n in ns):.0%} | — |")
     single = [n for n in names if n["single"]]
     sw = sum(n["weight"] for n in single)
     cap = lim["max_all_single_event_companies"]
@@ -208,48 +284,66 @@ def render(b):
             flag.append(f"OVER the {cap:.0%} single-event cap")
         L.append(f"| risk tag: {tag_} | {', '.join(n['ticker'] for n in ns)} | {w:.0%} | "
                  f"{'; '.join(flag) or 'within limits'} (evidence: portfolio/risk_tags.csv) |")
-    have = [n for n in names if len(n["rets"]) >= MIN_MONTHS]
-    L += ["", f"Return correlation (monthly averages, {MIN_MONTHS}+ shared months): {len(have)} of {len(names)} names "
-          "have enough local closes."]
-    pairs = []
-    for i, a in enumerate(have):
-        for bb in have[i + 1:]:
-            c, m = corr(a["rets"], bb["rets"])
-            if c is not None:
-                pairs.append((a["ticker"], bb["ticker"], c, m))
-    if pairs:
-        L += ["", "| Pair | Correlation | Months | Flag |", "|---|---|---|---|"]
-        for a, bb, c, m in sorted(pairs, key=lambda p: -p[2]):
-            L.append(f"| {a} / {bb} | {c:.2f} | {m} | {'CLUSTER' if c >= CORR_FLAG else ''} |")
+    have = [n for n in names if n["daily"]]
+    L += ["", f"### Return correlation (daily log returns, at least {MIN_DAYS} shared trading days)", ""]
+    if len(have) < 2:
+        L.append("- n/a: fewer than two names have 2-year daily bars (watchlist/bars_2y/).")
     else:
-        L.append("- n/a: no pair shares enough history (MISSING: daily closes for the rest; most coverage/*/prices.csv "
-                 "files hold only the closes behind each drawdown).")
+        rho = {(a, c): r for a, c, r, _ in b["pairs"]}
+        rho.update({(c, a): r for (a, c), r in list(rho.items())})
+        tick = [n["ticker"] for n in have]
+        L += ["| | " + " | ".join(tick) + " |", "|---|" + "---|" * len(tick)]
+        for a in tick:
+            cells = ["1" if a == c else (f"{rho[(a, c)]:.2f}" if rho.get((a, c)) is not None else "n/a") for c in tick]
+            L.append(f"| **{a}** | " + " | ".join(cells) + " |")
+        flagged = sorted(((a, c, r, m) for a, c, r, m in b["pairs"] if r is not None and abs(r) >= CORR_FLAG),
+                         key=lambda x: -abs(x[2]))
+        top = sorted(((a, c, r, m) for a, c, r, m in b["pairs"] if r is not None), key=lambda x: -abs(x[2]))[:5]
+        L += ["", f"- Pairs with |rho| >= {CORR_FLAG:.2f}: " + ("; ".join(f"{a}/{c} {r:.2f} ({m} days)" for a, c, r, m in flagged)
+                                                              if flagged else "none") + ".",
+              "- Clusters: " + ("; ".join(" + ".join(g) for g in b["clusters"]) if b["clusters"] else "none") + ".",
+              "- Most correlated pairs: " + "; ".join(f"{a}/{c} {r:.2f} ({m} days)" for a, c, r, m in top) + "."]
+        for tag_, rows in sorted(by_tag.items()):
+            ts = [r["ticker"] for r in rows if r["ticker"] in inbook and inbook[r["ticker"]]["daily"]]
+            rs = [rho.get((x, y)) for i, x in enumerate(ts) for y in ts[i + 1:] if rho.get((x, y)) is not None]
+            if rs:
+                L.append(f"- Risk tag {tag_} ({', '.join(ts)}): average pairwise rho {sum(rs) / len(rs):.2f}. A shared "
+                         "catastrophe can hit all at once even when everyday returns move apart.")
     L += ["", "## 2. Crisis templates (S&P 500 on Shiller monthly averages)", "",
           "| Template | Window | S&P 500 fall | Peak -> trough | 10Y change | CPI YoY peak |", "|---|---|---|---|---|---|"]
     for t in b["templates"]:
         L.append(f"| {t['name']} | {t['window']} | {t['fall']:.1%} | {t['peak']} -> {t['trough']} | "
                  f"{t['d10y']:+.2f} pp | {macro_regime.fmt_pct(t['cpi_peak'])} |")
     hdr = " | ".join(t["name"] for t in b["templates"])
-    L += ["", f"| Ticker | Weight | Beta (months) | {hdr} | Engine Bad case | Real worst 2-yr fall |",
-          "|---|---|---|" + "---|" * len(b["templates"]) + "---|---|"]
+    L += ["", "Each template cell: loss at the headline beta / at the downside beta (down days: SPY -1% or worse).", "",
+          f"| Ticker | Weight | Beta to SPY (n) | Downside beta (down days) | {hdr} | Engine Bad case | Real worst 2-yr fall |",
+          "|---|---|---|---|" + "---|" * len(b["templates"]) + "---|---|"]
     port = [0.0] * len(b["templates"])
+    port_d = [0.0] * len(b["templates"])
     port_bad = port_dd = 0.0
     for n in names:
         cells = []
         for i, t in enumerate(b["templates"]):
             loss = max(-1.0, n["beta"] * t["fall"])
+            loss_d = max(-1.0, n["beta_down"] * t["fall"])
             port[i] += n["weight"] * loss
-            cells.append(f"{loss:.0%}")
+            port_d[i] += n["weight"] * loss_d
+            cells.append(f"{loss:.0%} / {loss_d:.0%}")
         port_bad += n["weight"] * n["bad"]
         port_dd += n["weight"] * (n["dd"] or 0)
-        bt = f"1.00 ASSUMED ({n['beta_months']} mo)" if n["beta_assumed"] else f"{n['beta']:.2f} ({n['beta_months']} mo)"
-        L.append(f"| {n['ticker']} | {n['weight']:.0%} | {bt} | {' | '.join(cells)} | {n['bad']:.0%} | "
-                 f"{n['dd']:.0%} |" if n["dd"] is not None else
-                 f"| {n['ticker']} | {n['weight']:.0%} | {bt} | {' | '.join(cells)} | {n['bad']:.0%} | n/a |")
-    L.append(f"| **Book** | {total:.0%} | | {' | '.join(f'{p:.1%}' for p in port)} | {port_bad:.1%} | {port_dd:.1%} |")
+        unit = "days" if n["basis"] == "daily" else "months"
+        bt = (f"1.00 ASSUMED ({n['beta_n']} {unit}, < {MIN_DAYS if n['basis'] == 'daily' else MIN_MONTHS})"
+              if n["beta_assumed"] else f"{n['beta']:.2f} ({n['beta_n']} {unit})")
+        bdt = (f"= beta ({n['beta_down_n']} down days, < {MIN_DOWN_DAYS})" if n["beta_down_assumed"]
+               else f"{n['beta_down']:.2f} ({n['beta_down_n']})")
+        dd = f"{n['dd']:.0%}" if n["dd"] is not None else "n/a"
+        L.append(f"| {n['ticker']} | {n['weight']:.0%} | {bt} | {bdt} | {' | '.join(cells)} | {n['bad']:.0%} | {dd} |")
+    L.append(f"| **Book** | {total:.0%} | | | " + " | ".join(f"{a:.1%} / {d:.1%}" for a, d in zip(port, port_d))
+             + f" | {port_bad:.1%} | {port_dd:.1%} |")
     L += ["", "*Book rows are the loss to the whole portfolio (weight x loss; cash, the rest, assumed flat). Template "
           "losses are beta x the index fall on monthly averages; the engine Bad case is each model's own 3-year worst "
-          "scenario at today's close. They answer different questions: read them side by side.*", ""]
+          "scenario at today's close. They answer different questions: read them side by side. Betas from 2 years "
+          "of one regime are estimates, not constants.*", ""]
     return "\n".join(L)
 
 

@@ -54,3 +54,10 @@ jobs:
       - name: portfolio stress runs
         working-directory: framework-v2
         run: python tools/portfolio_stress.py > /dev/null
+      # Live activation (2026-11-28): the daily bars stay valid and the catalyst radar keeps running offline.
+      - name: catalyst radar runs
+        working-directory: framework-v2
+        run: python tools/catalyst_radar.py > /dev/null
+      - name: daily bars take the latest closes without a conflict
+        working-directory: framework-v2
+        run: python tools/update_bars.py

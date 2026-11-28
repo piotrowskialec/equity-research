@@ -61,6 +61,7 @@ Each confirmed with `search_endpoints(market="Economy")`, then one `limit=2`, `s
 | Open Interest by Underlying | `GET /options/v1/open-interest/underlying` (by contract, `/options/v1/open-interest`, not yet tested: one `limit=1` call before use) |
 | Unusual Options Trades | `GET /options/v1/unusual-trades` |
 | Options chain snapshot, earnings calendar | as rule 20 (since 2026-11-24) |
+| Index bars, e.g. spot VIX | `GET /v2/aggs/ticker/I:VIX/range/1/day/...` (`NOT_ENTITLED` 2026-11-28; the path exists under `market="Indices"`). The regime's VIX stays the dated archive value in `../../data/history/`; write "not on plan" for a live level, never a proxy |
 
 **Until the plan changes, catalyst options work stays on rule 20's method:** contract reference (`/v3/reference/options/contracts`) plus daily option bars (`/v2/aggs/ticker/O:.../range/1/day/...`), then `python3 tools/implied_move.py` (no network; it calls `engine/earnings.py implied_move` and applies the stale-leg, parity, event-variance and A–D grading steps). The IV ramp, OI strike clusters and unusual-sweep direction **can't be measured on this plan**. Write "not on plan", never a guess. If a run finds these entitled (`search_endpoints`, then one `limit=1` call), log it and use the section below.
 
@@ -80,10 +81,11 @@ Each confirmed with `search_endpoints(market="Economy")`, then one `limit=2`, `s
 ### Step 4 and 5: insider conviction
 - **Deep dive (Tier 1 or 3):** `insiders/vX/holdings?tickers=<T>` gives each officer's and director's `ownership_pct` and `shares_owned`. It feeds `owner_alignment_15` in `compounder_scores.csv` and is cited by accession or date.
 - **Per name:** `insiders/vX/activity?tickers=<T>&transaction_date.gte=<90 days back>`. Count open-market purchases (`purchase_count`, `purchaser_count`), not sales under a plan (`planned_sale_value`), grants or option exercises.
+- **US-wide run (2026-11-28, Facet H):** one call, `transaction_code=P`, filing dates 2026-09-01..2026-11-27, `limit=10000`, returned 8,376 rows (1.5 MB compressed, 9.1 MB uncompressed: fits the workspace). Filter in SQL to officers or directors, not under a 10b5-1 plan, price ≥ $3, ≥ 2 distinct buyers and ≥ $250k; 40 clusters (`../screens/2026-11-27-discrepancy-sweep/form4-clusters.csv`). Strip the `["..."]` brackets from `tickers` before grouping; a row with no ticker (the top "cluster", WILSON BANK HOLDING CO, 106 buyers, has none) is not a listed name to screen. Screen the exclusions before reading further: two of the 40 (UPBD, a rent-to-own and lease-to-own lender, and RM, a consumer installment lender) need the predatory-lending check before any work.
 - **Lens B, cluster buying (one call):** `filings/vX/form-4?transaction_code=P&filing_date.gte=<2-4 weeks back>&limit=250`, stored as a table. Then `query_data` groups by ticker: `COUNT(DISTINCT owner_cik) >= 2` and summed `transaction_value`. Pair the result with MetricDuck `screen_filing_signals` over the same window (e.g. `earnings_guidance_raised_8k`, `transcript_guidance_raised`, `earnings_margin_expanded`). A name counts only when both fire. Then apply the floors and exclusions, then `discovery_log.csv`. `DROP TABLE` afterwards.
 
 ### Step 4: EVENT IN N DAYS (e.g. HALO 2026-11-30 UK trial, KURA 2026-12-12 ASH, est.)
-1. Implied move (on plan): rule 20's method above, through `python3 tools/implied_move.py`, which records the trade date and volume of every leg and grades the data A–D.
+1. Implied move (on plan): rule 20's method above, through `python3 tools/implied_move.py`, which records the trade date and volume of every leg and grades the data A–D. Worked example (2026-11-28): KURA, one `options/contracts` call (expiries bracketing the event, strikes ±30% of spot) returned only the 2026-12-18 monthly, so the straddle on the strike nearest spot (8) is an **upper bound** on the event move (it also prices 6 more sessions); two option daily-bar calls gave a call that traded on 2026-11-27 and a put last traded 2026-11-24 (stale leg, delta-adjusted): ±17.7%, grade B. Files: `../screens/2026-11-27-kura-implied-move/`.
 2. IV ramp vs the 90-day baseline, OI strike clustering, unusual sweeps: **not on our plan** (above). Write "not on plan (NOT_ENTITLED 2026-11-28)".
 3. Where the event will show in filings: the 8-K sweep with `clinical_trial_results`, `regulatory_decision` and `material_litigation`, from the event date on.
 4. Name whose value hangs on one event: size at most 2% (rule in `../CLAUDE.md`), whatever the options say.
@@ -92,8 +94,17 @@ Each confirmed with `search_endpoints(market="Economy")`, then one `limit=2`, `s
 1. Five calls, one per Economy endpoint above, `sort=date.desc`. Small limits cover the regime maths: treasury-yields `limit=2` plus one `date.lte=<a year back>` `limit=1` (the 12-month change); inflation `limit=25` (YoY and its 12-month change); labor-market `limit=15` (Sahm rule); inflation-expectations and funding-conditions `limit=2` (add `date.lte=<market date>` for funding so the future-dated IORB rows don't crowd out SOFR and CP).
 2. Save each reply text to a file and `record` it (above). Then `python3 tools/macro_regime.py` (no calls).
 
-### Step 2b: daily market pulse (1 extra call)
-After step 2's `grouped` table, store the previous session as `grouped_prev`, run the two queries from `python3 tools/dislocation_sql.py pulse`, then drop both tables. Checked live on 2026-11-28 (2026-11-27 vs 2026-11-25): 5,118 liquid names, 51 down ≥ 8%, 204 up ≥ 8%, median +1.23%; extreme air-pockets with a liquid baseline: none.
+### Step 2b: daily market pulse (1 extra call) and the cross-asset tape (0 extra calls)
+After step 2's `grouped` table, store the previous session as `grouped_prev`, run the two queries from `python3 tools/dislocation_sql.py pulse`, then drop both tables. Before dropping `grouped`, select the 22 tape ETFs:
+
+```sql
+SELECT '<date>' AS date, T AS ticker, c AS close, ROUND(v*vw/1e6, 2) AS day_value_mn,
+       'Massive grouped daily bar <date>' AS source
+FROM grouped WHERE T IN ('SPY','QQQ','IWM','HYG','LQD','IEF','TLT','USO','GLD','UUP','XLK','XLC','XLV','XBI',
+                         'XLF','XLI','XLY','XLP','XLB','XLE','XLU','XLRE') ORDER BY T
+```
+
+Save the reply as a CSV and run `python3 tools/macro_regime.py tape <file>` (idempotent; a conflicting close is refused). Seeded 2026-11-28 with 2026-11-25 and 2026-11-27 (44 rows). Then `python3 tools/update_bars.py` (step 2c) appends SPY and the valued names to `watchlist/bars_2y/`. Checked live on 2026-11-28 (2026-11-27 vs 2026-11-25): 5,118 liquid names, 51 down ≥ 8%, 204 up ≥ 8%, median +1.23%; extreme air-pockets with a liquid baseline: none.
 
 ### Facet H: full-market anomaly radar (weekly)
 `python3 tools/dislocation_sql.py budget --tables 21` first (21 grouped bars ≈ 11 MB compressed), then store today plus the last 20 sessions (`g_<date>` tables, about 4 minutes at 5 calls a minute), run `python3 tools/dislocation_sql.py full --today g_<today> --history g_<prev>,...` (newest first), and intersect the hits with one US-wide Form 4 call (`transaction_code=P`), the 8-K Disclosures sweep and MetricDuck `screen_filing_signals`. Drop every table afterwards. Hits are leads: a name counts only once its cause is cited.

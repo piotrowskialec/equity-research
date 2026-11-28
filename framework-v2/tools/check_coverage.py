@@ -273,7 +273,8 @@ def check(ticker, watch, master=None, calendar=None):
 
 
 CRLF_FILES = ("watchlist/master.csv", "watchlist/history.csv", "events/calendar.csv", "events/scorecard.csv",
-              "macro/snapshots.csv", "portfolio/risk_tags.csv")   # last two added 2026-11-28
+              "macro/snapshots.csv", "portfolio/risk_tags.csv",   # these two added 2026-11-28
+              "macro/market_tape.csv")                           # added 2026-11-28 (live activation)
 
 
 def crlf_problems(path):
@@ -297,6 +298,10 @@ def check_ledgers(master, root=ROOT):
     import macro_regime
     out += [f"macro/snapshots.csv: {p}" for p in macro_regime.ledger_problems(root / "macro" / "snapshots.csv")
             if "CRLF" not in p]                       # CRLF is reported once, above
+    out += [f"macro/market_tape.csv: {p}" for p in macro_regime.tape_problems(root / "macro" / "market_tape.csv")
+            if "CRLF" not in p]
+    import update_bars
+    out += update_bars.bars_problems(root)
     return out
 
 

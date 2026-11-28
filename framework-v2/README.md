@@ -49,8 +49,11 @@ tools/base_rates.py       Exit FCF yield vs the live 10Y, Gordon-fair P/TBV, Bas
 tools/discrepancy.py      `watchlist`: asymmetry matrix (E[V3]/Bad vs 1.15^3/(1+dd)); `triage`: 0-100 discrepancy score for facet A-H candidates
 tools/dislocation_sql.py  Full-market SQL for Massive grouped bars (air-pockets, washouts, breakouts, breadth), validated on sqlite3
 tools/sotp_check.py       Sum-of-parts and asset floor from coverage/<T>/sotp.json (stub value and multiple, liquid backing)
-tools/portfolio_stress.py Overlap, shared risks (portfolio/risk_tags.csv) and four historical crisis templates
-watchlist/                master.csv (every name researched), daily prices and reports, history.csv, compounder_scores.csv, discovery_log.csv; DAILY_ROUTINE.md (the daily run)
+tools/portfolio_stress.py Overlap, shared risks (portfolio/risk_tags.csv), daily and downside betas, correlation clusters, four historical crisis templates
+tools/catalyst_radar.py   Next 45 days of events and deadlines, ethics-exclusion expiries, buy-window velocity, research freshness (no network)
+tools/update_bars.py      Appends the day's closes to watchlist/bars_2y/ (SPY from the tape, valued names from the prices file; 0 calls)
+macro/                    snapshots.csv (Fed replies, `macro_regime.py record`) and market_tape.csv (22-ETF daily closes, `macro_regime.py tape`)
+watchlist/                master.csv (every name researched), daily prices and reports, history.csv, compounder_scores.csv, discovery_log.csv, bars_2y/ (2-year daily closes for SPY and valued names; never the drawdown anchors); DAILY_ROUTINE.md (the daily run)
 ../docs/lessons-learned.md  Mistakes made and the rule for each: read before screening
 ```
 

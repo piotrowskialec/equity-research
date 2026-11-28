@@ -1,0 +1,9 @@
+# JKHY ethics searches (2026-11-28 UTC; web search summaries with links; one regulator per search, rule 41)
+| Search | Words | Result | Within 3 years? |
+|---|---|---|---|
+| SEC | "Jack Henry & Associates" site:sec.gov litigation OR "administrative proceeding" | SEC settled accounting charges, December 2016 (File No. 3-17742): FY2013-FY2014 software license revenue in the wrong periods; cease-and-desist and $780,000 penalty, neither admitting nor denying ([SEC administrative summary](https://www.sec.gov/file/administrative-summary-0); [NYU SEED](https://research.seed.law.nyu.edu/Search/ActionDetail/875/2301)) | No: 2016 + 3 years = expired December 2019 |
+| FTC | "Jack Henry" site:ftc.gov cases | No case against the company (a "Jack Wilson" FTC matter is unrelated) | n/a |
+| CFPB | "Jack Henry" site:consumerfinance.gov enforcement | No CFPB action found | n/a |
+| State attorneys general | "Jack Henry & Associates" "attorney general" settlement deceptive | None; a private ERISA 401(k) class settlement of $1.6M (W.D. Mo. 3:23-cv-05088; [court page](https://www.mow.uscourts.gov/lacrosse-et-al-v-jack-henry-associates-inc-et-al)) is not a regulator finding | n/a |
+| Industry regulators (OCC, FDIC, Fed: bank technology service provider) | "Jack Henry" FFIEC OR OCC OR FDIC enforcement action technology service provider | Written agreement 2013-12-04 on disaster recovery and business continuity after Hurricane Sandy (unsafe or unsound practices, not deception), terminated 2016 ([OCC EA 2016-042](https://occ.gov/static/enforcement-actions/ea2016-042.pdf); [Federal Reserve 2016-04-26](https://www.federalreserve.gov/newsevents/pressreleases/enforcement20160426a.htm)) | No |
+The 10-K/10-Q legal note itself was not read in this sweep (do it in the valuation-3y ethics step). Verdict for staging only: no regulator finding of deceptive practice inside the 3-year lookback found by these searches.

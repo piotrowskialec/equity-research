@@ -4,6 +4,7 @@
     python3 tools/macro_regime.py analogs   [--as-of ...] [--min-episodes 5] [--gap-months 24]
     python3 tools/macro_regime.py playbook  [--as-of ...]
     python3 tools/macro_regime.py record <endpoint> <payload-file> [--source TEXT] [--recorded-on YYYY-MM-DD]
+    python3 tools/macro_regime.py tape <rows.csv>     append the day's 22 ETF closes to macro/market_tape.csv
 
 Inputs (no network):
   ../data/history/*.csv     spx_monthly (Shiller, 1871-), cpi_us_monthly (1913-), ust10y_monthly (1953-),
@@ -59,6 +60,21 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 DATA = ROOT.parent / "data" / "history"
 LEDGER = ROOT / "macro" / "snapshots.csv"
+# Cross-asset and sector tape (added 2026-11-28): 22 liquid ETFs taken from the SAME Massive grouped daily bar the
+# routine already loads (step 2b): 0 extra calls a day. CRLF, append-only, one row per (date, ticker).
+TAPE = ROOT / "macro" / "market_tape.csv"
+TAPE_FIELDS = ["date", "ticker", "close", "day_value_mn", "source"]
+TAPE_GROUPS = {
+    "Broad & size": ("SPY", "QQQ", "IWM"),
+    "Credit & rates": ("HYG", "LQD", "IEF", "TLT"),
+    "Commodities & FX": ("USO", "GLD", "UUP"),
+    "Sectors": ("XLK", "XLC", "XLV", "XBI", "XLF", "XLI", "XLY", "XLP", "XLB", "XLE", "XLU", "XLRE"),
+}
+TAPE_TICKERS = tuple(t for g in TAPE_GROUPS.values() for t in g)
+SECTOR_NAMES = {"XLK": "Technology", "XLC": "Communication", "XLV": "Health Care", "XBI": "Biotech",
+                "XLF": "Financials", "XLI": "Industrials", "XLY": "Cons. Discretionary", "XLP": "Cons. Staples",
+                "XLB": "Materials", "XLE": "Energy", "XLU": "Utilities", "XLRE": "Real Estate"}
+TAPE_WINDOW = 21          # tape dates the pulse compares across (about one month once the tape has grown)
 LEDGER_FIELDS = ["date", "endpoint", "field", "value", "source", "recorded_on"]
 
 # Verified on our plan 2026-11-28 (logs/2026-11-27/connectors.md). A reply drops every column that is empty
@@ -318,6 +334,150 @@ def parse_payload(text):
             break
         lines.append(ln)
     return list(csv.DictReader(lines))
+
+
+def read_tape(path=TAPE):
+    """{date: {ticker: close}} from macro/market_tape.csv (empty when the file is missing)."""
+    path = pathlib.Path(path)
+    out = {}
+    if not path.exists():
+        return out
+    with open(path, newline="") as fh:
+        for r in csv.DictReader(fh):
+            v = _f(r.get("close"))
+            if v:
+                out.setdefault(r["date"], {})[r["ticker"]] = v
+    return out
+
+
+def tape_problems(path=TAPE):
+    """Header, CRLF, (date, ticker) uniqueness and value checks for macro/market_tape.csv (check_coverage.py)."""
+    path = pathlib.Path(path)
+    if not path.exists():
+        return []
+    raw = path.read_bytes()
+    lines = raw.split(b"\n")
+    out = []
+    if lines[-1] != b"" or any(not ln.endswith(b"\r") for ln in lines[:-1]):
+        out.append("not every line ends in CRLF (rule 30)")
+    rows = list(csv.reader(io.StringIO(raw.decode())))
+    if not rows or rows[0] != TAPE_FIELDS:
+        return out + [f"header must be {','.join(TAPE_FIELDS)}"]
+    seen, last = set(), ""
+    for i, r in enumerate(rows[1:], 2):
+        if len(r) != len(TAPE_FIELDS):
+            out.append(f"line {i}: {len(r)} columns")
+            continue
+        rec = dict(zip(TAPE_FIELDS, r))
+        try:
+            date.fromisoformat(rec["date"])
+        except ValueError:
+            out.append(f"line {i}: bad date '{rec['date']}'")
+            continue
+        if rec["date"] < last:
+            out.append(f"line {i}: date {rec['date']} before an earlier row's {last} (append-only, oldest first)")
+        last = max(last, rec["date"])
+        if rec["ticker"] not in TAPE_TICKERS:
+            out.append(f"line {i}: ticker {rec['ticker']} is not one of the 22 tape ETFs")
+        if (rec["date"], rec["ticker"]) in seen:
+            out.append(f"line {i}: duplicate ({rec['date']}, {rec['ticker']})")
+        seen.add((rec["date"], rec["ticker"]))
+        c, dv = _f(rec["close"]), _f(rec["day_value_mn"])
+        if c is None or c <= 0:
+            out.append(f"line {i}: close '{rec['close']}' must be a positive number")
+        if dv is None or dv < 0:
+            out.append(f"line {i}: day_value_mn '{rec['day_value_mn']}' must be a number >= 0")
+        if not rec["source"].strip():
+            out.append(f"line {i}: no source")
+    return out
+
+
+def append_tape(text, path=TAPE):
+    """Append tape rows (CSV text with TAPE_FIELDS) idempotently: a (date, ticker) already recorded with the same
+    close is skipped; a different close is refused (a data problem, not a revision). Refuses the whole batch on any
+    bad row. Returns (added, skipped)."""
+    rows = list(csv.DictReader(io.StringIO(text.strip() + "\n")))
+    if not rows or list(rows[0]) != TAPE_FIELDS:
+        raise ValueError(f"header must be {','.join(TAPE_FIELDS)}")
+    have = {}
+    path = pathlib.Path(path)
+    if path.exists():
+        with open(path, newline="") as fh:
+            have = {(r["date"], r["ticker"]): r["close"] for r in csv.DictReader(fh)}
+    last = max((d for d, _ in have), default="")
+    new = []
+    for r in sorted(rows, key=lambda r: (r["date"], r["ticker"])):
+        date.fromisoformat(r["date"])
+        if r["ticker"] not in TAPE_TICKERS:
+            raise ValueError(f"{r['ticker']} is not one of the 22 tape ETFs")
+        if not (_f(r["close"]) or 0) > 0 or _f(r["day_value_mn"]) is None or not r["source"].strip():
+            raise ValueError(f"bad row {r}")
+        key = (r["date"], r["ticker"])
+        if key in have:
+            if abs(float(have[key]) - float(r["close"])) > 1e-9:
+                raise ValueError(f"{key} already recorded with close {have[key]}, not {r['close']}")
+            continue
+        if r["date"] < last:
+            raise ValueError(f"{key} is older than the tape's last date {last}: append-only")
+        new.append(r)
+        have[key] = r["close"]                     # a repeat inside the same batch is checked like a recorded row
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\r\n")
+    if not path.exists():
+        w.writerow(TAPE_FIELDS)
+    for r in new:
+        w.writerow([r[k] for k in TAPE_FIELDS])
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes((path.read_bytes() if path.exists() else b"") + buf.getvalue().encode())
+    return len(new), len(rows) - len(new)
+
+
+def tape_pulse(tape, as_of):
+    """Changes across the last TAPE_WINDOW tape dates on or before as_of; None when fewer than 2 dates."""
+    ds = sorted(d for d in tape if d <= as_of.isoformat())[-TAPE_WINDOW:]
+    if len(ds) < 2:
+        return None
+    a, b = tape[ds[0]], tape[ds[-1]]
+    ch = {t: b[t] / a[t] - 1 for t in TAPE_TICKERS if t in a and t in b}
+
+    def ratio(x, y):
+        if all(k in a and k in b for k in (x, y)):
+            return b[x] / b[y], (b[x] / b[y]) / (a[x] / a[y]) - 1
+        return None, None
+    sectors = sorted(((ch[t], t) for t in TAPE_GROUPS["Sectors"] if t in ch), key=lambda x: (x[0], x[1]))
+    return {"from": ds[0], "to": ds[-1], "sessions": len(ds) - 1, "change": ch,
+            "credit": ratio("HYG", "IEF"), "size": ratio("IWM", "SPY"),
+            "weakest": sectors[:3], "strongest": sectors[::-1][:3],
+            "missing": [t for t in TAPE_TICKERS if t not in b]}
+
+
+def render_tape(pulse):
+    L = ["## Live Cross-Asset & Sector Pulse (macro/market_tape.csv)", ""]
+    if pulse is None:
+        return L + ["- not enough tape yet (fewer than 2 dates): step 2b adds one row per ETF each trading day.", ""]
+    ch = pulse["change"]
+    pc = lambda t: fmt_pct(ch.get(t), True)
+    L += [f"Latest {pulse['to']}; window {pulse['from']} to {pulse['to']} ({pulse['sessions']} session(s); Massive grouped "
+          "daily bars, 0 extra calls). VIX: not on our plan (`I:VIX` NOT_ENTITLED, checked 2026-11-28), so credit and "
+          "breadth stand in for the stress reading.", "",
+          "| Gauge | Level | Change over window | Reads as |", "|---|---|---|---|"]
+    r, c = pulse["credit"]
+    L.append(f"| Credit: HYG / IEF | {fmt_num(r, '', 4)} | {fmt_pct(c, True)} | "
+             + ("high yield lagging Treasuries (credit stress building)" if c is not None and c < 0 else
+                "high yield keeping up with Treasuries" if c is not None else "n/a") + " |")
+    r, c = pulse["size"]
+    L.append(f"| Size: IWM / SPY | {fmt_num(r, '', 4)} | {fmt_pct(c, True)} | "
+             + ("small caps lagging" if c is not None and c < 0 else "small caps leading" if c is not None else "n/a") + " |")
+    for t, what in (("USO", "oil"), ("GLD", "gold"), ("UUP", "US dollar"), ("TLT", "long Treasuries"), ("SPY", "S&P 500")):
+        L.append(f"| {t} ({what}) | — | {pc(t)} | — |")
+    L += ["", "Sectors, weakest and strongest over the window (GICS sector ETFs plus XBI):", "",
+          "| Weakest | Change | Strongest | Change |", "|---|---|---|---|"]
+    for (cw, tw), (cs, ts) in zip(pulse["weakest"], pulse["strongest"]):
+        L.append(f"| {tw} ({SECTOR_NAMES[tw]}) | {fmt_pct(cw, True)} | {ts} ({SECTOR_NAMES[ts]}) | {fmt_pct(cs, True)} |")
+    if pulse["missing"]:
+        L.append(f"- MISSING on {pulse['to']}: {', '.join(pulse['missing'])}.")
+    L += ["", "*A one-session window is a day's move, not a trend: read it as context until the tape has 21 dates.*", ""]
+    return L
 
 
 def read_ledger(path=LEDGER):
@@ -1100,6 +1260,7 @@ def build(args, which):
     L = []
     if which in ("regime",):
         L += render_state(st)
+        L += render_tape(tape_pulse(read_tape(getattr(args, "tape", TAPE)), as_of))
     if which in ("regime", "analogs"):
         if which == "analogs":
             L += [f"# Forward analogs as of {as_of}", ""]
@@ -1114,11 +1275,12 @@ def build(args, which):
 
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("command", nargs="?", default="regime", choices=("regime", "analogs", "playbook", "record"))
+    ap.add_argument("command", nargs="?", default="regime", choices=("regime", "analogs", "playbook", "record", "tape"))
     ap.add_argument("rest", nargs="*")
     ap.add_argument("--as-of", type=date.fromisoformat)
     ap.add_argument("--data-dir", default=str(DATA))
     ap.add_argument("--ledger", default=str(LEDGER))
+    ap.add_argument("--tape", default=str(TAPE))
     ap.add_argument("--min-episodes", type=int, default=MIN_EPISODES)
     ap.add_argument("--gap-months", type=int, default=GAP_MONTHS)
     ap.add_argument("--source")
@@ -1137,6 +1299,17 @@ def main(argv):
         for w in warns:
             print("WARNING:", w)
         print(f"{a.rest[0]}: {added} row(s) added ({rev} revision(s)), {skipped} already recorded")
+        return 0
+    if a.command == "tape":
+        if len(a.rest) != 1:
+            print("usage: macro_regime.py tape <rows.csv>   (columns date,ticker,close,day_value_mn,source)")
+            return 2
+        try:
+            added, skipped = append_tape(pathlib.Path(a.rest[0]).read_text(), a.tape)
+        except ValueError as e:
+            print("REFUSED:", e)
+            return 1
+        print(f"market_tape: {added} row(s) added, {skipped} already recorded")
         return 0
     print(build(a, a.command), end="")
     return 0

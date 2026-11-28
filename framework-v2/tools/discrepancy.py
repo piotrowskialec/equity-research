@@ -292,6 +292,8 @@ def alignment(r):
     elif buyers:
         pts += 4
         bits.append(f"{buyers:g} insider buyer(s)")
+    elif buyers is None:
+        bits.append("insider buying not measured")
     else:
         bits.append("no open-market insider buying")
     if sbc is not None:

@@ -211,7 +211,7 @@ class AnalogsAreCausal(unittest.TestCase):
 
     def test_regime_report_deterministic_and_offline(self):
         args = mock.Mock(data_dir=str(mr.DATA), ledger=str(mr.LEDGER), as_of=date(2026, 11, 27),
-                         min_episodes=5, gap_months=24)
+                         min_episodes=5, gap_months=24, tape=str(mr.TAPE))   # tape added 2026-11-28
         with no_network():
             a, b = mr.build(args, "regime"), mr.build(args, "regime")
         self.assertEqual(a, b)
@@ -514,10 +514,21 @@ class SumOfParts(unittest.TestCase):
         self.assertTrue(check_report.check(d)[1])
 
     def test_cli_without_any_sotp_file(self):
+        d = pathlib.Path(tempfile.mkdtemp())                 # an empty root: HCI has a real sotp.json since 2026-11-28
+        self.addCleanup(shutil.rmtree, d)
+        (d / "coverage").mkdir()
+        out = io.StringIO()
+        with mock.patch.object(sotp_check, "ROOT", d), contextlib.redirect_stdout(out):
+            self.assertEqual(sotp_check.main(["x"]), 0)
+        self.assertIn("nothing to analyze", out.getvalue())
+
+    def test_repo_hci_sotp_runs_clean(self):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             self.assertEqual(sotp_check.main(["x"]), 0)
-        self.assertIn("nothing to analyze", out.getvalue())
+        text = out.getvalue()
+        self.assertIn("Sum of parts: HCI at $185.13 on 2026-11-27", text)
+        self.assertIn("| Implied stub per share | $148.27 | $128.96 | $106.14 |", text)
 
 
 # ---------------------------------------------------------------------------------------------- discrepancy
@@ -691,7 +702,11 @@ class PortfolioStress(unittest.TestCase):
         text = portfolio_stress.render(b)
         self.assertIn("risk tag: florida_hurricane | AII, HCI, SLDE", text)
         self.assertIn("SHARED RISK", text)
-        self.assertIn("ASSUMED", text)
+        # Changed 2026-11-28: betas come from 2-year daily closes, so none is assumed any more.
+        self.assertNotIn("ASSUMED", text)
+        self.assertIn("Downside beta (down days)", text)
+        self.assertTrue(all(n["basis"] == "daily" and not n["beta_assumed"] for n in b["names"]))
+        self.assertEqual(b["clusters"], [["SEIC", "TROW"]])
         self.assertEqual(check_coverage.crlf_problems(ROOT / "portfolio" / "risk_tags.csv"), [])
 
 
@@ -749,7 +764,8 @@ class LegacyReadmission(unittest.TestCase):
         self.assertEqual(m["INTU"]["status"], "EXCLUDED")           # FTC finding 2024-01-22: out until 2027-01-22
         self.assertIn("2027-01-22", m["INTU"]["next_step"])
         self.assertIn("Small-Cap Tier", m["EIKN"]["next_step"])
-        self.assertEqual(m["EIKN"]["status"], "OUT_OF_UNIVERSE")    # until a 20-day ADV >= $1M is verified
+        # Promoted 2026-11-28: market value $296.4M and 20-day average trading $2.66M (Massive) clear the Small-Cap Tier.
+        self.assertEqual(m["EIKN"]["status"], "CANDIDATE")
 
     def test_every_tracked_name_has_a_close_on_2026_11_27(self):
         with open(ROOT / "watchlist" / "prices" / "2026-11-27.csv", newline="") as fh:

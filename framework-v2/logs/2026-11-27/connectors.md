@@ -58,3 +58,23 @@ Each path confirmed with Massive `search_endpoints(query=..., market="Economy")`
 | `query_data(action="drop_table")` for both | ✅ dropped |
 
 `search_endpoints(path="/v2/aggs/grouped/...")`: reply fields `T, c, h, l, n, o, otc, t, v, vw`. There is no previous close, so a one-day move needs the previous session's table (one call).
+
+## Live activation calls (2026-11-28 UTC 04:38–05:04; market date 2026-11-27)
+
+**Massive: 25 `call_api` calls in 5 batches of 5** (each batch at least 55 seconds after the previous one ended; every raw pull saved to disk before the next batch; every table dropped). One workspace for the run; no table was left behind.
+
+| Batch (UTC) | Calls | Result |
+|---|---|---|
+| 1 (04:38:35–04:39:25) | grouped bar 2026-11-27 (`grouped`), grouped bar 2026-11-25 (`grouped_prev`), `/v2/aggs/ticker/I:VIX/range/1/day/2026-11-20/2026-11-27`, SPY and ACGL 2-year daily bars (`/v2/aggs/ticker/{T}/range/1/day/2024-11-27/2026-11-27`, `adjusted=true`, `sort=asc`) | grouped 12,468 rows and 12,636 rows (columns `T, v, vw, o, c, h, l, t_2, n`); the 22 tape ETFs selected from both (44 rows, written to `macro/market_tape.csv`); **I:VIX: `NOT_ENTITLED`** (not on our plan; nothing recorded); SPY 501 rows, ACGL 501 rows |
+| 2 (04:42:38–04:42:43) | AII, AX, EVER, HCI, MIAX 2-year daily bars | AII 392 rows (listed 2025-05-08), MIAX 325 (listed 2025-08-14), the rest 501 |
+| 3 (04:46:24–04:46:31) | MSFT, NMIH, RELY, SEIC, SLDE 2-year daily bars | SLDE 364 rows (listed 2025-06-18), the rest 501 |
+| 4 (04:48:47–04:49:25) | TROW 2-year bars; EIKN bars 2026-10-01..2026-11-27; `/v3/reference/options/contracts` (KURA, expiries 2026-12-04..2026-12-24, strikes 6–11); daily bars for `O:KURA261218C00008000` and `O:KURA261218P00008000` | TROW 501; EIKN 41 rows (20-day average trading $2.661M, 2026-10-30..2026-11-27); KURA: 12 contracts, **all expire 2026-12-18** (no weekly before the event); call last traded 2026-11-27 (close 0.80, volume 101), put 2026-11-24 (close 0.70, volume 5) |
+| 5 (04:50:43–04:54:45) | `/stocks/filings/vX/form-4` (`transaction_code=P`, filing dates 2026-09-01..2026-11-27, no tickers); `/stocks/filings/8-K/vX/disclosures` (`tickers.any_of=COHQ,ALVO,JKHY,FOXA,MTDR`, from 2026-08-01); JKHY, MTDR, AOS 2-year bars | Form 4: 8,376 rows (1.5 MB compressed), top 40 clusters in `screens/2026-11-27-discrepancy-sweep/form4-clusters.csv`; 8-K: 44 rows; JKHY, MTDR, AOS 501 rows each |
+
+**How the bars were moved without pasting 6,000 closes:** each name's closes were joined to SPY's trading-day rank in SQL and returned as one string with a count, a sum and a position-weighted checksum; `mkbars.py` (scratch) rebuilt every file and re-computed all three before writing. Raw replies: `screens/2026-11-27-bars-2y-raw/`. All 13 matched (count, sum and checksum).
+
+**Two `search_endpoints` calls:** `I:VIX` index bars (`market="Indices"`: the path exists; our plan returns `NOT_ENTITLED`) and `/stocks/filings/vX/form-4` (`detail="more"`, to confirm `transaction_code` and `filing_date` ranges).
+
+**MetricDuck (no rate limit hit):** `get_stock_price` HCI, XZO, EIKN (dated closes cross-checked against Massive), JKHY and AOS 18-month windows 2021-11-26..2024-11-26 (5-year drawdowns); `screen_companies` (Facet B: ROIC ≥ 15%, FCF > 0, debt/equity ≤ 1: 90 matched; then the shortlist and the 6 LEGACY_REVALUE names); `get_metric_history` stock_comp TTM for 9 names; `search_companies` and `search_sec_filings` (COHQ: a fund share class, no operating company); `list_recent_filings` and `get_filing_section` ALVO (6-K 0001171843-26-007377); `get_xbrl_facts` EIKN shares (10-Q 0001193125-26-456835) and HCI noncontrolling interest; `get_filing_section` HCI segment table, liquidity, consolidation and equity footnote (10-Q 0001193125-26-449880); `get_metric_history` XZO total equity.
+
+**Web (JKHY ethics check, 5 searches):** FTC, CFPB, state attorneys general, bank regulators and SEC. Findings and links in `screens/2026-11-27-discrepancy-sweep/JKHY-ethics.md`.
