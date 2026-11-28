@@ -1,0 +1,39 @@
+{
+  "ticker": "EXAMPLE-HOLDCO",
+  "_note": "Made-up numbers to show the format of coverage/<TICKER>/sotp.json (read by tools/sotp_check.py, not by the engine). Replace every input with a sourced figure.",
+  "price": 30.0,
+  "price_date": "2026-11-24",
+  "shares_mn": 100.0,
+  "assets": [
+    {
+      "name": "80% stake in listed subsidiary",
+      "kind": "listed_stake",
+      "liquid": true,
+      "value_mn": {"bear": 1200.0, "base": 1600.0, "bull": 2000.0},
+      "tax_rate": 0.21,
+      "tax_basis_mn": 400.0,
+      "source": "example: stake shares x subsidiary close, bear/bull at -25%/+25%"
+    },
+    {
+      "name": "Holding-company net cash",
+      "kind": "net_cash",
+      "liquid": true,
+      "value_mn": {"bear": 300.0, "base": 300.0, "bull": 300.0},
+      "tax_rate": 0.0,
+      "source": "example: parent-only balance sheet"
+    },
+    {
+      "name": "Owned headquarters building",
+      "kind": "real_estate",
+      "liquid": false,
+      "value_mn": {"bear": 80.0, "base": 100.0, "bull": 120.0},
+      "tax_rate": 0.21,
+      "tax_basis_mn": 60.0,
+      "source": "example: appraisal"
+    }
+  ],
+  "holdco_discount": {"bear": 0.25, "base": 0.15, "bull": 0.05},
+  "holdco_costs_mn_per_year": 10.0,
+  "holdco_cost_multiple": 8.0,
+  "stub": {"name": "Core operating business", "metric": "EBIT", "value_mn": 150.0}
+}

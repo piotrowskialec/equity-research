@@ -10,9 +10,12 @@ Markdown report to paste into the handoff's "Today":
      options-implied move from the calendar, and events past their date but not yet scored.
   2. Buy-window movers and aging: the biggest shifts in gap to buy-below over the last 5 history
      dates (history.csv keeps the gap, not the window), and research age ranked by closeness to a buy.
-  3. Discovery lens ROI: staged / promoted / rejected / pruned per lens A-E.
+  3. Discovery lens ROI: staged / promoted / rejected / pruned per lens (facets A-H since 2026-11-28).
   4. Quality vs price: the 3 T1/T2 compounders closest to a buy, Prune-tier names, and chronically
      stale names (research older than 90 days, or WATCH on every history date for 60+ days).
+  5-8 (added 2026-11-28): the macro regime and 155-year analogs (tools/macro_regime.py), the asymmetry matrix
+     (tools/discrepancy.py watchlist), the base-rate findings (tools/base_rates.py) and the portfolio overlap and
+     crisis stress (tools/portfolio_stress.py), each run offline on the same root and the same as-of date.
 Every number comes from those files; an empty file prints "none yet", never an estimate. The as-of
 date defaults to the latest history.csv date, so the same files always give the same report.
 Writes nothing. Added 2026-11-28.
@@ -249,6 +252,67 @@ def section_quality(m):
     return L + [""]
 
 
+# 5-8. Integrated read-only tools (added 2026-11-28) ---------------------------------------------------
+
+def section_integrations(root, as_of):
+    import base_rates
+    import discrepancy
+    import macro_regime
+    import portfolio_stress
+    L = ["## 5. Macro regime and 155-year analogs", ""]
+    try:
+        hist = macro_regime.History()
+        ledger = macro_regime.read_ledger(root / "macro" / "snapshots.csv")
+        st = macro_regime.state(hist, ledger, as_of)
+        a = macro_regime.analogs(hist, st)
+        on = [k for k, v in st["flags"].items() if v]
+        s = a["summary"]
+        close = sorted((r for r in a["episodes"] if r.get("distance") is not None), key=lambda r: r["distance"])[:3]
+        L += [f"- Flags on: {', '.join(on) or 'none'}; active playbook: {', '.join(st['regimes']) or 'mixed (no tilt)'}.",
+              f"- Analogs ({' + '.join(a['active'])}): {s['n'] if s else 0} episode(s); median 3-yr CAGR "
+              f"{macro_regime.fmt_pct(s['median_c3'] if s else None, True)}, 10th percentile "
+              f"{macro_regime.fmt_pct(s['p10_c3'] if s else None, True)}, median worst fall "
+              f"{macro_regime.fmt_pct(s['median_mdd'] if s else None, True)}; closest eras: "
+              + (", ".join(macro_regime.mlabel(r["closest"]) for r in close) or "none") + "."]
+    except Exception as e:  # noqa: BLE001 - a fixture root without the archive still audits
+        L.append(f"- none yet ({type(e).__name__}: {e}).")
+    L += ["", "## 6. Asymmetry matrix (tools/discrepancy.py watchlist)", ""]
+    files = sorted((root / "watchlist" / "prices").glob("*.csv")) if (root / "watchlist" / "prices").exists() else []
+    files = [f for f in files if f.stem <= as_of.isoformat()]
+    if not (root / "coverage").exists() or not files:
+        L += ["- none yet (no coverage models or price files).", ""]
+    else:
+        day, rf, rows = discrepancy.watchlist(files[-1], root)
+        win = [x for x in rows if x["window"]["exists"]]
+        L.append(f"- {len(win)} of {len(rows)} name(s) with a buy window at the {day} closes: "
+                 + (", ".join(f"{x['ticker']} ({x['window']['low']:.2f}-{x['window']['high']:.2f})" for x in win) or "none") + ".")
+        L.append("- Closest by asymmetry gap (actual / required - 1): "
+                 + ", ".join(f"{x['ticker']} {x['gap']:+.1%}" for x in rows[:3] if x["gap"] is not None) + ".")
+        L.append("")
+    L += ["## 7. Base-rate and exit-ERP findings (tools/base_rates.py)", ""]
+    if not (root / "coverage").exists():
+        L += ["- none yet (no coverage models).", ""]
+    else:
+        _, findings = base_rates.audit(root=root, as_of=as_of)
+        lines = [f"- {t}: {f}" for t in sorted(findings) for f in findings[t]]
+        L += (lines or ["- none."]) + [""]
+    L += ["## 8. Portfolio overlap and crisis stress (tools/portfolio_stress.py)", ""]
+    if not (root / "coverage").exists() or not files:
+        L += ["- none yet (no coverage models or price files).", ""]
+    else:
+        b = portfolio_stress.build(files[-1], root)
+        names = b["names"]
+        port = {t["name"]: sum(n["weight"] * max(-1.0, n["beta"] * t["fall"]) for n in names) for t in b["templates"]}
+        bad = sum(n["weight"] * n["bad"] for n in names)
+        L.append(f"- Book: {'hypothetical (no positions)' if b['hypothetical'] else 'positions.md'}, {len(names)} name(s), "
+                 f"{sum(n['weight'] for n in names):.0%} weight; engine Bad cases cost {bad:.1%}.")
+        L.append("- Crisis templates (portfolio loss): " + "; ".join(f"{k} {v:.1%}" for k, v in port.items()) + ".")
+        assumed = sum(1 for n in names if n["beta_assumed"])
+        L.append(f"- Betas assumed 1.0 for {assumed} of {len(names)} name(s) (not enough local closes).")
+        L.append("")
+    return L
+
+
 def audit(root=ROOT, as_of=None):
     root = pathlib.Path(root)
     history = rows(root / "watchlist" / "history.csv")
@@ -265,6 +329,7 @@ def audit(root=ROOT, as_of=None):
          "*From the repo's CSVs only (tools/calibration_audit.py); no estimates. Research only, not advice.*", ""]
     L += section_events(ev) + section_movers(mv) + section_lenses(rows(root / "watchlist" / "discovery_log.csv"))
     L += section_quality(q)
+    L += section_integrations(root, as_of)
     return "\n".join(L)
 
 

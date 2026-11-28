@@ -18,12 +18,45 @@ limits:
   max_per_company: 0.05                 # share of portfolio at cost
   max_per_single_event_company: 0.02    # value hinges on one trial or FDA decision
   max_all_single_event_companies: 0.10
-  min_market_value_usd_mn: 500
-  min_daily_trading_usd_mn: 5
+  min_market_value_usd_mn: 500          # Core Tier
+  min_daily_trading_usd_mn: 5           # Core Tier, 20-day average
+  # Small-Cap Discrepancy Tier (added 2026-11-28, user brief): $200M-$500M market value and $1M-$5M 20-day
+  # average trading. Same gates, same ethics; a model sets "small_cap": true and engine/common.decide caps its
+  # size at min(the normal or single-event limit, max_per_small_cap_company).
+  small_cap_min_market_value_usd_mn: 200
+  small_cap_min_daily_trading_usd_mn: 1
+  max_per_small_cap_company: 0.02
 
 universe:
-  sectors: [biotech, financials, growth]
+  # Expanded 2026-11-28 (user brief) from [biotech, financials, growth] to every US equity facet. The hard
+  # "< 15% revenue growth is out" rule is gone: >= 15% stays labelled growth, and a slower durable business is
+  # a compounder or a cyclical, judged by the same 3-year engine and the same 15% expected / 5% compounded /
+  # strict Gate 4 hurdles. Every exclusion below is unchanged.
+  sectors: [growth, compounder, financial, biotech, cyclical, real_assets, special_situation]
+  gics_map:                             # the 11 GICS sectors -> the facet a name usually starts in (check per name)
+    Information Technology: [growth, compounder]
+    Communication Services: [growth, compounder]
+    Consumer Discretionary: [growth, compounder, cyclical]
+    Consumer Staples: [compounder]       # tobacco stays excluded
+    Health Care: [biotech, growth, compounder]
+    Financials: [financial]              # predatory or payday lending stays excluded
+    Industrials: [compounder, cyclical]  # controversial weapons stay excluded
+    Materials: [cyclical]
+    Energy: [cyclical]
+    Real Estate: [real_assets]
+    Utilities: [real_assets]
+    Special Situations: [special_situation]   # spin-offs, holding companies, sum-of-parts, net-cash stubs
+  engine_types:                         # facet -> the engine model that values it
+    growth: growth
+    compounder: growth
+    financial: financial                 # capital-light financials (asset managers, exchanges): growth
+    biotech: biotech
+    cyclical: growth                     # on 5-year normalized owner FCF, never peak margins
+    real_assets: real_asset
+    special_situation: growth            # plus tools/sotp_check.py for the separable assets
   growth_definition: revenue growth >= 15% in each of the last two trailing-twelve-month periods (latest TTM vs a year earlier, and that vs a year before); fiscal years are shown for context only
+  compounder_definition: revenue growth < 15% with a durable business (5-year FCF after stock pay positive every year); valued like growth, with no growth exemption anywhere
+  cyclical_definition: industrials, materials, energy and homebuilders; valued on 5-year normalized owner FCF, and a TTM margin above 1.35x its 5-year median is a peak-margin trap
   never: [gambling, predatory or payday lending, tobacco, controversial weapons]
   never_tickers: [BRK.A, BRK.B, COST, LLY]
   deceptive_practice_lookback_years: 3

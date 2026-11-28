@@ -13,6 +13,11 @@ from engine.common import decide, load_config, summarize
 EXAMPLES = pathlib.Path(__file__).resolve().parent.parent / "engine" / "examples"
 
 
+def engine_examples():
+    """Every engine model example. sotp-*.json is read by tools/sotp_check.py, not the engine (added 2026-11-28)."""
+    return [f for f in sorted(EXAMPLES.glob("*.json")) if not f.name.startswith("sotp-")]
+
+
 class Summary(unittest.TestCase):
     def test_certain_outcome(self):
         r = summarize(100, {"only": {"prob": 1.0, "price": 133.1}})
@@ -289,7 +294,7 @@ class SkillAudit(unittest.TestCase):
         self.assertTrue(any(w.startswith("CRITICAL") for w in financials.warnings(c, scen, rows)))
 
     def test_multiples_20pct_lower_is_computed_and_worse(self):
-        for f in EXAMPLES.glob("*.json"):
+        for f in engine_examples():
             with self.subTest(f.name):
                 _, _, r = run(json.loads(f.read_text()))
                 m = r["multiples_20pct_lower"]
@@ -778,7 +783,7 @@ class ReportTools(unittest.TestCase):
 
 class Examples(unittest.TestCase):
     def test_all_examples_run(self):
-        for f in EXAMPLES.glob("*.json"):
+        for f in engine_examples():
             with self.subTest(f.name):
                 _, _, r = run(json.loads(f.read_text()))
                 self.assertTrue(math.isfinite(r["expected_return_per_year"]))

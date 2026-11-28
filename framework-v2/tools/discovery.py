@@ -1,6 +1,7 @@
 """Discovery log: every name a Discovery Hunt (Tier 2 lens) looked at, and what became of it.
 
     python3 tools/discovery.py seen TICKER [TICKER ...]     run BEFORE a lens screens anything
+    python3 tools/discovery.py facets                         the eight facets A-H
     python3 tools/discovery.py add 'date,lens,ticker,market_cap_mn,status,primary_signal,reason,screen_query'
 
 `watchlist/discovery_log.csv` (CRLF) is append-only: a name's history is every row for it, newest
@@ -30,7 +31,23 @@ from compounder import csv_shape_problems  # noqa: E402
 PATH = ROOT / "watchlist" / "discovery_log.csv"
 FIELDS = ["date", "lens", "ticker", "market_cap_mn", "status", "primary_signal",
           "rejection_or_kill_reason", "screen_query"]
-LENSES = ("A", "B", "C", "D", "E")
+# Facets A-H since 2026-11-28 (watchlist/DAILY_ROUTINE.md step 5, Tier 2). A-E stay valid letters, so any row written
+# under the old A-E lenses still validates; the old lens methods live on inside the facets (see FACET_NAMES).
+LENSES = ("A", "B", "C", "D", "E", "F", "G", "H")
+FACET_NAMES = {
+    "A": "High-growth and hidden-segment compounders (>= 15% revenue growth)",
+    "B": "Mature quality, GARP and buyback cannibals (< 15% growth; -20% to -40% drawdown sweet spot)",
+    "C": "Financials (banks, insurers, exchanges, asset managers)",
+    "D": "Trough-cycle industrials, materials, energy and homebuilders (5-year normalized owner FCF)",
+    "E": "REITs, infrastructure and regulated utilities (engine/real_assets.py)",
+    "F": "Clinical biotech and life-science catalysts (cash floor, 3-12 month readout)",
+    "G": "Special situations, spin-offs, sum-of-parts (tools/sotp_check.py) and $200M-$500M small caps (2% cap)",
+    "H": "Full-market anomaly intersection (dislocation_sql.py x Form 4 cluster buys x AI-tagged 8-Ks x filing signals)",
+}
+# The pre-2026-11-28 lenses and where their method now runs (no log rows used them).
+OLD_LENSES = {"A": "Hidden Segment Inflection -> facet A", "B": "Filing signal plus cluster insider buying -> facet H",
+              "C": "Ecosystem adjacency -> a method inside any facet", "D": "Dislocated quality compounders -> facets B and H",
+              "E": "Secular bottleneck and pricing power -> facet B"}
 STATUSES = ("staged", "promoted", "rejected", "pruned")
 NEEDS_REASON = ("rejected", "pruned")
 
@@ -114,6 +131,10 @@ def add(line, path=PATH, master=None):
 
 
 def main(argv):
+    if len(argv) == 2 and argv[1] == "facets":
+        for k, v in FACET_NAMES.items():
+            print(f"{k}: {v}")
+        return 0
     if len(argv) < 3 or argv[1] not in ("seen", "add"):
         sys.exit(__doc__)
     if argv[1] == "seen":

@@ -5,7 +5,7 @@
 Research for an ethical investor, not a gambler. Research and education only: nothing here places orders, connects to a broker or is investment advice.
 
 ## Objective
-Find **biotech, financial and growth stocks** worth owning **before** their next earnings report, trial result or FDA decision, and value them **3 years out**.
+Find stocks in **every US equity facet** (growth, compounders, financials, biotech, cyclicals, real assets, special situations; widened 2026-11-28 from biotech, financial and growth) worth owning **before** their next earnings report, trial result or FDA decision, and value them **3 years out**.
 
 - Buy only when the expected return is at least **15% a year** and the worst case is survivable.
 - Being early means knowing the event date and what the price already assumes, then acting only on evidence. It does not mean guessing outcomes.

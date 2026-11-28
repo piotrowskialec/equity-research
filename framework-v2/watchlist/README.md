@@ -10,7 +10,7 @@ Every name we have ever researched, re-priced each trading day through the engin
 | `DAILY_ROUTINE.md` | The daily routine, steps 0–9, and its rules (single source of truth) | Us, by hand, when the routine changes |
 | `history.csv` | One row per valued name per day: price, buy-below, trim-above, returns, rating, gap | `tools/daily_watch.py` (append only; never edit a row) |
 | `compounder_scores.csv` | Business quality, separate from price: five North Star subscores, total, tier (T1-Generational ≥ 80 … Prune < 50, or Unscored), kill switches, source. One row per score, newest last | `tools/compounder.py add` only (append only; it computes total and tier) |
-| `discovery_log.csv` | Every name a discovery lens judged: date, lens A–E, market value, staged / promoted / rejected / pruned, signal, reason, screen | `tools/discovery.py add` only (append only); check it first with `tools/discovery.py seen` |
+| `discovery_log.csv` | Every name a discovery facet judged: date, lens (facet A–H since 2026-11-28), market value, staged / promoted / rejected / pruned, signal, reason, screen | `tools/discovery.py add` only (append only); check it first with `tools/discovery.py seen` |
 
 Levels are never typed: `tools/daily_watch.py` re-runs each `coverage/<TICKER>/model.json` with only the price and date replaced.
 
@@ -22,7 +22,7 @@ Levels are never typed: `tools/daily_watch.py` re-runs each `coverage/<TICKER>/m
 | `NOT_ENOUGH_EVIDENCE` | Looked at; a key fact is missing | Price and dated events only |
 | `CANDIDATE` | Found by a screen, not valued | Price and dated events only |
 | `LEGACY_REVALUE` | Old 10/30-year memo; still in the universe | Price only; re-value on 3 years |
-| `OUT_OF_UNIVERSE` | Fails a universe rule (growth, size, listing) | Kept for the record; recheck growth each quarter |
+| `OUT_OF_UNIVERSE` | Fails a universe rule (size, trading, listing; growth below 15% stopped being one on 2026-11-28) | Kept for the record; recheck each quarter |
 | `EXCLUDED` | Fails a hard rule (trading floor, takeover, banned category) | Kept for the record |
 
 ## Daily routine (after the US close)
@@ -31,7 +31,7 @@ Scheduled: weekdays at 6:17pm New York time, as the scheduled task "Equity resea
 **The routine itself lives in [`DAILY_ROUTINE.md`](DAILY_ROUTINE.md), the single source of truth** (moved there 2026-11-28). It holds:
 - the North Star's 5 compounder criteria;
 - connector and data discipline: New York dates, Massive and MetricDuck rules, idempotency, CRLF;
-- steps 0–9: closes, run, filing sweep and alert triage, the priority ladder with discovery lenses A–E, dual-track learning, weekly calibration, handoff sections, and the verification gate.
+- steps 0–9: closes, run, filing sweep and alert triage, the priority ladder with the 8-facet discovery rotation (A–H), dual-track learning, weekly calibration, handoff sections, and the verification gate.
 
 Other notes refer to its step numbers. Don't copy steps back here; change them there.
 

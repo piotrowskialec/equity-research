@@ -1,18 +1,19 @@
 """Run a company file: python3 -m engine <company.json> [out.csv]
 
-The file's "type" picks the model: "growth", "financial" or "biotech".
+The file's "type" picks the model: "growth", "financial", "biotech" or "real_asset" (REITs, infrastructure,
+regulated utilities; added 2026-11-28).
 """
 import csv
 import json
 import sys
 
-from . import biotech, financials, growth
+from . import biotech, financials, growth, real_assets
 from .common import HORIZON, decide, load_config, summarize
 
-MODELS = {"growth": growth, "financial": financials, "biotech": biotech}
+MODELS = {"growth": growth, "financial": financials, "biotech": biotech, "real_asset": real_assets}
 
 
-STRESS_KEYS = {"growth": "multiple_y3", "financial": "price_to_book_y3"}
+STRESS_KEYS = {"growth": "multiple_y3", "financial": "price_to_book_y3", "real_asset": "price_to_affo_y3"}
 
 
 def stressed(c, factor=0.8):
@@ -102,8 +103,15 @@ def main(argv):
     for name, ok, why in d["gates"]:
         print(f"  [{'pass' if ok else 'FAIL'}] {name}: {why}")
     print(f"  Buy window: {d['buy_window']['why']}")
-    print(f"  Size limit {d['max_size']:.0%} ({'single-event' if d['single_event'] else 'normal'}); "
+    kind = "single-event" if d["single_event"] else "normal"
+    if d.get("small_cap"):
+        kind += ", small-cap tier"
+    print(f"  Size limit {d['max_size']:.0%} ({kind}); "
           f"worst case at that size costs the portfolio {d['portfolio_loss_at_worst']:.1%}")
+    if c["type"] == "real_asset":
+        print(f"\nAFFO per share now {c['affo_per_share0']:.2f}; P/AFFO now {detail[0]['price_to_affo_start']:.1f}x; "
+              f"net debt / EBITDA {c.get('net_debt_to_ebitda', 'MISSING')}"
+              + (f"; price / NAV {c['price'] / c['nav_per_share']:.2f}" if c.get("nav_per_share") else ""))
     if c["type"] == "biotech":
         print(f"\nCatalyst success chance: {detail['catalyst_success_chance']:.0%}; "
               f"cash runway now: {detail['runway_quarters_now']:.1f} quarters; "

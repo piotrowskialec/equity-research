@@ -243,7 +243,8 @@ class DiscoveryLog(unittest.TestCase):
 
     def test_row_rules(self):
         self.assertEqual(discovery.validate_row(dict(self.GOOD), MASTER), [])
-        cases = [({"lens": "F"}, "lens"), ({"status": "maybe"}, "status"), ({"date": "12/01/2026"}, "date"),
+        cases = [({"lens": "I"}, "lens"),   # A-H are facets since 2026-11-28; I is not
+                  ({"status": "maybe"}, "status"), ({"date": "12/01/2026"}, "date"),
                  ({"rejection_or_kill_reason": ""}, "needs rejection"), ({"market_cap_mn": "big"}, "not a number"),
                  ({"screen_query": ""}, "screen_query"), ({"status": "promoted", "ticker": "NEW"}, "not in watchlist")]
         for change, msg in cases:

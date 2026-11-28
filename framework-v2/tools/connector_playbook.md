@@ -5,7 +5,7 @@
 ## Rules for every call
 - **Confirm first.** Massive: `search_endpoints(query=...)` or `search_endpoints(path=...)` before using any path not listed here. Record the path and the result in that day's `logs/<date>/connectors.md`.
 - **Share classes:** query Massive with a dot (`BRK.B`); write files with the `master.csv` symbol (dash).
-- **Workspace:** one `store_as` workspace handle for the whole run. It is SQLite with a 64 MB cap, so `DROP TABLE <name>` in `query_data` once a large table (grouped bar, Form 4 screen) has been read.
+- **Workspace:** one `store_as` workspace handle for the whole run. It is SQLite; on 2026-11-28 it reported **32.0 MB compressed / 250 MB uncompressed** as its cap (older notes said 64 MB). `query_data(action="drop_table", table=<name>)` once a large table (grouped bar, Form 4 screen) has been read.
 - **Rate:** about 5 Massive calls a minute (rule 20). Batch, then wait.
 - **Quote, don't infer:** an AI-tagged category or a MetricDuck signal is a lead, not a fact. Read the `supporting_text` or the filing section before classifying anything Thesis-Breaking.
 
@@ -38,6 +38,21 @@ A prior quarter's guidance and actuals are in that quarter's earnings 8-K: `list
 | Insider Transactions (Form 4) | `GET /stocks/filings/vX/form-4` (`tickers`, `transaction_code`, `filing_date`) | Single trades. US-wide open-market buys: `transaction_code=P`, `filing_date.gte=<date>`, no `tickers` (checked 2026-11-28) |
 | Form 3 / Form 5 | `/stocks/filings/vX/form-3`, `/stocks/filings/vX/form-5` | Initial ownership, annual statements (catalog-listed; first use: confirm and log) |
 | Built-in functions | `apply` on `call_api`: `bs_delta`, `bs_vega`, `bs_gamma`, `bs_theta`, `bs_price`, `sharpe_ratio`, `sortino_ratio` | Computed locally on returned rows |
+
+| Daily Market Summary (grouped bars) | `GET /v2/aggs/grouped/locale/us/market/stocks/{date}` | Step 2 closes; step 2b pulse; Facet H radar. Reply fields `T, c, h, l, n, o, otc, t, v, vw` (no previous close). **Stored** columns are `T, v, vw, o, c, h, l, t_2, n`: `t` becomes `t_2` (SQLite names are case-insensitive) and `otc` is absent. 2026-11-27: 12,468 rows, 535.4 KB compressed (checked 2026-11-28) |
+
+### Federal Reserve Economy endpoints (on our plan; checked 2026-11-28, `../logs/2026-11-27/connectors.md`)
+Each confirmed with `search_endpoints(market="Economy")`, then one `limit=2`, `sort=date.desc` call. All five returned data; none was `NOT_ENTITLED`. Params on all five: `date` (with `.gt/.gte/.lt/.lte`, and `.any_of` except funding), `limit`, `sort`.
+
+| Endpoint | Path | Fields returned (exact) | Seen on 2026-11-28 |
+|---|---|---|---|
+| Treasury Yields | `/fed/v1/treasury-yields` | `date, yield_1_month, yield_3_month, yield_1_year, yield_2_year, yield_5_year, yield_10_year, yield_30_year` | daily; latest 2026-11-25 (10Y 4.85, 2Y 4.61, 3M 4.34) |
+| Inflation | `/fed/v1/inflation` | `date, cpi, cpi_core, pce, pce_core, pce_spending` (+ `cpi_year_over_year` only on rows up to 2025-04) | monthly, rows dated the 1st; latest 2026-10-01; 2025-10-01 has no `cpi`/`cpi_core` |
+| Inflation Expectations | `/fed/v1/inflation-expectations` | `date, model_1_year, model_5_year, model_10_year, model_30_year, market_5_year, market_10_year, forward_years_5_to_10` | monthly; the `market_*` and `forward_*` fields blank on 2026-11-01 |
+| Labor Market | `/fed/v1/labor-market` | `date, unemployment_rate, labor_force_participation_rate, avg_hourly_earnings, job_openings` | monthly; `job_openings` blank on 2026-10-01; 2025-10-01 has no unemployment rate |
+| Funding Conditions | `/fed/v1/funding-conditions` | up to 21 fields: `effective_fed_funds_rate, interest_on_reserve_balances, fed_funds_target_upper, fed_funds_target_lower, secured_overnight_financing_rate, sofr_volume, sofr_25th_percentile, sofr_75th_percentile, overnight_bank_funding_rate, obfr_volume, obfr_25th_percentile, obfr_75th_percentile, effective_fed_funds_volume, tri_party_general_collateral_rate, tri_party_general_collateral_volume, tgcr_25th_percentile, tgcr_75th_percentile, fed_overnight_reverse_repo_treasury_amount, fed_overnight_repo_treasury_amount, nonfinancial_commercial_paper_90d_rate, financial_commercial_paper_90d_rate` | daily; IORB is posted for days **after** the market date (2026-11-29, -30); SOFR and CP absent on Thanksgiving week rows; CP has source gaps |
+
+**Two reply behaviours the parser relies on:** (1) a column empty on every returned row is **dropped** from the CSV, so every field is optional; (2) rows can be dated after the market date, so `tools/macro_regime.py` never uses a row after its as-of date. Save replies only with `python3 tools/macro_regime.py record <endpoint> <file>` (append-only CRLF ledger `macro/snapshots.csv`; a repeated value is skipped, a revision is appended and wins).
 
 ### Not on our plan (NOT_ENTITLED on 2026-11-28)
 | Endpoint | Path |
@@ -73,5 +88,15 @@ A prior quarter's guidance and actuals are in that quarter's earnings 8-K: `list
 3. Where the event will show in filings: the 8-K sweep with `clinical_trial_results`, `regulatory_decision` and `material_litigation`, from the event date on.
 4. Name whose value hangs on one event: size at most 2% (rule in `../CLAUDE.md`), whatever the options say.
 
+### Step 1b: macro snapshot (weekly, and on Fed / CPI / jobs release days)
+1. Five calls, one per Economy endpoint above, `sort=date.desc`. Small limits cover the regime maths: treasury-yields `limit=2` plus one `date.lte=<a year back>` `limit=1` (the 12-month change); inflation `limit=25` (YoY and its 12-month change); labor-market `limit=15` (Sahm rule); inflation-expectations and funding-conditions `limit=2` (add `date.lte=<market date>` for funding so the future-dated IORB rows don't crowd out SOFR and CP).
+2. Save each reply text to a file and `record` it (above). Then `python3 tools/macro_regime.py` (no calls).
+
+### Step 2b: daily market pulse (1 extra call)
+After step 2's `grouped` table, store the previous session as `grouped_prev`, run the two queries from `python3 tools/dislocation_sql.py pulse`, then drop both tables. Checked live on 2026-11-28 (2026-11-27 vs 2026-11-25): 5,118 liquid names, 51 down ≥ 8%, 204 up ≥ 8%, median +1.23%; extreme air-pockets with a liquid baseline: none.
+
+### Facet H: full-market anomaly radar (weekly)
+`python3 tools/dislocation_sql.py budget --tables 21` first (21 grouped bars ≈ 11 MB compressed), then store today plus the last 20 sessions (`g_<date>` tables, about 4 minutes at 5 calls a minute), run `python3 tools/dislocation_sql.py full --today g_<today> --history g_<prev>,...` (newest first), and intersect the hits with one US-wide Form 4 call (`transaction_code=P`), the 8-K Disclosures sweep and MetricDuck `screen_filing_signals`. Drop every table afterwards. Hits are leads: a name counts only once its cause is cited.
+
 ### Step 7: weekly calibration
-`python3 tools/calibration_audit.py` (no calls). Its hit-rate section compares realized moves with implied moves only where `events/calendar.csv` recorded one. A `MISSING` implied move shows as n/a.
+`python3 tools/calibration_audit.py` (no calls). Its hit-rate section compares realized moves with implied moves only where `events/calendar.csv` recorded one. A `MISSING` implied move shows as n/a. Sections 5–8 add the macro regime, the asymmetry matrix, the base-rate findings and the portfolio stress, all offline.

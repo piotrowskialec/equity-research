@@ -21,10 +21,10 @@ Run everything from `framework-v2/` (`cd framework-v2`): every path below is rel
 Save each pull to `sources.md` or `prices.csv` as it arrives.
 
 ## 1. Check the name is allowed (stop and say why if any fails)
-- **In the universe:** an allowed sector (`config/framework.yaml` `universe.sectors`). For growth names, revenue growth ≥ 15% in each of the last two trailing-twelve-month periods (`get_metric_history(ticker, "revenues", "TTM", window=9)`).
+- **In the universe:** an allowed facet (`config/framework.yaml` `universe.sectors`: growth, compounder, financial, biotech, cyclical, real_assets, special_situation; widened 2026-11-28). Growth means revenue growth ≥ 15% in each of the last two trailing-twelve-month periods (`get_metric_history(ticker, "revenues", "TTM", window=9)`). A slower durable business is a compounder (or a cyclical) and clears the same 15% / 5% / strict Gate 4 hurdles: growth is a label, no longer a gate.
 - **Banned categories and tickers** in `config/framework.yaml` (`universe`).
-- **Size:** market value ≥ $500M at the latest close.
-- **Trading:** average daily value ≥ $5M over the last 20 trading days (Massive daily bars, volume × VWAP).
+- **Size:** market value ≥ $500M at the latest close (Core Tier), or $200M–$500M (Small-Cap Discrepancy Tier).
+- **Trading:** average daily value ≥ $5M over the last 20 trading days (Massive daily bars, volume × VWAP), or $1M–$5M for the Small-Cap Tier. A Small-Cap Tier name sets `"small_cap": true` in `model.json`: the engine caps its size at 2%; every gate is the same.
 - **Deceptive practice in the last 3 years.** Do every search below and write each one in the `sources.md` ethics table, even when nothing is found. A row says where you looked, the search words and the date. One combined search for several regulators does not count (NMIH, 2026-11-25: the FTC search was skipped that way).
   1. **The 10-K/10-Q legal note** (`get_filing_section(..., "legal_proceedings")` and the contingencies note). List every regulator it names, **foreign ones included** (MSFT: the Irish Data Protection Commission).
   2. **SEC:** web search `"<company name>" site:sec.gov litigation OR "administrative proceeding"`.
@@ -58,7 +58,10 @@ Save each pull to `sources.md` or `prices.csv` as it arrives.
 | has no approved product, or one drug or trial drives most of its value | `biotech` |
 | has an approved product but still burns cash | `biotech`, with the approved drug at stage `approved` and `years_to_approval: 0`, plus the pipeline |
 | has an approved product and positive FCF after stock pay | `growth` |
-| anything else | `growth` |
+| is a REIT, infrastructure owner or regulated utility (AFFO drives value) | `real_asset` |
+| is a cyclical: industrial, materials, energy, homebuilder | `growth` on **5-year normalized** owner FCF (never TTM); a TTM margin above 1.35x its 5-year median is a peak-margin trap: build the Bad case on trough margins |
+| is a holding company, spin-off or net-cash stub (the parts are worth more than one multiple says) | `growth` or `financial` for the operating stub, plus `coverage/<T>/sotp.json` and `python3 tools/sotp_check.py coverage/<T>`; keep `hold_reason` until the report quotes its output |
+| anything else (compounders included) | `growth` |
 
 The growth model refuses to price a year with FCF ≤ 0 (critical warning). If any scenario has FCF ≤ 0 in year 3, the company belongs in `biotech` or needs a different method: say so.
 
@@ -136,6 +139,8 @@ Check each scenario hangs together. A Bad case with weak demand but capex still 
 - Growth: `shares_mn`, `net_debt_mn` (negative = net cash), `revenue0_mn`, `fcf0_mn` (after stock pay); per scenario `growth_y1`, `growth_y3`, `margin_y3`, `multiple_y3`, `share_change`.
 - Financial: `tangible_book_per_share`, `payout_ratio`; per scenario `roe_y1`, `roe_y3`, `price_to_book_y3`, `share_change`.
 - Biotech: `shares_mn`, `cash_mn`, `burn_per_year_mn`, `drugs` (each with `stage`, `peak_sales_mn`, `years_to_approval`, `cost_after_year3_mn`, plus `chance` and `chance_source` only when overriding the industry rate), `catalyst` (`drug`, `date`), `market` scenarios.
+- Real asset: `affo_per_share0` (TTM, from the company's AFFO reconciliation), `payout_ratio` (dividends ÷ AFFO; above 1.0 is a critical warning), `net_debt_to_ebitda` (required; above 7x needs `leverage_note`), optional `nav_per_share`; per scenario `affo_growth_y1`, `affo_growth_y3` (growth of TOTAL AFFO), `price_to_affo_y3`, `share_change` (per-share AFFO grows by (1 + total growth) ÷ (1 + share_change) − 1). Format: `engine/examples/real-asset-example.json`.
+- Any type: `small_cap: true` for the Small-Cap Tier (default false).
 
 **Never put targets** (buy or trim returns) in a model file: the engine refuses them. They live in `config/framework.yaml`.
 
@@ -162,6 +167,8 @@ The engine prints the scenarios, expected and compounded return, chance of loss,
 7. implied move known before a near event (an event dated before the price date fails: record its outcome and date the next one)
 
 If a gate fails because an input is wrong, fix the input and say so in `sources.md`. Never fix it by bending the inputs toward a BUY.
+
+**Then run the base-rate audit:** `python3 tools/base_rates.py <TICKER>` (no network). It tests the year-3 exit against the live 10-year yield (an FCF yield below r_f − 1% in Expected or Strong needs > 15% year-3 growth; a financial exit more than 25% above the Gordon-fair P/TBV), the Expected revenue CAGR against the Base Rate Book's size class (top-decile persistence is a FLAG), FCF margin expansion of +500bp or more, and how much of the expected value the Strong case supplies. Answer every WARNING and FLAG in the report; a top-decile FLAG also needs a line in `sources.md` starting "Base rate:" saying why this company beats it. The audit never changes a gate, and an answer never loosens an input.
 
 **Buy window.** The engine also prints the prices at which the three price gates (buy-below, compounded floor, drawdown) pass together. "No price passes" means the Bad case is too mild to stay as bad as the real drawdown at any price that also returns 15%: say so in the report. The stock cannot become a BUY by falling; only new evidence or a rebuilt Bad case can change that. This is deliberate: the user chose (2026-11-26) to keep gate 4 strict. Never loosen a Bad case to open a window; rebuild it only for a reason that has nothing to do with the result, and log it.
 

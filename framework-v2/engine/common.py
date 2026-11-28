@@ -161,7 +161,8 @@ def decide(c, result, warnings, cfg, today=None):
          (model fields "next_event_date" and "implied_move"); an event dated before the price
          date fails: its outcome must be recorded and the next event dated (added 2026-11-28:
          a past event with a stale implied_move used to pass)
-    Also returns the size limit and what the worst case would cost the portfolio.
+    Also returns the size limit (capped for "small_cap": true models) and what the worst case would cost the
+    portfolio.
     """
     t, lim = cfg["targets"], cfg["limits"]
     today = today or ny_today()  # New York date, not UTC (fixed 2026-11-28)
@@ -212,8 +213,14 @@ def decide(c, result, warnings, cfg, today=None):
 
     single = bool(c.get("single_event", c["type"] == "biotech"))
     max_size = lim["max_per_single_event_company"] if single else lim["max_per_company"]
+    # Small-Cap Discrepancy Tier (added 2026-11-28): a model with "small_cap": true ($200M-$500M market value,
+    # $1M-$5M average daily trading) is capped at max_per_small_cap_company. Omitted means False, so no existing
+    # model's size changes. It changes no gate.
+    small = bool(c.get("small_cap", False))
+    if small:
+        max_size = min(max_size, lim.get("max_per_small_cap_company", max_size))
     rating = "BUY" if all(ok for _, ok, _ in gates) else "WATCH"
-    return {"rating": rating, "gates": gates, "single_event": single, "max_size": max_size,
+    return {"rating": rating, "gates": gates, "single_event": single, "small_cap": small, "max_size": max_size,
             "portfolio_loss_at_worst": max_size * result["worst_total_return"],
             "buy_window": buy_window(c, result, cfg)}
 

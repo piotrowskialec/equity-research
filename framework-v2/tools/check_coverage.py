@@ -29,10 +29,11 @@ Once per run, not per folder (added 2026-11-28):
  11. watchlist/compounder_scores.csv: exact header, CRLF, a row for every master.csv ticker and none
      for a ticker not in it, valid tiers, total_score = the sum of the five subscores, the tier the
      total earns, at least 2 kill switches and a source for every scored row, blanks when Unscored;
- 12. watchlist/discovery_log.csv: exact header, CRLF, lens A-E, a valid status, a reason for every
+ 12. watchlist/discovery_log.csv: exact header, CRLF, lens A-H, a valid status, a reason for every
      rejected or pruned row, every promoted ticker in master.csv;
- 13. the CRLF files (master.csv, history.csv, events/calendar.csv, events/scorecard.csv) end every
-     line in CRLF (rule 30).
+ 13. the CRLF files (master.csv, history.csv, events/calendar.csv, events/scorecard.csv, and since 2026-11-28
+     macro/snapshots.csv and portfolio/risk_tags.csv) end every line in CRLF (rule 30); the macro ledger's header,
+     endpoints, dates, numeric values and sources are valid.
 Prints each discrepancy; exit code 1 if any. Added 2026-11-25: watchlist rows, report titles and
 drawdowns were typed by hand and nothing checked them against the engine.
 """
@@ -271,7 +272,8 @@ def check(ticker, watch, master=None, calendar=None):
     return out
 
 
-CRLF_FILES = ("watchlist/master.csv", "watchlist/history.csv", "events/calendar.csv", "events/scorecard.csv")
+CRLF_FILES = ("watchlist/master.csv", "watchlist/history.csv", "events/calendar.csv", "events/scorecard.csv",
+              "macro/snapshots.csv", "portfolio/risk_tags.csv")   # last two added 2026-11-28
 
 
 def crlf_problems(path):
@@ -292,6 +294,9 @@ def check_ledgers(master, root=ROOT):
     for f in CRLF_FILES:
         if (root / f).exists():
             out += [f"{f}: {p}" for p in crlf_problems(root / f)]
+    import macro_regime
+    out += [f"macro/snapshots.csv: {p}" for p in macro_regime.ledger_problems(root / "macro" / "snapshots.csv")
+            if "CRLF" not in p]                       # CRLF is reported once, above
     return out
 
 

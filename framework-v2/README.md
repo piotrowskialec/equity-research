@@ -1,12 +1,13 @@
 # Equity research: 3-year, event-aware
 
-Finds biotech, financial and growth stocks worth owning before their next earnings report, trial result or FDA decision, and values them 3 years out. Rules: [`CLAUDE.md`](CLAUDE.md). Numbers: [`config/framework.yaml`](config/framework.yaml).
+Finds stocks in any US equity facet (growth, compounder, financial, biotech, cyclical, real assets, special situations) worth owning before their next earnings report, trial result or FDA decision, and values them 3 years out. Rules: [`CLAUDE.md`](CLAUDE.md). Numbers: [`config/framework.yaml`](config/framework.yaml).
 
 ## Folders
 ```
 CLAUDE.md               Rules
 config/framework.yaml   Targets, limits, allowed sectors, data sources
-engine/                 The models (growth, financial, biotech, earnings tools) + examples/
+engine/                 The models (growth, financial, biotech, real_asset, earnings tools) + examples/ (sotp-example.json is for tools/sotp_check.py)
+macro/snapshots.csv     Massive /fed/v1 replies, one row per (date, endpoint, field); CRLF, append-only, written by macro_regime.py record
 tests/                  Checks the models against hand-worked answers
 .claude/skills/         valuation-3y: how to build a company report
 .claude/agents/         market-scanner, fundamentals-analyst, risk-analyst, report-writer
@@ -43,6 +44,12 @@ tools/check_daily.py      Daily: fails unless the report is filled, mistakes are
 tools/sync_watchlist.py   Rewrites portfolio/watchlist.md rated rows and events/calendar.csv views from the engine
 tools/update_report.py    Dated update report when only a model's Bad case (or no scenario) changed; never overwrites
 tools/report_pdf.py       Render a company report to PDF (after the checks pass)
+tools/macro_regime.py     5-axis macro regime with historical percentiles, 155-year forward analogs (episodes, not months), regime-to-facet playbook; `record` saves Fed replies
+tools/base_rates.py       Exit FCF yield vs the live 10Y, Gordon-fair P/TBV, Base Rate Book size buckets, margin and skew checks (advisory)
+tools/discrepancy.py      `watchlist`: asymmetry matrix (E[V3]/Bad vs 1.15^3/(1+dd)); `triage`: 0-100 discrepancy score for facet A-H candidates
+tools/dislocation_sql.py  Full-market SQL for Massive grouped bars (air-pockets, washouts, breakouts, breadth), validated on sqlite3
+tools/sotp_check.py       Sum-of-parts and asset floor from coverage/<T>/sotp.json (stub value and multiple, liquid backing)
+tools/portfolio_stress.py Overlap, shared risks (portfolio/risk_tags.csv) and four historical crisis templates
 watchlist/                master.csv (every name researched), daily prices and reports, history.csv, compounder_scores.csv, discovery_log.csv; DAILY_ROUTINE.md (the daily run)
 ../docs/lessons-learned.md  Mistakes made and the rule for each: read before screening
 ```

@@ -41,3 +41,16 @@ jobs:
       - name: calibration audit runs
         working-directory: framework-v2
         run: python tools/calibration_audit.py > /dev/null
+      # Read-only, offline tools added 2026-11-28: each must keep running on the committed files.
+      - name: macro regime and 155-year analogs run
+        working-directory: framework-v2
+        run: python tools/macro_regime.py > /dev/null
+      - name: base-rate audit runs
+        working-directory: framework-v2
+        run: python tools/base_rates.py > /dev/null
+      - name: asymmetry matrix runs
+        working-directory: framework-v2
+        run: python tools/discrepancy.py watchlist > /dev/null
+      - name: portfolio stress runs
+        working-directory: framework-v2
+        run: python tools/portfolio_stress.py > /dev/null
