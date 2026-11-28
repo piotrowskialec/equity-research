@@ -2,7 +2,7 @@
 
 Mistakes made, or nearly made, while doing the work, and the rule that prevents each one. The **standing rules** below are the digest: read them before any screen, data pull, valuation or event score. The dated logs underneath are the evidence behind each rule. At the end of every session, add a dated log entry and, if it changes how work is done, update the digest and the agent or skill that does that work.
 
-## Standing rules (digest, updated 2026-11-27)
+## Standing rules (digest, updated 2026-11-28)
 
 **Sources and evidence**
 1. No figure, fact or reason from memory. If it isn't checked, write "not yet checked" or `MISSING`.
@@ -60,6 +60,8 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 41. When a source page can't be fetched, search for the record itself before calling it unclassifiable. And never combine regulators in one search, even by accident: I did it again on 2026-11-26 and re-ran the searches.
 42. User precedent (2026-11-26): claims-handling procedure violations and data-protection legal-basis or transparency findings are not deceptive practice unless the decision says the company misled people. Classify such findings by this precedent; don't hold the name or ask again.
 43. A scheduled run starts from nothing but the repo and the connectors saved on the task. It compounds only through files: it reads the latest handoff and writes a new, standalone one; it puts each mistake in a dated lessons entry; it clears finished steps from `master.csv`. `tools/check_daily.py` fails the commit when any of these is missing.
+44. An event the next run must act on needs a date in `master.csv` (labelled est. with its basis). Text like "early December" fires no alert; `daily_watch.py` now flags an undated event that names a month.
+45. The market date comes from `tools/market_date.py` (New York, latest finished weekday session), never from the injected or UTC date. A dated call for a future day or a weekend is refused, not sent.
 
 ## 2026-11-24: Finviz screen → implied-move scores → first pick
 
@@ -300,7 +302,7 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 | The user decided that none of the three open findings counts: Florida OIR's orders against Slide ($250,000) and TypTap ($150,000), and the Irish DPC's LinkedIn decision. Holds removed on SLDE and MSFT; HCI keeps only its sum-of-parts hold. All stay WATCH on price. | Rule 42; precedent written into the skill. |
 | Once SLDE's latest report recorded only the decision and pointed back to the search table, `check_coverage.py` flagged its ethics as incomplete: it read only the newest ethics section. | It now reads every ethics section in the reports and `sources.md`; regression test added. |
 
-## 2026-11-27: the daily run wasn't running, and wasn't compounding
+## 2026-11-27: the daily run wasn't running or compounding; then the half-day session run
 
 | What happened | Rule or fix |
 |---|---|
@@ -308,3 +310,14 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 | The daily run read the latest handoff but never wrote one, so its findings stopped at the daily report. Handoffs were written only by hand sessions. | Rule 43; `watchlist/README.md` steps 0, 5 and 8. |
 | Re-running `tools/daily_watch.py` on the same day overwrote the hand-filled "Mistakes found and fixed today" section. The 2026-11-25 report was committed with the placeholder still in it. | The tool keeps hand-written sections on a re-run, and the report gains a "Step taken forward today" section. `tools/check_daily.py` fails on an unfilled section, a mistake with no lessons entry, or a missing handoff. Regression test fails on the old code. |
 | Nothing looked back across days. | Weekly look back on the first trading day of the week (`watchlist/README.md` step 7). |
+| KURA's ASH data, job one in the 2026-11-25 handoff, was "early December" in `master.csv`, so the 30-day alert never fired and two runs passed it by. | Dated 2026-12-12 (est.); `UNDATED EVENT` alert with a test that fails on the old code. Rule 44. |
+| HALO's note said the patents "expire 2027 (US) and 2029, when royalty rates drop", which read as a 2027 US drop. The 10-K lists more patents valid into 2029, and the company's royalty summary puts the US drop in 2029. | Quote the company's own step-down schedule, not the first patent's expiry. The status is unchanged: the size is still undisclosed. |
+| Two sessions each ran the 2026-11-27 close on separate branches. The second started before the user's ethics decisions and still asked about HCI, SLDE and MSFT, and both used rule number 42. | Merged by hand: the user's decisions kept, the undated-event rule renumbered 44, one handoff and one daily report. A run starts from the latest handoff on the working branch after fetching every same-day branch (`watchlist/DAILY_ROUTINE.md`, step 0). |
+
+## 2026-11-28: the routine moved into the repo; date and checker hardening
+
+| What happened | Rule or fix |
+|---|---|
+| The daily routine lived in the README and in a scheduled prompt that was cut off after its date step, so a run could follow either. | `watchlist/DAILY_ROUTINE.md` is now the single source of truth; the README, `CLAUDE.md` and the market-scanner agent point to it. |
+| The connector check said to use the New York date, but nothing enforced it. At 21:59 New York on 2026-11-27 the UTC date was Saturday 2026-11-28, so a run trusting the injected date would have asked for a weekend bar. | `tools/market_date.py` returns the latest finished weekday session in New York; `tools/connector_check.md` step 0 requires it (rule 45). Tests cover the UTC-Saturday case and 100 days hour by hour across a DST change. |
+| `tools/check_report.py` crashed with IndexError on ACGL and AX (first passes with no report), so the gate's "every folder" loop couldn't pass. | It now says "no report … nothing to check" and passes; regression test fails on the old code. |

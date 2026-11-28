@@ -445,6 +445,58 @@ class CodeFixes20261125(unittest.TestCase):
                 with self.subTest(folder.name):
                     self.assertEqual(check_report.check(folder, reports[-1])[1], [])
 
+    def test_folder_without_report_is_not_a_crash(self):
+        """A first-pass folder (model, no report) used to raise IndexError (found 2026-11-28 on ACGL, AX)."""
+        self._tools()
+        import contextlib
+        import io
+        import tempfile
+        import check_report
+        with tempfile.TemporaryDirectory() as d:
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                self.assertEqual(check_report.cli(["check_report.py", d]), 0)
+            self.assertIn("no report", buf.getvalue())
+
+
+class MarketDate(unittest.TestCase):
+    """tools/market_date.py (added 2026-11-28): never a UTC future date, never a weekend."""
+
+    def setUp(self):
+        import sys
+        tools = str(EXAMPLES.parent.parent / "tools")
+        if tools not in sys.path:
+            sys.path.insert(0, tools)
+        import market_date
+        self.md = market_date
+        from datetime import timezone
+        self.utc = timezone.utc
+
+    def at(self, *utc):
+        from datetime import datetime
+        return self.md.market_date(datetime(*utc, tzinfo=self.utc))
+
+    def test_utc_saturday_is_still_new_york_friday(self):
+        # 2026-11-28 02:45 UTC = Friday 2026-11-27 21:45 New York: the 2026-11-27 scheduled run
+        self.assertEqual(self.at(2026, 11, 28, 2, 45).isoformat(), "2026-11-27")
+
+    def test_weekend_steps_back_to_friday(self):
+        self.assertEqual(self.at(2026, 11, 28, 18, 0).isoformat(), "2026-11-27")   # Saturday afternoon NY
+        self.assertEqual(self.at(2026, 11, 30, 3, 0).isoformat(), "2026-11-27")    # Sunday night NY
+
+    def test_before_the_close_uses_the_previous_session(self):
+        self.assertEqual(self.at(2026, 11, 30, 15, 0).isoformat(), "2026-11-27")   # Monday 10:00 NY
+        self.assertEqual(self.at(2026, 11, 30, 21, 30).isoformat(), "2026-11-30")  # Monday 16:30 NY
+
+    def test_never_after_new_york_date_or_on_a_weekend(self):
+        from datetime import datetime, timedelta
+        t = datetime(2026, 1, 1, tzinfo=self.utc)
+        for _ in range(24 * 100):                    # every hour for 100 days, across the 2026-03-08 DST change
+            d = self.md.market_date(t)
+            self.assertLess(d.weekday(), 5)
+            self.assertLessEqual(d, t.astimezone(self.md.NY).date())
+            t += timedelta(hours=1)
+
 
 class DailyWatch(unittest.TestCase):
     """tools/daily_watch.py (added 2026-11-25)."""
@@ -486,6 +538,14 @@ class DailyWatch(unittest.TestCase):
         self.assertTrue(self.dw.unvalued_alerts(row, date(2026, 11, 24)))
         row["status"] = "OUT_OF_UNIVERSE"
         self.assertEqual(self.dw.unvalued_alerts(row, date(2026, 11, 24)), [])
+
+    def test_undated_event_naming_a_month_is_flagged(self):
+        # KURA's ASH data ("early December") sat undated in master.csv and never raised an alert.
+        row = {"ticker": "X", "status": "CANDIDATE", "next_event_date": "",
+               "next_event": "ASH 2026 oral presentations early December (company guidance)"}
+        self.assertIn("UNDATED EVENT", " ".join(self.dw.unvalued_alerts(row, date(2026, 11, 27))))
+        row["next_event"] = "JANX007 data 1H 2027 (company guidance)"   # no month named: nothing to date yet
+        self.assertEqual(self.dw.unvalued_alerts(row, date(2026, 11, 27)), [])
 
     def test_master_list_matches_coverage(self):
         master = {r["ticker"]: r for r in self.dw.load_master()}

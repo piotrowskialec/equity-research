@@ -26,16 +26,18 @@ portfolio/
 reports/                Periodic portfolio reports
 logs/                   Data-source checks and run notes
 tools/connector_check.md  Start-of-session data check
+tools/market_date.py      The close a run may query (New York date; never a UTC future date or a weekend)
 tools/gen_reports_*.py    Builds reports from the models, so text and numbers can't drift
 tools/check_report.py     Traces every number in a report to the engine output, sources.md or model.json
 tools/check_coverage.py   Checks every coverage folder against a fresh engine run (report, watchlist, prices)
 tools/drawdown.py         Worst 2-year fall and history coverage from a prices.csv
 tools/csvrow.py           Appends a row to the CRLF event files, checking the column count
 tools/daily_watch.py      Daily: re-prices every valued name through the engine; alerts and discrepancies
+tools/check_daily.py      Daily: fails unless the report is filled, mistakes are logged and the handoff is written
 tools/sync_watchlist.py   Rewrites portfolio/watchlist.md rated rows and events/calendar.csv views from the engine
 tools/update_report.py    Dated update report when only a model's Bad case (or no scenario) changed; never overwrites
 tools/report_pdf.py       Render a company report to PDF (after the checks pass)
-watchlist/                master.csv (every name researched), daily prices and reports, history.csv
+watchlist/                master.csv (every name researched), daily prices and reports, history.csv; DAILY_ROUTINE.md (the daily run)
 ../docs/lessons-learned.md  Mistakes made and the rule for each: read before screening
 ```
 

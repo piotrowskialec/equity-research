@@ -132,6 +132,10 @@ def check(folder, report=None):
 def cli(argv):
     if len(argv) not in (2, 3):
         sys.exit(__doc__)
+    folder = pathlib.Path(argv[1])
+    if len(argv) == 2 and folder.is_dir() and not list(folder.glob("report-*.md")):
+        print(f"no report in {folder} (first pass or not valued): nothing to check")
+        return 0
     report, missing = check(*argv[1:])
     for n, raw in missing:
         print(f"UNTRACED {report.name}:{n}: {raw}")
