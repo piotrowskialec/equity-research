@@ -21,10 +21,10 @@ Run everything from `framework-v2/` (`cd framework-v2`): every path below is rel
 Save each pull to `sources.md` or `prices.csv` as it arrives.
 
 ## 1. Check the name is allowed (stop and say why if any fails)
-- **In the universe:** an allowed sector (`config/framework.yaml` `universe.sectors`). For growth names, revenue growth ≥ 15% in each of the last two trailing-twelve-month periods (`get_metric_history(ticker, "revenues", "TTM", window=9)`).
+- **In the universe:** an allowed facet (`config/framework.yaml` `universe.sectors`: growth, compounder, financial, biotech, cyclical, real_assets, special_situation; widened 2026-11-28). Growth means revenue growth ≥ 15% in each of the last two trailing-twelve-month periods (`get_metric_history(ticker, "revenues", "TTM", window=9)`). A slower durable business is a compounder (or a cyclical) and clears the same 15% / 5% / strict Gate 4 hurdles: growth is a label, no longer a gate.
 - **Banned categories and tickers** in `config/framework.yaml` (`universe`).
-- **Size:** market value ≥ $500M at the latest close.
-- **Trading:** average daily value ≥ $5M over the last 20 trading days (Massive daily bars, volume × VWAP).
+- **Size:** market value ≥ $500M at the latest close (Core Tier), or $200M–$500M (Small-Cap Discrepancy Tier).
+- **Trading:** average daily value ≥ $5M over the last 20 trading days (Massive daily bars, volume × VWAP), or $1M–$5M for the Small-Cap Tier. A Small-Cap Tier name sets `"small_cap": true` in `model.json`: the engine caps its size at 2%; every gate is the same.
 - **Deceptive practice in the last 3 years.** Do every search below and write each one in the `sources.md` ethics table, even when nothing is found. A row says where you looked, the search words and the date. One combined search for several regulators does not count (NMIH, 2026-11-25: the FTC search was skipped that way).
   1. **The 10-K/10-Q legal note** (`get_filing_section(..., "legal_proceedings")` and the contingencies note). List every regulator it names, **foreign ones included** (MSFT: the Irish Data Protection Commission).
   2. **SEC:** web search `"<company name>" site:sec.gov litigation OR "administrative proceeding"`.
@@ -43,6 +43,12 @@ Save each pull to `sources.md` or `prices.csv` as it arrives.
   - **A record you can't open:** search for the record itself (e.g. `violationtracker "<subsidiary>" <state> penalty`). Search engines index Violation Tracker and regulators' lists even when this session can't fetch them; ACGL's "undated" $5M penalty turned out to be a 2019 order that way.
   - If any search can't be done, set `hold_reason` starting "Ethics check incomplete:" and name the missing searches. `check_coverage.py` fails a report whose ethics section lacks an SEC, FTC, CFPB or state attorney general row (and FDA for biotech) unless that hold is set.
 - **Classify each finding within 3 years:** is it a finding (a decision, order or settlement, not just a charge) of **deceptive practice** (misleading customers, investors or regulators)? Privacy, antitrust or safety findings are not deceptive practice unless the decision says the company misled people. If you can't tell without reading the decision, or the call is close, **don't decide it yourself**: set `hold_reason` naming the finding, and put the question to the user in your final message. Record the date it stops counting (decision date + 3 years).
+  - **Precedents set by the user (2026-11-26): these are not deceptive practice.**
+    - Claims-handling procedure violations: late acknowledgements, unappointed adjusters, and required disclosure statements left out (Florida OIR orders against Slide and TypTap, 2025).
+    - Data-protection findings on legal basis, transparency or fairness (the Irish DPC's LinkedIn decision, 2024).
+    - Each of these counts only if the decision itself says the company misled people.
+    - Classify such findings yourself, cite this precedent in the ethics table, and don't hold the name.
+  - **A lawsuit or investigation is not a finding.** Example: the ACCC's suit against Microsoft. Write it in the ethics table as "watch". If it ends in a finding or an admission that the company misled people, it counts from that date.
 
 ## 2. Pick the model
 | The company… | Type |
@@ -52,7 +58,10 @@ Save each pull to `sources.md` or `prices.csv` as it arrives.
 | has no approved product, or one drug or trial drives most of its value | `biotech` |
 | has an approved product but still burns cash | `biotech`, with the approved drug at stage `approved` and `years_to_approval: 0`, plus the pipeline |
 | has an approved product and positive FCF after stock pay | `growth` |
-| anything else | `growth` |
+| is a REIT, infrastructure owner or regulated utility (AFFO drives value) | `real_asset` |
+| is a cyclical: industrial, materials, energy, homebuilder | `growth` on **5-year normalized** owner FCF (never TTM); a TTM margin above 1.35x its 5-year median is a peak-margin trap: build the Bad case on trough margins |
+| is a holding company, spin-off or net-cash stub (the parts are worth more than one multiple says) | `growth` or `financial` for the operating stub, plus `coverage/<T>/sotp.json` and `python3 tools/sotp_check.py coverage/<T>`; keep `hold_reason` until the report quotes its output |
+| anything else (compounders included) | `growth` |
 
 The growth model refuses to price a year with FCF ≤ 0 (critical warning). If any scenario has FCF ≤ 0 in year 3, the company belongs in `biotech` or needs a different method: say so.
 
@@ -81,8 +90,8 @@ The growth model refuses to price a year with FCF ≤ 0 (critical warning). If a
 - **What the market expects:** Massive's options chain snapshot is not on our plan. Use:
   - option contracts: `/v3/reference/options/contracts` for the underlying;
   - daily option bars for the at-the-money call and put: `/v2/aggs/ticker/O:.../range/1/day/...`;
-  - the method in `screens/2026-11-24-finviz-implied-move/implied_move_score.py`. Take the straddles on the expiry before and after the event; the earnings-only move is m_event² = m_post² − (m_pre² ÷ N_pre) × (N_post − 1); `engine.earnings.implied_move` = straddle ÷ price.
-  - Record each leg's trade date and volume. Grade the data A–D. Write `implied_move` in the model.
+  - `python3 tools/implied_move.py <input.json>` (no network; `--template` prints the input, `--json` for machine-readable output). Give it the spot and its date, the event date and basis, and the ATM call and put closes on the expiry before and after the event, each with its trade date, volume and strike. It moves a stale leg by delta 0.5, fills a missing leg by put-call parity (flagged), takes the event-only move m_event² = m_post² − (m_pre² ÷ N_pre) × (N_post − 1) with US market holidays skipped, warns and clamps to 0.0 in the shock regime (m_event² ≤ 0), and grades the data A–D. With no pre-event expiry it reports the post-event move as an upper bound. (Same method as the 2026-11-24 screen, `screens/2026-11-24-finviz-implied-move/`, kept there as the record; a test rebuilds that screen's scores with the tool.)
+  - Paste its Markdown into `sources.md` (each leg's trade date and volume, the grade) and its `market_expects` cell into `events/calendar.csv`. Write `implied_move` in the model.
   - **An event within 30 days of the price date with no `implied_move` blocks a BUY.**
 - **Earnings history:** 9+ quarters of diluted EPS (`get_metric_history(ticker, "eps_diluted", "Q", window=12)`) → `engine.earnings.surprise_score`. If the earnings releases name one-offs per share (investment gains and losses, tax items, deal costs), compute the score both ways, raw and with them removed, and report both with the source (MSFT: OpenAI gains and losses).
 - **Guidance and risks:** `get_filing_index` → `get_filing_section` (risk factors, MD&A, debt, legal). What management says on calls is a claim: label it, and note when a transcript is machine-made.
@@ -130,6 +139,8 @@ Check each scenario hangs together. A Bad case with weak demand but capex still 
 - Growth: `shares_mn`, `net_debt_mn` (negative = net cash), `revenue0_mn`, `fcf0_mn` (after stock pay); per scenario `growth_y1`, `growth_y3`, `margin_y3`, `multiple_y3`, `share_change`.
 - Financial: `tangible_book_per_share`, `payout_ratio`; per scenario `roe_y1`, `roe_y3`, `price_to_book_y3`, `share_change`.
 - Biotech: `shares_mn`, `cash_mn`, `burn_per_year_mn`, `drugs` (each with `stage`, `peak_sales_mn`, `years_to_approval`, `cost_after_year3_mn`, plus `chance` and `chance_source` only when overriding the industry rate), `catalyst` (`drug`, `date`), `market` scenarios.
+- Real asset: `affo_per_share0` (TTM, from the company's AFFO reconciliation), `payout_ratio` (dividends ÷ AFFO; above 1.0 is a critical warning), `net_debt_to_ebitda` (required; above 7x needs `leverage_note`), optional `nav_per_share`; per scenario `affo_growth_y1`, `affo_growth_y3` (growth of TOTAL AFFO), `price_to_affo_y3`, `share_change` (per-share AFFO grows by (1 + total growth) ÷ (1 + share_change) − 1). Format: `engine/examples/real-asset-example.json`.
+- Any type: `small_cap: true` for the Small-Cap Tier (default false).
 
 **Never put targets** (buy or trim returns) in a model file: the engine refuses them. They live in `config/framework.yaml`.
 
@@ -153,9 +164,11 @@ The engine prints the scenarios, expected and compounded return, chance of loss,
 4. bad case at least as bad as the real drawdown
 5. no critical warning
 6. no analyst hold
-7. implied move known before a near event
+7. implied move known before a near event (an event dated before the price date fails: record its outcome and date the next one)
 
 If a gate fails because an input is wrong, fix the input and say so in `sources.md`. Never fix it by bending the inputs toward a BUY.
+
+**Then run the base-rate audit:** `python3 tools/base_rates.py <TICKER>` (no network). It tests the year-3 exit against the live 10-year yield (an FCF yield below r_f − 1% in Expected or Strong needs > 15% year-3 growth; a financial exit more than 25% above the Gordon-fair P/TBV), the Expected revenue CAGR against the Base Rate Book's size class (top-decile persistence is a FLAG), FCF margin expansion of +500bp or more, and how much of the expected value the Strong case supplies. Answer every WARNING and FLAG in the report; a top-decile FLAG also needs a line in `sources.md` starting "Base rate:" saying why this company beats it. The audit never changes a gate, and an answer never loosens an input.
 
 **Buy window.** The engine also prints the prices at which the three price gates (buy-below, compounded floor, drawdown) pass together. "No price passes" means the Bad case is too mild to stay as bad as the real drawdown at any price that also returns 15%: say so in the report. The stock cannot become a BUY by falling; only new evidence or a rebuilt Bad case can change that. This is deliberate: the user chose (2026-11-26) to keep gate 4 strict. Never loosen a Bad case to open a window; rebuild it only for a reason that has nothing to do with the result, and log it.
 
@@ -195,6 +208,7 @@ Use `templates/company-report.md`:
 - **`events/calendar.csv`:** add the event (columns `date,ticker,event,market_expects,our_view,source,added`). The file uses Windows line endings (`\r\n`): keep them. If the event is more than 30 days out, `market_expects` says `measure implied move by <event date − 30 days>` so the scanner picks it up. Fill `our_view` with `python3 tools/sync_watchlist.py` ("<rating>, buy below <x> (coverage/<T>/<report>)"); `check_coverage.py` fails if it goes stale.
 - **`events/scorecard.csv`:** add the prediction (scenario prices and chances). Never edit an existing row: a correction is a new row, with the old one marked superseded.
 - **`portfolio/watchlist.md`:** update the row, or move the name out of the candidates section.
+- **`watchlist/compounder_scores.csv`:** score the name with `python3 tools/compounder.py add <TICKER> --date <today> --roiic … --fcf … --moat … --owner … --variant … --kill "…; …" --source coverage/<TICKER>/report-<date>.md` (the tool computes the total and tier; the five criteria are in `watchlist/DAILY_ROUTINE.md`, North Star). Each subscore needs evidence cited in the report; if any can't be scored from primary sources, leave the name `Unscored`, never guess. The kill switches are the report's 2–3 quantitative "what would prove us wrong" items. The score never changes the engine's decision.
 - **PDF, when asked:** `python3 tools/report_pdf.py coverage/<TICKER>` renders the latest report (after the checks pass) and writes the PDF next to it; commit it with the report. Edit the markdown, never the PDF.
 - **Commit** the model, CSVs, sources and report together. Run `python3 -m unittest discover tests`, `python3 tools/check_report.py coverage/<TICKER>` and `python3 tools/check_coverage.py` first; all must be clean. A first-pass model with no report needs `_note` starting "FIRST PASS" and a `hold_reason`.
 - **Tell the user:**

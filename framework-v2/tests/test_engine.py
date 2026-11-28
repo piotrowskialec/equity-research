@@ -13,6 +13,11 @@ from engine.common import decide, load_config, summarize
 EXAMPLES = pathlib.Path(__file__).resolve().parent.parent / "engine" / "examples"
 
 
+def engine_examples():
+    """Every engine model example. sotp-*.json is read by tools/sotp_check.py, not the engine (added 2026-11-28)."""
+    return [f for f in sorted(EXAMPLES.glob("*.json")) if not f.name.startswith("sotp-")]
+
+
 class Summary(unittest.TestCase):
     def test_certain_outcome(self):
         r = summarize(100, {"only": {"prob": 1.0, "price": 133.1}})
@@ -289,7 +294,7 @@ class SkillAudit(unittest.TestCase):
         self.assertTrue(any(w.startswith("CRITICAL") for w in financials.warnings(c, scen, rows)))
 
     def test_multiples_20pct_lower_is_computed_and_worse(self):
-        for f in EXAMPLES.glob("*.json"):
+        for f in engine_examples():
             with self.subTest(f.name):
                 _, _, r = run(json.loads(f.read_text()))
                 m = r["multiples_20pct_lower"]
@@ -445,6 +450,58 @@ class CodeFixes20261125(unittest.TestCase):
                 with self.subTest(folder.name):
                     self.assertEqual(check_report.check(folder, reports[-1])[1], [])
 
+    def test_folder_without_report_is_not_a_crash(self):
+        """A first-pass folder (model, no report) used to raise IndexError (found 2026-11-28 on ACGL, AX)."""
+        self._tools()
+        import contextlib
+        import io
+        import tempfile
+        import check_report
+        with tempfile.TemporaryDirectory() as d:
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                self.assertEqual(check_report.cli(["check_report.py", d]), 0)
+            self.assertIn("no report", buf.getvalue())
+
+
+class MarketDate(unittest.TestCase):
+    """tools/market_date.py (added 2026-11-28): never a UTC future date, never a weekend."""
+
+    def setUp(self):
+        import sys
+        tools = str(EXAMPLES.parent.parent / "tools")
+        if tools not in sys.path:
+            sys.path.insert(0, tools)
+        import market_date
+        self.md = market_date
+        from datetime import timezone
+        self.utc = timezone.utc
+
+    def at(self, *utc):
+        from datetime import datetime
+        return self.md.market_date(datetime(*utc, tzinfo=self.utc))
+
+    def test_utc_saturday_is_still_new_york_friday(self):
+        # 2026-11-28 02:45 UTC = Friday 2026-11-27 21:45 New York: the 2026-11-27 scheduled run
+        self.assertEqual(self.at(2026, 11, 28, 2, 45).isoformat(), "2026-11-27")
+
+    def test_weekend_steps_back_to_friday(self):
+        self.assertEqual(self.at(2026, 11, 28, 18, 0).isoformat(), "2026-11-27")   # Saturday afternoon NY
+        self.assertEqual(self.at(2026, 11, 30, 3, 0).isoformat(), "2026-11-27")    # Sunday night NY
+
+    def test_before_the_close_uses_the_previous_session(self):
+        self.assertEqual(self.at(2026, 11, 30, 15, 0).isoformat(), "2026-11-27")   # Monday 10:00 NY
+        self.assertEqual(self.at(2026, 11, 30, 21, 30).isoformat(), "2026-11-30")  # Monday 16:30 NY
+
+    def test_never_after_new_york_date_or_on_a_weekend(self):
+        from datetime import datetime, timedelta
+        t = datetime(2026, 1, 1, tzinfo=self.utc)
+        for _ in range(24 * 100):                    # every hour for 100 days, across the 2026-03-08 DST change
+            d = self.md.market_date(t)
+            self.assertLess(d.weekday(), 5)
+            self.assertLessEqual(d, t.astimezone(self.md.NY).date())
+            t += timedelta(hours=1)
+
 
 class DailyWatch(unittest.TestCase):
     """tools/daily_watch.py (added 2026-11-25)."""
@@ -487,6 +544,14 @@ class DailyWatch(unittest.TestCase):
         row["status"] = "OUT_OF_UNIVERSE"
         self.assertEqual(self.dw.unvalued_alerts(row, date(2026, 11, 24)), [])
 
+    def test_undated_event_naming_a_month_is_flagged(self):
+        # KURA's ASH data ("early December") sat undated in master.csv and never raised an alert.
+        row = {"ticker": "X", "status": "CANDIDATE", "next_event_date": "",
+               "next_event": "ASH 2026 oral presentations early December (company guidance)"}
+        self.assertIn("UNDATED EVENT", " ".join(self.dw.unvalued_alerts(row, date(2026, 11, 27))))
+        row["next_event"] = "JANX007 data 1H 2027 (company guidance)"   # no month named: nothing to date yet
+        self.assertEqual(self.dw.unvalued_alerts(row, date(2026, 11, 27)), [])
+
     def test_master_list_matches_coverage(self):
         master = {r["ticker"]: r for r in self.dw.load_master()}
         for p in (self.ROOT / "coverage").iterdir():
@@ -497,6 +562,50 @@ class DailyWatch(unittest.TestCase):
         allowed = {"RATED", "FIRST_PASS", "NOT_ENOUGH_EVIDENCE", "CANDIDATE", "LEGACY_REVALUE",
                    "OUT_OF_UNIVERSE", "EXCLUDED"}
         self.assertFalse({r["status"] for r in master.values()} - allowed)
+
+    def test_rerun_keeps_hand_written_sections(self):
+        # 2026-11-27: a second run on the same day used to overwrite the filled-in Mistakes section.
+        gen = "# Watchlist\n\n## Data problems\n\n- none\n\n" + self.dw.HAND_TEMPLATE
+        self.assertEqual(self.dw.merge_report(gen, None), gen)
+        filled = gen.replace(self.dw.HAND_TEMPLATE,
+                             "## Step taken forward today\n\n- pulled RELY drawdown\n\n"
+                             "## Mistakes found and fixed today\n\n- none found\n")
+        regen = gen.replace("- none", "- RELY price missing", 1)
+        out = self.dw.merge_report(regen, filled)
+        self.assertIn("RELY price missing", out)              # generated part is fresh
+        self.assertIn("pulled RELY drawdown", out)            # hand part is kept
+        self.assertNotIn(self.dw.PLACEHOLDER, out)
+        # an old report with only the Mistakes section gets the Step template, keeps its mistakes
+        old = gen.split("## Step taken")[0] + "## Mistakes found and fixed today\n\n- typo in AII\n"
+        out = self.dw.merge_report(gen, old)
+        self.assertIn("typo in AII", out)
+        self.assertLess(out.index("## Step taken forward today"), out.index("## Mistakes found"))
+
+    def test_check_daily(self):
+        import sys
+        import tempfile
+        sys.path.insert(0, str(self.ROOT / "tools"))
+        import check_daily
+        with tempfile.TemporaryDirectory() as t:
+            root = pathlib.Path(t) / "framework-v2"
+            (root / "watchlist" / "daily").mkdir(parents=True)
+            (root / "logs" / "2026-11-27").mkdir(parents=True)
+            (root.parent / "docs").mkdir()
+            daily = root / "watchlist" / "daily" / "2026-11-27.md"
+            daily.write_text("# W\n\n" + self.dw.HAND_TEMPLATE)
+            p = check_daily.check("2026-11-27", root)
+            self.assertEqual(len(p), 3)                        # two placeholders, no handoff
+            daily.write_text("# W\n\n## Step taken forward today\n\n- did X\n\n"
+                             "## Mistakes found and fixed today\n\n- wrong date on KURA\n")
+            (root / "logs" / "2026-11-27" / "handoff.md").write_text("# H\n\n## Next work\n\n1. Y\n")
+            lessons = root.parent / "docs" / "lessons-learned.md"
+            lessons.write_text("## 2026-11-26: older\n")
+            self.assertEqual(len(check_daily.check("2026-11-27", root)), 1)  # mistake not in lessons
+            lessons.write_text("## 2026-11-27: daily run\n")
+            self.assertEqual(check_daily.check("2026-11-27", root), [])
+            daily.write_text(daily.read_text().replace("- wrong date on KURA", "- none found"))
+            lessons.write_text("")
+            self.assertEqual(check_daily.check("2026-11-27", root), [])
 
     def test_latest_daily_run_has_no_data_problems(self):
         _, valued, _, problems = self.dw.build(self.dw.latest_prices_file())
@@ -663,11 +772,18 @@ class ReportTools(unittest.TestCase):
             r.write_text("# X\n\n## 6. Ethics check\n| SEC | | FTC | | CFPB | | attorney general |\n")
             self.assertEqual(check_coverage.check_ethics({"type": "growth"}, [r]), [])
             self.assertTrue(check_coverage.check_ethics({"type": "biotech"}, [r]))   # biotech also needs FDA
+        with tempfile.TemporaryDirectory() as tmp:          # a later decision-only section still passes
+            r1, r2 = pathlib.Path(tmp) / "report-2026-11-26.md", pathlib.Path(tmp) / "report-2026-11-26b.md"
+            r1.write_text("# X\n\n## 6. Ethics check\n| SEC | | FTC | | CFPB | | attorney general |\n\n## 7. Gaps\n")
+            r2.write_text("# X\n\n## 6. Ethics check (user decision)\nNot deceptive practice.\n")
+            self.assertEqual(check_coverage.check_ethics({"type": "growth"}, [r1, r2]), [])
+            r1.write_text("# X\n\n## 6. Ethics check\nNone searched.\n")
+            self.assertTrue(check_coverage.check_ethics({"type": "growth"}, [r1, r2]))
 
 
 class Examples(unittest.TestCase):
     def test_all_examples_run(self):
-        for f in EXAMPLES.glob("*.json"):
+        for f in engine_examples():
             with self.subTest(f.name):
                 _, _, r = run(json.loads(f.read_text()))
                 self.assertTrue(math.isfinite(r["expected_return_per_year"]))

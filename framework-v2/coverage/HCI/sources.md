@@ -43,3 +43,49 @@ One regulator finding within 3 years; whether it counts is a question for the us
 | Date | Field | Old → new | Why | Effect |
 |---|---|---|---|---|
 | 2026-11-26 | `hold_reason` | “HCI owns 83.6% of Exzeo; book value misprices the …” → “HCI owns 83.6% of Exzeo; book value misprices the …” | Ethics searches done | Rating unchanged (WATCH) |
+
+## User decision (2026-11-26): not deceptive practice
+The user decided that Florida OIR's $150,000 consent order against TypTap (2025-08-18) is **not** a deceptive-practice finding. The rule's precedent: claims-handling procedure violations (late acknowledgements, required disclosures left out) and GDPR legal-basis or transparency findings do not count unless the decision says the company misled people.
+
+| Date | Field | Old → new | Why | Effect |
+|---|---|---|---|---|
+| 2026-11-26 | `hold_reason` | ethics question → sum-of-parts check only | User decision | Rating unchanged (WATCH) |
+
+## Sum of parts (2026-11-27, `tools/sotp_check.py coverage/HCI`; inputs in `coverage/HCI/sotp.json`)
+
+| Input | Value | Source |
+|---|---|---|
+| Exzeo shares owned | 75,000,000 of 89,715,825 outstanding (83.6%) at 2026-09-30 | HCI 10-Q filed 2026-11-05, 0001193125-26-449880, footnote_equity ("HCI Group, Inc. owned 75,000,000 of the 89,715,825 shares of Exzeo's outstanding common stock") |
+| XZO close | $14.74 on 2026-11-27 (half-day session) | Massive grouped daily bar (`watchlist/prices/2026-11-27.csv`) |
+| HCI close and shares | $185.13 on 2026-11-27; 12,437,958 shares at 2026-09-30 | Massive; MetricDuck period-end balance sheet |
+| Consolidated cash | $743.5 million (insurance subsidiaries, Exzeo and parent together) | 10-Q, mda_liquidity |
+| Revolving credit facility | $36.0 million outstanding (capacity $150.0 million, to 2030-11-05) | 10-Q, mda_liquidity |
+| Promissory notes | $31,776 thousand principal (4.55%, 5.50%, 5.65%) | 10-Q, mda_liquidity |
+| Holding-company (parent-only) cash and debt | MISSING: not disclosed in the 10-Q; no holding-company net cash is counted as separable (it stays in the stub) | 10-Q, mda_liquidity (no parent-only figures) |
+| Tax basis of the Exzeo stake | MISSING: not disclosed in the 10-Q. Basis taken as 0, so the 21% tax (user brief) falls on the whole value: conservative; state tax not added | — |
+| Exzeo total equity | $298,103 thousand at 2026-09-30 | XZO 10-Q, 0001193125-26-449861 |
+| Segment pre-tax income, 9 months 2026 ($ thousands) | Insurance Operations 245,705; Exzeo 88,842; Reciprocal Exchange 18,379; Real Estate 923; Corporate/Other -10,465; eliminations -734; consolidated 342,650 | 10-Q, table_segment_reporting |
+| Exzeo revenue from non-affiliates, 9 months 2026 | $17,296 thousand of $177,662 thousand: most of Exzeo's revenue is service fees from HCI's own insurers, already a cost in Insurance Operations | 10-Q, table_segment_reporting |
+
+**Judgment (labelled):** Exzeo price band -25% / +25% around the close; holding-company discount 30% / 20% / 10% (XZO's 20-day trading was $4.3M, `master.csv`, against a $1.1bn stake: years of volume to sell); stub earnings = 9-month 2026 pre-tax income of Insurance Operations + Real Estate + Corporate/Other + eliminations, x 4/3 = $313.9M (est.: one season's run rate, not through-the-cycle; the reciprocal exchange is left out because its income is consolidated but may largely belong to its subscribers: not checked).
+
+| Per case | Bear | Base | Bull |
+|---|---|---|---|
+| Exzeo stake, gross $M | 829.1 | 1,105.5 | 1,381.9 |
+| After 21% tax $M | 655.0 | 873.3 | 1,091.7 |
+| Holding-company discount | 30% | 20% | 10% |
+| Separable value $M | 458.5 | 698.7 | 982.5 |
+| Separable value per share | $36.86 | $56.17 | $78.99 |
+| Implied stub value $M (market value 2,302.6M minus separable) | 1,844.1 | 1,604.0 | 1,320.1 |
+| Implied stub per share | $148.27 | $128.96 | $106.14 |
+| Implied stub multiple (pre-tax, 9M 2026 x 4/3, est.) | 5.9x | 5.1x | 4.2x |
+| Market value backed by the stake | 19.9% | 30.3% | 42.7% |
+
+Cross-checks (computed): Exzeo's equity attributable to HCI = 298.103 x 75/89.715825 = $249.21M, so core equity ex-Exzeo = 1,121.28 - 249.21 = $872.07M (equity attributable to HCI from the 2026-11-24 row above; goodwill inside Exzeo's equity not checked). Base-case stub $1,603.96M / $872.07M = 1.84x core equity. The base-case separable value exceeds the stake's carrying value by 698.68 - 249.21 = $449.47M = $36.14 per share, so book value understates HCI by about that much after tax and discount (book per share adjusted for it: $126.29; price / adjusted book 1.47x).
+
+## Hold cleared (2026-11-28, user decision)
+The sum-of-parts check that `hold_reason` named is done (section above; `coverage/HCI/sotp.json`, `python3 tools/sotp_check.py coverage/HCI`). The user decided on 2026-11-28 to clear the hold. No scenario, chance, multiple or other input changed, so buy-below, trim-above and every scenario price are unchanged; the engine still rates HCI WATCH on the price gates (2 and 3), and no price opens a buy window under the strict Gate 4. Update report: `report-2026-11-28.md`.
+
+| Date | Field | Old → new | Why | Effect |
+|---|---|---|---|---|
+| 2026-11-28 | `hold_reason` | “HCI owns 83.6% of Exzeo; book value misprices the stake; sum-of-parts check not done” → removed | Sum of parts measured 2026-11-27 (stub $128.96 a share, 5.1x pre-tax, base case); user decision | Gate 6 passes; rating unchanged (WATCH on Gates 2 and 3; no buy window) |

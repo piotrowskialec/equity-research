@@ -136,3 +136,10 @@ The LinkedIn question (above) is still open, and the ACCC case is the one to wat
 | Date | Field | Old → new | Why | Effect |
 |---|---|---|---|---|
 | 2026-11-26 | `hold_reason` | “Ethics question for the user: is the Irish DPC's O…” → “Ethics question for the user: is the Irish DPC's O…” | Ethics searches done | Rating unchanged (WATCH) |
+
+## User decision (2026-11-26): not deceptive practice
+The user decided that the Irish DPC's October 2024 GDPR decision against LinkedIn is **not** a deceptive-practice finding. The rule's precedent: claims-handling procedure violations (late acknowledgements, required disclosures left out) and GDPR legal-basis or transparency findings do not count unless the decision says the company misled people.
+
+| Date | Field | Old → new | Why | Effect |
+|---|---|---|---|---|
+| 2026-11-26 | `hold_reason` | ethics question → removed | User decision | Rating unchanged (WATCH); still watch the ACCC case in Australia |

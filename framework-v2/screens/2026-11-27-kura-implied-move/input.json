@@ -1,0 +1,14 @@
+{
+  "ticker": "KURA",
+  "spot": 8.41,
+  "as_of": "2026-11-27",
+  "event_date": "2026-12-12",
+  "event_date_basis": "est.: KOMET-008 oral #66 at ASH 2026 per company abstract list via BioPharmaWatch (master.csv 2026-11-27); ASH program not yet checked",
+  "rate": 0.04,
+  "spot_closes": {"2026-11-24": 8.38},
+  "hist_moves_pct": [],
+  "pre": null,
+  "post": {"expiry": "2026-12-18",
+           "call": {"close": 0.8, "bar_date": "2026-11-27", "volume": 101, "strike": 8.0},
+           "put": {"close": 0.7, "bar_date": "2026-11-24", "volume": 5, "strike": 8.0}}
+}

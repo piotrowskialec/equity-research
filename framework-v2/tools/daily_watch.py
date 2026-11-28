@@ -6,6 +6,8 @@ Inputs:
   watchlist/master.csv              every name ever researched, with status and next step
   watchlist/prices/<date>.csv       closes for that day (ticker,close,day_value_mn,source), from
                                     one Massive grouped daily bar; default: the latest file
+  watchlist/compounder_scores.csv   business-quality tier and score (tools/compounder.py); once any
+                                    valued name is scored, the table adds "To window" and "Quality"
   coverage/<TICKER>/model.json      the engine inputs for valued names
 Outputs:
   watchlist/daily/<date>.md         ranked discrepancies, alerts, open items
@@ -27,11 +29,16 @@ sys.path.insert(0, str(ROOT))
 
 from engine.__main__ import run  # noqa: E402
 
+sys.path.insert(0, str(ROOT / "tools"))
+import compounder  # noqa: E402
+
 WATCH = ROOT / "watchlist"
 NEAR = 0.10          # within 10% of buy-below
 BIG_MOVE = 0.15      # a move this large since the research price needs a cause
 STALE_DAYS = 90      # fundamentals older than this need a refresh
 EVENT_DAYS = 30      # an event this close needs the options-implied move
+MONTHS = ("january", "february", "march", "april", "may ", "june", "july", "august", "september",
+          "october", "november", "december")
 HISTORY_FIELDS = ["date", "ticker", "price", "buy_below", "trim_above", "expected", "compounded",
                   "worst", "rating", "gap_to_buy_below", "model_price_date"]
 
@@ -113,6 +120,11 @@ def unvalued_alerts(row, day, price=None, prev=None):
     if price and prev and abs(price / prev - 1) >= 0.08:
         out.append(f"DAY MOVE: {price / prev - 1:+.1%} since the last price file; find the cause")
     if not row.get("next_event_date"):
+        text = row.get("next_event", "").lower()
+        if any(m in text for m in MONTHS):
+            # Added 2026-11-27: KURA's "ASH 2026 ... early December" had no date, so no alert ever fired.
+            out.append(f"UNDATED EVENT ({row['next_event']}): it names a month but master.csv has no "
+                       "next_event_date, so the 30-day alert can't fire; date it (labelled est.)")
         return out
     try:
         days = (date.fromisoformat(row["next_event_date"]) - day).days
@@ -214,7 +226,23 @@ def append_history(rows):
     return len(new)
 
 
-def report(day, valued, unvalued, problems):
+def window_distance(price, w):
+    """How far the price is from the engine's buy window, in plain words."""
+    if not w["exists"]:
+        return "none"
+    if price > w["high"]:
+        return f"{price / w['high'] - 1:+.1%} above top"
+    if price < w["low"]:
+        return f"{price / w['low'] - 1:+.1%} below floor"
+    return "in window"
+
+
+def load_scores(path=WATCH / "compounder_scores.csv"):
+    """ticker -> current compounder row (empty if the ledger doesn't exist)."""
+    return compounder.latest(compounder.read_rows(path))
+
+
+def report(day, valued, unvalued, problems, scores=None):
     L = [f"# Watchlist: {day}", "",
          f"*Closes from `watchlist/prices/{day}.csv`. Levels from a fresh engine run at that price "
          "(fundamentals as of each model's research date). Research only, not advice.*", ""]
@@ -227,14 +255,25 @@ def report(day, valued, unvalued, problems):
                for a in unvalued_alerts(u["row"], day, u.get("price"), u.get("prev"))]
     L += ["## Alerts (most actionable first)", ""]
     L += [f"- **{t}**: {a}" for t, a in alerts] or ["- none"]
-    L += ["", "## Discrepancies: price vs value, closest to a buy first", "",
-          "| Ticker | Status | Price | Buy below | Gap | Buy window | Trim above | Expected / compounded per yr | Worst | Failed gates |",
-          "|---|---|---|---|---|---|---|---|---|---|"]
+    scores = scores or {}
+    # The quality columns appear only once a valued name is scored, so an all-Unscored ledger leaves
+    # the report exactly as it was (added 2026-11-28; keeps same-day re-runs byte-identical).
+    quality = any(compounder.label(scores.get(v["row"]["ticker"])) for v in valued)
+    L += ["", "## Discrepancies: price vs value, closest to a buy first", ""]
+    if quality:
+        L += ["| Ticker | Status | Price | Buy below | Gap | Buy window | To window | Quality | Trim above | "
+              "Expected / compounded per yr | Worst | Failed gates |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    else:
+        L += ["| Ticker | Status | Price | Buy below | Gap | Buy window | Trim above | Expected / compounded per yr | Worst | Failed gates |",
+              "|---|---|---|---|---|---|---|---|---|---|"]
     for v in valued:
         r = v["r"]
         failed = ", ".join(n for n, ok, _ in r["decision"]["gates"] if not ok) or "none"
         w = r["decision"]["buy_window"]
         win = f"{w['low']:.2f}–{w['high']:.2f}" if w["exists"] else "none"
+        if quality:
+            q = compounder.label(scores.get(v["row"]["ticker"])) or compounder.UNSCORED
+            win += f" | {window_distance(v['price'], w)} | {q}"
         L.append(f"| {v['row']['ticker']} | {v['row']['status']} | {v['price']:.2f} | {r['buy_below']:.2f} | "
                  f"{v['gap']:+.1%} | {win} | {r['trim_above']:.2f} | {r['expected_return_per_year']:.1%} / "
                  f"{r['compounded_return_per_year']:.1%} | {r['worst_total_return']:.0%} | {failed} |")
@@ -253,17 +292,44 @@ def report(day, valued, unvalued, problems):
     L += [f"- **{v['row']['ticker']}**: {v['row']['next_step']}" for v in valued if v["row"]["next_step"]]
     L += ["", "## Data problems", ""]
     L += [f"- {p}" for p in problems] or ["- none"]
-    L += ["", "## Mistakes found and fixed today", "",
-          "- (fill in: what went wrong, the rule or code fix, and the commit; then add it to "
-          "`../docs/lessons-learned.md`)", ""]
-    return "\n".join(L)
+    L += [""]
+    return "\n".join(L) + HAND_TEMPLATE
+
+
+# Sections below this line are written by hand during the run (not by this tool). A re-run on the
+# same day regenerates everything above them and keeps them as they are, so nothing learned is lost.
+PLACEHOLDER = "(fill in"
+HAND_SECTIONS = {
+    "## Step taken forward today":
+        "- (fill in: the one open item done today, what it found, and which files changed; "
+        "update its `next_step` in `master.csv`)",
+    "## Mistakes found and fixed today":
+        "- (fill in: what went wrong, the rule or code fix, and the commit; then add it to "
+        "`../docs/lessons-learned.md`. Write \"none found\" if none)",
+}
+HAND_TEMPLATE = "".join(f"{h}\n\n{body}\n\n" for h, body in HAND_SECTIONS.items())
+
+
+def merge_report(generated, old_text):
+    """Today's generated report, keeping the hand-written sections of an earlier version of it.
+
+    Everything from the first hand heading on is kept as written; a hand heading the old version
+    lacks gets its template placed before it."""
+    starts = [old_text.find(h) for h in HAND_SECTIONS if old_text and h in old_text]
+    if not starts:
+        return generated
+    tail = old_text[min(starts):]
+    head = generated[:generated.index(next(iter(HAND_SECTIONS)))]
+    missing = "".join(f"{h}\n\n{body}\n\n" for h, body in HAND_SECTIONS.items() if h not in tail)
+    return head + missing + tail
 
 
 def main(argv):
     path = pathlib.Path(argv[1]) if len(argv) > 1 else latest_prices_file()
     day, valued, unvalued, problems = build(path)
     out = WATCH / "daily" / f"{day}.md"
-    out.write_text(report(day, valued, unvalued, problems))
+    old = out.read_text() if out.exists() else None
+    out.write_text(merge_report(report(day, valued, unvalued, problems, load_scores()), old))
     n = append_history(history_rows(day, valued))
     print(f"Wrote {out.relative_to(ROOT)} ({len(valued)} valued, {len(unvalued)} not valued, "
           f"{len(problems)} data problem(s)); {n} history row(s) added")

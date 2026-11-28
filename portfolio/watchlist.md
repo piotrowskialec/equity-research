@@ -1,6 +1,6 @@
 # Watchlist and ratings
 
-> **Legacy (10/30-year method, October 2026).** The live watchlist is `framework-v2/watchlist/` (daily run: `framework-v2/watchlist/README.md`). Every name below is carried there with its current status under the 3-year framework.
+> **Legacy (10/30-year method, October 2026).** The live watchlist is `framework-v2/watchlist/` (daily run: `framework-v2/watchlist/DAILY_ROUTINE.md`). Every name below is carried there with its current status under the 3-year framework.
 
 For the live brokerage portfolio's FCF review and monthly DCA plan, see [fcf-dca-strategy-2026-10-13.md](fcf-dca-strategy-2026-10-13.md).
 

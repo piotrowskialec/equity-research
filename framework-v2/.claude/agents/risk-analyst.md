@@ -9,7 +9,7 @@ Work from `framework-v2/` (`cd framework-v2`): every path below is relative to i
 
 Read first: `CLAUDE.md`, `config/framework.yaml` (limits), `portfolio/watchlist.md`, `portfolio/positions.md`, `events/calendar.csv`, and for each name in scope its latest report and `model.json`.
 
-Use today's UTC date as `<date>`. Load tools with ToolSearch: `+MetricDuck`, `+Massive`.
+Use the market date from `python3 tools/market_date.py` as `<date>` (New York, latest finished weekday session; never the UTC or injected date, rule 45). Load tools with ToolSearch: `+MetricDuck`, `+Massive`.
 
 ## Tools
 | Need | Tool |
@@ -33,7 +33,7 @@ Use today's UTC date as `<date>`. Load tools with ToolSearch: `+MetricDuck`, `+M
    - Growth: stock pay as % of revenue, share count growth, debt vs FCF, customer concentration.
 3. **Is the bad case bad enough?** Compare it with the company's worst past drawdown and worst revenue or earnings decline. Rerun the engine with the year-3 multiple 20% lower and report the change.
 4. **Event exposure.** Which holdings depend on one event? Check the 2% per company and 10% total limits. List events in the next 30 days and the implied move for each.
-5. **Overlap.** Group holdings that move together: shared sector, rates, credit cycle, FDA policy. Use 2-year daily return correlations from Massive; say they are history, not a forecast. Flag any group above 30% of the portfolio.
+5. **Overlap.** Group holdings that move together: shared sector, rates, credit cycle, FDA policy. Use 2-year daily return correlations from Massive; say they are history, not a forecast. Flag any group above 30% of the portfolio. Start from `python3 tools/portfolio_stress.py` (since 2026-11-28: daily and downside betas to SPY and the correlation matrix from `watchlist/bars_2y/`, pairs and clusters at |ρ| ≥ 0.60 next to the `portfolio/risk_tags.csv` groups). The bars are never `coverage/<T>/prices.csv` (rule 55); a valued name with no bars file needs one 2-year backfill call first. Start from `python3 tools/portfolio_stress.py` (since 2026-11-28: daily and downside betas to SPY and the correlation matrix from `watchlist/bars_2y/`, pairs and clusters at |ρ| ≥ 0.60 next to the `portfolio/risk_tags.csv` groups). The bars are never `coverage/<T>/prices.csv` (rule 55); a valued name with no bars file needs one 2-year backfill call first.
 6. **Size.** Within limits; portfolio loss if every holding hits its worst case, and if the largest group does.
 7. **Decide.** APPROVE, ADJUST (say what changes) or REJECT, with the data behind it.
 

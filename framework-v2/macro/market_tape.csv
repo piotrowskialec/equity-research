@@ -1,0 +1,45 @@
+date,ticker,close,day_value_mn,source
+2026-11-25,GLD,327.45,5484.9,Massive grouped daily bar 2026-11-25
+2026-11-25,HYG,76.52,4080.08,Massive grouped daily bar 2026-11-25
+2026-11-25,IEF,92.06,1187.04,Massive grouped daily bar 2026-11-25
+2026-11-25,IWM,268.87,8862.74,Massive grouped daily bar 2026-11-25
+2026-11-25,LQD,104.29,3195.09,Massive grouped daily bar 2026-11-25
+2026-11-25,QQQ,633.93,50988.82,Massive grouped daily bar 2026-11-25
+2026-11-25,SPY,716.7,51886.9,Massive grouped daily bar 2026-11-25
+2026-11-25,TLT,82.24,4039.21,Massive grouped daily bar 2026-11-25
+2026-11-25,USO,139.89,299.39,Massive grouped daily bar 2026-11-25
+2026-11-25,UUP,29.6,53.22,Massive grouped daily bar 2026-11-25
+2026-11-25,XBI,156.6,1872.16,Massive grouped daily bar 2026-11-25
+2026-11-25,XLB,51.21,723.47,Massive grouped daily bar 2026-11-25
+2026-11-25,XLC,105.38,580.92,Massive grouped daily bar 2026-11-25
+2026-11-25,XLE,60.9,1610.38,Massive grouped daily bar 2026-11-25
+2026-11-25,XLF,56.51,2169.08,Massive grouped daily bar 2026-11-25
+2026-11-25,XLI,162.95,2100.07,Massive grouped daily bar 2026-11-25
+2026-11-25,XLK,155.79,2996.2,Massive grouped daily bar 2026-11-25
+2026-11-25,XLP,92.3,2130.46,Massive grouped daily bar 2026-11-25
+2026-11-25,XLRE,43.86,368.05,Massive grouped daily bar 2026-11-25
+2026-11-25,XLU,43.61,943.72,Massive grouped daily bar 2026-11-25
+2026-11-25,XLV,183.68,2844.6,Massive grouped daily bar 2026-11-25
+2026-11-25,XLY,117.49,998.55,Massive grouped daily bar 2026-11-25
+2026-11-27,GLD,334.4,2236.17,Massive grouped daily bar 2026-11-27 (half-day session)
+2026-11-27,HYG,76.61,1054.32,Massive grouped daily bar 2026-11-27 (half-day session)
+2026-11-27,IEF,91.66,434.93,Massive grouped daily bar 2026-11-27 (half-day session)
+2026-11-27,IWM,273.79,4396.22,Massive grouped daily bar 2026-11-27 (half-day session)
+2026-11-27,LQD,104.0,1467.52,Massive grouped daily bar 2026-11-27 (half-day session)
+2026-11-27,QQQ,650.99,22863.3,Massive grouped daily bar 2026-11-27 (half-day session)
+2026-11-27,SPY,728.32,29334.28,Massive grouped daily bar 2026-11-27 (half-day session)
+2026-11-27,TLT,81.27,3051.4,Massive grouped daily bar 2026-11-27 (half-day session)
+2026-11-27,USO,137.77,248.28,Massive grouped daily bar 2026-11-27 (half-day session)
+2026-11-27,UUP,29.72,28.75,Massive grouped daily bar 2026-11-27 (half-day session)
+2026-11-27,XBI,158.5,789.13,Massive grouped daily bar 2026-11-27 (half-day session)
+2026-11-27,XLB,52.15,547.73,Massive grouped daily bar 2026-11-27 (half-day session)
+2026-11-27,XLC,107.48,298.92,Massive grouped daily bar 2026-11-27 (half-day session)
+2026-11-27,XLE,61.67,1294.55,Massive grouped daily bar 2026-11-27 (half-day session)
+2026-11-27,XLF,57.16,1248.81,Massive grouped daily bar 2026-11-27 (half-day session)
+2026-11-27,XLI,165.56,1119.93,Massive grouped daily bar 2026-11-27 (half-day session)
+2026-11-27,XLK,160.15,1112.22,Massive grouped daily bar 2026-11-27 (half-day session)
+2026-11-27,XLP,92.68,1129.88,Massive grouped daily bar 2026-11-27 (half-day session)
+2026-11-27,XLRE,44.14,190.17,Massive grouped daily bar 2026-11-27 (half-day session)
+2026-11-27,XLU,43.73,606.5,Massive grouped daily bar 2026-11-27 (half-day session)
+2026-11-27,XLV,184.2,972.57,Massive grouped daily bar 2026-11-27 (half-day session)
+2026-11-27,XLY,119.97,656.8,Massive grouped daily bar 2026-11-27 (half-day session)

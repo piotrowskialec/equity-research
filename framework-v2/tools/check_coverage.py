@@ -25,6 +25,15 @@ For each coverage/<TICKER>/model.json:
  10. the ethics check has a row for each required search (SEC, FTC, CFPB, state attorneys general,
      and FDA for biotech), or the model's hold_reason says the ethics check is incomplete
      (added 2026-11-26: eight reports had one combined search or none).
+Once per run, not per folder (added 2026-11-28):
+ 11. watchlist/compounder_scores.csv: exact header, CRLF, a row for every master.csv ticker and none
+     for a ticker not in it, valid tiers, total_score = the sum of the five subscores, the tier the
+     total earns, at least 2 kill switches and a source for every scored row, blanks when Unscored;
+ 12. watchlist/discovery_log.csv: exact header, CRLF, lens A-H, a valid status, a reason for every
+     rejected or pruned row, every promoted ticker in master.csv;
+ 13. the CRLF files (master.csv, history.csv, events/calendar.csv, events/scorecard.csv, and since 2026-11-28
+     macro/snapshots.csv and portfolio/risk_tags.csv) end every line in CRLF (rule 30); the macro ledger's header,
+     endpoints, dates, numeric values and sources are valid.
 Prints each discrepancy; exit code 1 if any. Added 2026-11-25: watchlist rows, report titles and
 drawdowns were typed by hand and nothing checked them against the engine.
 """
@@ -40,6 +49,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from engine.__main__ import run  # noqa: E402
 from engine.common import history_years, load_config  # noqa: E402
+import compounder  # noqa: E402
+import discovery  # noqa: E402
 import drawdown  # noqa: E402
 
 NUM = r"[−\-+]?\d+(?:\.\d+)?"
@@ -184,12 +195,13 @@ def check_ethics(c, reports):
     """Rule 10: every required search has a row, or hold_reason says ethics is incomplete."""
     if "ethic" in str(c.get("hold_reason", "")).lower():
         return []
-    section = ""
-    for rep in reversed(reports):
-        m = re.search(r"^## \d\. Ethics.*$", rep.read_text(), re.M)
-        if m:
-            section = rep.read_text()[m.start():].split("\n## ")[0]
-            break
+    # Every ethics section counts: a later report may record only a decision and point back to the
+    # search table (fixed 2026-11-26: the check read only the newest section and missed earlier rows).
+    texts = [r.read_text() for r in reports]
+    if reports and (reports[0].parent / "sources.md").exists():
+        texts.append((reports[0].parent / "sources.md").read_text())
+    section = "\n".join(m.group(0) for t in texts
+                        for m in re.finditer(r"^## (?:\d\. )?Ethics.*?(?=\n## |\Z)", t, re.M | re.S))
     need = dict(ETHICS_ROWS, **({"FDA": r"\bFDA\b"} if c.get("type") == "biotech" else {}))
     missing = [k for k, pat in need.items() if not re.search(pat, section)]
     return [f"ethics check has no row for: {', '.join(missing)} (do the searches or set hold_reason)"] if missing else []
@@ -260,6 +272,39 @@ def check(ticker, watch, master=None, calendar=None):
     return out
 
 
+CRLF_FILES = ("watchlist/master.csv", "watchlist/history.csv", "events/calendar.csv", "events/scorecard.csv",
+              "macro/snapshots.csv", "portfolio/risk_tags.csv",   # these two added 2026-11-28
+              "macro/market_tape.csv")                           # added 2026-11-28 (live activation)
+
+
+def crlf_problems(path):
+    """Rule 30: a CRLF file whose lines don't all end in CRLF was rewritten by read_text()/write_text()."""
+    raw = pathlib.Path(path).read_bytes()
+    lines = raw.split(b"\n")
+    if lines[-1] != b"" or any(not ln.endswith(b"\r") for ln in lines[:-1]):
+        return ["not every line ends in CRLF (rule 30)"]
+    return []
+
+
+def check_ledgers(master, root=ROOT):
+    """Rules 11-13: the two ledgers and the CRLF files, checked once per run."""
+    out = [f"watchlist/compounder_scores.csv: {p}"
+           for p in compounder.check(root / "watchlist" / "compounder_scores.csv", master, root)]
+    out += [f"watchlist/discovery_log.csv: {p}"
+            for p in discovery.check(root / "watchlist" / "discovery_log.csv", master)]
+    for f in CRLF_FILES:
+        if (root / f).exists():
+            out += [f"{f}: {p}" for p in crlf_problems(root / f)]
+    import macro_regime
+    out += [f"macro/snapshots.csv: {p}" for p in macro_regime.ledger_problems(root / "macro" / "snapshots.csv")
+            if "CRLF" not in p]                       # CRLF is reported once, above
+    out += [f"macro/market_tape.csv: {p}" for p in macro_regime.tape_problems(root / "macro" / "market_tape.csv")
+            if "CRLF" not in p]
+    import update_bars
+    out += update_bars.bars_problems(root)
+    return out
+
+
 def main(argv):
     tickers = argv[1:] or sorted(p.name for p in (ROOT / "coverage").iterdir() if (p / "model.json").exists())
     watch = watchlist_rows((ROOT / "portfolio" / "watchlist.md").read_text())
@@ -271,6 +316,9 @@ def main(argv):
         total += len(problems)
         for p in problems:
             print(f"{t}: {p}")
+    for p in check_ledgers(master):
+        total += 1
+        print(p)
     print(f"{total} discrepancy(ies) in {len(tickers)} coverage folder(s)")
     return 1 if total else 0
 

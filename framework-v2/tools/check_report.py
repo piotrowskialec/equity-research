@@ -24,6 +24,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tools"))
 
 from engine.__main__ import main as engine_main  # noqa: E402
 
@@ -122,6 +123,11 @@ def check(folder, report=None):
     proj = folder / "projection.csv"
     if proj.exists():  # the engine's year-by-year output (revenue, cash, shares) counts too
         texts.append(proj.read_text())
+    sotp = folder / "sotp.json"
+    if sotp.exists():  # a sum-of-parts report quotes tools/sotp_check.py's output (added 2026-11-28)
+        import sotp_check
+        text, problems = sotp_check.report_for(folder)
+        texts += [sotp.read_text()] + ([text] if text else [])
     corpus = corpus_values(texts, json.loads(model_path.read_text()),
                            (ROOT / "config" / "framework.yaml").read_text())
     missing = [(n, raw) for v, dec, unit, n, raw in numbers(report.read_text())
@@ -132,6 +138,10 @@ def check(folder, report=None):
 def cli(argv):
     if len(argv) not in (2, 3):
         sys.exit(__doc__)
+    folder = pathlib.Path(argv[1])
+    if len(argv) == 2 and folder.is_dir() and not list(folder.glob("report-*.md")):
+        print(f"no report in {folder} (first pass or not valued): nothing to check")
+        return 0
     report, missing = check(*argv[1:])
     for n, raw in missing:
         print(f"UNTRACED {report.name}:{n}: {raw}")

@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "metricduck": {
-      "type": "http",
-      "url": "https://mcp.metricduck.com/mcp"
-    }
-  }
-}

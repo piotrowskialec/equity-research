@@ -2,7 +2,7 @@
 
 Mistakes made, or nearly made, while doing the work, and the rule that prevents each one. The **standing rules** below are the digest: read them before any screen, data pull, valuation or event score. The dated logs underneath are the evidence behind each rule. At the end of every session, add a dated log entry and, if it changes how work is done, update the digest and the agent or skill that does that work.
 
-## Standing rules (digest, updated 2026-11-26)
+## Standing rules (digest, updated 2026-11-28)
 
 **Sources and evidence**
 1. No figure, fact or reason from memory. If it isn't checked, write "not yet checked" or `MISSING`.
@@ -58,6 +58,22 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 39. When an ethics search can't be done, the engine must see it: `hold_reason` "Ethics check incomplete: ...". A gap in a report's text blocks nothing.
 40. For financials, search the industry's own primary regulator by name (state insurance department, money-transmitter regulators, OCC/FDIC, FINRA). Legal notes don't name routine regulators, and that is where the findings were.
 41. When a source page can't be fetched, search for the record itself before calling it unclassifiable. And never combine regulators in one search, even by accident: I did it again on 2026-11-26 and re-ran the searches.
+42. User precedent (2026-11-26): claims-handling procedure violations and data-protection legal-basis or transparency findings are not deceptive practice unless the decision says the company misled people. Classify such findings by this precedent; don't hold the name or ask again.
+43. A scheduled run starts from nothing but the repo and the connectors saved on the task. It compounds only through files: it reads the latest handoff and writes a new, standalone one; it puts each mistake in a dated lessons entry; it clears finished steps from `master.csv`. `tools/check_daily.py` fails the commit when any of these is missing.
+44. An event the next run must act on needs a date in `master.csv` (labelled est. with its basis). Text like "early December" fires no alert; `daily_watch.py` now flags an undated event that names a month.
+45. The market date comes from `tools/market_date.py` (New York, latest finished weekday session), never from the injected or UTC date. A dated call for a future day or a weekend is refused, not sent.
+46. Step 0 is `git fetch origin` then `tools/session_guard.py --expect-branch claude/cool-brown-mganav`. Exit 2 is the wrong branch (run the printed fix); exit 1 is another `claude/*` branch with commits from the last 48 hours that this one lacks (merge it, continue its files). Two runs did the same close on separate branches on 2026-11-27.
+47. A tool or endpoint named in a prompt or listed in a catalog isn't on our plan until one small call returns data. On 2026-11-28 MetricDuck had no `get_guidance_vs_actual`, and Massive listed Greeks/IV, open interest and unusual trades that returned NOT_ENTITLED. Record each check in `connectors.md`; `tools/connector_playbook.md` holds the current list.
+48. Business quality is kept apart from price, in `watchlist/compounder_scores.csv`, and only `tools/compounder.py add` writes it (it computes total and tier). A name stays `Unscored` with every number blank until each subscore has primary-source evidence in its report. A discovery lens checks `tools/discovery.py seen` before screening and logs every judged name; `tools/check_coverage.py` validates both ledgers.
+49. A passed event is a job, not a pass: an event dated before the price date fails gate 7, whatever `implied_move` still says, until the outcome is in `events/scorecard.csv` and `next_event_date` moves on. Implied moves come from `python3 tools/implied_move.py`, never a one-off script. Defaults that pick a date use the New York date (`engine.common.ny_today`), never `date.today()`.
+50. Live replies are partial by design. Massive `/fed/v1/*` drops a column that is empty on every row it returns, and posts some rows (IORB) for days after the market date. Treat every field as optional, never use a row dated after the as-of date, and save replies only with `python3 tools/macro_regime.py record` (append-only CRLF `macro/snapshots.csv`: a repeat is skipped, a revision is appended and wins). Two series with the same name are not one series: Massive's CPI and the archive's CPI never go in one ratio.
+51. A base rate is a number with a source. `tools/base_rates.py` holds the Base Rate Book's 3-year sales table exactly as printed (Exhibit 4; each column normalized by its own printed sum) and tests every model against the live 10-year yield. A top-decile Expected case, an exit FCF yield below r_f − 1% without > 15% year-3 growth, or a financial exit > 25% above Gordon-fair P/TBV is a question the report answers (a top-decile FLAG also needs a "Base rate:" line in `sources.md`). It never moves a gate or an input.
+52. Count episodes, not months: matched months less than 24 months apart are one historical draw. Analogs enter at the next month's average (Shiller prices are monthly averages), use only what was published by the signal month, and print the relaxation ladder; a result from a handful of episodes is a range, never a forecast.
+53. A dislocation needs a liquid baseline: today's and the "normal" dollar volume both clear $1M, or a $10k session turns any move into a 100x "spike" (first live pulse, 2026-11-27). The grouped bar has no previous close, so the daily pulse costs one extra call: say so rather than calling it free. Budget workspace use with `tools/dislocation_sql.py budget` against the measured cap (32 MB compressed on 2026-11-28, not the 64 MB in older notes).
+54. The universe widened; the gates didn't (2026-11-28). Compounders, cyclicals, real assets and special situations face the same 15% expected / 5% compounded / strict Gate 4. A Small-Cap Tier name ($200M–$500M or $1M–$5M a day) sets `small_cap: true` and is capped at 2%. Every exclusion and `never_tickers` entry is unchanged. A status change in `master.csv` is simulated first in a copy (`daily_watch.py` twice; valued rows byte-identical; exit 0), then written byte-level with only the intended rows in `git diff`.
+55. Daily bars are not drawdown anchors (2026-11-28). `watchlist/bars_2y/<T>.csv` (2-year daily closes, LF, append-only) feeds betas, downside betas and correlations; it is extended only by `tools/update_bars.py` from that day's `watchlist/prices/` file and `macro/market_tape.csv`, copying each close exactly as written. `coverage/<T>/prices.csv` stays the 5-year drawdown anchors and is never written by a bars tool. Bulk data enters the repo by checksum (row count, sum and a position-weighted sum computed at the source and again on disk), never by retyping, and a value that disagrees with one already recorded is refused, not overwritten.
+56. A blank is not a zero, and a drift is not a rebuild (2026-11-28). An unmeasured field prints "not measured" (the first sweep printed "no open-market insider buying" for blank rows). A buy-below that moves by cents with the price (buybacks priced at market) is not a model change; `tools/catalyst_radar.py` calls a model rebuilt only when buy-below moves 1% or more, and splits each gap change into its price-only part.
+57. Three policies are permanent (user decision 2026-11-28, first set 2026-11-25): the 5%/yr compounded-return floor (Gate 3, `config/framework.yaml` targets); cyclicals, commodity producers included, are valued on 5-year normalized owner FCF and never as growth on peak margins; pawn and buy-now-pay-later lenders count as predatory lending and are excluded. A screen applies them without asking again.
 
 ## 2026-11-24: Finviz screen → implied-move scores → first pick
 
@@ -290,3 +306,115 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 | Two of my first searches combined FTC with CFPB, and OIR with attorney general and SEC, in one query, breaking yesterday's rule. Caught on review and re-run separately. | Rule 41. |
 | Gaps filled: RELY's CEO change (2026-02-18, planned succession); EVER's Bear Cave report (about 2020 by its content, no regulator finding); MIAX's Bermuda and Guernsey regulators (no action); AX's ethics (no regulator finding; private suits over UFB Direct rate advertising). | `sources.md` for each name. |
 | Still not fetchable from this session: floir.gov, dataprotection.ie, the Bear Cave post. The two Florida orders and the LinkedIn decision were classified from press releases and summaries, so they go to the user. | — |
+
+## 2026-11-26: the user's ethics decisions
+
+| What happened | Rule or fix |
+|---|---|
+| The user decided that none of the three open findings counts: Florida OIR's orders against Slide ($250,000) and TypTap ($150,000), and the Irish DPC's LinkedIn decision. Holds removed on SLDE and MSFT; HCI keeps only its sum-of-parts hold. All stay WATCH on price. | Rule 42; precedent written into the skill. |
+| Once SLDE's latest report recorded only the decision and pointed back to the search table, `check_coverage.py` flagged its ethics as incomplete: it read only the newest ethics section. | It now reads every ethics section in the reports and `sources.md`; regression test added. |
+
+## 2026-11-27: the daily run wasn't running or compounding; then the half-day session run
+
+| What happened | Rule or fix |
+|---|---|
+| The scheduled daily run on 2026-11-26 loaded no MetricDuck or Massive tools and had no repo checkout, so it stopped after 20 seconds. The task had been saved with no connectors: a scheduled task gets only the connectors stored on it, not every connector on the account. No close was missed (Thanksgiving). | Connectors on a scheduled task can only be turned on by the user in claude.ai (the scheduling tool can't attach them in this organization). Task prompt rewritten in place on 2026-11-27; note added to `tools/connector_check.md`. |
+| The daily run read the latest handoff but never wrote one, so its findings stopped at the daily report. Handoffs were written only by hand sessions. | Rule 43; `watchlist/README.md` steps 0, 5 and 8. |
+| Re-running `tools/daily_watch.py` on the same day overwrote the hand-filled "Mistakes found and fixed today" section. The 2026-11-25 report was committed with the placeholder still in it. | The tool keeps hand-written sections on a re-run, and the report gains a "Step taken forward today" section. `tools/check_daily.py` fails on an unfilled section, a mistake with no lessons entry, or a missing handoff. Regression test fails on the old code. |
+| Nothing looked back across days. | Weekly look back on the first trading day of the week (`watchlist/README.md` step 7). |
+| KURA's ASH data, job one in the 2026-11-25 handoff, was "early December" in `master.csv`, so the 30-day alert never fired and two runs passed it by. | Dated 2026-12-12 (est.); `UNDATED EVENT` alert with a test that fails on the old code. Rule 44. |
+| HALO's note said the patents "expire 2027 (US) and 2029, when royalty rates drop", which read as a 2027 US drop. The 10-K lists more patents valid into 2029, and the company's royalty summary puts the US drop in 2029. | Quote the company's own step-down schedule, not the first patent's expiry. The status is unchanged: the size is still undisclosed. |
+| Two sessions each ran the 2026-11-27 close on separate branches. The second started before the user's ethics decisions and still asked about HCI, SLDE and MSFT, and both used rule number 42. | Merged by hand: the user's decisions kept, the undated-event rule renumbered 44, one handoff and one daily report. A run starts from the latest handoff on the working branch after fetching every same-day branch (`watchlist/DAILY_ROUTINE.md`, step 0). |
+
+## 2026-11-28: the routine moved into the repo; date and checker hardening
+
+| What happened | Rule or fix |
+|---|---|
+| The daily routine lived in the README and in a scheduled prompt that was cut off after its date step, so a run could follow either. | `watchlist/DAILY_ROUTINE.md` is now the single source of truth; the README, `CLAUDE.md` and the market-scanner agent point to it. |
+| The connector check said to use the New York date, but nothing enforced it. At 21:59 New York on 2026-11-27 the UTC date was Saturday 2026-11-28, so a run trusting the injected date would have asked for a weekend bar. | `tools/market_date.py` returns the latest finished weekday session in New York; `tools/connector_check.md` step 0 requires it (rule 45). Tests cover the UTC-Saturday case and 100 days hour by hour across a DST change. |
+| `tools/check_report.py` crashed with IndexError on ACGL and AX (first passes with no report), so the gate's "every folder" loop couldn't pass. | It now says "no report … nothing to check" and passes; regression test fails on the old code. |
+
+## 2026-11-28: institutional engine v2 (session guard, compounder scorecard, discovery log, calibration audit, connector playbook)
+
+| What happened | Rule or fix |
+|---|---|
+| Step 0's "fetch every branch with a commit dated today" was prose, which is how the 2026-11-27 double run slipped through. | `tools/session_guard.py` checks the branch, prints the market date and lists unmerged `claude/*` commits from the last 48 hours; 6 tests on throwaway git repos with fixed dates (rule 46). |
+| The routine and handoff named MetricDuck `get_guidance_vs_actual`, which doesn't exist. The upgrade request named Massive options analytics, and the catalog lists them, but our plan returns NOT_ENTITLED. | Removed from the routine and handoff. `tools/connector_playbook.md` lists the 20 MetricDuck tools and each Massive endpoint as checked, on plan or not (rule 47). Catalyst work keeps rule 20's implied-move method. |
+| The upgrade request gave `executive_leadership` as an 8-K category to filter on. In Massive's taxonomy it is a secondary category, and the endpoint filters only on the tertiary one. | The playbook lists the tertiary names (`ceo_departure`, `cfo_departure`, …). |
+| Quality and cheapness were mixed in prose; nothing ranked what deserves the engine's time. | `watchlist/compounder_scores.csv` (append-only, CRLF), via `tools/compounder.py`; seeded with all 37 names `Unscored` (rule 48). `daily_watch.py` shows tier and score once one is scored, and its report is byte-identical while none is. |
+| Discovery dead ends were planned for a prose file that would be hard to query. | `watchlist/discovery_log.csv` via `tools/discovery.py` (`seen` before a lens, `add` after). It replaces the planned `screens/rejected-screens.md`. |
+| Weekly calibration was prose. | `tools/calibration_audit.py`, read-only and deterministic. A dry run found that the gap moves since 2026-11-24 come partly from the 2026-11-26 Bad-case rebuilds (buy-below changed for all five top movers), so the movers table flags "model changed". `model_price_date` alone missed it: a rebuilt Bad case keeps its price date. |
+| The market-scanner agent still pointed implied moves at the Massive options chain, which is not on our plan (rule 20). | Fixed to the contract reference plus daily bars, with a pointer to the playbook (rule 36: fix every copy the same day). |
+
+## 2026-11-28: final hardening pass (source audit)
+
+| What happened | Rule or fix |
+|---|---|
+| Gate 7 passed an event dated before the price date as long as a stale `implied_move` was still in the model, so a passed event could leave a name looking ready to buy. No coverage model had a past event, so no rating changed. | `decide()` now fails gate 7 with "event … already passed (N days before price_date); record outcome and update next_event_date". Rule 49; regression test fails on the old code. |
+| `decide()` and `tools/update_report.py` still defaulted to `date.today()` (UTC) when given no date, and the four agents said "use today's UTC date". After 7pm New York a run would date a report tomorrow and age every price by a day. | Both default to `engine.common.ny_today()` (New York, UTC fallback if no tz data); the agents use `python3 tools/market_date.py` (rule 45). Tests with a UTC-Saturday clock fail on the old code. |
+| Implied moves needed the 2026-11-24 screen's script, with its date, holidays and tickers hard-coded. | `tools/implied_move.py`: JSON in, Markdown or JSON out, no network; NYSE holidays computed by rule (2026–2027 tested). A test rebuilds all 12 two-expiry rows of the 2026-11-24 screen from its raw CSVs and matches the published moves, bands and grades (SKHY and SNDK are real shock-regime cases). Skill, playbook, market-scanner and routine point to it; the screen folder is unchanged. |
+| `sync_watchlist.py` would raise IndexError on a rated row whose folder had no report; `csvrow.py` accepted a row with a raw line break (it would split the CSV row); `update_report.py` raised AttributeError when the previous report's title wasn't `# Name (TICKER)`. | Each is handled with a clear result or error; one regression test each, all failing on the old code. |
+| CI ran only the unit tests; the validators ran only by hand. | `.github/workflows/tests.yml` also runs compileall, `check_coverage.py`, `check_daily.py` (latest day), `check_report.py` on every folder and `calibration_audit.py`, on Python 3.11 and 3.13. |
+| The repo's `.mcp.json` declared a second, unauthenticated `metricduck` HTTP server, which only produced sign-in warnings next to the working claude.ai connector. | Removed; root README data-sources table refreshed from `tools/connector_playbook.md`. |
+| `portfolio/watchlist.md`'s candidate notes still said ACGL had an ethics hold, HALO's US royalty drop was in 2027, and KURA's ASH data was "early December". | Synced with `master.csv` and the handoff (ACGL cleared 2026-11-26; HALO US drop 2029 and the 2026-11-30 UK trial; KURA 2026-12-12 est.). |
+| MSFT's Bad case has a higher year-3 margin (14%) than Weak (12%). Checked: intentional, logged in `coverage/MSFT/sources.md` on 2026-11-25 (Bad cuts capex to 38.9% of revenue when AI demand disappoints; Weak keeps it at 40.9%). Bad is still the worst case by price (lower growth and a 22x multiple). | No model change. Recorded in the handoff. |
+
+## 2026-11-28: generational all-market upgrade (macro regime and analogs, base rates, real assets, sum-of-parts, discrepancy and dislocation radar, portfolio stress)
+
+No model input, rating or buy window changed. Every new number comes from the repo's files, the connector replies logged in `framework-v2/logs/2026-11-27/connectors.md`, or the Base Rate Book PDF (exhibit and page cited in `tools/base_rates.py`).
+
+| What happened | Rule or fix |
+|---|---|
+| Massive's five `/fed/v1/*` endpoints were all on plan, but a reply drops every column that is empty on all its rows (the first funding call returned only IORB, on rows dated 2026-11-29 and 2026-11-30, after the market date). | `tools/macro_regime.py` parses every field as optional, never uses a row after its as-of date, and records replies only through `record` (rule 50). Tests cover the dropped columns, the future rows, aliases and refused payloads. |
+| My first draft of the connector log said the missing 2025-10 CPI and unemployment were "the 2025 federal shutdown": a reason from memory (rule 1). | Rewritten as "cause not checked". |
+| Massive's `cpi` (324.245 for 2025-09) and the archive's BLS CPI-U NSA (324.8) are different series. | Year-over-year is computed within one series only; the trend falls back to the archive when the ledger lacks the month 24 back (rule 50). |
+| The brief asked for Mauboussin base rates. A web fetch of the PDF returned undecoded bytes. | Extracted locally (`pdftotext`, isolated folder); the 3-year column of Exhibit 4 was parsed by code, not typed. The $325–700M column sums to 92.7% as printed: kept as printed, normalized in use, and tested. The margin section gives persistence (r = 0.79 three years out), not a distribution, so the +500bp flag is labelled JUDGMENT (rule 51). |
+| First base-rate run: MSFT's Expected exit (32x, a 3.12% FCF yield) is below r_f − 1% (3.85%) with 14% year-3 growth, and its 12.9%/yr real revenue CAGR is top-decile for >$50B companies (9.8% of the class); ACGL, AX, HCI and NMIH Bad cases exit above Gordon-fair P/TBV. | Findings for the reports, not rating changes. MSFT needs a "Base rate:" line in `coverage/MSFT/sources.md` at its next refresh (handoff). |
+| The analog engine first matched months; 1979–81-style runs would count as dozens of draws. | Episodes (24-month gap), next-month entry, causal CPI and CAPE lags, and a relaxation ladder; today's strictest set with ≥ 5 episodes is rates direction + inflation band (10 episodes); the CAPE-matched set has 4 (rule 52). CAPE after 2023-09 is a range (earnings held flat vs grown at their 10-year real rate). |
+| The brief called the daily pulse "zero extra calls" and the workspace "64 MB". The grouped bar has no previous close, and the live workspace reported 32.0 MB compressed / 250 MB uncompressed; stored columns are `T, v, vw, o, c, h, l, t_2, n` (my first SQLite fixture had both `T` and `t` and failed, which is how the rename was found). | Pulse documented as one extra call; fixture and budget use the stored schema and the measured cap (rule 53). |
+| The first live pulse flagged a symbol at −28.9% on 113.65x volume; its previous session traded about $10k. | The baseline must clear the same $1M floor; regression test (rule 53). With it: no extreme air-pocket on 2026-11-27. |
+| Two existing tests assumed facts the brief changed: every `engine/examples/*.json` is an engine model, and lens F is invalid. | The example tests skip only `sotp-*.json`; the invalid-lens case is now I (A–H are facets). Both keep their intent. |
+| My own first test of episode clustering expected the wrong answer (a 23-month step is the same episode). | Caught by the run; test corrected. |
+| Writing the handoff I typed "Brent − WTI $29.20, the widest since 1987" from the 100% percentile cell; the archive has 5 wider days (the widest $37.62 on 2026-10-02, two in September 2011). My first correction then guessed the dates before reading the output. | Rule 18 covers handoffs too: a superlative or a count is computed and read before it is written. Both lines now quote the computed list. |
+| Legacy names: DECK, DHR, GNTX, GRBK, NFLX and PCTY all had 2026-11-27 closes. A simulated promotion in a copy left the valued rows byte-identical, exit 0, `history.csv` unchanged. | Promoted to `LEGACY_REVALUE` (byte-level, 8 rows changed with INTU and EIKN); INTU moved to `EXCLUDED` with its FTC finding (2024-01-22, until 2027-01-22); EIKN noted as a Small-Cap Tier candidate pending a re-measured market value and a verified 20-day ADV (I first dated its $299.9M to 2026-10-13; it was written into `master.csv` on 2026-11-25, and the 2026-10-13 report says about $380M: corrected). The 2026-11-27 report changed only in its not-valued rows; two further runs are byte-identical (rule 54). |
+
+**Signal Lessons:** none (no event outcome this session).
+
+## 2026-11-28: live activation (2-year daily betas and correlations, 22-ETF tape, catalyst radar, HCI sum of parts, KURA implied move, first all-market sweep)
+
+No model input, rating or buy window changed. Massive: 25 calls in 5 batches of 5 (logged in `framework-v2/logs/2026-11-27/connectors.md`, every table dropped). The user's four decisions were locked in: the widened-universe wording, the judgment thresholds, the 2-year daily bars, and base-rate findings as advisory only.
+
+| What happened | Rule or fix |
+|---|---|
+| Spot VIX (`I:VIX` index bars) came back `NOT_ENTITLED`. | Recorded as "not on plan" in the pulse, the playbook and the handoff; the regime keeps the dated archive VIX (2026-09-22, marked stale). No proxy level was written. |
+| 6,000+ daily closes had to reach the repo without being pasted or retyped. | SQL aligned each name to SPY's trading-day rank and returned one string plus count, sum and position-weighted checksum; the files were rebuilt and all three re-checked (rule 55). |
+| My first `update_bars.py` draft wrote `f"{close:g}"`, which keeps only 6 significant digits (a 1,234.567 close would be stored as 1234.57). | Caught in review before any write: the tool copies the close string as written; a test checks `12.340` survives (rule 55). |
+| `discovery.py add` raised `lens 'JKHY' is not one of A, B…`: I passed the ticker before the lens. | The tool refused the row and wrote nothing; re-run in the documented order. The validation worked as designed. |
+| Typing the HCI sum-of-parts cross-checks, I wrote 249.20, 872.08 and 449.48; the computed values were 249.21, 872.07 and 449.47. | Rule 18 again: every number in `sources.md` re-computed and copied from the output. |
+| The sweep's triage printed "no open-market insider buying" for names whose insider field was blank (not measured). | `tools/discrepancy.py` now says "insider buying not measured"; regression test (rule 56). |
+| The radar's first draft marked 9 of 12 names "model changed" because buy-below drifted by cents with the price (e.g. MSFT 232.19 → 232.20). | 1% threshold plus a price-only column; regression test on MSFT (rule 56). |
+| Five existing tests encoded facts this session changed: EIKN `OUT_OF_UNIVERSE`, betas "ASSUMED", "no sotp.json anywhere", a regime Mock without `tape`, and the 2026-11-27 daily report's bytes. | Each test updated to the new fact with a dated comment; the sotp test now uses an empty temp root, and a new test runs the real HCI file. The daily report was regenerated (only the EIKN and KURA not-valued rows changed) and a second run was byte-identical with 0 history rows. |
+| Writing the handoff's sweep table from my working notes, I first wrote that FOXA's Roku merger was "rejected" with a "DOJ second request", called JKHY's 17.7x EV/FCF "at the close", and gave MTDR and ALVO reasons that differed from their `discovery_log.csv` rows. The 8-K says the merger **closed** on 2026-11-06, no second request is in any saved file, and 17.7x is at the 2026-11-25 close. | Caught by re-reading `8k-disclosures.md`, `facet-b-screen.md` and `discovery_log.csv` before the commit; every row rewritten from those files. Rule 18 covers handoffs: verdict text is copied from the logged row, not recalled. |
+| KURA's `master.csv` next step still said "Measure implied move" after it was measured. `check_coverage.py` checks finished steps only for covered names, so it could not catch this. | Rewritten the same day (byte-level, CRLF kept). Known gap: unvalued rows have no finished-step check. |
+
+**Signal Lessons:** none (no event outcome this session). One lead to test, not a lesson: SEIC and TROW, two asset managers, move together (daily ρ 0.64 over 500 days), so they count as one exposure in the stress view.
+
+## 2026-11-28: final decisions locked (JKHY accepted, HCI hold cleared, zero open decisions)
+
+| What happened | Rule or fix |
+|---|---|
+| The user accepted JKHY. A `CANDIDATE` row needs a close in that day's `watchlist/prices/` file, or `daily_watch.py` reports a data problem and exits 1 (read in the code before writing the row). | One Massive daily-bar call gave the 2026-11-27 close ($182.035, matching the saved 2-year pull) and day value; the row carries its own source. `master.csv` (CRLF), an `Unscored` compounder row (`tools/csvrow.py`) and a `promoted` discovery row (`tools/discovery.py add`; the staged row stays) were added the same day, as rule 13 and `check_coverage.py` require. |
+| The user cleared HCI's sum-of-parts hold. | `hold_reason` removed from `model.json` with no other input changed; logged in `sources.md`; `tools/update_report.py` wrote `report-2026-11-28.md` with the sum-of-parts table (0 untraced numbers); `tools/sync_watchlist.py` moved the watchlist and calendar rows to it. The engine still rates HCI WATCH on Gates 2 and 3 with no buy window; a test pins that. |
+| The user declined the Massive upgrade and made the 2026-11-25 policies permanent. | Recorded as rule 57 and in the handoff's decision table; `config/framework.yaml` exclusions unchanged. |
+
+**Signal Lessons:** none.
+
+## 2026-11-28: Saturday scheduled re-run (first accession-deduplicated filing sweep)
+
+| What happened | Rule or fix |
+|---|---|
+| The stored task prompt asked to fetch `claude/gifted-mayer-dma6a6`, which no longer exists on the remote. A `git fetch origin a b c` with one missing ref fails as a whole, so nothing was fetched and the checkout of our branch failed too. | List the heads first (`git ls-remote --heads origin`), fetch only those that exist, and note the missing one in the handoff. `tools/session_guard.py` (step 0) already does this and exited 0. Nothing was merged blind. |
+| The first accession sweep nearly called AII's 10-Q "new": `sources.md` cites it only inside its EDGAR URL (`000200758726000136`, no dashes). | Deduplicate on both spellings (dashed and dashless) across `coverage/`, `screens/`, `watchlist/` and `logs/`. |
+| A Saturday run has no new close: `market_date.py` returns Friday, which an earlier run already processed. | The re-run is a check, not a rebuild: `daily_watch.py` came back byte-identical with 0 history rows, the prices file and tape were not re-pulled, and the run's step forward was the filing sweep (watermark now set). |
+
+**Signal Lessons:** none.

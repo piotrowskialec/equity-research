@@ -38,3 +38,10 @@ One regulator finding within 3 years; whether it counts is a question for the us
 | Date | Field | Old → new | Why | Effect |
 |---|---|---|---|---|
 | 2026-11-26 | `hold_reason` | “Ethics check incomplete: the SEC, FTC, CFPB and st…” → “Ethics question for the user: Florida OIR's $250,0…” | Ethics searches done | Rating unchanged (WATCH) |
+
+## User decision (2026-11-26): not deceptive practice
+The user decided that Florida OIR's $250,000 consent order (2025-10-29) is **not** a deceptive-practice finding. The rule's precedent: claims-handling procedure violations (late acknowledgements, required disclosures left out) and GDPR legal-basis or transparency findings do not count unless the decision says the company misled people.
+
+| Date | Field | Old → new | Why | Effect |
+|---|---|---|---|---|
+| 2026-11-26 | `hold_reason` | ethics question → removed | User decision | Rating unchanged (WATCH) |

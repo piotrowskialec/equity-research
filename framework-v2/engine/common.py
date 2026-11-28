@@ -5,12 +5,26 @@ Settings come from config/framework.yaml, the single source for targets and limi
 """
 import math
 import os
-from datetime import date
+from datetime import date, datetime
 
 import yaml
 
+try:
+    from zoneinfo import ZoneInfo
+    NY = ZoneInfo("America/New_York")
+except Exception:  # no tz database: fall back to the container date (UTC)
+    NY = None
+
 HORIZON = 3  # years
 CONFIG_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config", "framework.yaml")
+
+
+def ny_today():
+    """Today's date in New York, where our markets are. The container clock is UTC, so after 7pm
+    New York (8pm in summer) date.today() is already tomorrow (rule 45). Added 2026-11-28."""
+    if NY is None:
+        return date.today()
+    return datetime.now(NY).date()
 
 
 def load_config(path=CONFIG_PATH):
@@ -144,11 +158,14 @@ def decide(c, result, warnings, cfg, today=None):
       5. no critical model warning
       6. no analyst hold (model field "hold_reason", e.g. a sum-of-parts check still to do)
       7. an event within 30 days of the price date has its options-implied move recorded
-         (model fields "next_event_date" and "implied_move")
-    Also returns the size limit and what the worst case would cost the portfolio.
+         (model fields "next_event_date" and "implied_move"); an event dated before the price
+         date fails: its outcome must be recorded and the next event dated (added 2026-11-28:
+         a past event with a stale implied_move used to pass)
+    Also returns the size limit (capped for "small_cap": true models) and what the worst case would cost the
+    portfolio.
     """
     t, lim = cfg["targets"], cfg["limits"]
-    today = today or date.today()
+    today = today or ny_today()  # New York date, not UTC (fixed 2026-11-28)
     if isinstance(today, str):  # fixed 2026-11-25: a string silently failed the freshness gate
         today = date.fromisoformat(today)
     gates = []
@@ -177,7 +194,11 @@ def decide(c, result, warnings, cfg, today=None):
     ev = c.get("next_event_date")
     try:
         days_to_event = (date.fromisoformat(ev) - date.fromisoformat(pd)).days
-        if days_to_event <= 30 and c.get("implied_move") is None:
+        if days_to_event < 0:
+            gates.append(("implied move known before a near event", False,
+                          f"event {ev} already passed ({-days_to_event} days before price_date); "
+                          "record outcome and update next_event_date"))
+        elif days_to_event <= 30 and c.get("implied_move") is None:
             gates.append(("implied move known before a near event", False,
                           f"event {ev} is {days_to_event} days after the price date; implied_move MISSING"))
         else:
@@ -192,8 +213,14 @@ def decide(c, result, warnings, cfg, today=None):
 
     single = bool(c.get("single_event", c["type"] == "biotech"))
     max_size = lim["max_per_single_event_company"] if single else lim["max_per_company"]
+    # Small-Cap Discrepancy Tier (added 2026-11-28): a model with "small_cap": true ($200M-$500M market value,
+    # $1M-$5M average daily trading) is capped at max_per_small_cap_company. Omitted means False, so no existing
+    # model's size changes. It changes no gate.
+    small = bool(c.get("small_cap", False))
+    if small:
+        max_size = min(max_size, lim.get("max_per_small_cap_company", max_size))
     rating = "BUY" if all(ok for _, ok, _ in gates) else "WATCH"
-    return {"rating": rating, "gates": gates, "single_event": single, "max_size": max_size,
+    return {"rating": rating, "gates": gates, "single_event": single, "small_cap": small, "max_size": max_size,
             "portfolio_loss_at_worst": max_size * result["worst_total_return"],
             "buy_window": buy_window(c, result, cfg)}
 
