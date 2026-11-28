@@ -93,7 +93,7 @@ After Monday's three, in order:
 - **Unvalued rows have no finished-step check:** `check_coverage.py` checks `next_step` only for covered names (KURA's stale step was fixed by hand, lessons 2026-11-28).
 - **HCI sum of parts:** parent-only cash and the Exzeo tax basis are not disclosed in the 10-Q (MISSING; basis taken as 0). Parent debt, in part: on 2026-11-18 a new $300M unsecured revolver (to 2031; debt-to-capital covenant ≤ 35%) refinanced the ~$36M balance of the old $150M facility (8-K 0001193125-26-472405); convertible notes, if any remain, not re-checked; whether the reciprocal exchange's income belongs to HCI holders was not checked. The hold is cleared, but these stay open questions for the stub value.
 - **JKHY's 2026-11-27 close** was added to `watchlist/prices/2026-11-27.csv` on 2026-11-28 from one Massive daily-bar call ($182.035, day value $45.76M; source written on the row), because a `CANDIDATE` row needs a close for the daily run.
-- No name has a compounder score yet (all 37 `Unscored`).
+- No name has a compounder score yet (all 38 `Unscored`).
 - floir.gov, dataprotection.ie and Violation Tracker pages could not be fetched from these sessions.
 - HALO: the size of the royalty cut at rHuPH20 patent expiry (US drop in 2029 per the company) is not in the filings.
 - A fresh container lacks numpy/pandas: run `python3 -m pip install -r requirements.txt` in the repo root before the root test suite (`tests/test_desk.py`).
