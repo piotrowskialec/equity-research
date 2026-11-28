@@ -15,11 +15,11 @@ Find stocks in **every US equity facet** (growth, compounders, financials, biote
 ## Status (as of the 2026-11-27 close)
 | Item | Now |
 |---|---|
-| Watchlist | 38 names in [`watchlist/master.csv`](framework-v2/watchlist/master.csv); 12 valued |
+| Watchlist | 47 names in [`watchlist/master.csv`](framework-v2/watchlist/master.csv) (expansion blitz 2026-11-28); 13 valued; every facet has at least one name |
 | BUY | **None** |
-| Buy windows | Only MIAX ($32.51–35.21; close $37.85) and RELY ($19.58–20.57; close $21.84) can become a BUY at some price. The other 10 can't with today's Bad cases; AII is closest (asymmetry gap −3.1%) |
+| Buy windows | Only MIAX ($32.51–35.21; close $37.85) and RELY ($19.58–20.57; close $21.84) can become a BUY at some price. The other 11 can't with today's Bad cases; AII is closest (asymmetry gap −3.1%); GNTX (valued 2026-11-28) is below buy-below ($19.87 vs $20.76) but has no window |
 | Holds | None. HCI's sum-of-parts hold was cleared on 2026-11-28; HCI stays WATCH on price and Gate 4 |
-| Newest candidates | JKHY (compounder, accepted 2026-11-28), EIKN (Small-Cap Tier), KURA (ASH readout 2026-12-12, est.; implied move ±17.7%, an upper bound) |
+| Newest candidates | STC, KRT, TIPT, SPG, O, HST, OSPN, MLI, SSD (expansion blitz 2026-11-28), JKHY, EIKN (Small-Cap Tier), KURA (ASH readout 2026-12-12, est.; implied move ±17.7%, an upper bound) |
 | Next events | HALO UK patent trial 2026-11-30; PATH earnings 2026-12-03 (est.); KURA at ASH 2026-12-12 (est.); MU earnings 2026-12-16 (est.) |
 | Open decisions | None ([handoff](framework-v2/logs/2026-11-27/handoff.md)) |
 

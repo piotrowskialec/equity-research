@@ -75,6 +75,7 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 56. A blank is not a zero, and a drift is not a rebuild (2026-11-28). An unmeasured field prints "not measured" (the first sweep printed "no open-market insider buying" for blank rows). A buy-below that moves by cents with the price (buybacks priced at market) is not a model change; `tools/catalyst_radar.py` calls a model rebuilt only when buy-below moves 1% or more, and splits each gap change into its price-only part.
 57. Three policies are permanent (user decision 2026-11-28, first set 2026-11-25): the 5%/yr compounded-return floor (Gate 3, `config/framework.yaml` targets); cyclicals, commodity producers included, are valued on 5-year normalized owner FCF and never as growth on peak margins; pawn and buy-now-pay-later lenders count as predatory lending and are excluded. A screen applies them without asking again.
 58. Proxies rank, measured inputs decide (2026-11-28). A triage score that rests on a labelled proxy (P/B for P/TBV, FCF yield for AFFO, a 2-year drawdown for a 5-year one) can stage a name, never make it the flagship: choose the name to underwrite from rows whose inputs were measured, and log why a higher-scoring proxy row was passed over. A claim in a brief ("11 insider buyers") is checked against the file on disk before it is used.
+59. Measure what you value; bound what you screen; recount before you report (2026-11-28). A full 5-year price history (MetricDuck 18-month windows, about 10k tokens each) is pulled for a name being valued. A screened name carries its 2-year Massive fall labelled "2 years only", or a bound ("at least X deep") when the 2-year fall already decides its Gate-4 fit. Every count, verdict and date in a briefing, handoff or log is re-read from the files written that session, never recalled: three slips on 2026-11-28 (FOXA's merger called "rejected", a "DOJ second request" in no file, "26" Massive calls that were 23).
 
 ## 2026-11-24: Finviz screen → implied-move scores → first pick
 
@@ -438,3 +439,17 @@ No existing model input or rating changed (the 12 earlier `model.json` files are
 | Calibration shows research age -1 day for GNTX and HCI: research dated 2026-11-28 against market date 2026-11-27. | Cosmetic; left as is (no engine or tool change this session). |
 
 **Signal Lessons:** none (no event outcome). Watch: STC (title) fell -46% in 2 years while TTM revenue grew 20.6% and 5 insiders bought in October 2026: test at its valuation whether the market is pricing a housing-cycle trough.
+
+## 2026-11-28: lessons review before the merge to main
+
+A review of the 2026-11-28 sessions (live activation, final decisions, expansion blitz). Each lesson now lives where the work is done, not only in this log.
+
+| Lesson | Folded into |
+|---|---|
+| Proxies rank, measured inputs decide; check a brief's claims against the files (rule 58) | `framework-v2/watchlist/DAILY_ROUTINE.md` step 5 (Tier 2); the market-scanner agent |
+| Measure what you value, bound what you screen, recount before you report (new rule 59: three recalled-number slips in one day) | Same two places; the digest |
+| Net cash can sit in debt securities; acquired quarters inside TTM growth; next-event basis from `get_company_events`; Massive's 2 years roll with the calendar; the PDF tool's `markdown` dependency | `valuation-3y` skill, "Traps seen before" |
+| Cheap data shapes: ticker-list screens, verbose replies, SQL summaries of daily bars, one grouped bar for new closes, the empty 8-K results filter | `framework-v2/tools/connector_playbook.md`, "Cheap data shapes" |
+| A fresh container could not render a PDF | `requirements.txt` now lists `markdown` (CI installs it on 3.11 and 3.13) |
+
+**Signal Lessons:** none (no event outcome yet). Rules 1-58 unchanged; rule 59 added.

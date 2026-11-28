@@ -67,6 +67,13 @@ Each confirmed with `search_endpoints(market="Economy")`, then one `limit=2`, `s
 
 ## Recipes
 
+### Cheap data shapes (learned 2026-11-28, watchlist expansion blitz)
+- **Many metrics for many names in one call:** `screen_companies(tickers=[...up to 50], filters=[permissive filters, one per metric wanted])` returns one compact row per ticker (FCF, growth, margins, ROE, P/B, payout ratio...). A filter on a metric some rows lack drops those rows ("no value for N"): group tickers by type (financials, REITs, operating companies).
+- **Verbose replies:** `get_metric_history` repeats long source URLs (about 2-5k tokens even for one row) and an 18-month `get_stock_price` window is about 10k tokens. Use the ticker screen first; pull full price windows only for a name being valued (rule 59).
+- **Massive 2-year daily bars roll with the calendar:** on 2026-11-28 `/v2/aggs/ticker/{T}/range/1/day/2024-11-27/2026-11-27` returned 500 rows from 2024-11-29. Summarize in SQL (count, last close, 20-day mean of v*vw, running-max drawdown, sum of closes as a checksum) instead of reading rows.
+- **Last year's results date:** Massive 8-K Disclosures with `tertiary_category=quarterly_earnings` for 2026-01-10..2026-03-20 returned EMPTY on 2026-11-28. MetricDuck `get_company_events(ticker)` lists 8-K Item 2.02 dates when the IR calendar is not harvested; use the same release + 52 weeks (est.).
+- **Closes for new watchlist rows:** one grouped-bar call (`/v2/aggs/grouped/locale/us/market/stocks/<date>`, columns `T, v, vw, o, c, h, l, t_2, n`), one `SELECT T, c, ROUND(v*vw/1e6,2) ... WHERE T IN (...)`, cross-checked against each name's own last daily bar, then drop the table.
+
 ### Step 4: daily AI-tagged 8-K sweep (even on flat-price days)
 1. One call for the watchlist: `call_api("/stocks/filings/8-K/vX/disclosures", params={"tickers.any_of": "<RATED, FIRST_PASS, NOT_ENOUGH_EVIDENCE and CANDIDATE tickers, dots for classes>", "filing_date.gte": "<SEC watermark date>", "limit": 250})`. Page with the returned cursor.
 2. Flag these `tertiary_category` values as possible thesis-breakers:
