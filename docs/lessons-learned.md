@@ -73,6 +73,7 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 54. The universe widened; the gates didn't (2026-11-28). Compounders, cyclicals, real assets and special situations face the same 15% expected / 5% compounded / strict Gate 4. A Small-Cap Tier name ($200M–$500M or $1M–$5M a day) sets `small_cap: true` and is capped at 2%. Every exclusion and `never_tickers` entry is unchanged. A status change in `master.csv` is simulated first in a copy (`daily_watch.py` twice; valued rows byte-identical; exit 0), then written byte-level with only the intended rows in `git diff`.
 55. Daily bars are not drawdown anchors (2026-11-28). `watchlist/bars_2y/<T>.csv` (2-year daily closes, LF, append-only) feeds betas, downside betas and correlations; it is extended only by `tools/update_bars.py` from that day's `watchlist/prices/` file and `macro/market_tape.csv`, copying each close exactly as written. `coverage/<T>/prices.csv` stays the 5-year drawdown anchors and is never written by a bars tool. Bulk data enters the repo by checksum (row count, sum and a position-weighted sum computed at the source and again on disk), never by retyping, and a value that disagrees with one already recorded is refused, not overwritten.
 56. A blank is not a zero, and a drift is not a rebuild (2026-11-28). An unmeasured field prints "not measured" (the first sweep printed "no open-market insider buying" for blank rows). A buy-below that moves by cents with the price (buybacks priced at market) is not a model change; `tools/catalyst_radar.py` calls a model rebuilt only when buy-below moves 1% or more, and splits each gap change into its price-only part.
+57. Three policies are permanent (user decision 2026-11-28, first set 2026-11-25): the 5%/yr compounded-return floor (Gate 3, `config/framework.yaml` targets); cyclicals, commodity producers included, are valued on 5-year normalized owner FCF and never as growth on peak margins; pawn and buy-now-pay-later lenders count as predatory lending and are excluded. A screen applies them without asking again.
 
 ## 2026-11-24: Finviz screen → implied-move scores → first pick
 
@@ -397,3 +398,13 @@ No model input, rating or buy window changed. Massive: 25 calls in 5 batches of 
 | KURA's `master.csv` next step still said "Measure implied move" after it was measured. `check_coverage.py` checks finished steps only for covered names, so it could not catch this. | Rewritten the same day (byte-level, CRLF kept). Known gap: unvalued rows have no finished-step check. |
 
 **Signal Lessons:** none (no event outcome this session). One lead to test, not a lesson: SEIC and TROW, two asset managers, move together (daily ρ 0.64 over 500 days), so they count as one exposure in the stress view.
+
+## 2026-11-28: final decisions locked (JKHY accepted, HCI hold cleared, zero open decisions)
+
+| What happened | Rule or fix |
+|---|---|
+| The user accepted JKHY. A `CANDIDATE` row needs a close in that day's `watchlist/prices/` file, or `daily_watch.py` reports a data problem and exits 1 (read in the code before writing the row). | One Massive daily-bar call gave the 2026-11-27 close ($182.035, matching the saved 2-year pull) and day value; the row carries its own source. `master.csv` (CRLF), an `Unscored` compounder row (`tools/csvrow.py`) and a `promoted` discovery row (`tools/discovery.py add`; the staged row stays) were added the same day, as rule 13 and `check_coverage.py` require. |
+| The user cleared HCI's sum-of-parts hold. | `hold_reason` removed from `model.json` with no other input changed; logged in `sources.md`; `tools/update_report.py` wrote `report-2026-11-28.md` with the sum-of-parts table (0 untraced numbers); `tools/sync_watchlist.py` moved the watchlist and calendar rows to it. The engine still rates HCI WATCH on Gates 2 and 3 with no buy window; a test pins that. |
+| The user declined the Massive upgrade and made the 2026-11-25 policies permanent. | Recorded as rule 57 and in the handoff's decision table; `config/framework.yaml` exclusions unchanged. |
+
+**Signal Lessons:** none.

@@ -16,7 +16,7 @@ At the end of a session: add a dated entry to the lessons log, fold any new rule
 # What is allowed
 - Facets (`config/framework.yaml` `universe.sectors`, which maps all 11 GICS sectors plus special situations): growth (revenue growth ≥ 15% a year), compounder (slower, durable), financial (banks, insurers, brokers, payments, asset managers), biotech, cyclical (industrials, materials, energy, homebuilders, on 5-year normalized owner FCF), real assets (REITs, infrastructure, regulated utilities), special situations (spin-offs, holding companies, sum-of-parts, net-cash stubs). Growth below 15% is no longer an exclusion (2026-11-28); it clears the same hurdles.
 - US-listed. Core Tier: market value ≥ $500M and average daily trading ≥ $5M. Small-Cap Discrepancy Tier: $200M–$500M or $1M–$5M; set `"small_cap": true` and the size cap is 2%.
-- Never: gambling, predatory or payday lending, tobacco, controversial weapons, BRK.A, BRK.B, COST, LLY.
+- Never: gambling, predatory or payday lending, tobacco, controversial weapons, BRK.A, BRK.B, COST, LLY. Pawn and buy-now-pay-later lenders count as predatory lending (user decision, permanent since 2026-11-28; lessons rule 57).
 - A regulator finding of deceptive practice in the last 3 years removes the name. Record the finding and the date it expires.
 
 # Data

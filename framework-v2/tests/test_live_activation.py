@@ -22,12 +22,15 @@ for p in (str(ROOT), str(TOOLS)):
         sys.path.insert(0, p)
 
 import calibration_audit  # noqa: E402
+import csv  # noqa: E402
+import json  # noqa: E402
 import catalyst_radar  # noqa: E402
 import check_coverage  # noqa: E402
 import discrepancy  # noqa: E402
 import macro_regime as mr  # noqa: E402
 import portfolio_stress as ps  # noqa: E402
 import update_bars  # noqa: E402
+from engine.__main__ import run  # noqa: E402
 
 DAY = date(2026, 11, 27)
 
@@ -314,6 +317,39 @@ class BlankIsNotZero(unittest.TestCase):
         pts, text = discrepancy.alignment({"insider_buyers_90d": "9", "insider_buy_value_90d_usd": "1257800"})
         self.assertEqual(pts, 10)
         self.assertIn("cluster buying: 9 insiders", text)
+
+
+# ------------------------------------------------------------------------------------------------ user decisions
+class UserDecisions20261128(unittest.TestCase):
+    def rows(self, name):
+        with open(ROOT / "watchlist" / name, newline="") as fh:
+            return list(csv.DictReader(fh))
+
+    def test_jkhy_accepted_as_candidate(self):
+        m = {r["ticker"]: r for r in self.rows("master.csv")}
+        j = m["JKHY"]
+        self.assertEqual((j["status"], j["sector"], j["worst_drawdown_2y"]), ("CANDIDATE", "compounder", "-0.3592"))
+        self.assertIn("valuation-3y", j["next_step"])
+        self.assertEqual(check_coverage.crlf_problems(ROOT / "watchlist" / "master.csv"), [])
+        log = [r for r in self.rows("discovery_log.csv") if r["ticker"] == "JKHY"]
+        self.assertEqual([r["status"] for r in log], ["staged", "promoted"])   # append-only: the staged row stays
+        self.assertEqual([r["tier"] for r in self.rows("compounder_scores.csv") if r["ticker"] == "JKHY"], ["Unscored"])
+        with open(ROOT / "watchlist" / "prices" / "2026-11-27.csv", newline="") as fh:
+            self.assertEqual({r["ticker"]: r["close"] for r in csv.DictReader(fh)}["JKHY"], "182.035")
+
+    def test_hci_hold_cleared_and_still_watch(self):
+        c = json.loads((ROOT / "coverage" / "HCI" / "model.json").read_text())
+        self.assertNotIn("hold_reason", c)
+        _, _, r = run(c, today=date(2026, 11, 28))
+        d = r["decision"]
+        self.assertEqual(d["rating"], "WATCH")
+        failed = [n for n, ok, _ in d["gates"] if not ok]
+        self.assertEqual(failed, ["price at or below buy-below", "compounded return high enough"])
+        self.assertFalse(d["buy_window"]["exists"])                           # strict Gate 4: no price opens one
+        self.assertAlmostEqual(r["buy_below"], 149.76, places=2)                # no input changed
+        latest = sorted((ROOT / "coverage" / "HCI").glob("report-*.md"))[-1]
+        self.assertEqual(latest.name, "report-2026-11-28.md")
+        self.assertIn("| Implied stub per share (the rest of HCI) | $148.27 | $128.96 | $106.14 |", latest.read_text())
 
 
 # ------------------------------------------------------------------------------------------------ check_coverage

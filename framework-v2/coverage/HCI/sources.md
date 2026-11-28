@@ -82,3 +82,10 @@ The user decided that Florida OIR's $150,000 consent order against TypTap (2025-
 | Market value backed by the stake | 19.9% | 30.3% | 42.7% |
 
 Cross-checks (computed): Exzeo's equity attributable to HCI = 298.103 x 75/89.715825 = $249.21M, so core equity ex-Exzeo = 1,121.28 - 249.21 = $872.07M (equity attributable to HCI from the 2026-11-24 row above; goodwill inside Exzeo's equity not checked). Base-case stub $1,603.96M / $872.07M = 1.84x core equity. The base-case separable value exceeds the stake's carrying value by 698.68 - 249.21 = $449.47M = $36.14 per share, so book value understates HCI by about that much after tax and discount (book per share adjusted for it: $126.29; price / adjusted book 1.47x).
+
+## Hold cleared (2026-11-28, user decision)
+The sum-of-parts check that `hold_reason` named is done (section above; `coverage/HCI/sotp.json`, `python3 tools/sotp_check.py coverage/HCI`). The user decided on 2026-11-28 to clear the hold. No scenario, chance, multiple or other input changed, so buy-below, trim-above and every scenario price are unchanged; the engine still rates HCI WATCH on the price gates (2 and 3), and no price opens a buy window under the strict Gate 4. Update report: `report-2026-11-28.md`.
+
+| Date | Field | Old → new | Why | Effect |
+|---|---|---|---|---|
+| 2026-11-28 | `hold_reason` | “HCI owns 83.6% of Exzeo; book value misprices the stake; sum-of-parts check not done” → removed | Sum of parts measured 2026-11-27 (stub $128.96 a share, 5.1x pre-tax, base case); user decision | Gate 6 passes; rating unchanged (WATCH on Gates 2 and 3; no buy window) |

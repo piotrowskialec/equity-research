@@ -9,7 +9,6 @@
   "single_event": true,
   "next_event_date": "2027-02-24",
   "next_event_basis": "8-K last year 2026-02-25 + 1 year (estimate)",
-  "hold_reason": "HCI owns 83.6% of Exzeo; book value misprices the stake; sum-of-parts check not done",
   "tangible_book_per_share": 90.1498,
   "payout_ratio": 0.06,
   "scenarios": {

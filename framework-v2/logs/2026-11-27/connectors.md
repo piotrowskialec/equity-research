@@ -78,3 +78,9 @@ Each path confirmed with Massive `search_endpoints(query=..., market="Economy")`
 **MetricDuck (no rate limit hit):** `get_stock_price` HCI, XZO, EIKN (dated closes cross-checked against Massive), JKHY and AOS 18-month windows 2021-11-26..2024-11-26 (5-year drawdowns); `screen_companies` (Facet B: ROIC ≥ 15%, FCF > 0, debt/equity ≤ 1: 90 matched; then the shortlist and the 6 LEGACY_REVALUE names); `get_metric_history` stock_comp TTM for 9 names; `search_companies` and `search_sec_filings` (COHQ: a fund share class, no operating company); `list_recent_filings` and `get_filing_section` ALVO (6-K 0001171843-26-007377); `get_xbrl_facts` EIKN shares (10-Q 0001193125-26-456835) and HCI noncontrolling interest; `get_filing_section` HCI segment table, liquidity, consolidation and equity footnote (10-Q 0001193125-26-449880); `get_metric_history` XZO total equity.
 
 **Web (JKHY ethics check, 5 searches):** FTC, CFPB, state attorneys general, bank regulators and SEC. Findings and links in `screens/2026-11-27-discrepancy-sweep/JKHY-ethics.md`.
+
+## Final-decisions calls (2026-11-28 UTC ~05:28)
+| Call | Result |
+|---|---|
+| Massive `call_api("/v2/aggs/ticker/JKHY/range/1/day/2026-11-25/2026-11-27", adjusted=true)` (1 call, nothing stored) | 2 rows: 2026-11-25 close 182.08; **2026-11-27 close 182.035**, volume 251,321, VWAP 182.0659 (day value $45.76M). The close matches the saved 2-year pull (`screens/2026-11-27-discrepancy-sweep/8k-disclosures.md`). Written to `watchlist/prices/2026-11-27.csv` for the new JKHY row |
+| MetricDuck `get_company_events("JKHY")` | IR calendar not harvested; 8-K Item 2.02 dates listed instead: Q2 FY2026 results 2026-02-03 (and 2026-01-27), Q1 FY2027 2026-11-03 (and 2026-10-29). Next results estimated 2027-02-02 (2026-02-03 + 52 weeks; est.) |
