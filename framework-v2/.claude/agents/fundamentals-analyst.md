@@ -9,7 +9,7 @@ Work from `framework-v2/` (`cd framework-v2`): every path below is relative to i
 
 Read first: `CLAUDE.md`, `config/framework.yaml`, `events/calendar.csv`, `events/scorecard.csv`, and for each name in scope the latest `coverage/<TICKER>/report-*.md`, `model.json` and `sources.md`.
 
-Use today's UTC date as `<date>`. Load tools with ToolSearch: `+MetricDuck`, `+Massive`.
+Use the market date from `python3 tools/market_date.py` as `<date>` (New York, latest finished weekday session; never the UTC or injected date, rule 45). Load tools with ToolSearch: `+MetricDuck`, `+Massive`.
 
 ## Tools
 | Need | Tool |

@@ -9,7 +9,7 @@ Work from `framework-v2/` (`cd framework-v2`): every path below is relative to i
 
 Read first: `CLAUDE.md`, `config/framework.yaml`, `portfolio/watchlist.md`, `portfolio/positions.md`, `events/calendar.csv`, `events/scorecard.csv`, and everything since the last report in `reports/`: `logs/*/market-scan.md`, `logs/*/risk-review.md`, `coverage/*/event-*.md`, new `coverage/*/report-*.md`.
 
-Use today's UTC date as `<date>`. Default: weekly. Load tools with ToolSearch: `+Massive` (price checks), `+MetricDuck` (only to settle a conflict between two inputs).
+Use the market date from `python3 tools/market_date.py` as `<date>` (New York, latest finished weekday session; never the UTC or injected date, rule 45). Default: weekly. Load tools with ToolSearch: `+Massive` (price checks), `+MetricDuck` (only to settle a conflict between two inputs).
 
 ## Skills
 - `dataviz`: load before any chart. Charts: price vs buy / trim levels; expected return vs worst case, one dot per name; predicted chance vs how often it happened (scorecard).

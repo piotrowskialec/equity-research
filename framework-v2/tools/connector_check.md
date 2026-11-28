@@ -26,7 +26,7 @@ It prints the market date: the latest weekday whose regular session has finished
 
 Check 3 takes no date argument on purpose: it can't ask for a future day. The daily run's grouped bar (`/v2/aggs/grouped/locale/us/market/stocks/<date>`) takes `<date>` from step 0 only.
 
-In a scheduled task, the tools exist only if the connectors are attached to that task (an account-level connection is not enough). If ToolSearch finds no MetricDuck or Massive tools, the task is missing them: stop and say so. The repo's own `.mcp.json` entry for `mcp.metricduck.com` is blocked by this environment's network; it duplicates the claude.ai connector and isn't needed. (A lowercase `metricduck` server failing with a proxy 403 is that entry; the `MetricDuck` connector is the one to use.)
+In a scheduled task, the tools exist only if the connectors are attached to that task (an account-level connection is not enough). If ToolSearch finds no MetricDuck or Massive tools, the task is missing them: stop and say so. The repo's own `.mcp.json` entry for `mcp.metricduck.com` duplicated the claude.ai connector and was removed on 2026-11-28. (If a lowercase `metricduck` server still asks for sign-in, it comes from an account or project setting, not this repo; the `MetricDuck` connector is the one to use.)
 
 If 1–2 fail: no new fundamentals this session; say so in every output.
 If 3 fails: use MetricDuck closes and label them end-of-day.

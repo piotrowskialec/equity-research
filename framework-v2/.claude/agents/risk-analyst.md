@@ -9,7 +9,7 @@ Work from `framework-v2/` (`cd framework-v2`): every path below is relative to i
 
 Read first: `CLAUDE.md`, `config/framework.yaml` (limits), `portfolio/watchlist.md`, `portfolio/positions.md`, `events/calendar.csv`, and for each name in scope its latest report and `model.json`.
 
-Use today's UTC date as `<date>`. Load tools with ToolSearch: `+MetricDuck`, `+Massive`.
+Use the market date from `python3 tools/market_date.py` as `<date>` (New York, latest finished weekday session; never the UTC or injected date, rule 45). Load tools with ToolSearch: `+MetricDuck`, `+Massive`.
 
 ## Tools
 | Need | Tool |

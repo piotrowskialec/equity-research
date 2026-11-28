@@ -48,15 +48,22 @@ Each model gives the same answer: expected return per year, chance of loss, wors
 
 **Never:** gambling, predatory or payday lending, tobacco, controversial weapons, or any company found by a regulator to have used deceptive practices in the last 3 years.
 
-## Data sources (as of 2026-11-25)
+## Data sources (as of 2026-11-28)
+Endpoint-level detail, checked on our plan: [`framework-v2/tools/connector_playbook.md`](framework-v2/tools/connector_playbook.md).
+
 | Order | Source | Status | Used for |
 |---|---|---|---|
-| 1 | **MetricDuck** | ✅ Working | SEC financial statements, filing text, earnings dates and call transcripts, screens. Every figure links to its filing. |
-| 1 | **Massive** | ✅ Working (about 5 calls a minute; no options-chain snapshot, IV history or earnings calendar on this plan) | Prices, price history, option contract lists and daily option closes (for the market's expected move before an event) |
+| 1 | **MetricDuck** (claude.ai connector) | ✅ Working: 20 tools (there is no `get_guidance_vs_actual`) | SEC financial statements, filing text, earnings dates and call transcripts, screens, filing signals. Every figure links to its filing. |
+| 1 | **Massive** | ✅ Working (about 5 calls a minute) | Prices, price history, option contract lists and daily option closes (implied moves via `framework-v2/tools/implied_move.py`) |
+| 1 | Massive 8-K Disclosures (AI-tagged) and insider endpoints (Holdings, Activity, Form 4) | ✅ On our plan (checked 2026-11-28) | Daily 8-K sweep for thesis-breaking items; insider buying and ownership |
+| — | Massive options Greeks / IV, open interest by underlying, unusual options trades | ❌ Not on our plan (NOT_ENTITLED, 2026-11-28) | — (write "not on plan", never a guess) |
+| — | Massive options-chain snapshot, earnings calendar | ❌ Not on our plan (since 2026-11-24) | — |
 | 2 | Web search and fetch | ✅ Working | Company releases, trial details (ClinicalTrials.gov), FDA dates, news. Cited with link and date. |
-| — | Bigdata.com | ❌ Off: out of credits | — |
-| — | FMP | ❌ Off: plan too low | — |
-| — | Standalone `metricduck` server, Slack, BigQuery | ❌ Not connecting | — |
+| — | Bigdata.com | ❌ Off: out of credits (last checked 2026-11-25) | — |
+| — | FMP | ❌ Off: plan too low (last checked 2026-11-25) | — |
+| — | Slack, BigQuery | ❌ Not connecting (2026-11-28: Slack needs sign-in; BigQuery fails to connect) | — |
+
+The repo's `.mcp.json`, which declared a second, unauthenticated `metricduck` HTTP server, was removed on 2026-11-28: it duplicated the claude.ai MetricDuck connector and only produced auth warnings.
 
 **Legacy:** the 30-year foundation memos in [`memos/`](memos/) were retired on 2026-11-24 and are kept only as a record.
 

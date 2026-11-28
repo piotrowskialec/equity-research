@@ -87,8 +87,8 @@ The growth model refuses to price a year with FCF ≤ 0 (critical warning). If a
 - **What the market expects:** Massive's options chain snapshot is not on our plan. Use:
   - option contracts: `/v3/reference/options/contracts` for the underlying;
   - daily option bars for the at-the-money call and put: `/v2/aggs/ticker/O:.../range/1/day/...`;
-  - the method in `screens/2026-11-24-finviz-implied-move/implied_move_score.py`. Take the straddles on the expiry before and after the event; the earnings-only move is m_event² = m_post² − (m_pre² ÷ N_pre) × (N_post − 1); `engine.earnings.implied_move` = straddle ÷ price.
-  - Record each leg's trade date and volume. Grade the data A–D. Write `implied_move` in the model.
+  - `python3 tools/implied_move.py <input.json>` (no network; `--template` prints the input, `--json` for machine-readable output). Give it the spot and its date, the event date and basis, and the ATM call and put closes on the expiry before and after the event, each with its trade date, volume and strike. It moves a stale leg by delta 0.5, fills a missing leg by put-call parity (flagged), takes the event-only move m_event² = m_post² − (m_pre² ÷ N_pre) × (N_post − 1) with US market holidays skipped, warns and clamps to 0.0 in the shock regime (m_event² ≤ 0), and grades the data A–D. With no pre-event expiry it reports the post-event move as an upper bound. (Same method as the 2026-11-24 screen, `screens/2026-11-24-finviz-implied-move/`, kept there as the record; a test rebuilds that screen's scores with the tool.)
+  - Paste its Markdown into `sources.md` (each leg's trade date and volume, the grade) and its `market_expects` cell into `events/calendar.csv`. Write `implied_move` in the model.
   - **An event within 30 days of the price date with no `implied_move` blocks a BUY.**
 - **Earnings history:** 9+ quarters of diluted EPS (`get_metric_history(ticker, "eps_diluted", "Q", window=12)`) → `engine.earnings.surprise_score`. If the earnings releases name one-offs per share (investment gains and losses, tax items, deal costs), compute the score both ways, raw and with them removed, and report both with the source (MSFT: OpenAI gains and losses).
 - **Guidance and risks:** `get_filing_index` → `get_filing_section` (risk factors, MD&A, debt, legal). What management says on calls is a claim: label it, and note when a transcript is machine-made.
@@ -159,7 +159,7 @@ The engine prints the scenarios, expected and compounded return, chance of loss,
 4. bad case at least as bad as the real drawdown
 5. no critical warning
 6. no analyst hold
-7. implied move known before a near event
+7. implied move known before a near event (an event dated before the price date fails: record its outcome and date the next one)
 
 If a gate fails because an input is wrong, fix the input and say so in `sources.md`. Never fix it by bending the inputs toward a BUY.
 

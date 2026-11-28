@@ -20,17 +20,17 @@ One row per company. Levels come from each report and go stale after 30 days. Gr
 Not valued: XZO (fails the $5M daily-trading floor: $4.3M 20-day average), ETOR and SII (foreign filers; latest full data 2025-12-31, older than the 30-day rule), MKTX (pending $167 cash takeover by ICE).
 
 ## Candidates from the 2026-11-25 screen (not rated yet)
-Found by the screen; the engine rates them only after a full `valuation-3y` report. Details and sources: [`screens/2026-11-25-candidates/README.md`](../screens/2026-11-25-candidates/README.md).
+Found by the screen; the engine rates them only after a full `valuation-3y` report. Notes synced with `watchlist/master.csv` on 2026-11-28. Details and sources: [`screens/2026-11-25-candidates/README.md`](../screens/2026-11-25-candidates/README.md).
 
 | Sector | Ticker | Why it's here | Next event (basis in `event_dates.csv`) |
 |---|---|---|---|
 | Growth | EVER | **Valued 2026-11-25: WATCH** (row above). Fully taxed FCF after stock pay is 9.1% of EV, not 12.5%: tax losses run out in 2026 | Q4 results ~2027-02-22 (est.) |
 | Growth | QNST | FCF after stock pay 9.6% of EV, revenue +29% | FQ2 results ~2027-02-04 (est.) |
-| Growth | HALO | **Not enough evidence (2026-11-25):** core ENHANZE patents expire 2027 (US) and 2029; royalty rates then drop, but the size of the drop is not disclosed. European patent trial vs Merck starts 2026-11-30 | Q4 results ~2027-02-16 (est.) |
-| Financial | ACGL | **First pass 2026-11-25: WATCH**, buy below $81.79 vs $109.69; 4.3% / 3.2% a year; ethics hold (undated $5M NY penalty not classified) (`coverage/ACGL/`) | Q4 results ~2027-02-08 (est.) |
+| Growth | HALO | **Not enough evidence (2026-11-25, corrected 2026-11-27):** the company's royalty summary puts the US royalty drop in **2029** (the first US rHuPH20 patent expires 2027, but other patents run into 2029); the size of the drop is not disclosed ([note](../screens/2026-11-25-candidates/HALO-2026-11-27.md)) | **UK trial on the '347 patent vs Merck, 2026-11-30** (no preliminary injunction sought, per Merck's 10-Q); Q4 results ~2027-02-16 (est.) |
+| Financial | ACGL | **First pass 2026-11-25: WATCH**, buy below $81.79 vs $109.69; 4.3% / 3.2% a year; ethics cleared 2026-11-26 (the $5M NY penalty is the 2019-01-10 DFS order, expired 2022-01-10); held as a first pass until the full report (`coverage/ACGL/`) | Q4 results ~2027-02-08 (est.) |
 | Financial | AX | **First pass 2026-11-25: WATCH**, buy below $66.33 vs $87.10; 5.0% / 2.3% a year; real 5-year worst fall −46% (`coverage/AX/`) | FQ2 results ~2027-01-28 (est.) |
 | Financial | ZION | P/B 1.18; 10.8% normalized earnings yield | Q4 results ~2027-01-19 (est.) |
 | Biotech | JANX | Trades below cash ($645M value vs $946M cash) | JANX007 data, 1H 2027 (guidance) |
 | Biotech | WVE | Value near cash; obesity readout | WVE-007 Phase 2a data, 2027 (guidance) |
-| Biotech → growth | KURA | Approved drug; value near cash | **ASH 2026, early December** (guidance) |
+| Biotech → growth | KURA | Approved drug; value near cash | **ASH 2026: KOMET-008 oral #66, 2026-12-12 (est.:** company abstract list via BioPharmaWatch; ASH program not yet checked) |
 

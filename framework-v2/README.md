@@ -31,7 +31,8 @@ tools/gen_reports_*.py    Builds reports from the models, so text and numbers ca
 tools/check_report.py     Traces every number in a report to the engine output, sources.md or model.json
 tools/check_coverage.py   Checks every coverage folder against a fresh engine run (report, watchlist, prices)
 tools/drawdown.py         Worst 2-year fall and history coverage from a prices.csv
-tools/csvrow.py           Appends a row to the CRLF event files, checking the column count
+tools/csvrow.py           Appends a row to the CRLF event files, checking the column count (refuses raw line breaks)
+tools/implied_move.py     Options-implied event move from daily ATM option closes (stale legs, parity, grade A-D; no network)
 tools/session_guard.py    Step 0 pre-flight: expected branch, market date, unmerged claude/* branches from the last 48h
 tools/compounder.py       Compounder scorecard: adds scores (computes total and tier), validates the ledger
 tools/discovery.py        Discovery log: `seen` before a lens screens, `add` after it judges a name

@@ -47,7 +47,7 @@ A prior quarter's guidance and actuals are in that quarter's earnings 8-K: `list
 | Unusual Options Trades | `GET /options/v1/unusual-trades` |
 | Options chain snapshot, earnings calendar | as rule 20 (since 2026-11-24) |
 
-**Until the plan changes, catalyst options work stays on rule 20's method:** contract reference (`/v3/reference/options/contracts`) plus daily option bars (`/v2/aggs/ticker/O:.../range/1/day/...`), then `engine/earnings.py implied_move`. The IV ramp, OI strike clusters and unusual-sweep direction **can't be measured on this plan**. Write "not on plan", never a guess. If a run finds these entitled (`search_endpoints`, then one `limit=1` call), log it and use the section below.
+**Until the plan changes, catalyst options work stays on rule 20's method:** contract reference (`/v3/reference/options/contracts`) plus daily option bars (`/v2/aggs/ticker/O:.../range/1/day/...`), then `python3 tools/implied_move.py` (no network; it calls `engine/earnings.py implied_move` and applies the stale-leg, parity, event-variance and A–D grading steps). The IV ramp, OI strike clusters and unusual-sweep direction **can't be measured on this plan**. Write "not on plan", never a guess. If a run finds these entitled (`search_endpoints`, then one `limit=1` call), log it and use the section below.
 
 ## Recipes
 
@@ -68,7 +68,7 @@ A prior quarter's guidance and actuals are in that quarter's earnings 8-K: `list
 - **Lens B, cluster buying (one call):** `filings/vX/form-4?transaction_code=P&filing_date.gte=<2-4 weeks back>&limit=250`, stored as a table. Then `query_data` groups by ticker: `COUNT(DISTINCT owner_cik) >= 2` and summed `transaction_value`. Pair the result with MetricDuck `screen_filing_signals` over the same window (e.g. `earnings_guidance_raised_8k`, `transcript_guidance_raised`, `earnings_margin_expanded`). A name counts only when both fire. Then apply the floors and exclusions, then `discovery_log.csv`. `DROP TABLE` afterwards.
 
 ### Step 4: EVENT IN N DAYS (e.g. HALO 2026-11-30 UK trial, KURA 2026-12-12 ASH, est.)
-1. Implied move (on plan): rule 20's method above, with the trade date and volume of every leg and a quality grade A–D.
+1. Implied move (on plan): rule 20's method above, through `python3 tools/implied_move.py`, which records the trade date and volume of every leg and grades the data A–D.
 2. IV ramp vs the 90-day baseline, OI strike clustering, unusual sweeps: **not on our plan** (above). Write "not on plan (NOT_ENTITLED 2026-11-28)".
 3. Where the event will show in filings: the 8-K sweep with `clinical_trial_results`, `regulatory_decision` and `material_litigation`, from the event date on.
 4. Name whose value hangs on one event: size at most 2% (rule in `../CLAUDE.md`), whatever the options say.

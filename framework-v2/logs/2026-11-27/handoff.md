@@ -12,12 +12,13 @@
 - **SEC filing watermark:** not set yet. The accession-deduplicated filing sweep (`DAILY_ROUTINE.md` step 4) starts with the next run; that run records the newest accession and its acceptance time here. Latest filing read by hand: HALO Q3 10-Q, accession 0001159036-26-000145 (filed 2026-11-05).
 - **Next Discovery Lens:** A (Hidden Segment Inflection), on the first Tuesday run, 2026-12-01. No lens has run yet. Check `python3 tools/discovery.py seen <tickers>` first; log each judged name with `tools/discovery.py add`.
 - **Compounder scorecard:** `watchlist/compounder_scores.csv` holds all 37 `master.csv` names as `Unscored` (no numbers until scored from primary sources). Score each name with `tools/compounder.py add` on its next full valuation or material update (`DAILY_ROUTINE.md` step 5).
+- **Gate 7 (from 2026-11-28):** an event dated before a model's price date now fails gate 7 until its outcome is recorded and `next_event_date` moves on (rule 49). No coverage model has a past event today, so no rating changed. After HALO's 2026-11-30 trial or any earnings date passes, update the model the same day.
 - **Pre-flight:** step 0 is now `git fetch origin` then `python3 tools/session_guard.py --expect-branch claude/cool-brown-mganav` (exit 0 = right branch, nothing diverged). Weekly calibration numbers: `python3 tools/calibration_audit.py`.
 - **Connectors (checked 2026-11-28, `logs/2026-11-27/connectors.md`):** Massive 8-K Disclosures, Insider Holdings, Insider Activity and Form 4 are on our plan. Historical Greeks & IV, Open Interest by underlying and Unusual Options Trades are **not** (NOT_ENTITLED). MetricDuck has 20 tools; recipes in `tools/connector_playbook.md`.
 
 ## Next work, in order
 1. **HALO:** UK trial on the '347 patent vs Merck starts Monday 2026-11-30; Halozyme isn't seeking a preliminary injunction (Merck 10-Q). Record the outcome when known (news or company release). HALO isn't valued, so there's no scorecard prediction to score, only a note in `master.csv` and the daily report. The royalty step-down size is still undisclosed (checked 2026-11-27: Q3 10-Q revenue note, FY2025 10-K risk factors, Q3 call Q&A); the US drop is in 2029 per the company, not 2027 (`screens/2026-11-25-candidates/HALO-2026-11-27.md`). Keep it NOT_ENOUGH_EVIDENCE until a size is found.
-2. **KURA:** ASH data dated 2026-12-12 (est., KOMET-008 oral #66; secondary source), so it's EVENT IN 15 DAYS. Measure the options-implied move (Massive contract reference plus daily option bars; snapshots, Greeks/IV, open interest and unusual trades are not on the plan), confirm the date on the ASH program, then value before the data. Run the Massive 8-K Disclosures sweep (`clinical_trial_results`) from the data date on.
+2. **KURA:** ASH data dated 2026-12-12 (est., KOMET-008 oral #66; secondary source), so it's EVENT IN 15 DAYS. Measure the options-implied move (Massive contract reference plus daily option bars, then `python3 tools/implied_move.py`; snapshots, Greeks/IV, open interest and unusual trades are not on the plan), confirm the date on the ASH program, then value before the data. Run the Massive 8-K Disclosures sweep (`clinical_trial_results`) from the data date on.
 3. **Weekly calibration (Monday 2026-11-30, the first one):** `DAILY_ROUTINE.md` step 7. Start with `python3 tools/calibration_audit.py` and paste its numbers into "Today". A dry run on 2026-11-27's files shows every one of the five biggest gap moves since 2026-11-24 includes a buy-below change (Bad cases rebuilt 2026-11-26), so cite model changes separately from price moves.
 4. **NVDA and KLIC:** find the causes of their large recent falls before re-valuing them.
 5. **HCI:** sum-of-parts check for the Exzeo stake (its only hold).
@@ -38,6 +39,7 @@
   - confirm the screen's calls: commodity producers treated as cyclical, not growth; pawn and buy-now-pay-later lenders banned.
 
 ## Known gaps
+- **MSFT scenario order, checked 2026-11-28 (no change):** the Bad case's year-3 margin (14%) is above Weak's (12%) on purpose. `coverage/MSFT/sources.md` logs it (2026-11-25): if AI demand disappoints, capex is cut to 38.9% of revenue in Bad while Weak keeps spending at 40.9%. Bad stays the worst case by price ($197.88 vs Weak $236.66, engine) through lower growth and a 22x multiple. `model.json` not edited.
 - No analyst-estimate source connected; ClinicalTrials.gov and FDA site access untested.
 - Massive options snapshots and the earnings calendar are not on the plan (rule 20); several calendar rows have `MISSING` implied moves.
 - Massive Historical Greeks & IV, Open Interest by underlying and Unusual Options Trades are NOT_ENTITLED (checked 2026-11-28). Open Interest by contract and 8-K text are in the catalog but not yet tested.
@@ -64,3 +66,12 @@
   - `DAILY_ROUTINE.md` steps 0, 4, 5, 7 and 9, the market-scanner agent and the `valuation-3y` skill updated;
   - the routine now uses MetricDuck's verified earnings pipeline (the nonexistent guidance-vs-actual tool is gone from it);
   - lessons rules 46–48; 32 new tests.
+- 2026-11-28, final hardening pass (no new prices or valuations; no model input changed; every rating unchanged):
+  - gate 7 fails an event dated before the price date (rule 49);
+  - `decide()` and `tools/update_report.py` default to the New York date; the four agents take `<date>` from `tools/market_date.py`;
+  - `tools/implied_move.py`: reusable, no-network implied-move CLI; a test rebuilds the 2026-11-24 screen's 12 two-expiry rows exactly; skill, playbook, market-scanner and routine point to it;
+  - `sync_watchlist.py` skips report-less folders, `csvrow.py` refuses raw line breaks, `update_report.py` gives a clear error on a bad title;
+  - CI also runs compileall, `check_coverage.py`, `check_daily.py`, `check_report.py` on every folder and `calibration_audit.py`;
+  - root `.mcp.json` (a duplicate unauthenticated `metricduck` server) removed; root README data-sources table refreshed;
+  - `portfolio/watchlist.md` candidate notes synced (ACGL ethics cleared, HALO 2029 US drop and 2026-11-30 UK trial, KURA 2026-12-12 est.);
+  - 27 new tests (`tests/test_hardening.py`).

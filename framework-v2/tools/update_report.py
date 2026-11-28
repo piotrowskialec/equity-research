@@ -27,6 +27,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 
 from engine.__main__ import run  # noqa: E402
+from engine.common import ny_today  # noqa: E402
 import drawdown  # noqa: E402
 
 
@@ -39,7 +40,9 @@ def pct(x, d=1):
 
 
 def build(t, what_changed, bad_text=None, today=None, section=None):
-    today = today or date.today()
+    today = today or ny_today()  # New York date, not UTC (fixed 2026-11-28, rule 45)
+    if isinstance(today, str):
+        today = date.fromisoformat(today)
     folder = ROOT / "coverage" / t
     c = json.loads((folder / "model.json").read_text())
     s, _, r = run(c, today=today)
@@ -51,7 +54,11 @@ def build(t, what_changed, bad_text=None, today=None, section=None):
         raise SystemExit(f"{t}: no earlier report to update; write a full report with the valuation-3y skill")
     prev = reports[-1]
     old = prev.read_text().splitlines()
-    name = re.match(r"# (.+?) \(", old[0]).group(1)
+    title = re.match(rf"# (.+?) \({re.escape(t)}\)", old[0]) if old else None
+    if title is None:
+        raise SystemExit(f"{t}: {prev.name} does not start with a '# Name ({t})' title; "
+                         "fix the previous report's first line or write a full report")
+    name = title.group(1)
     # Scenario rows only: "| Weak | 25% | ..." (the summary table's "| Expected return / yr" must not match)
     rows = {k: next((l for l in old if re.match(rf"\| {k} \| \d+% \|", l)), None) for k in ("Bad", "Weak", "Expected", "Strong")}
     old_bad = rows.pop("Bad")

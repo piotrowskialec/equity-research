@@ -27,11 +27,21 @@ def away(price, buy_below):
     return "at the level" if gap == 0 else f"{gap:+d}% away"
 
 
+def latest_report(folder):
+    """Name of the folder's latest report, or None for a first pass with no report yet."""
+    reports = sorted(folder.glob("report-*.md"))
+    return reports[-1].name if reports else None
+
+
 def row_for(t, cells):
+    """The engine's row for a rated name, or None when the folder has no report yet (fixed
+    2026-11-28: a report-less FIRST_PASS folder raised IndexError)."""
     folder = ROOT / "coverage" / t
+    report = latest_report(folder)
+    if report is None:
+        return None
     c = json.loads((folder / "model.json").read_text())
     _, _, r = run(c)
-    report = sorted(folder.glob("report-*.md"))[-1].name
     return ("| " + " | ".join([
         t, r["decision"]["rating"], f"${c['price']:.2f} ({c['price_date']})",
         f"${r['buy_below']:.2f} ({away(c['price'], r['buy_below'])})", f"${r['trim_above']:.2f}",
@@ -43,8 +53,10 @@ def row_for(t, cells):
 def calendar_view(t):
     """The calendar's "our view" for a covered name: rating, buy-below and latest report."""
     folder = ROOT / "coverage" / t
+    report = latest_report(folder)
+    if report is None:
+        return None
     _, _, r = run(json.loads((folder / "model.json").read_text()))
-    report = sorted(folder.glob("report-*.md"))[-1].name
     return f"{r['decision']['rating']}, buy below {r['buy_below']:.2f} (coverage/{t}/{report})"
 
 
@@ -65,7 +77,7 @@ def sync_calendar(path=ROOT / "events" / "calendar.csv"):
         if (folder / "model.json").exists() and any(folder.glob("report-*.md")) \
                 and row[i_v].startswith(("BUY", "WATCH")):
             new = calendar_view(t)
-            if new != row[i_v]:
+            if new is not None and new != row[i_v]:
                 row[i_v] = new
                 out = io.StringIO()
                 csv.writer(out, lineterminator="").writerow(row)
@@ -80,7 +92,7 @@ def sync(path=ROOT / "portfolio" / "watchlist.md"):
         cells = [x.strip() for x in line.strip().strip("|").split("|")]
         if len(cells) >= 9 and cells[1] in ("BUY", "WATCH") and (ROOT / "coverage" / cells[0] / "model.json").exists():
             new = row_for(cells[0], cells)
-            if new != line:
+            if new is not None and new != line:
                 lines[i], changed = new, changed + 1
     path.write_text("\n".join(lines) + "\n")
     return changed

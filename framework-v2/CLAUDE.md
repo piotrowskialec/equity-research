@@ -55,7 +55,7 @@ Every model needs 3–4 scenarios whose chances add to 100%, starting with the b
 4. The bad case is at least as bad as the stock's real worst 2-year fall, measured on at least 5 years of prices (or since listing). **Strict by the user's decision (2026-11-26):** the Bad case's loss is measured from the price being rated, so a stock can't become a BUY just by falling; when no buy window exists, only new evidence or a rebuilt Bad case changes that.
 5. No critical model warning (for example: cash runs out before year 3, FCF not positive in year 3, a catalyst with no date, a missing payout ratio).
 6. No analyst hold (`hold_reason`).
-7. An event within 30 days has its options-implied move recorded.
+7. An event within 30 days has its options-implied move recorded. An event dated before the price date fails until its outcome is recorded and the next event is dated.
 
 The engine also prints every result again with year-3 multiples 20% lower, the **buy window** (the prices at which buy-below, the compounded floor and the drawdown gate all pass; often none), and, for growth models, the year-3 margin or multiple the Expected path needs to return 15% a year.
 
@@ -65,7 +65,7 @@ Use the `valuation-3y` skill to build a company report.
 
 # Events
 - Keep `events/calendar.csv` current: date, ticker, event, what the market expects, source.
-- Before every event: options-implied move (`engine/earnings.py implied_move`), our scenario prices for each outcome, and whether the current price already reflects our view.
+- Before every event: options-implied move (`python3 tools/implied_move.py`, which uses `engine/earnings.py implied_move`), our scenario prices for each outcome, and whether the current price already reflects our view.
 - After every event: record the outcome next to the prediction in `events/scorecard.csv`. This is how we measure whether the system is right. Review the hit rate and the size of misses every quarter.
 
 # Position limits
