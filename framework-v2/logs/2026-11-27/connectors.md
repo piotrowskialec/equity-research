@@ -84,3 +84,13 @@ Each path confirmed with Massive `search_endpoints(query=..., market="Economy")`
 |---|---|
 | Massive `call_api("/v2/aggs/ticker/JKHY/range/1/day/2026-11-25/2026-11-27", adjusted=true)` (1 call, nothing stored) | 2 rows: 2026-11-25 close 182.08; **2026-11-27 close 182.035**, volume 251,321, VWAP 182.0659 (day value $45.76M). The close matches the saved 2-year pull (`screens/2026-11-27-discrepancy-sweep/8k-disclosures.md`). Written to `watchlist/prices/2026-11-27.csv` for the new JKHY row |
 | MetricDuck `get_company_events("JKHY")` | IR calendar not harvested; 8-K Item 2.02 dates listed instead: Q2 FY2026 results 2026-02-03 (and 2026-01-27), Q1 FY2027 2026-11-03 (and 2026-10-29). Next results estimated 2027-02-02 (2026-02-03 + 52 weeks; est.) |
+
+## Saturday re-run (2026-11-28, New York 08:04; market date 2026-11-27)
+| # | Call | Result |
+|---|---|---|
+| 1 | MetricDuck `get_stock_price("MSFT")` | ✅ latest close 2026-11-27 $492.66 (not after the market date) |
+| 2 | MetricDuck `get_financials("MSFT", statements=["cashflow"], years=1)` | ✅ cash flow with filing links (Q1 FY2027 10-Q 0001193125-26-436133) |
+| 3 | Massive `call_api("/v2/aggs/ticker/MSFT/prev")` | ✅ bar close 492.85 (the 2026-11-27 bar) |
+| 4 | Web search | ✅ (KURA ASH search returned results) |
+
+Other calls: MetricDuck `list_recent_filings` (21 tickers, since 2026-11-10: 12 rows) and `get_filing_section` ×10 (outlines and sections of 5 event 8-Ks); Massive `/stocks/filings/8-K/vX/disclosures` (`tickers.any_of` 21 names, `filing_date.gte=2026-11-10`, `limit=250`): 17 rows stored as `disc` (7.9 KB compressed), queried, dropped. No grouped bar re-pulled: `watchlist/prices/2026-11-27.csv` already holds the close. `I:VIX` and the other NOT_ENTITLED endpoints not retried.

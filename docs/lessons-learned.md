@@ -408,3 +408,13 @@ No model input, rating or buy window changed. Massive: 25 calls in 5 batches of 
 | The user declined the Massive upgrade and made the 2026-11-25 policies permanent. | Recorded as rule 57 and in the handoff's decision table; `config/framework.yaml` exclusions unchanged. |
 
 **Signal Lessons:** none.
+
+## 2026-11-28: Saturday scheduled re-run (first accession-deduplicated filing sweep)
+
+| What happened | Rule or fix |
+|---|---|
+| The stored task prompt asked to fetch `claude/gifted-mayer-dma6a6`, which no longer exists on the remote. A `git fetch origin a b c` with one missing ref fails as a whole, so nothing was fetched and the checkout of our branch failed too. | List the heads first (`git ls-remote --heads origin`), fetch only those that exist, and note the missing one in the handoff. `tools/session_guard.py` (step 0) already does this and exited 0. Nothing was merged blind. |
+| The first accession sweep nearly called AII's 10-Q "new": `sources.md` cites it only inside its EDGAR URL (`000200758726000136`, no dashes). | Deduplicate on both spellings (dashed and dashless) across `coverage/`, `screens/`, `watchlist/` and `logs/`. |
+| A Saturday run has no new close: `market_date.py` returns Friday, which an earlier run already processed. | The re-run is a check, not a rebuild: `daily_watch.py` came back byte-identical with 0 history rows, the prices file and tape were not re-pulled, and the run's step forward was the filing sweep (watermark now set). |
+
+**Signal Lessons:** none.
