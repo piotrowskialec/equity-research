@@ -758,9 +758,10 @@ class LegacyReadmission(unittest.TestCase):
         self.assertEqual(check_coverage.crlf_problems(ROOT / "watchlist" / "master.csv"), [])
         with open(ROOT / "watchlist" / "master.csv", newline="") as fh:
             m = {r["ticker"]: r for r in csv.DictReader(fh)}
-        for t in ("DECK", "DHR", "GNTX", "GRBK", "NFLX", "PCTY"):
+        for t in ("DECK", "DHR", "GRBK", "NFLX", "PCTY"):
             with self.subTest(t):
                 self.assertEqual(m[t]["status"], "LEGACY_REVALUE")
+        self.assertEqual(m["GNTX"]["status"], "RATED")              # valued 2026-11-28 (report-2026-11-28.md)
         self.assertEqual(m["INTU"]["status"], "EXCLUDED")           # FTC finding 2024-01-22: out until 2027-01-22
         self.assertIn("2027-01-22", m["INTU"]["next_step"])
         self.assertIn("Small-Cap Tier", m["EIKN"]["next_step"])

@@ -94,3 +94,19 @@ Each path confirmed with Massive `search_endpoints(query=..., market="Economy")`
 | 4 | Web search | ✅ (KURA ASH search returned results) |
 
 Other calls: MetricDuck `list_recent_filings` (21 tickers, since 2026-11-10: 12 rows) and `get_filing_section` ×10 (outlines and sections of 5 event 8-Ks); Massive `/stocks/filings/8-K/vX/disclosures` (`tickers.any_of` 21 names, `filing_date.gte=2026-11-10`, `limit=250`): 17 rows stored as `disc` (7.9 KB compressed), queried, dropped. No grouped bar re-pulled: `watchlist/prices/2026-11-27.csv` already holds the close. `I:VIX` and the other NOT_ENTITLED endpoints not retried.
+
+## Watchlist expansion blitz #1 (2026-11-28 UTC ~16:08-16:31; market date 2026-11-27)
+
+**Massive: 23 `call_api` calls** in 5 batches (5, 5, 5, 4, 4), each batch at least 55 seconds after the previous one ended; raw summaries saved in `screens/2026-11-28-watchlist-expansion/` before the next batch; all 22 tables dropped.
+
+| Batch | Calls | Result |
+|---|---|---|
+| A | 2-year daily bars GNTX, DECK, NFLX, MLI, KRT | 500 rows each, **from 2024-11-29** (the plan's 2-year window now rolls with the calendar) |
+| B | OSPN, STC, FUL, BWFG, SPG | 500 rows each |
+| C | ORI, HIG, O, HST, SSD | 500 rows each |
+| D | EOG, TIPT, ELA bars; `/stocks/filings/8-K/vX/disclosures` for 18 tickers since 2026-08-01 | 500 rows each; 85 tagged 8-K rows (HIG CEO resignation, EOG CFO retirement) |
+| E | grouped bar 2026-11-27 (one call for all new closes); 8-K `tertiary_category=quarterly_earnings` 2026-01-10..2026-03-20; GNTX insider holdings; GNTX insider activity | grouped 12,468 rows; **the 8-K query was EMPTY** (tag history or filter; dates taken from MetricDuck instead); holdings 36 rows; activity 4 days, 0 purchases |
+
+**MetricDuck:** `get_stock_price` GNTX (2 windows) and NFLX (1 window); `screen_companies` facets C, D, E, G, a holding-company screen and 5 ticker-list screens; `get_metric_history` (FCF, operating margin, ROE, stock pay, revenue); `get_financials` GNTX (annual income and cash flow; quarterly balance); `get_xbrl_facts` GNTX investments; `get_filing_section` TIPT liquidity, GNTX Q3 release and legal notes; `get_company_events` for 10 tickers; `compare_companies` GNTX vs ALV, APTV, VC, BWA, LEA.
+
+**Web:** 5 GNTX ethics searches (SEC, FTC, CFPB, state attorneys general, NHTSA), each logged in `coverage/GNTX/sources.md`.

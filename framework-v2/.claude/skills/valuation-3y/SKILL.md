@@ -113,6 +113,16 @@ The growth model refuses to price a year with FCF ≤ 0 (critical warning). If a
 - **Dividends larger than FCF after stock pay** (MSFT: ~$29bn of dividends on $26.7bn): `dividend_payout_of_fcf` can't exceed 1, so set it to 0. All FCF then counts as kept cash, and total value is the same. Say in the report that the dividend is being paid partly from the balance sheet.
 - **Investment phase:** when capex (plus new finance leases) as a share of revenue has risen by more than 10 points in 3 years, FCF today is depressed by choice. Show the 3–5 year margin history, build each scenario's year-3 margin in the build sheet (step 4), and report the engine's "Expected path needs" line next to that history.
 - Biotech: if cash runs out before year 3, enter `planned_raise_mn` and `raise_price`. Otherwise the engine flags it critical.
+- **Net cash hides in investments** (GNTX, 2026-11-28): the balance sheet's cash line can omit debt securities. Search the 10-Q XBRL (`get_xbrl_facts(ticker, "investments", form_type="10-Q")`, concept `InvestmentsFairValueDisclosure`, short- and long-term members), add them to net cash, leave out venture or equity stakes (say so), then remove after-tax interest on that cash from FCF.
+- **Acquired revenue inside TTM** (GNTX's VOXX, closed 2025-04-01): when a deal closed inside the last two TTM windows, TTM growth mixes in acquired quarters. Say so and do not use it as organic growth.
+- **Next-event basis when no IR calendar is harvested:** `get_company_events(ticker)` lists the 8-K Item 2.02 results dates; last year's same release + 52 weeks, labelled est. (Massive's tagged 8-K history did not reach January-March 2026 on 2026-11-28).
+- **Massive's 2 years roll with the calendar:** on 2026-11-28 the 2-year pull started 2024-11-29, not 2024-11-27. The second MetricDuck window must run to the day before Massive's first bar.
+- **PDF:** `tools/report_pdf.py` needs the Python `markdown` package (in `requirements.txt` since 2026-11-28) and Playwright's Chromium.
+- **Net cash hides in investments** (GNTX, 2026-11-28): the balance sheet's cash line can omit debt securities. Search the 10-Q XBRL (`get_xbrl_facts(ticker, "investments", form_type="10-Q")`, concept `InvestmentsFairValueDisclosure`, short- and long-term members), add them to net cash, leave out venture or equity stakes (say so), then remove after-tax interest on that cash from FCF.
+- **Acquired revenue inside TTM** (GNTX's VOXX, closed 2025-04-01): when a deal closed inside the last two TTM windows, TTM growth mixes in acquired quarters. Say so and do not use it as organic growth.
+- **Next-event basis when no IR calendar is harvested:** `get_company_events(ticker)` lists the 8-K Item 2.02 results dates; last year's same release + 52 weeks, labelled est. (Massive's tagged 8-K history did not reach January-March 2026 on 2026-11-28).
+- **Massive's 2 years roll with the calendar:** on 2026-11-28 the 2-year pull started 2024-11-29, not 2024-11-27. The second MetricDuck window must run to the day before Massive's first bar.
+- **PDF:** `tools/report_pdf.py` needs the Python `markdown` package (in `requirements.txt` since 2026-11-28) and Playwright's Chromium.
 
 ## 4. Write `model.json` and run
 Format: `engine/examples/<type>-example.json`.
