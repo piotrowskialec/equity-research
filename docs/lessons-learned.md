@@ -74,6 +74,7 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 55. Daily bars are not drawdown anchors (2026-11-28). `watchlist/bars_2y/<T>.csv` (2-year daily closes, LF, append-only) feeds betas, downside betas and correlations; it is extended only by `tools/update_bars.py` from that day's `watchlist/prices/` file and `macro/market_tape.csv`, copying each close exactly as written. `coverage/<T>/prices.csv` stays the 5-year drawdown anchors and is never written by a bars tool. Bulk data enters the repo by checksum (row count, sum and a position-weighted sum computed at the source and again on disk), never by retyping, and a value that disagrees with one already recorded is refused, not overwritten.
 56. A blank is not a zero, and a drift is not a rebuild (2026-11-28). An unmeasured field prints "not measured" (the first sweep printed "no open-market insider buying" for blank rows). A buy-below that moves by cents with the price (buybacks priced at market) is not a model change; `tools/catalyst_radar.py` calls a model rebuilt only when buy-below moves 1% or more, and splits each gap change into its price-only part.
 57. Three policies are permanent (user decision 2026-11-28, first set 2026-11-25): the 5%/yr compounded-return floor (Gate 3, `config/framework.yaml` targets); cyclicals, commodity producers included, are valued on 5-year normalized owner FCF and never as growth on peak margins; pawn and buy-now-pay-later lenders count as predatory lending and are excluded. A screen applies them without asking again.
+58. Proxies rank, measured inputs decide (2026-11-28). A triage score that rests on a labelled proxy (P/B for P/TBV, FCF yield for AFFO, a 2-year drawdown for a 5-year one) can stage a name, never make it the flagship: choose the name to underwrite from rows whose inputs were measured, and log why a higher-scoring proxy row was passed over. A claim in a brief ("11 insider buyers") is checked against the file on disk before it is used.
 
 ## 2026-11-24: Finviz screen → implied-move scores → first pick
 
@@ -418,3 +419,22 @@ No model input, rating or buy window changed. Massive: 25 calls in 5 batches of 
 | A Saturday run has no new close: `market_date.py` returns Friday, which an earlier run already processed. | The re-run is a check, not a rebuild: `daily_watch.py` came back byte-identical with 0 history rows, the prices file and tape were not re-pulled, and the run's step forward was the filing sweep (watermark now set). |
 
 **Signal Lessons:** none.
+
+## 2026-11-28: watchlist expansion blitz #1 (every facet covered; GNTX underwritten)
+
+No existing model input or rating changed (the 12 earlier `model.json` files are untouched). Massive: 23 calls (5 batches: 5, 5, 5, 4, 4; the one grouped bar inside batch E), every raw summary saved in `framework-v2/screens/2026-11-28-watchlist-expansion/` before the next batch, every table dropped. `master.csv` 38 -> 47 rows; GNTX valued (WATCH).
+
+| What happened | Rule or fix |
+|---|---|
+| The brief described SPG as "11 insider buyers $461k". The saved Form 4 file shows 11 buyers totalling $460.7k, all on 2026-10-01 at one price ($202.78): a plan-style purchase, not conviction buying. $461k belonged to STC. | Checked against `form4-clusters.csv` before use; SPG's insider signal is labelled plan-style in the triage input (rule 58). |
+| Massive's 2-year daily window now starts 2024-11-29 (500 rows), not 2024-11-27: the plan's limit rolls with the calendar. | Noted in the raw summary; GNTX's bars file starts 2024-11-29 and `portfolio_stress.py` aligns by date. |
+| A MetricDuck 18-month price window costs about 10k tokens. Pulling them for every finalist would have crowded out the underwriting. | Full windows for GNTX and NFLX (window 1); DECK recorded as a bound (its 2-year fall already needs a 4.38x asymmetry); the other new candidates carry "2 years only; fill years 3-5 when valued", the existing `master.csv` convention. Said plainly in the handoff. |
+| Massive 8-K Disclosures with `tertiary_category=quarterly_earnings` for January-March 2026 came back EMPTY. | Last year's release dates came from MetricDuck `get_company_events` instead (rule 44 basis: release + 52 weeks). |
+| STC topped the triage (65.0), but on a P/B proxy (0.89x) that overstates its discount (title-agency goodwill) and a 2-year drawdown. | GNTX (63.3, measured inputs, verified 5-year drawdown) was underwritten instead; STC staged as CANDIDATE with "tangible book from the 10-Q" as its next step (rule 58). |
+| GNTX's first engine run: price inside buy-below (expected 16.7%/yr, compounded 12.6%/yr) but gate 4 fails (Bad -33% vs the real -44%); no buy window. | Inputs frozen after the run: the Bad case (the FY2022 trough margin at today's weakest-peer multiple) was not deepened to open a window. WATCH stands. |
+| `tools/report_pdf.py` needs the Python `markdown` package, missing in a fresh container. | `python3 -m pip install markdown`; PDF rendered (4 pages). Added to the handoff's known gaps. |
+| Four tests encoded facts this session changed (GNTX no longer LEGACY_REVALUE; 12 -> 13 valued names; the first scored name adds the Quality column) and one radar test sorted a None change (GNTX has one history date). | Each updated with a dated comment; the radar test now checks that a None change sorts last, which the tool already did. |
+| I wrote "26 Massive calls" in the lessons, handoff and connector log; the batches add to 23 (5, 5, 5, 4, 4), with the grouped bar inside batch E. | Caught re-reading the batch list before the commit; all three corrected. Rule 18: a count is added up from the log, not recalled. |
+| Calibration shows research age -1 day for GNTX and HCI: research dated 2026-11-28 against market date 2026-11-27. | Cosmetic; left as is (no engine or tool change this session). |
+
+**Signal Lessons:** none (no event outcome). Watch: STC (title) fell -46% in 2 years while TTM revenue grew 20.6% and 5 insiders bought in October 2026: test at its valuation whether the market is pricing a housing-cycle trough.

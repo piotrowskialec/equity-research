@@ -325,8 +325,12 @@ class DailyWatchScores(unittest.TestCase):
         plain = daily_watch.report(*self.built)
         unscored = {t: {"tier": "Unscored", "total_score": ""} for t in ("RELY", "MIAX", "AII")}
         self.assertEqual(daily_watch.report(*self.built, scores=unscored), plain)
-        self.assertEqual(daily_watch.report(*self.built, scores=daily_watch.load_scores()), plain)
         self.assertNotIn("| Quality |", plain)
+        # Changed 2026-11-28: GNTX is the first valued name with a score, so the repo ledger now adds the column.
+        scored = daily_watch.report(*self.built, scores=daily_watch.load_scores())
+        self.assertIn("| Quality |", scored)
+        gntx = next(ln for ln in scored.splitlines() if ln.startswith("| GNTX |"))
+        self.assertIn("| T3-Cyclical/Watch 55 |", gntx)
 
     def test_scored_name_adds_quality_and_window_columns(self):
         text = daily_watch.report(*self.built, scores={"RELY": {"tier": "T2-Compounder", "total_score": "72"}})

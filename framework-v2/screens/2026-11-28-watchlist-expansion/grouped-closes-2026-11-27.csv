@@ -1,0 +1,12 @@
+# ONE Massive call: /v2/aggs/grouped/locale/us/market/stocks/2026-11-27 (stored as grouped, 12,468 rows, columns T,v,vw,o,c,h,l,t_2,n); SELECT T, c, ROUND(v*vw/1e6,2) FROM grouped WHERE T IN (...); table dropped after. Each close matches the last row of the ticker's own 2-year pull (massive-2y-summary.csv).
+T,c,dv
+GNTX,19.87,26.87
+HST,25.07,52.05
+KRT,32.95,2.74
+MLI,54.13,87.2
+O,60.51,176.84
+OSPN,24.17,5.27
+SPG,235.27,144.26
+SSD,201.5,55.12
+STC,48.29,7.91
+TIPT,17.38,4.2
