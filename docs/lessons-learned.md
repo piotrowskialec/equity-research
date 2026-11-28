@@ -2,7 +2,7 @@
 
 Mistakes made, or nearly made, while doing the work, and the rule that prevents each one. The **standing rules** below are the digest: read them before any screen, data pull, valuation or event score. The dated logs underneath are the evidence behind each rule. At the end of every session, add a dated log entry and, if it changes how work is done, update the digest and the agent or skill that does that work.
 
-## Standing rules (digest, updated 2026-11-26)
+## Standing rules (digest, updated 2026-11-27)
 
 **Sources and evidence**
 1. No figure, fact or reason from memory. If it isn't checked, write "not yet checked" or `MISSING`.
@@ -58,6 +58,7 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 39. When an ethics search can't be done, the engine must see it: `hold_reason` "Ethics check incomplete: ...". A gap in a report's text blocks nothing.
 40. For financials, search the industry's own primary regulator by name (state insurance department, money-transmitter regulators, OCC/FDIC, FINRA). Legal notes don't name routine regulators, and that is where the findings were.
 41. When a source page can't be fetched, search for the record itself before calling it unclassifiable. And never combine regulators in one search, even by accident: I did it again on 2026-11-26 and re-ran the searches.
+42. An event the next run must act on needs a date in `master.csv` (labelled est. with its basis). Text like "early December" fires no alert; `daily_watch.py` now flags an undated event that names a month.
 
 ## 2026-11-24: Finviz screen → implied-move scores → first pick
 
@@ -290,3 +291,11 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 | Two of my first searches combined FTC with CFPB, and OIR with attorney general and SEC, in one query, breaking yesterday's rule. Caught on review and re-run separately. | Rule 41. |
 | Gaps filled: RELY's CEO change (2026-02-18, planned succession); EVER's Bear Cave report (about 2020 by its content, no regulator finding); MIAX's Bermuda and Guernsey regulators (no action); AX's ethics (no regulator finding; private suits over UFB Direct rate advertising). | `sources.md` for each name. |
 | Still not fetchable from this session: floir.gov, dataprotection.ie, the Bear Cave post. The two Florida orders and the LinkedIn decision were classified from press releases and summaries, so they go to the user. | — |
+
+## 2026-11-27: daily run (half-day session)
+
+| What happened | Rule or fix |
+|---|---|
+| KURA's ASH data, job one in the 2026-11-25 handoff, was "early December" in `master.csv`, so the 30-day alert never fired and two runs passed it by. | Dated 2026-12-12 (est.); `UNDATED EVENT` alert with a test that fails on the old code. Rule 42. |
+| HALO's note said the patents "expire 2027 (US) and 2029, when royalty rates drop", which read as a 2027 US drop. The 10-K lists more patents valid into 2029, and the company's royalty summary puts the US drop in 2029. | Quote the company's own step-down schedule, not the first patent's expiry. The status is unchanged: the size is still undisclosed. |
+

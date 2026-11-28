@@ -487,6 +487,14 @@ class DailyWatch(unittest.TestCase):
         row["status"] = "OUT_OF_UNIVERSE"
         self.assertEqual(self.dw.unvalued_alerts(row, date(2026, 11, 24)), [])
 
+    def test_undated_event_naming_a_month_is_flagged(self):
+        # KURA's ASH data ("early December") sat undated in master.csv and never raised an alert.
+        row = {"ticker": "X", "status": "CANDIDATE", "next_event_date": "",
+               "next_event": "ASH 2026 oral presentations early December (company guidance)"}
+        self.assertIn("UNDATED EVENT", " ".join(self.dw.unvalued_alerts(row, date(2026, 11, 27))))
+        row["next_event"] = "JANX007 data 1H 2027 (company guidance)"   # no month named: nothing to date yet
+        self.assertEqual(self.dw.unvalued_alerts(row, date(2026, 11, 27)), [])
+
     def test_master_list_matches_coverage(self):
         master = {r["ticker"]: r for r in self.dw.load_master()}
         for p in (self.ROOT / "coverage").iterdir():

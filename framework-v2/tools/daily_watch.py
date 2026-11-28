@@ -32,6 +32,8 @@ NEAR = 0.10          # within 10% of buy-below
 BIG_MOVE = 0.15      # a move this large since the research price needs a cause
 STALE_DAYS = 90      # fundamentals older than this need a refresh
 EVENT_DAYS = 30      # an event this close needs the options-implied move
+MONTHS = ("january", "february", "march", "april", "may ", "june", "july", "august", "september",
+          "october", "november", "december")
 HISTORY_FIELDS = ["date", "ticker", "price", "buy_below", "trim_above", "expected", "compounded",
                   "worst", "rating", "gap_to_buy_below", "model_price_date"]
 
@@ -113,6 +115,11 @@ def unvalued_alerts(row, day, price=None, prev=None):
     if price and prev and abs(price / prev - 1) >= 0.08:
         out.append(f"DAY MOVE: {price / prev - 1:+.1%} since the last price file; find the cause")
     if not row.get("next_event_date"):
+        text = row.get("next_event", "").lower()
+        if any(m in text for m in MONTHS):
+            # Added 2026-11-27: KURA's "ASH 2026 ... early December" had no date, so no alert ever fired.
+            out.append(f"UNDATED EVENT ({row['next_event']}): it names a month but master.csv has no "
+                       "next_event_date, so the 30-day alert can't fire; date it (labelled est.)")
         return out
     try:
         days = (date.fromisoformat(row["next_event_date"]) - day).days
