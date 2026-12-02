@@ -1,24 +1,26 @@
 # Axos Financial (AX): FAIRLY VALUED
 
-**Price $87.10 (2026-11-24) vs fair value $75.70** (median of 10,000 simulations; 80% range $38.70 to $110.51).
+**Price $87.10 (2026-11-24) vs fair value $75.43** (median of 10,000 simulations; 80% range $38.56 to $110.12).
 
 - Chance the stock is worth more than its price: **33%**
-- Upside to the median fair value: **-13.1%**
-- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 28% / 36%: the verdict holds
-- Scenario-weighted fair value: $75.94
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-15.5%**
+- Upside to the median fair value: **-13.4%**
+- Downside (P10 fair value): $38.56, -55.7% vs the price
+- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 27% / 36%: the verdict holds
+- Scenario-weighted fair value: $75.67
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $38.70 | $55.22 | $75.70 | $74.98 | $94.32 | $110.51 |
+| per share | $38.56 | $55.02 | $75.43 | $74.71 | $93.98 | $110.12 |
 
 ## Scenarios (bad case first)
 
 | Scenario | Chance | Value in 3 years (price + dividends) | Fair value today |
 |---|---|---|---|
-| Bad | 20% | $43.37 | $32.65 |
-| Weak | 25% | $88.82 | $66.86 |
-| Expected | 40% | $116.97 | $88.05 |
-| Strong | 15% | $154.78 | $116.51 |
+| Bad | 20% | $43.37 | $32.53 |
+| Weak | 25% | $88.82 | $66.62 |
+| Expected | 40% | $116.97 | $87.74 |
+| Strong | 15% | $154.78 | $116.10 |
 
 ## What moves fair value most
 
@@ -31,8 +33,8 @@
 
 ## How it is measured
 
-- Fair value today = value in 3 years ÷ (1 + 9.93%)³.
-- Cost of equity 9.93% = risk-free 4.93% + beta 1.00 × equity risk premium 5.00%.
+- Fair value today = value in 3 years ÷ (1 + 10.06%)³.
+- Cost of equity 10.06% = risk-free 5.06% + beta 1.00 × equity risk premium 5.00%.
 - Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.60.
 
 Inputs: `coverage/AX/model.json`; every source: `coverage/AX/sources.md`. Scenario chances, multiples and the cost-of-equity inputs are judgment.

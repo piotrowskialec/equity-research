@@ -5,21 +5,22 @@
   "price": 37.75,
   "price_date": "2026-11-24",
   "fair_value": {
-    "p10": 16.7496,
-    "p25": 24.4236,
-    "p50": 37.7432,
-    "mean": 38.191,
-    "p75": 50.5855,
-    "p90": 61.3968,
-    "scenario_weighted": 40.3105
+    "p10": 16.6903,
+    "p25": 24.3372,
+    "p50": 37.6096,
+    "mean": 38.0559,
+    "p75": 50.4065,
+    "p90": 61.1795,
+    "scenario_weighted": 40.1678
   },
-  "p_undervalued": 0.4998,
-  "upside_to_median": -0.0002,
+  "p_undervalued": 0.498,
+  "upside_to_median": -0.0037,
+  "margin_of_safety": -0.0037,
   "verdict": "FAIRLY VALUED",
   "correlation_check": {
     "p_undervalued": {
-      "0": 0.408,
-      "1": 0.5451
+      "0": 0.4045,
+      "1": 0.542
     },
     "verdict": {
       "0": "FAIRLY VALUED",
@@ -27,9 +28,9 @@
     },
     "verdict_holds": true
   },
-  "cost_of_equity": 0.0993,
+  "cost_of_equity": 0.1006,
   "cost_of_equity_parts": {
-    "risk_free_rate": 0.0493,
+    "risk_free_rate": 0.0506,
     "beta": 1.0,
     "equity_risk_premium": 0.05
   },
@@ -39,25 +40,25 @@
       "scenario": "Bad",
       "prob": 0.2,
       "value_y3": 16.903,
-      "fair_value": 12.7238
+      "fair_value": 12.6787
     },
     {
       "scenario": "Weak",
       "prob": 0.25,
       "value_y3": 42.9783,
-      "fair_value": 32.3519
+      "fair_value": 32.2374
     },
     {
       "scenario": "Expected",
       "prob": 0.4,
       "value_y3": 63.3752,
-      "fair_value": 47.7057
+      "fair_value": 47.5369
     },
     {
       "scenario": "Strong",
       "prob": 0.15,
       "value_y3": 93.8375,
-      "fair_value": 70.6363
+      "fair_value": 70.3863
     }
   ],
   "drivers": {

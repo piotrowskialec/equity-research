@@ -1,24 +1,26 @@
 # SEI Investments (SEIC): FAIRLY VALUED
 
-**Price $102.80 (2026-11-24) vs fair value $97.66** (median of 10,000 simulations; 80% range $63.86 to $142.88).
+**Price $102.80 (2026-11-24) vs fair value $97.31** (median of 10,000 simulations; 80% range $63.63 to $142.37).
 
-- Chance the stock is worth more than its price: **44%**
-- Upside to the median fair value: **-5.0%**
-- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 39% / 46%: the verdict holds
-- Scenario-weighted fair value: $101.85
+- Chance the stock is worth more than its price: **43%**
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-5.6%**
+- Upside to the median fair value: **-5.3%**
+- Downside (P10 fair value): $63.63, -38.1% vs the price
+- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 38% / 45%: the verdict holds
+- Scenario-weighted fair value: $101.49
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $63.86 | $77.08 | $97.66 | $100.47 | $121.43 | $142.88 |
+| per share | $63.63 | $76.81 | $97.31 | $100.11 | $121.00 | $142.37 |
 
 ## Scenarios (bad case first)
 
 | Scenario | Chance | Value in 3 years (price + dividends) | Fair value today |
 |---|---|---|---|
-| Bad | 20% | $74.32 | $55.94 |
-| Weak | 25% | $110.04 | $82.83 |
-| Expected | 40% | $152.77 | $115.00 |
-| Strong | 15% | $212.19 | $159.73 |
+| Bad | 20% | $74.32 | $55.74 |
+| Weak | 25% | $110.04 | $82.54 |
+| Expected | 40% | $152.77 | $114.59 |
+| Strong | 15% | $212.19 | $159.16 |
 
 ## What moves fair value most
 
@@ -32,8 +34,8 @@
 
 ## How it is measured
 
-- Fair value today = value in 3 years ÷ (1 + 9.93%)³.
-- Cost of equity 9.93% = risk-free 4.93% + beta 1.00 × equity risk premium 5.00%.
+- Fair value today = value in 3 years ÷ (1 + 10.06%)³.
+- Cost of equity 10.06% = risk-free 5.06% + beta 1.00 × equity risk premium 5.00%.
 - Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.60.
 
 Inputs: `coverage/SEIC/model.json`; every source: `coverage/SEIC/sources.md`. Scenario chances, multiples and the cost-of-equity inputs are judgment.

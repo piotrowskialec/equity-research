@@ -1,24 +1,26 @@
 # NMI Holdings (NMIH): FAIRLY VALUED
 
-**Price $39.46 (2026-11-25) vs fair value $38.77** (median of 10,000 simulations; 80% range $19.91 to $51.80).
+**Price $39.46 (2026-11-25) vs fair value $38.64** (median of 10,000 simulations; 80% range $19.84 to $51.61).
 
-- Chance the stock is worth more than its price: **47%**
-- Upside to the median fair value: **-1.7%**
-- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 44% / 50%: the verdict holds
-- Scenario-weighted fair value: $37.64
+- Chance the stock is worth more than its price: **46%**
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-2.1%**
+- Upside to the median fair value: **-2.1%**
+- Downside (P10 fair value): $19.84, -49.7% vs the price
+- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 43% / 49%: the verdict holds
+- Scenario-weighted fair value: $37.51
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $19.91 | $29.20 | $38.77 | $37.24 | $45.81 | $51.80 |
+| per share | $19.84 | $29.10 | $38.64 | $37.11 | $45.65 | $51.61 |
 
 ## Scenarios (bad case first)
 
 | Scenario | Chance | Value in 3 years (price + dividends) | Fair value today |
 |---|---|---|---|
-| Bad | 20% | $22.31 | $16.80 |
-| Weak | 25% | $46.88 | $35.29 |
-| Expected | 40% | $57.50 | $43.29 |
-| Strong | 15% | $72.12 | $54.29 |
+| Bad | 20% | $22.31 | $16.74 |
+| Weak | 25% | $46.88 | $35.16 |
+| Expected | 40% | $57.50 | $43.13 |
+| Strong | 15% | $72.12 | $54.10 |
 
 ## What moves fair value most
 
@@ -31,8 +33,8 @@
 
 ## How it is measured
 
-- Fair value today = value in 3 years ÷ (1 + 9.93%)³.
-- Cost of equity 9.93% = risk-free 4.93% + beta 1.00 × equity risk premium 5.00%.
+- Fair value today = value in 3 years ÷ (1 + 10.06%)³.
+- Cost of equity 10.06% = risk-free 5.06% + beta 1.00 × equity risk premium 5.00%.
 - Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.60.
 
 Inputs: `coverage/NMIH/model.json`; every source: `coverage/NMIH/sources.md`. Scenario chances, multiples and the cost-of-equity inputs are judgment.

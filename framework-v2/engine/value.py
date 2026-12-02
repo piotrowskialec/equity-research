@@ -203,6 +203,7 @@ def summary(c, cfg, fv, drivers, draws, reserves, n, seed, rho, check=None):
                        "p75": float(q[3]), "p90": float(q[4]), "scenario_weighted": weighted},
         "p_undervalued": p_under,
         "upside_to_median": float(q[2]) / price - 1,
+        "margin_of_safety": 1 - price / float(q[2]) if q[2] > 0 else float("-inf"),   # (FMV_0 P50 - price) / FMV_0 P50
         "verdict": verdict,
         "correlation_check": None if check is None else {
             "p_undervalued": check, "verdict": {r: verdict_for(p, cfg) for r, p in check.items()},
@@ -259,7 +260,9 @@ def card(s, c=None):
          f"**Price ${s['price']:.2f} ({s['price_date']}) vs fair value ${f['p50']:.2f}** (median of "
          f"{s['monte_carlo']['paths']:,} simulations; 80% range ${f['p10']:.2f} to ${f['p90']:.2f}).", "",
          f"- Chance the stock is worth more than its price: **{s['p_undervalued']:.0%}**",
+         f"- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **{pct(s['margin_of_safety'])}**",
          f"- Upside to the median fair value: **{pct(s['upside_to_median'])}**",
+         f"- Downside (P10 fair value): ${f['p10']:.2f}, {pct(f['p10'] / s['price'] - 1)} vs the price",
          *_check_line(s),
          f"- Scenario-weighted fair value: ${f['scenario_weighted']:.2f}", ""]
     if s.get("hold_reason"):

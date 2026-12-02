@@ -7,8 +7,8 @@ investor:
 horizon_years: 3                        # the engine models value each company 3 years out
 
 valuation:                              # cost of equity Ke = risk_free_rate + beta x equity_risk_premium + model premiums
-  risk_free_rate: 0.0493                # 10-year Treasury on 2026-11-30 (Massive /fed/v1/treasury-yields); refresh weekly
-  risk_free_date: "2026-11-30"
+  risk_free_rate: 0.0506                # user-set base hurdle 2026-12-02 (~5.06%); measured 10-year was 4.93% on 2026-11-30 (Massive /fed/v1/treasury-yields)
+  risk_free_date: "2026-12-02"
   equity_risk_premium: 0.05             # Kroll recommended US ERP 5.0% (year-end 2025)
   beta: 1.0                             # default; a model may set its own "beta" with a "beta_note"
 

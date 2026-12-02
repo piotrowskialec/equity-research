@@ -1,0 +1,79 @@
+{
+  "ticker": "CTSH",
+  "name": "Cognizant Technology Solutions",
+  "type": "growth",
+  "price": 62.7,
+  "price_date": "2026-12-01",
+  "fair_value": {
+    "p10": 36.0944,
+    "p25": 43.0162,
+    "p50": 54.5946,
+    "mean": 56.9385,
+    "p75": 68.857,
+    "p90": 82.6316,
+    "scenario_weighted": 57.6367
+  },
+  "p_undervalued": 0.3443,
+  "upside_to_median": -0.1293,
+  "margin_of_safety": -0.1485,
+  "verdict": "FAIRLY VALUED",
+  "correlation_check": {
+    "p_undervalued": {
+      "0": 0.2539,
+      "1": 0.3828
+    },
+    "verdict": {
+      "0": "FAIRLY VALUED",
+      "1": "FAIRLY VALUED"
+    },
+    "verdict_holds": true
+  },
+  "cost_of_equity": 0.1006,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0506,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.0,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.25,
+      "value_y3": 43.4901,
+      "fair_value": 32.6214
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.25,
+      "value_y3": 64.494,
+      "fair_value": 48.3761
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.35,
+      "value_y3": 89.229,
+      "fair_value": 66.9295
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.15,
+      "value_y3": 124.0928,
+      "fair_value": 93.0803
+    }
+  ],
+  "drivers": {
+    "multiple_y3": 0.9004,
+    "margin_y3": 0.8263,
+    "growth_y1": 0.751,
+    "growth_y3": 0.7397,
+    "share_change": -0.6841
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}

@@ -47,3 +47,9 @@ ETOR,EXCLUDED,financial,portfolio/watchlist.md,2026-11-24,,,Foreign filer; lates
 SII,EXCLUDED,financial,portfolio/watchlist.md,2026-11-24,,,Foreign filer; latest full data older than 30 days
 MKTX,EXCLUDED,financial,portfolio/watchlist.md,2026-11-24,,,Pending $167 cash takeover by ICE
 SBC,VALUED,other,coverage/SBC/fair_value.md,2026-12-01,2027-03-26,FY2026 results (est.: FY2025 results 8-K 2026-03-27 + 52 weeks),"You decide the patient-loan ethics question (hold_reason in model.json); re-value with FY2026 results (2027-03-26 est.): breach costs, the clinic fee level, the buyback/dividend record"
+YELP,VALUED,growth,coverage/YELP/fair_value.md,2026-12-02,2027-02-12,Q4 FY2026 results (est.),Re-value with Q4 results; watch search-traffic loss to AI answers and the services-ad mix
+LULU,VALUED,growth,coverage/LULU/fair_value.md,2026-12-02,2026-12-10,Q3 FY2026 results (est.),Re-value after Q3 FY2026 results (early Dec 2026 est.): Americas comps and gross margin vs tariffs
+CTSH,VALUED,growth,coverage/CTSH/fair_value.md,2026-12-02,2027-02-04,Q4 FY2026 results (est.),Re-value with Q4 results; watch bookings and pricing pressure from AI coding tools
+GAP,CANDIDATE,growth,screens/2026-12-02-value-screen/README.md,2026-12-02,,,Value (apparel cyclical: normalized FCF; P/E 5.9x)
+CRUS,CANDIDATE,growth,screens/2026-12-02-value-screen/README.md,2026-12-02,,,Value (net cash; Apple concentration)
+DFIN,CANDIDATE,growth,screens/2026-12-02-value-screen/README.md,2026-12-02,,,Value (capital-markets cycle)

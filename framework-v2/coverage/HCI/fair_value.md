@@ -1,24 +1,26 @@
 # HCI Group (HCI): FAIRLY VALUED
 
-**Price $189.69 (2026-11-24) vs fair value $168.52** (median of 10,000 simulations; 80% range $43.61 to $282.27).
+**Price $189.69 (2026-11-24) vs fair value $167.92** (median of 10,000 simulations; 80% range $43.45 to $281.27).
 
 - Chance the stock is worth more than its price: **42%**
-- Upside to the median fair value: **-11.2%**
-- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 35% / 46%: the verdict holds
-- Scenario-weighted fair value: $171.45
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-13.0%**
+- Upside to the median fair value: **-11.5%**
+- Downside (P10 fair value): $43.45, -77.1% vs the price
+- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 34% / 45%: the verdict holds
+- Scenario-weighted fair value: $170.84
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $43.61 | $88.13 | $168.52 | $164.61 | $235.19 | $282.27 |
+| per share | $43.45 | $87.82 | $167.92 | $164.03 | $234.35 | $281.27 |
 
 ## Scenarios (bad case first)
 
 | Scenario | Chance | Value in 3 years (price + dividends) | Fair value today |
 |---|---|---|---|
-| Bad | 25% | $42.14 | $31.72 |
-| Weak | 25% | $200.06 | $150.59 |
-| Expected | 35% | $298.47 | $224.67 |
-| Strong | 15% | $418.35 | $314.91 |
+| Bad | 25% | $42.14 | $31.61 |
+| Weak | 25% | $200.06 | $150.06 |
+| Expected | 35% | $298.47 | $223.88 |
+| Strong | 15% | $418.35 | $313.80 |
 
 ## What moves fair value most
 
@@ -31,8 +33,8 @@
 
 ## How it is measured
 
-- Fair value today = value in 3 years ÷ (1 + 9.93%)³.
-- Cost of equity 9.93% = risk-free 4.93% + beta 1.00 × equity risk premium 5.00%.
+- Fair value today = value in 3 years ÷ (1 + 10.06%)³.
+- Cost of equity 10.06% = risk-free 5.06% + beta 1.00 × equity risk premium 5.00%.
 - Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.60.
 
 ## Model warnings

@@ -1,24 +1,26 @@
 # EverQuote (EVER): FAIRLY VALUED
 
-**Price $27.53 (2026-11-24) vs fair value $23.21** (median of 10,000 simulations; 80% range $7.28 to $44.15).
+**Price $27.53 (2026-11-24) vs fair value $23.12** (median of 10,000 simulations; 80% range $7.25 to $44.00).
 
 - Chance the stock is worth more than its price: **39%**
-- Upside to the median fair value: **-15.7%**
-- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 28% / 44%: the verdict holds
-- Scenario-weighted fair value: $26.55
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-19.1%**
+- Upside to the median fair value: **-16.0%**
+- Downside (P10 fair value): $7.25, -73.6% vs the price
+- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 28% / 43%: the verdict holds
+- Scenario-weighted fair value: $26.46
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $7.28 | $12.76 | $23.21 | $24.36 | $34.17 | $44.15 |
+| per share | $7.25 | $12.71 | $23.12 | $24.27 | $34.05 | $44.00 |
 
 ## Scenarios (bad case first)
 
 | Scenario | Chance | Value in 3 years (price + dividends) | Fair value today |
 |---|---|---|---|
-| Bad | 20% | $8.29 | $6.24 |
-| Weak | 25% | $23.03 | $17.34 |
-| Expected | 40% | $43.65 | $32.86 |
-| Strong | 15% | $69.27 | $52.15 |
+| Bad | 20% | $8.29 | $6.22 |
+| Weak | 25% | $23.03 | $17.28 |
+| Expected | 40% | $43.65 | $32.74 |
+| Strong | 15% | $69.27 | $51.96 |
 
 ## What moves fair value most
 
@@ -32,8 +34,8 @@
 
 ## How it is measured
 
-- Fair value today = value in 3 years ÷ (1 + 9.93%)³.
-- Cost of equity 9.93% = risk-free 4.93% + beta 1.00 × equity risk premium 5.00%.
+- Fair value today = value in 3 years ÷ (1 + 10.06%)³.
+- Cost of equity 10.06% = risk-free 5.06% + beta 1.00 × equity risk premium 5.00%.
 - Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.60.
 
 Inputs: `coverage/EVER/model.json`; every source: `coverage/EVER/sources.md`. Scenario chances, multiples and the cost-of-equity inputs are judgment.

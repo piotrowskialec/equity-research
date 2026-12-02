@@ -1,0 +1,79 @@
+{
+  "ticker": "LULU",
+  "name": "lululemon athletica",
+  "type": "growth",
+  "price": 103.89,
+  "price_date": "2026-12-01",
+  "fair_value": {
+    "p10": 75.1492,
+    "p25": 96.0483,
+    "p50": 134.2805,
+    "mean": 144.9914,
+    "p75": 185.9205,
+    "p90": 236.2298,
+    "scenario_weighted": 148.8296
+  },
+  "p_undervalued": 0.6929,
+  "upside_to_median": 0.2925,
+  "margin_of_safety": 0.2263,
+  "verdict": "FAIRLY VALUED",
+  "correlation_check": {
+    "p_undervalued": {
+      "0": 0.8,
+      "1": 0.6672
+    },
+    "verdict": {
+      "0": "UNDERVALUED",
+      "1": "FAIRLY VALUED"
+    },
+    "verdict_holds": false
+  },
+  "cost_of_equity": 0.1006,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0506,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.0,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.25,
+      "value_y3": 88.5931,
+      "fair_value": 66.4525
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.25,
+      "value_y3": 151.1588,
+      "fair_value": 113.3822
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.35,
+      "value_y3": 236.984,
+      "fair_value": 177.7586
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.15,
+      "value_y3": 370.2275,
+      "fair_value": 277.7028
+    }
+  ],
+  "drivers": {
+    "multiple_y3": 0.8818,
+    "margin_y3": 0.8661,
+    "growth_y1": 0.7273,
+    "growth_y3": 0.718,
+    "share_change": -0.6546
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}

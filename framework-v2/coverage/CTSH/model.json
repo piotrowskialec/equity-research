@@ -1,0 +1,47 @@
+{
+  "type": "growth",
+  "ticker": "CTSH",
+  "name": "Cognizant Technology Solutions",
+  "_sources": "coverage/CTSH/sources.md. Scenarios, chances and multiples are judgment (build sheet in sources.md, written before the first run). fcf0 = average of FY2024, FY2025 and TTM FCF minus stock pay; price is the 2026-12-01 close.",
+  "price": 62.7,
+  "price_date": "2026-12-01",
+  "shares_mn": 448.0,
+  "net_debt_mn": 0.0,
+  "revenue0_mn": 21890.0,
+  "fcf0_mn": 2075.0,
+  "dividend_payout_of_fcf": 0.26,
+  "scenarios": {
+    "Bad": {
+      "prob": 0.25,
+      "growth_y1": -0.03,
+      "growth_y3": -0.03,
+      "margin_y3": 0.08,
+      "multiple_y3": 9,
+      "share_change": -0.02
+    },
+    "Weak": {
+      "prob": 0.25,
+      "growth_y1": 0.02,
+      "growth_y3": 0.01,
+      "margin_y3": 0.09,
+      "multiple_y3": 11,
+      "share_change": -0.03
+    },
+    "Expected": {
+      "prob": 0.35,
+      "growth_y1": 0.05,
+      "growth_y3": 0.04,
+      "margin_y3": 0.1,
+      "multiple_y3": 13,
+      "share_change": -0.035
+    },
+    "Strong": {
+      "prob": 0.15,
+      "growth_y1": 0.07,
+      "growth_y3": 0.06,
+      "margin_y3": 0.11,
+      "multiple_y3": 16,
+      "share_change": -0.04
+    }
+  }
+}

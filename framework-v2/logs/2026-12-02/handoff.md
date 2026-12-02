@@ -37,3 +37,11 @@
 ## Open decisions for the user
 1. **SBC's patient-loan book** (open since 2026-12-01; evidence added 2026-12-02 in `coverage/SBC/sources.md`, Ethics review): lender Medical Payment Co., Ltd. (75% owned); $15.4M / $20.5M / $14.2M of treatment financed in 2023 / 2024 / 2025; implied yield about 6-9% a year (APR not disclosed; Japan's legal ceilings are 15-20%); credit-loss provisions about 1-3%; interest income at most 0.7% of revenue; stopped November 2025 (reason not given); licence status not found; no regulator finding. Options: (a) clear it, re-opening if lending restarts, a regulator or court finds against the clinics' sales or credit practices, or an APR above the legal ceiling appears; (b) exclude as a precaution. It changes nothing today: SBC is OVERVALUED (UNDERVALUED only at or below about $2.08).
 2. **The v3 judgment parameters** above (input correlation 0.6; verdict thresholds 75% / 25%) are mine, set on 2026-12-02. Change them in `config/framework.yaml` if you want a stricter or looser verdict; `terminal.py value <T>` and `board` then rewrite the cards.
+
+## Later on 2026-12-02: value screen, three new names, MoS board
+- Merged `claude/cool-pascal-jsq98z` and `claude/cool-brown-mganav` into `main` (29c4308).
+- Hurdle set by the user: risk-free 5.06% + 5.0% ERP (measured 10-year was 4.93% on 2026-11-30). All 17 cards re-run.
+- Screen: `screens/2026-12-02-value-screen/README.md`. Valued LULU, YELP, CTSH; GAP, CRUS, DFIN added as candidates.
+- Board columns now: Ticker | Price | FMV_0 (P50) | MoS % | P(Undervalued) | Downside (P10) | Mean | Verdict.
+- Board: 0 UNDERVALUED. Best: LULU (MoS +22.6%, 69%; 80% at correlation 0), then YELP (+19.5%, 67%). CTSH 34%.
+- Next: LULU Q3 FY2026 results (early December, est.: date not confirmed) — re-value on them; value GAP next.

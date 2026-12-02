@@ -1,24 +1,26 @@
 # American Integrity Insurance (AII): FAIRLY VALUED
 
-**Price $29.79 (2026-11-24) vs fair value $30.20** (median of 10,000 simulations; 80% range $15.08 to $48.78).
+**Price $29.79 (2026-11-24) vs fair value $30.09** (median of 10,000 simulations; 80% range $15.02 to $48.60).
 
 - Chance the stock is worth more than its price: **51%**
-- Upside to the median fair value: **+1.4%**
-- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 51% / 52%: the verdict holds
-- Scenario-weighted fair value: $31.47
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **+1.0%**
+- Upside to the median fair value: **+1.0%**
+- Downside (P10 fair value): $15.02, -49.6% vs the price
+- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 50% / 52%: the verdict holds
+- Scenario-weighted fair value: $31.36
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $15.08 | $20.83 | $30.20 | $31.02 | $40.08 | $48.78 |
+| per share | $15.02 | $20.75 | $30.09 | $30.91 | $39.94 | $48.60 |
 
 ## Scenarios (bad case first)
 
 | Scenario | Chance | Value in 3 years (price + dividends) | Fair value today |
 |---|---|---|---|
-| Bad | 25% | $17.72 | $13.34 |
-| Weak | 25% | $34.44 | $25.92 |
-| Expected | 35% | $50.80 | $38.24 |
-| Strong | 15% | $73.25 | $55.14 |
+| Bad | 25% | $17.72 | $13.29 |
+| Weak | 25% | $34.44 | $25.83 |
+| Expected | 35% | $50.80 | $38.11 |
+| Strong | 15% | $73.25 | $54.94 |
 
 ## What moves fair value most
 
@@ -31,8 +33,8 @@
 
 ## How it is measured
 
-- Fair value today = value in 3 years ÷ (1 + 9.93%)³.
-- Cost of equity 9.93% = risk-free 4.93% + beta 1.00 × equity risk premium 5.00%.
+- Fair value today = value in 3 years ÷ (1 + 10.06%)³.
+- Cost of equity 10.06% = risk-free 5.06% + beta 1.00 × equity risk premium 5.00%.
 - Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.60.
 
 Inputs: `coverage/AII/model.json`; every source: `coverage/AII/sources.md`. Scenario chances, multiples and the cost-of-equity inputs are judgment.

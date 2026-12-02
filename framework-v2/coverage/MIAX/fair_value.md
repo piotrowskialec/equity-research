@@ -1,24 +1,26 @@
 # Miami International Holdings (MIAX): FAIRLY VALUED
 
-**Price $37.75 (2026-11-24) vs fair value $37.74** (median of 10,000 simulations; 80% range $16.75 to $61.40).
+**Price $37.75 (2026-11-24) vs fair value $37.61** (median of 10,000 simulations; 80% range $16.69 to $61.18).
 
 - Chance the stock is worth more than its price: **50%**
-- Upside to the median fair value: **-0.0%**
-- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 41% / 55%: the verdict holds
-- Scenario-weighted fair value: $40.31
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-0.4%**
+- Upside to the median fair value: **-0.4%**
+- Downside (P10 fair value): $16.69, -55.8% vs the price
+- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 40% / 54%: the verdict holds
+- Scenario-weighted fair value: $40.17
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $16.75 | $24.42 | $37.74 | $38.19 | $50.59 | $61.40 |
+| per share | $16.69 | $24.34 | $37.61 | $38.06 | $50.41 | $61.18 |
 
 ## Scenarios (bad case first)
 
 | Scenario | Chance | Value in 3 years (price + dividends) | Fair value today |
 |---|---|---|---|
-| Bad | 20% | $16.90 | $12.72 |
-| Weak | 25% | $42.98 | $32.35 |
-| Expected | 40% | $63.38 | $47.71 |
-| Strong | 15% | $93.84 | $70.64 |
+| Bad | 20% | $16.90 | $12.68 |
+| Weak | 25% | $42.98 | $32.24 |
+| Expected | 40% | $63.38 | $47.54 |
+| Strong | 15% | $93.84 | $70.39 |
 
 ## What moves fair value most
 
@@ -32,8 +34,8 @@
 
 ## How it is measured
 
-- Fair value today = value in 3 years ÷ (1 + 9.93%)³.
-- Cost of equity 9.93% = risk-free 4.93% + beta 1.00 × equity risk premium 5.00%.
+- Fair value today = value in 3 years ÷ (1 + 10.06%)³.
+- Cost of equity 10.06% = risk-free 5.06% + beta 1.00 × equity risk premium 5.00%.
 - Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.60.
 
 Inputs: `coverage/MIAX/model.json`; every source: `coverage/MIAX/sources.md`. Scenario chances, multiples and the cost-of-equity inputs are judgment.

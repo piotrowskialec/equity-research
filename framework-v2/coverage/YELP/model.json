@@ -1,0 +1,46 @@
+{
+  "type": "growth",
+  "ticker": "YELP",
+  "name": "Yelp Inc.",
+  "_sources": "coverage/YELP/sources.md. Scenarios, chances and multiples are judgment (build sheet in sources.md, written before the first run). FCF after stock pay; price is the 2026-12-01 close.",
+  "price": 19.61,
+  "price_date": "2026-12-01",
+  "shares_mn": 54.47,
+  "net_debt_mn": -44.84,
+  "revenue0_mn": 1470.0,
+  "fcf0_mn": 154.82,
+  "scenarios": {
+    "Bad": {
+      "prob": 0.25,
+      "growth_y1": -0.06,
+      "growth_y3": -0.05,
+      "margin_y3": 0.07,
+      "multiple_y3": 6,
+      "share_change": -0.06
+    },
+    "Weak": {
+      "prob": 0.25,
+      "growth_y1": -0.02,
+      "growth_y3": -0.01,
+      "margin_y3": 0.09,
+      "multiple_y3": 8,
+      "share_change": -0.07
+    },
+    "Expected": {
+      "prob": 0.35,
+      "growth_y1": 0.01,
+      "growth_y3": 0.02,
+      "margin_y3": 0.11,
+      "multiple_y3": 10,
+      "share_change": -0.08
+    },
+    "Strong": {
+      "prob": 0.15,
+      "growth_y1": 0.04,
+      "growth_y3": 0.04,
+      "margin_y3": 0.13,
+      "multiple_y3": 13,
+      "share_change": -0.08
+    }
+  }
+}

@@ -1,24 +1,26 @@
 # T. Rowe Price (TROW): FAIRLY VALUED
 
-**Price $103.09 (2026-11-24) vs fair value $84.33** (median of 10,000 simulations; 80% range $38.86 to $118.83).
+**Price $103.09 (2026-11-24) vs fair value $84.03** (median of 10,000 simulations; 80% range $38.73 to $118.41).
 
 - Chance the stock is worth more than its price: **27%**
-- Upside to the median fair value: **-18.2%**
-- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 12% / 33%: the verdict rests on the correlation judgment (OVERVALUED at 0)
-- Scenario-weighted fair value: $85.42
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-22.7%**
+- Upside to the median fair value: **-18.5%**
+- Downside (P10 fair value): $38.73, -62.4% vs the price
+- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 11% / 32%: the verdict rests on the correlation judgment (OVERVALUED at 0)
+- Scenario-weighted fair value: $85.12
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $38.86 | $56.28 | $84.33 | $80.91 | $104.63 | $118.83 |
+| per share | $38.73 | $56.08 | $84.03 | $80.62 | $104.26 | $118.41 |
 
 ## Scenarios (bad case first)
 
 | Scenario | Chance | Value in 3 years (price + dividends) | Fair value today |
 |---|---|---|---|
-| Bad | 20% | $39.70 | $29.88 |
-| Weak | 25% | $102.91 | $77.46 |
-| Expected | 40% | $134.61 | $101.33 |
-| Strong | 15% | $173.12 | $130.31 |
+| Bad | 20% | $39.70 | $29.78 |
+| Weak | 25% | $102.91 | $77.19 |
+| Expected | 40% | $134.61 | $100.97 |
+| Strong | 15% | $173.12 | $129.85 |
 
 ## What moves fair value most
 
@@ -32,8 +34,8 @@
 
 ## How it is measured
 
-- Fair value today = value in 3 years ÷ (1 + 9.93%)³.
-- Cost of equity 9.93% = risk-free 4.93% + beta 1.00 × equity risk premium 5.00%.
+- Fair value today = value in 3 years ÷ (1 + 10.06%)³.
+- Cost of equity 10.06% = risk-free 5.06% + beta 1.00 × equity risk premium 5.00%.
 - Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.60.
 
 Inputs: `coverage/TROW/model.json`; every source: `coverage/TROW/sources.md`. Scenario chances, multiples and the cost-of-equity inputs are judgment.

@@ -1,26 +1,28 @@
 # SBC Medical Group Holdings (SBC): OVERVALUED
 
-**Price $5.97 (2026-11-30) vs fair value $3.47** (median of 10,000 simulations; 80% range $1.35 to $7.27).
+**Price $5.97 (2026-11-30) vs fair value $3.45** (median of 10,000 simulations; 80% range $1.34 to $7.24).
 
 - Chance the stock is worth more than its price: **20%**
-- Upside to the median fair value: **-41.9%**
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-72.8%**
+- Upside to the median fair value: **-42.1%**
+- Downside (P10 fair value): $1.34, -77.5% vs the price
 - Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 9% / 27%: the verdict rests on the correlation judgment (FAIRLY VALUED at 1)
-- Scenario-weighted fair value: $4.17
+- Scenario-weighted fair value: $4.15
 
 **Open eligibility question:** Ethics question for the user (rule 57: buy-now-pay-later lenders are excluded): from February 2023 to November 2025 SBC's 75%-owned Medical Payment Co., Ltd. lent patients of the related-party clinics the price of their treatment (unsecured, interest-bearing, 3 months to 5 years; $14M-$21M financed a year; run-off book $6.29M at 2026-09-30, no new loans since). The rate is not disclosed: implied yield about 6-9% a year, credit-loss provisions about 1-3% of the book, interest income at most 0.7% of revenue, no regulator finding found (sources.md, 2026-12-02). Exclude, or clear with re-open triggers?
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $1.35 | $2.08 | $3.47 | $3.93 | $5.44 | $7.27 |
+| per share | $1.34 | $2.07 | $3.45 | $3.92 | $5.41 | $7.24 |
 
 ## Scenarios (bad case first)
 
 | Scenario | Chance | Value in 3 years (price + dividends) | Fair value today |
 |---|---|---|---|
 | Bad | 25% | $2.77 | $1.11 |
-| Weak | 20% | $4.98 | $2.66 |
-| Expected | 40% | $8.68 | $5.27 |
-| Strong | 15% | $13.25 | $8.35 |
+| Weak | 20% | $4.98 | $2.65 |
+| Expected | 40% | $8.68 | $5.25 |
+| Strong | 15% | $13.25 | $8.32 |
 
 ## What moves fair value most
 
@@ -35,8 +37,8 @@
 
 ## How it is measured
 
-- Fair value today = value in 3 years ÷ (1 + 12.43%)³ − adjustments $0.79 a share.
-- Cost of equity 12.43% = risk-free 4.93% + beta 1.00 × equity risk premium 5.00% + governance 2.50%.
+- Fair value today = value in 3 years ÷ (1 + 12.56%)³ − adjustments $0.79 a share.
+- Cost of equity 12.56% = risk-free 5.06% + beta 1.00 × equity risk premium 5.00% + governance 2.50%.
 - Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.60; shocks: fx, contingent, warrants.
 - Adjustment: 40% haircut on cash and time deposits (202.428275 x 0.40): a controlled company that has declared no dividend (user-confirmed 2026-12-02) ($-80.97M).
 - Contingent cost: MODELLED STRESS RANGE, not a filed figure: the 2026-11-16 data breach and TV advertising pause (median $5M, P95 $25M).

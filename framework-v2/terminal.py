@@ -94,17 +94,17 @@ def render_board(day, rows, problems, cfg, master=None):
     v = cfg["verdict"]
     L = [f"# Fair value board: {day}", "",
          f"*Closes from `watchlist/prices/{day}.csv`. Fair value = each model's 3-year value discounted at its cost of "
-         f"equity, {cfg['monte_carlo']['paths']:,} simulations each (`engine/value.py`). UNDERVALUED when at least "
+         f"equity ({cfg['valuation']['risk_free_rate']:.2%} risk-free + beta x {cfg['valuation']['equity_risk_premium']:.1%} ERP), {cfg['monte_carlo']['paths']:,} simulations each (`engine/value.py`). MoS = (FMV_0 P50 - price) / FMV_0 P50. UNDERVALUED when at least "
          f"{v['undervalued_probability']:.0%} of simulated fair values exceed the price, OVERVALUED at "
          f"{v['overvalued_probability']:.0%} or less. Research only, not advice.*", "",
-         "| Rank | Company | Price | Fair value (median) | 80% range | Upside | Chance worth more | Verdict |",
-         "|---|---|---|---|---|---|---|---|"]
+         "| Rank | Ticker | Price | FMV_0 (P50) | MoS % | P(Undervalued) | Downside (P10) | Mean | Verdict |",
+         "|---|---|---|---|---|---|---|---|---|"]
     for i, s in enumerate(rows, 1):
         f = s["fair_value"]
         flag = " ⚑" if s.get("hold_reason") else ""
         shaky = "*" if s.get("correlation_check") and not s["correlation_check"]["verdict_holds"] else ""
-        L.append(f"| {i} | {s['name']} ({s['ticker']}){flag} | ${s['price']:.2f} | ${f['p50']:.2f} | "
-                 f"${f['p10']:.2f}–${f['p90']:.2f} | {s['upside_to_median'] * 100:+.1f}% | {s['p_undervalued']:.0%} | "
+        L.append(f"| {i} | {s['ticker']}{flag} | ${s['price']:.2f} | ${f['p50']:.2f} | "
+                 f"{s['margin_of_safety'] * 100:+.1f}% | {s['p_undervalued']:.0%} | ${f['p10']:.2f} | ${f['mean']:.2f} | "
                  f"{s['verdict']}{shaky} |")
     counts = {k: sum(1 for s in rows if s["verdict"] == k) for k in ("UNDERVALUED", "FAIRLY VALUED", "OVERVALUED")}
     L += ["", ", ".join(f"{n} {k}" for k, n in counts.items()) + "."]

@@ -1,24 +1,26 @@
 # Remitly (RELY): FAIRLY VALUED
 
-**Price $21.46 (2026-11-24) vs fair value $20.80** (median of 10,000 simulations; 80% range $5.28 to $39.81).
+**Price $21.46 (2026-11-24) vs fair value $20.72** (median of 10,000 simulations; 80% range $5.26 to $39.67).
 
 - Chance the stock is worth more than its price: **48%**
-- Upside to the median fair value: **-3.1%**
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-3.6%**
+- Upside to the median fair value: **-3.4%**
+- Downside (P10 fair value): $5.26, -75.5% vs the price
 - Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 38% / 53%: the verdict holds
-- Scenario-weighted fair value: $23.55
+- Scenario-weighted fair value: $23.47
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $5.28 | $10.68 | $20.80 | $21.50 | $30.75 | $39.81 |
+| per share | $5.26 | $10.64 | $20.72 | $21.43 | $30.64 | $39.67 |
 
 ## Scenarios (bad case first)
 
 | Scenario | Chance | Value in 3 years (price + dividends) | Fair value today |
 |---|---|---|---|
-| Bad | 20% | $5.25 | $3.96 |
-| Weak | 25% | $22.67 | $17.07 |
-| Expected | 40% | $37.77 | $28.43 |
-| Strong | 15% | $63.09 | $47.49 |
+| Bad | 20% | $5.25 | $3.94 |
+| Weak | 25% | $22.67 | $17.00 |
+| Expected | 40% | $37.77 | $28.33 |
+| Strong | 15% | $63.09 | $47.33 |
 
 ## What moves fair value most
 
@@ -32,8 +34,8 @@
 
 ## How it is measured
 
-- Fair value today = value in 3 years ÷ (1 + 9.93%)³.
-- Cost of equity 9.93% = risk-free 4.93% + beta 1.00 × equity risk premium 5.00%.
+- Fair value today = value in 3 years ÷ (1 + 10.06%)³.
+- Cost of equity 10.06% = risk-free 5.06% + beta 1.00 × equity risk premium 5.00%.
 - Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.60.
 
 Inputs: `coverage/RELY/model.json`; every source: `coverage/RELY/sources.md`. Scenario chances, multiples and the cost-of-equity inputs are judgment.
