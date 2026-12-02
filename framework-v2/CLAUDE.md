@@ -35,7 +35,9 @@ At the end of a session: add a dated entry to the lessons log, fold any new rule
 One model per company type, all in `engine/`, all on a 3-year horizon, all run the same way:
 ```
 python3 -m engine coverage/<TICKER>/model.json coverage/<TICKER>/projection.csv
+python3 terminal.py value <TICKER> [--mc] [--pdf]     # v2.1: the same, plus Monte Carlo, base rates, sync, check and PDF
 ```
+**One command center (v2.1, 2026-12-02):** `python3 terminal.py dashboard | daily [--date] | value <T> [--mc] [--pdf] | audit <T> | doctor`, from `framework-v2/` or as `python3 framework-v2/terminal.py ...` from the repo root. Every tool takes a ticker, a coverage folder or a report path from any directory (`tools/_paths.py`).
 | Type | Value comes from | Model |
 |---|---|---|
 | Growth | Free cash flow after stock pay, priced at a year-3 multiple | `engine/growth.py` |
@@ -49,6 +51,8 @@ Every model needs 3–4 scenarios whose chances add to 100%, starting with the b
 
 **Every model file must have:** `price_date` (YYYY-MM-DD), `worst_drawdown_2y` (the stock's real worst 2-year fall, e.g. -0.55) with `drawdown_since` (the first close behind it: at least 5 years back, or since listing with `listed_on`; Massive gives 2 years, so fill the rest from MetricDuck; `tools/drawdown.py` computes both from `prices.csv`), `next_event_date` with `next_event_basis`, and `single_event` (true when one event decides the value: hurricane-exposed insurers, single-asset biotech). Add `implied_move` when the event is within 30 days. Financial models need `tangible_book_per_share` and `payout_ratio`; biotech needs the catalyst `date`, `cost_after_year3_mn` per drug, and a `chance_source` for any overridden chance. `hold_reason` blocks a BUY for something the engine can't see (e.g. a sum-of-parts check still to do). Real-asset models need `affo_per_share0`, `payout_ratio` (of AFFO) and `net_debt_to_ebitda` (above 7x needs a `leverage_note`). `small_cap: true` (optional, default false) caps the size at 2%. Targets are never set in a model file. The `valuation-3y` skill lists every field.
 
+**v2.1 blocks (optional; legacy models fall back cleanly):** `historical_trough` (`price`, `date`, optional `net_cash_per_share`, `ev_multiple` with `multiple_basis`) switches Gate 4 to the trough floor below; `fmv_config` adds the present-day value FMV_0 (`engine/fmv.py`: year-3 EV on EBIT and FCF, discounted at Ke = r_f + beta × ERP + small-cap premium + governance spread, plus 3 years' FCF, haircutted net cash, minus a contingent reserve, with warrant dilution only above the strike; cash-haircut sensitivity; a 5-year owner-earnings DCF cross-check); `mc_config` feeds the core Monte Carlo (`engine/montecarlo.py`: seed 42, Cholesky-correlated drivers, FX and contingent shocks; it warns when the deterministic Base case sits outside percentile 40-60). FMV_0 and the Monte Carlo are cross-checks: they never change a gate. SBC is the worked example.
+
 After every engine run, `python3 tools/base_rates.py <TICKER>` tests the model against the live 10-year yield and corporate base rates (exit FCF yield vs r_f − 1%, Gordon-fair P/TBV, size-bucketed growth from the Base Rate Book, +500bp margin expansion, Strong-case skew). Its WARNING and FLAG lines are questions the report must answer; they never change a gate.
 
 # The decision (made by the engine, not by hand)
@@ -56,7 +60,7 @@ After every engine run, `python3 tools/base_rates.py <TICKER>` tests the model a
 1. The price is dated and no older than 30 days.
 2. The price is at or below buy-below (expected return ≥ 15% a year).
 3. The compounded return is ≥ 5% a year. This blocks long shots whose average looks good only because of a rare big win.
-4. The bad case is at least as bad as the stock's real worst 2-year fall, measured on at least 5 years of prices (or since listing). **Strict by the user's decision (2026-11-26):** the Bad case's loss is measured from the price being rated, so a stock can't become a BUY just by falling; when no buy window exists, only new evidence or a rebuilt Bad case changes that.
+4. The bad case is at least as bad as the stock's real worst 2-year fall, measured on at least 5 years of prices (or since listing). **Strict by the user's decision (2026-11-26):** the Bad case's loss is measured from the price being rated, so a stock can't become a BUY just by falling; when no buy window exists, only new evidence or a rebuilt Bad case changes that. **v2.1 (user brief 2026-12-02), for a model with a `historical_trough` block:** the Bad case's year-3 value must be at or below the real trough × 1.05 (the trough adjusted for the change in net cash per share since then), or its year-3 multiple at or below the trough multiple on the model's own basis; the floor does not move with the price, so the buy window has no lower bound. Plus **4b. worst case within the loss budget:** size limit × the Bad case's loss ≤ `limits.max_single_name_loss` (2.5%). Legacy models keep the strict test until migrated on evidence (lessons rule 62).
 5. No critical model warning (for example: cash runs out before year 3, FCF not positive in year 3, a catalyst with no date, a missing payout ratio).
 6. No analyst hold (`hold_reason`).
 7. An event within 30 days has its options-implied move recorded. An event dated before the price date fails until its outcome is recorded and the next event is dated.

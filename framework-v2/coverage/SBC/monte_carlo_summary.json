@@ -3,27 +3,55 @@
   "price": 5.97,
   "price_date": "2026-11-30",
   "horizon_years": 3,
-  "projection_years": "year 1-3 from the TTM base to 2026-09-30 (engine years), i.e. about Dec 2026 - Nov 2029",
+  "engine": "engine/montecarlo.py (v2.1)",
   "iterations": 10000,
   "seed": 42,
   "rng": "numpy.random.default_rng(42)",
   "hurdle_return_per_year": 0.15,
   "compounded_floor_per_year": 0.05,
   "inputs": {
-    "g1": "triangular(-20%, +10%, +25%)",
-    "g3": "triangular(-6%, +5%, +12%)",
-    "margin_y3": "truncated normal(20%, 6%) on [6%, 32%]",
-    "multiple_y3": "truncated normal(8.6x, 2.6x) on [4.0x, 15.0x]",
-    "share_change": "truncated normal(-0.5%, 0.6%) on [-2%, +1%]",
-    "fx": "yearly log change N(0, 0.0897) per year, independent"
+    "g1": {
+      "dist": "triangular",
+      "low": -0.2,
+      "mode": 0.1,
+      "high": 0.25
+    },
+    "g3": {
+      "dist": "triangular",
+      "low": -0.06,
+      "mode": 0.05,
+      "high": 0.12
+    },
+    "margin_y3": {
+      "dist": "truncnorm",
+      "mean": 0.2,
+      "sd": 0.06,
+      "low": 0.06,
+      "high": 0.32
+    },
+    "multiple_y3": {
+      "dist": "truncnorm",
+      "mean": 8.6,
+      "sd": 2.6,
+      "low": 4.0,
+      "high": 15.0
+    },
+    "share_change": {
+      "dist": "truncnorm",
+      "mean": -0.005,
+      "sd": 0.006,
+      "low": -0.02,
+      "high": 0.01
+    },
+    "fx_vol": 0.0897
   },
   "input_sample_means": {
-    "g1": 0.048539444357433084,
-    "g3": 0.03632918027179178,
-    "margin_y3": 0.1982325454506254,
-    "multiple_y3": 8.761516096007647,
-    "share_change": -0.0050212210852578895,
-    "fx_factor": 1.0134933172811984
+    "g1": 0.048539,
+    "g3": 0.036329,
+    "margin_y3": 0.198233,
+    "multiple_y3": 8.761516,
+    "share_change": -0.005021,
+    "fx_factor": 1.013493
   },
   "correlation_matrix": {
     "order": [
@@ -69,111 +97,104 @@
         0.0,
         1.0
       ]
-    ],
-    "realized_spearman": [
-      [
-        1.0,
-        0.5957,
-        0.5775,
-        0.3871,
-        0.0221
-      ],
-      [
-        0.5957,
-        1.0,
-        0.4904,
-        0.3879,
-        0.0029
-      ],
-      [
-        0.5775,
-        0.4904,
-        1.0,
-        0.2785,
-        -0.2711
-      ],
-      [
-        0.3871,
-        0.3879,
-        0.2785,
-        1.0,
-        0.0133
-      ],
-      [
-        0.0221,
-        0.0029,
-        -0.2711,
-        0.0133,
-        1.0
-      ]
     ]
+  },
+  "contingent_liability": {
+    "distribution": "lognormal",
+    "median_mn": 5,
+    "p95_mn": 25,
+    "sigma": 0.978469,
+    "sample_mean_mn": 8.115301,
+    "share_at_or_above_bear": 0.1309,
+    "label": "MODELED STRESS RANGE, not a filed figure: the 2026-11-16 breach (1,624,000 people's basic data) and the clinics' TV advertising pause; the 8-K of 2026-11-19 says the company 'is currently unable to reasonably estimate' the impact. Bad already carries about 2.4 points of margin for it (skipped)."
   },
   "warrants": {
     "count_mn": 12.134375,
     "strike": 11.5,
-    "share_of_paths_exercised": 0.0596
+    "expiry": "about October 2029 (10-Q Note 15: 3.05 years left at 2026-09-30)",
+    "share_of_paths_exercised": 0.0572
   },
+  "ke": 0.1243,
   "price_y3": {
-    "mean": 6.619213921158662,
-    "std": 2.7143329741281477,
-    "skewness": 0.9485793545427541,
-    "p5": 3.08662000527475,
-    "p10": 3.5645795713572843,
-    "p25": 4.570686122444675,
-    "p50": 6.158005836571721,
-    "p75": 8.15455782992294,
-    "p90": 10.338253122122133,
-    "p95": 11.820446102950395
+    "mean": 6.53813,
+    "std": 2.713476,
+    "skewness": 0.951301,
+    "p5": 3.015723,
+    "p10": 3.483436,
+    "p25": 4.494452,
+    "p50": 6.074868,
+    "p75": 8.083459,
+    "p90": 10.268291,
+    "p95": 11.756561,
+    "cvar_5pct": 2.633077
   },
   "cagr_3y": {
-    "mean": 0.0165652923715184,
-    "std": 0.1373523969810039,
-    "skewness": 0.26769703607144635,
-    "p5": -0.19739299848815772,
-    "p10": -0.15793685562992107,
-    "p25": -0.08517991902472585,
-    "p50": 0.010388950870923175,
-    "p75": 0.1095376107261592,
-    "p90": 0.2008560303467437,
-    "p95": 0.25570178510059277
+    "mean": 0.011934,
+    "std": 0.138512,
+    "skewness": 0.261364,
+    "p5": -0.203586,
+    "p10": -0.164375,
+    "p25": -0.090295,
+    "p50": 0.005821,
+    "p75": 0.106304,
+    "p90": 0.198141,
+    "p95": 0.253435,
+    "cvar_5pct": -0.239778
+  },
+  "fmv0": {
+    "mean": 4.520389,
+    "std": 1.850663,
+    "skewness": 0.88085,
+    "p5": 2.088599,
+    "p10": 2.407067,
+    "p25": 3.129822,
+    "p50": 4.222298,
+    "p75": 5.598963,
+    "p90": 7.077008,
+    "p95": 8.037289,
+    "cvar_5pct": 1.804165
+  },
+  "fmv0_vs_price": {
+    "price": 5.97,
+    "buy_below_factor": 0.934444,
+    "p50": {
+      "fmv0": 4.222298,
+      "margin_of_safety": -0.413922,
+      "buy_below": 3.945499
+    },
+    "mean": {
+      "fmv0": 4.520389,
+      "margin_of_safety": -0.320683,
+      "buy_below": 4.224049
+    }
   },
   "probabilities": {
-    "p_price_y3_above_current": 0.5261,
-    "p_cagr_at_or_above_hurdle": 0.1724,
-    "p_cagr_at_or_above_compounded_floor": 0.3903,
-    "p_loss_more_than_25pct": 0.2348,
-    "p_loss_more_than_50pct": 0.0414,
-    "p_loss_at_least_real_drawdown": 0.0001
+    "p_price_y3_above_current": 0.5146,
+    "p_irr_at_or_above_hurdle": 0.1674,
+    "p_cagr_at_or_above_compounded_floor": 0.3804,
+    "p_loss_more_than_25pct": 0.2475,
+    "p_loss_more_than_50pct": 0.0466,
+    "p_loss_at_least_real_drawdown": 0.0004,
+    "p_fmv0_above_price": 0.2006
   },
-  "cvar_5pct": {
-    "var_5pct_price": 3.08662000527475,
-    "expected_shortfall_price": 2.7080397456657206,
-    "expected_shortfall_return": -0.5463920024010518
-  },
-  "spearman_vs_price_y3": {
-    "g1": {
-      "rho": 0.7239905417319055,
-      "p_value": 0.0
+  "spearman": {
+    "price_y3": {
+      "g1": 0.724651,
+      "g3": 0.618959,
+      "margin_y3": 0.769751,
+      "multiple_y3": 0.63229,
+      "share_change": -0.116054,
+      "fx_factor": 0.353517,
+      "reserve_mn": -0.032895
     },
-    "g3": {
-      "rho": 0.6180887473928874,
-      "p_value": 0.0
-    },
-    "margin_y3": {
-      "rho": 0.768810693956107,
-      "p_value": 0.0
-    },
-    "multiple_y3": {
-      "rho": 0.6313233128532332,
-      "p_value": 0.0
-    },
-    "share_change": {
-      "rho": -0.11659940810599408,
-      "p_value": 1.29873773955005e-31
-    },
-    "fx_factor": {
-      "rho": 0.35859400418194004,
-      "p_value": 3.3143468805889753e-301
+    "fmv0": {
+      "g1": 0.732416,
+      "g3": 0.624989,
+      "margin_y3": 0.728213,
+      "multiple_y3": 0.670537,
+      "share_change": -0.094318,
+      "fx_factor": 0.354437,
+      "reserve_mn": -0.045013
     }
   },
   "sensitivity_ranking": [
@@ -182,54 +203,63 @@
     "multiple_y3",
     "g3",
     "fx_factor",
-    "share_change"
+    "share_change",
+    "reserve_mn"
   ],
   "one_at_a_time_swing": {
-    "price_all_medians": 6.282740159144596,
+    "price_all_medians": 6.28274,
     "drivers": {
       "g1": {
-        "p10_input": -0.08593894334512754,
-        "p90_input": 0.1671628744742813,
-        "price_at_p10": 5.356284283832832,
-        "price_at_p90": 7.044768302208152,
-        "range": 1.6884840183753198
+        "p10_input": -0.085939,
+        "p90_input": 0.167163,
+        "price_at_p10": 5.356284,
+        "price_at_p90": 7.044768,
+        "range": 1.688484
       },
       "g3": {
-        "p10_input": -0.016591817511659158,
-        "p90_input": 0.0841771383928571,
-        "price_at_p10": 5.943618033063746,
-        "price_at_p90": 6.561448179703224,
-        "range": 0.617830146639478
+        "p10_input": -0.016592,
+        "p90_input": 0.084177,
+        "price_at_p10": 5.943618,
+        "price_at_p90": 6.561448,
+        "range": 0.61783
       },
       "margin_y3": {
-        "p10_input": 0.1253535949593123,
-        "p90_input": 0.26912583263653317,
-        "price_at_p10": 4.605433669980566,
-        "price_at_p90": 7.883781889027353,
-        "range": 3.278348219046787
+        "p10_input": 0.125354,
+        "p90_input": 0.269126,
+        "price_at_p10": 4.605434,
+        "price_at_p90": 7.883782,
+        "range": 3.278348
       },
       "multiple_y3": {
-        "p10_input": 5.680431890495176,
-        "p90_input": 11.96075360822208,
-        "price_at_p10": 5.006819425546157,
-        "price_at_p90": 7.695451898671633,
-        "range": 2.6886324731254767
+        "p10_input": 5.680432,
+        "p90_input": 11.960754,
+        "price_at_p10": 5.006819,
+        "price_at_p90": 7.695452,
+        "range": 2.688632
       },
       "share_change": {
-        "p10_input": -0.012346996338776336,
-        "p90_input": 0.002459551110245122,
-        "price_at_p10": 6.283287959574274,
-        "price_at_p90": 6.282185441660508,
-        "range": 0.0011025179137655883
-      },
-      "fx_factor": {
-        "p10_input": 0.820058746751335,
-        "p90_input": 1.2222745842794558,
-        "price_at_p10": 5.152216021072401,
-        "price_at_p90": 7.679233616154303,
-        "range": 2.5270175950819023
+        "p10_input": -0.012347,
+        "p90_input": 0.00246,
+        "price_at_p10": 6.283288,
+        "price_at_p90": 6.282185,
+        "range": 0.001103
       }
     }
+  },
+  "calibration": {
+    "band": [
+      40.0,
+      60.0
+    ],
+    "base_scenario": "Expected",
+    "base_price_y3": 8.68,
+    "base_price_percentile": 80.21,
+    "warnings": [
+      "CALIBRATION WARNING: the deterministic Expected case's year-3 price (8.68) sits at percentile 80.2 of the simulated year-3 prices, outside the 40-60 band: the Expected case is not the middle outcome",
+      "CALIBRATION WARNING: the deterministic Expected FMV_0 (5.96) sits at percentile 79.8 of the simulated FMV_0, outside the 40-60 band"
+    ],
+    "base_fmv0": 5.962684,
+    "base_fmv0_percentile": 79.82
   },
   "reconciliation": {
     "engine_rating": "WATCH",
@@ -239,41 +269,19 @@
       "Expected": 8.68,
       "Strong": 13.25
     },
-    "engine_scenario_returns_per_year": {
-      "Bad": -0.2257048001095594,
-      "Weak": -0.05883437739490527,
-      "Expected": 0.13307289109643738,
-      "Strong": 0.30439516711857273
-    },
-    "engine_expected_value_y3": 7.149513249019376,
-    "engine_expected_return_per_year": 0.06194179743340911,
-    "engine_compounded_return_per_year": 0.01385155046041664,
-    "engine_buy_below": 4.700921015217803,
-    "engine_base_case_price_y3": 8.68,
-    "engine_base_case_irr": 0.13287449137296936,
-    "mc_mean_price_y3": 6.619213921158662,
-    "mc_median_price_y3": 6.158005836571721,
-    "mc_mean_minus_engine_expected_value": -0.530299327860714,
-    "mc_median_minus_engine_base_case": -2.5219941634282783,
-    "mc_return_on_mean_price_per_year": 0.035008767285636955,
-    "mc_median_cagr": 0.010388950870923175,
-    "mc_mean_cagr": 0.0165652923715184,
-    "engine_model_at_mean_inputs_price_y3": 6.228605872235811,
-    "mc_mean_price_const_fx_no_warrants": 6.5458760418097,
-    "jensen_gap_const_fx": 0.31727016957388976,
-    "mc_mean_fx_factor": 1.0134933172811984,
-    "mc_mean_price_fx_no_warrants": 6.631544315296339,
-    "warrant_effect_on_mean": -0.012330394137677558,
-    "share_of_paths_warrants_exercised": 0.0596,
-    "comonotonic_mean_price_const_fx": 6.971977356796795,
-    "correlation_effect_on_mean": 0.42610131498709425,
+    "engine_expected_value_y3": 7.149513,
+    "engine_expected_return_per_year": 0.061942,
+    "engine_compounded_return_per_year": 0.013852,
+    "engine_buy_below": 4.700921,
+    "engine_fmv0_base": 5.962684,
+    "engine_fmv0_weighted": 4.865149,
     "mc_percentile_of_engine_scenarios": {
-      "Bad": 2.5700000000000003,
-      "Weak": 31.619999999999997,
-      "Expected": 79.45,
-      "Strong": 97.78999999999999
+      "Bad": 3.19,
+      "Weak": 32.83,
+      "Expected": 80.21,
+      "Strong": 97.88
     },
-    "mc_buy_below_equivalent": 4.352240599101611,
-    "mc_compounded_return_per_year": 0.007333650173826145
+    "mc_buy_below_equivalent": 4.298927,
+    "mc_compounded_return_per_year": 0.002495
   }
 }

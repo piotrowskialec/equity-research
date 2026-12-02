@@ -1,6 +1,6 @@
 """Check every coverage folder against a fresh engine run.
 
-    python3 tools/check_coverage.py [TICKER ...]
+    python3 tools/check_coverage.py [TICKER | coverage/<TICKER> ...]
 
 For each coverage/<TICKER>/model.json:
   1. the engine runs;
@@ -48,10 +48,11 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 
 from engine.__main__ import run  # noqa: E402
-from engine.common import history_years, load_config  # noqa: E402
+from engine.common import history_years, load_config, window_text  # noqa: E402
 import compounder  # noqa: E402
 import discovery  # noqa: E402
 import drawdown  # noqa: E402
+from _paths import TargetError, resolve_target  # noqa: E402
 
 NUM = r"[−\-+]?\d+(?:\.\d+)?"
 
@@ -149,8 +150,9 @@ def check_buy_window_stated(name, text, bw):
     if "buy window" not in low:
         return [f"{name}: does not state the engine's buy window"]
     if bw["exists"]:
-        if f"{bw['low']:.2f}" not in text or f"{bw['high']:.2f}" not in text:
-            return [f"{name}: buy window {bw['low']:.2f}-{bw['high']:.2f} not quoted"]
+        lows = [] if bw.get("low") is None else [f"{bw['low']:.2f}"]          # v2.1 windows have no floor
+        if any(x not in text for x in lows + [f"{bw['high']:.2f}"]):
+            return [f"{name}: buy window {window_text(bw, '-')} not quoted"]
     elif not re.search(r"no price (passes|at which)|buy window:? ?(\*\*)? ?none|no buy window", low):
         return [f"{name}: the engine has no buy window but the report doesn't say so"]
     return []
@@ -306,7 +308,13 @@ def check_ledgers(master, root=ROOT):
 
 
 def main(argv):
-    tickers = argv[1:] or sorted(p.name for p in (ROOT / "coverage").iterdir() if (p / "model.json").exists())
+    # Targets may be tickers, coverage folders or files in them, from any working directory (2026-12-02).
+    try:
+        tickers = [resolve_target(a).ticker for a in argv[1:]]
+    except TargetError as e:
+        print(f"check_coverage: {e}")
+        return 2
+    tickers = tickers or sorted(p.name for p in (ROOT / "coverage").iterdir() if (p / "model.json").exists())
     watch = watchlist_rows((ROOT / "portfolio" / "watchlist.md").read_text())
     master = master_rows()
     calendar = calendar_rows()

@@ -411,9 +411,9 @@ class CodeFixes20261125(unittest.TestCase):
         import csvrow, tempfile, os
         with tempfile.TemporaryDirectory() as tmp:
             p = os.path.join(tmp, "x.csv")
-            open(p, "wb").write(b"a,b\r\n1,2\r\n")
+            pathlib.Path(p).write_bytes(b"a,b\r\n1,2\r\n")
             csvrow.append(p, '3,"x, y"')
-            self.assertEqual(open(p, "rb").read(), b'a,b\r\n1,2\r\n3,"x, y"\r\n')
+            self.assertEqual(pathlib.Path(p).read_bytes(), b'a,b\r\n1,2\r\n3,"x, y"\r\n')
             with self.assertRaises(ValueError):
                 csvrow.append(p, "1,2,3")
 

@@ -58,7 +58,11 @@ class MarketTape(unittest.TestCase):
         self.assertEqual(mr.tape_problems(mr.TAPE), [])
         self.assertEqual(check_coverage.crlf_problems(mr.TAPE), [])
         tape = mr.read_tape()
-        self.assertEqual(sorted(tape), ["2026-11-25", "2026-11-27"])
+        # Dynamic (2026-12-02): every watchlist/prices/ day since the tape began (2026-11-25) has a tape day, and
+        # nothing else does. The two original days stay pinned below by their values.
+        days = sorted(f.stem for f in (ROOT / "watchlist" / "prices").glob("*.csv") if f.stem >= "2026-11-25")
+        self.assertEqual(sorted(tape), days)
+        self.assertLessEqual({"2026-11-25", "2026-11-27"}, set(tape))
         for d in tape:
             self.assertEqual(set(tape[d]), set(mr.TAPE_TICKERS))
         self.assertEqual(len(mr.TAPE_TICKERS), 22)
@@ -169,11 +173,16 @@ class UpdateBars(unittest.TestCase):
 
     def test_repo_bars_are_clean_and_current(self):
         self.assertEqual(update_bars.bars_problems(ROOT), [])
-        self.assertEqual(len(update_bars.valued_tickers()), 14)          # GNTX valued 2026-11-28, SBC 2026-12-01
+        # Dynamic (2026-12-02): every coverage model is a valued master.csv row, whatever their number.
+        valued = update_bars.valued_tickers()
+        self.assertEqual(set(valued), {p.parent.name for p in (ROOT / "coverage").glob("*/model.json")})
         app, skip, prob = update_bars.update(DAY.isoformat())             # a no-op: every 2026-11-27 bar is there
-        self.assertEqual((app, len(skip), prob), ([], 15, []))          # 14 valued names + SPY (SBC valued 2026-12-01)
+        self.assertEqual((app, len(skip), prob), ([], len(valued) + 1, []))   # every valued name + SPY
         rows = update_bars.read_bars(ROOT / "watchlist" / "bars_2y" / "SPY.csv")
-        self.assertEqual((rows[0][0], rows[-1][0], len(rows)), ("2024-11-27", "2026-11-27", 501))
+        later = sorted(f.stem for f in (ROOT / "watchlist" / "prices").glob("*.csv") if f.stem > DAY.isoformat())
+        # 501 rows from the 2026-11-28 backfill (2024-11-27..2026-11-27), then one row per later prices file
+        self.assertEqual((rows[0][0], rows[-1][0], len(rows)),
+                         ("2024-11-27", (later or [DAY.isoformat()])[-1], 501 + len(later)))
         for t in ("ACGL", "HCI", "MSFT"):                                  # bars are never the drawdown anchors file
             self.assertNotEqual((ROOT / "coverage" / t / "prices.csv").read_bytes()[:40],
                                 (ROOT / "watchlist" / "bars_2y" / f"{t}.csv").read_bytes()[:40])
@@ -212,7 +221,7 @@ class DailyBetas(unittest.TestCase):
             b = ps.build(ROOT / "watchlist" / "prices" / "2026-11-27.csv")
         names = {n["ticker"]: n for n in b["names"]}
         self.assertEqual(b["spy_days"], 500)
-        self.assertEqual(len(names), 14)                                    # GNTX valued 2026-11-28, SBC 2026-12-01
+        self.assertEqual(set(names), set(update_bars.valued_tickers()))     # dynamic (2026-12-02)
         for t, n in names.items():
             with self.subTest(t):
                 self.assertEqual(n["basis"], "daily")
@@ -283,7 +292,7 @@ class CatalystRadar(unittest.TestCase):
         days = {x["ticker"]: x["days"] for x in a["items"] if x["kind"] == "event"}
         self.assertEqual((days["HALO"], days["KURA"]), (3, 15))
         v = {x["ticker"]: x for x in a["velocity"]}
-        self.assertEqual(len(v), 14)                                        # SBC valued 2026-12-01
+        self.assertEqual(set(v), set(update_bars.valued_tickers()))         # dynamic (2026-12-02)
         self.assertFalse(v["AII"]["model_changed"])                          # moved on price alone
         self.assertAlmostEqual(v["AII"]["change"], v["AII"]["price_only"], places=3)
         self.assertTrue(v["HCI"]["model_changed"])                           # buy-below 163.03 -> 149.97 (model rebuilt)
@@ -367,11 +376,15 @@ class CoverageWiring(unittest.TestCase):
         master = check_coverage.master_rows()
         self.assertEqual(check_coverage.check_ledgers(master, r), [])
         tape = r / "macro" / "market_tape.csv"
-        tape.write_bytes(tape.read_bytes() + b"2026-11-27,SPY,1,1,dup\r\n")
-        (r / "watchlist" / "bars_2y" / "TROW.csv").unlink()
+        raw = tape.read_bytes()
+        last = max(ln.split(b",")[0] for ln in raw.split(b"\r\n")[1:] if ln).decode()
+        line = raw.count(b"\r\n") + 1                         # the appended row's line number (dynamic, 2026-12-02)
+        tape.write_bytes(raw + f"{last},SPY,1,1,dup\r\n".encode())
+        victim = sorted(update_bars.valued_tickers(r))[-1]
+        (r / "watchlist" / "bars_2y" / f"{victim}.csv").unlink()
         text = " | ".join(check_coverage.check_ledgers(master, r))
-        self.assertIn("macro/market_tape.csv: line 46: duplicate", text)
-        self.assertIn("watchlist/bars_2y/TROW.csv: missing", text)
+        self.assertIn(f"macro/market_tape.csv: line {line}: duplicate", text)
+        self.assertIn(f"watchlist/bars_2y/{victim}.csv: missing", text)
 
 
 if __name__ == "__main__":

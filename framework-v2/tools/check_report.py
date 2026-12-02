@@ -1,10 +1,12 @@
 """Check that every number in a company report can be traced.
 
-    python3 tools/check_report.py coverage/<TICKER> [report.md]
+    python3 tools/check_report.py <TICKER | coverage/<TICKER> | coverage/<TICKER>/report-<date>.md> [report.md]
+
+Runs from the repo root or framework-v2/ alike (tools/_paths.py).
 
 A number in the report passes if it matches (at the precision shown) a number in:
 the engine's printed output for the model, `sources.md`, `model.json`, `config/framework.yaml`,
-or a repo file or folder the report cites in backticks.
+`projection.csv`, `monte_carlo_summary.json` (v2.1), or a repo file or folder the report cites in backticks.
 Matching follows the unit: a percent matches a percent or a decimal (14% = 0.14), $bn matches
 $bn or $M (26.7 = 26,748), anything else matches as written.
 A pass means a matching number exists, not that it is the right one: whole-number percents
@@ -27,6 +29,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 
 from engine.__main__ import main as engine_main  # noqa: E402
+from _paths import TargetError, rel, resolve_target  # noqa: E402
 
 NUM = re.compile(r"(?<![\w.])([−\-+]?)\$?(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?\s?(%|x|bn|M|mn)?(?![\w])")
 SKIP = [
@@ -123,6 +126,9 @@ def check(folder, report=None):
     proj = folder / "projection.csv"
     if proj.exists():  # the engine's year-by-year output (revenue, cash, shares) counts too
         texts.append(proj.read_text())
+    mc = folder / "monte_carlo_summary.json"
+    if mc.exists():  # v2.1 (2026-12-02): the core Monte Carlo's percentiles, probabilities and Spearman ranks
+        texts.append(mc.read_text())
     sotp = folder / "sotp.json"
     if sotp.exists():  # a sum-of-parts report quotes tools/sotp_check.py's output (added 2026-11-28)
         import sotp_check
@@ -136,21 +142,29 @@ def check(folder, report=None):
 
 
 def cli(argv):
+    """check_report.py TARGET [REPORT]: TARGET is a ticker, a coverage folder or a report path, from any working
+    directory (tools/_paths.py, 2026-12-02). A folder with no report is a first pass: nothing to check, exit 0."""
     if len(argv) not in (2, 3):
         sys.exit(__doc__)
-    folder = pathlib.Path(argv[1])
-    if len(argv) == 2 and folder.is_file():
-        # A report path alone (coverage/<T>/report-<date>.md) means that report in its folder.
-        # Added 2026-12-01: the SBC brief ran the check this way and it raised IndexError.
-        argv = [argv[0], str(folder.parent), str(folder)]
-        folder = folder.parent
-    if len(argv) == 2 and folder.is_dir() and not list(folder.glob("report-*.md")):
-        print(f"no report in {folder} (first pass or not valued): nothing to check")
+    try:
+        t = resolve_target(argv[1], allow_outside=True)
+        report = None
+        if len(argv) == 3:
+            given = pathlib.Path(argv[2])
+            report = next((p.resolve() for p in (given, t.folder / given.name, ROOT / given) if p.is_file()), None)
+            if report is None:
+                raise TargetError(f"report {argv[2]!r} not found")
+    except TargetError as e:
+        print(f"check_report: {e}")
+        return 2
+    report = report or t.report or t.latest_report()
+    if report is None:
+        print(f"no report in {rel(t.folder)} (first pass or not valued): nothing to check")
         return 0
-    report, missing = check(*argv[1:])
+    report, missing = check(t.folder, report)
     for n, raw in missing:
         print(f"UNTRACED {report.name}:{n}: {raw}")
-    print(f"{len(missing)} untraced number(s) in {report}")
+    print(f"{len(missing)} untraced number(s) in {rel(report)}")
     return 1 if missing else 0
 
 

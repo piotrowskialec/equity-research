@@ -1,6 +1,6 @@
 """Render a company report to PDF (US Letter, page numbers, "not advice" footer).
 
-    python3 tools/report_pdf.py coverage/<TICKER> [report.md]
+    python3 tools/report_pdf.py <TICKER | coverage/<TICKER> | coverage/<TICKER>/report-<date>.md> [report.md]
 
 Writes <report>.pdf next to the report (default: the folder's latest report). Needs the Python
 `markdown` package and Node with Playwright and its Chromium (preinstalled in the cloud sessions).
@@ -16,6 +16,10 @@ import sys
 import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+
+from _paths import TargetError, rel, resolve_target  # noqa: E402
+
 ITEM = re.compile(r"\s*(?:[-*]|\d+\.)\s")
 
 CSS = """
@@ -51,13 +55,15 @@ PRINT_JS = r"""const { chromium } = require('playwright');
 
 def to_html(md_text):
     """Markdown -> standalone HTML. Inserts the blank line python-markdown needs before a list and
-    widens 2-space nested items to 4 (GitHub renders both without it)."""
+    widens 2- and 3-space nested items to 4 (GitHub renders both without it)."""
     import markdown  # noqa: PLC0415 - optional dependency, only for PDFs
     fixed = []
     for ln in md_text.splitlines():
         if ITEM.match(ln) and fixed and fixed[-1].strip() and not ITEM.match(fixed[-1]) and not fixed[-1].startswith("|"):
             fixed.append("")
-        fixed.append(re.sub(r"^  (?=[-*] )", "    ", ln))
+        # 2- or 3-space nested items (a bullet under "1. ") become 4 spaces; python-markdown needs 4 (fixed
+        # 2026-12-02: the SBC report's numbered audit list ran its sub-bullets into the paragraph)
+        fixed.append(re.sub(r"^ {2,3}(?=[-*] )", "    ", ln))
     md = "\n".join(fixed)
     body = markdown.markdown(md, extensions=["tables", "sane_lists"])
     title = md.splitlines()[0].lstrip("# ").strip()
@@ -81,16 +87,23 @@ def render(report):
 
 
 def cli(argv):
+    """report_pdf.py TARGET [REPORT]: TARGET is a ticker, a coverage folder or a report path (tools/_paths.py)."""
     if len(argv) not in (2, 3):
         sys.exit(__doc__)
-    folder = pathlib.Path(argv[1])
+    try:
+        t = resolve_target(argv[1], allow_outside=True)
+    except TargetError as e:
+        print(f"report_pdf: {e}")
+        return 2
     if len(argv) == 3:
-        report = argv[2]
-    elif folder.is_file():  # a report path alone renders that report (added 2026-12-01, as in check_report.py)
-        report = folder
+        given = pathlib.Path(argv[2])
+        report = next((p for p in (given, t.folder / given.name, ROOT / given) if p.is_file()), None)
     else:
-        report = sorted(folder.glob("report-*.md"))[-1]
-    print("Wrote", render(report))
+        report = t.report or t.latest_report()
+    if report is None:
+        print(f"report_pdf: no report to render in {t.folder}")
+        return 2
+    print("Wrote", rel(render(report)))
     return 0
 
 

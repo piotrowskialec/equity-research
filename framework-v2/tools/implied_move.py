@@ -3,6 +3,7 @@
     python3 tools/implied_move.py INPUT.json            Markdown, ready for sources.md and calendar.csv
     python3 tools/implied_move.py INPUT.json --json     machine-readable JSON
     python3 tools/implied_move.py --template            print an input template
+Exit codes: 0 ok, 1 bad input, 2 usage, 3 the input is a connector refusal (NOT_ENTITLED / NOT_AUTHORIZED).
     (INPUT "-" reads stdin)
 
 Input (JSON; closes from Massive daily option bars, `/v2/aggs/ticker/O:.../range/1/day/...`, and the
@@ -341,6 +342,24 @@ def markdown(r):
     return "\n".join(L)
 
 
+REFUSALS = ("NOT_ENTITLED", "NOT_AUTHORIZED", "NOT_AUTHORISED")
+
+
+def connector_refusal(raw):
+    """The refusal code when the input is a Massive refusal rather than option data, else None."""
+    head = raw.strip()[:2000].upper()
+    if head.startswith("{"):
+        try:
+            obj = json.loads(raw)
+        except json.JSONDecodeError:
+            obj = None
+        if isinstance(obj, dict) and not any(k in obj for k in ("spot", "pre", "post")):
+            head = json.dumps(obj).upper()
+        elif obj is not None:
+            return None
+    return next((code for code in REFUSALS if code in head), None)
+
+
 def main(argv):
     args = argv[1:]
     if "--template" in args:
@@ -353,8 +372,23 @@ def main(argv):
         return 2
     try:
         raw = sys.stdin.read() if args[0] == "-" else pathlib.Path(args[0]).read_text()
+    except OSError as e:
+        print(f"implied_move: cannot read input: {e}", file=sys.stderr)
+        return 1
+    blocked = connector_refusal(raw)
+    if blocked:
+        # A connector refusal saved as input (2026-12-02): say what it means instead of a JSON parse error.
+        print(f"implied_move: WARNING {blocked}: the options data is not on our plan or not authorized. "
+              "Record the implied move as MISSING ('not on plan'), never a guess; Gate 7 stays failed for an event "
+              "inside 30 days.", file=sys.stderr)
+        return 3
+    try:
         r = compute(json.loads(raw))
-    except (OSError, json.JSONDecodeError, KeyError, ValueError) as e:
+    except KeyError as e:
+        print(f"implied_move: missing required input field {e} (python3 tools/implied_move.py --template)",
+              file=sys.stderr)
+        return 1
+    except (json.JSONDecodeError, TypeError, ValueError) as e:
         print(f"implied_move: {type(e).__name__}: {e}", file=sys.stderr)
         return 1
     print(json.dumps(r, indent=2) if as_json else markdown(r))

@@ -218,6 +218,7 @@ Base rate: the +730bp is a recovery of cash conversion, not an operating-margin 
 - **`python3 tools/portfolio_stress.py`** (2026-12-01, bars to 2026-11-27): beta 0.57 (498 days), downside beta 0.58 (59 SPY down days, the tool's method); highest correlation with the other 13 valued names 0.13 (RELY): no cluster. Crisis templates (beta / downside beta): 1973-74 −25% / −25%, 2000-02 −24% / −24%, 2008 −29% / −29%, 2022 −12% / −12%; engine Bad case −53% at the 2026-11-27 close (−54% at $5.97); real worst 2-year fall −70%.
 
 ## Monte Carlo (`coverage/SBC/monte_carlo.py`, `monte_carlo_summary.json`, run 2026-12-01)
+*Superseded 2026-12-02: the one-off script (it needed scipy, which is not in requirements.txt) was retired and its calibration moved unchanged into `model.json` `mc_config`, run by the core `engine/montecarlo.py`; the new run, with the breach reserve and FMV_0, is in "v2.1 inputs and re-run (2026-12-02)" below. The figures in this section are the 2026-12-01 record.*
 10,000 paths, `numpy.random.default_rng(42)`, every path valued with `engine.growth.project` on `model.json`'s base (same cash build-up, buybacks and glide paths as the engine), then USD/JPY and the $11.50 warrants. Re-running gives byte-identical `monte_carlo_paths.csv` (md5 176246a14cb330a3582fd819ef49c3b7 both runs).
 - Input centres follow the engine's probability-weighted inputs: margin 0.25 × 11% + 0.20 × 18% + 0.40 × 24% + 0.15 × 27% = 20.0% (MC sample mean 19.82%); multiple 0.25 × 5 + 0.20 × 7 + 0.40 × 10 + 0.15 × 13 = 8.6x (MC sample mean 8.76x: the 4.0x–15.0x bounds are asymmetric); year-1 growth 0.25 × −15% + 0.20 × 2% + 0.40 × 12% + 0.15 × 20% = 4.45% (MC sample mean 4.85%); year-3 growth 0.25 × −3% + 0.20 × 3% + 0.40 × 6% + 0.15 × 10% = 2.25% (MC sample mean 3.63%: the triangular keeps a +12% tail); share change 0.40 × −1% + 0.15 × −1.5% = −0.625% a year (MC −0.50%).
 - Calibration: FX volatility 8.97% (Massive, above); multiple bounds 4.0x (the 4.48x trough) to 15.0x (below the 17.4 LSEG peer forward P/E average); margin bounds 6%–32% (32.50% was the 9M 2026 cash margin); year-1 growth floor −20% (FY2025 −15.48%).
@@ -236,3 +237,64 @@ Base rate: the +730bp is a recovery of cash conversion, not an operating-margin 
 
 ## Changes after the first run
 None. (The Monte Carlo, the beta and the kill switches above were added after the run; they change no model input.)
+
+## v2.1 inputs and re-run (2026-12-02)
+User brief 2026-12-02: re-value SBC on the v2.1 engine (dollar / multiple trough floor for Gate 4, present-day FMV_0 waterfall, core Monte Carlo). **No scenario input changed** (chances, growth, margins, multiples and share changes are the frozen 2026-12-01 build sheet); the blocks below are new inputs, each with its source or a JUDGMENT / MISSING / MODELLED label. Price basis unchanged: $5.97 on 2026-11-30 (Massive); 102,576,943 shares.
+
+### Gate 4 trough (`historical_trough`)
+- Trough **$2.87 on 2026-05-18** (`prices.csv`, Massive; the low of the worst 2-year fall).
+- Net cash per share then **1.0904** = $111.85M (111.847567 = 167.305095 − 40.435018 − 15.022510, "SBC's own range" above) ÷ 102.576943; now 1.4336 = 147.05 ÷ 102.576943; change **+0.3432**. Basis note: the trough figure leaves out time deposits, finance leases and the OT Midco commitment that today's $147.05M includes (about $1.15M, 0.01 a share): immaterial.
+- Floor = (2.87 + 0.3432) × 1.05 = **3.3738**; Bad case year-3 value $2.77: passes (engine).
+- Trough multiple 4.48x is EV / TTM net income, not the model's EV / FCF after stock pay, so the engine reports the multiple path as n/a. No EV / FCF trough multiple is computed (the 8-quarter FCF at 2026-03-31 was not built).
+- Loss budget (`config/framework.yaml` `max_single_name_loss` 2.5%, JUDGMENT set 2026-12-02, open for the user): 2% × −53.59% = **−1.07%**: passes.
+
+### FMV_0 waterfall (`fmv_config`)
+| Input | Value | Source or basis |
+|---|---|---|
+| Cash and equivalents | $198,428,275 | 10-Q Q3 2026 balance sheet (above) |
+| Other cash (time deposits) | $4,000,000 | same; haircut like cash |
+| Debt | $33,603,133 | borrowings, same |
+| Other claims | $21,775,310 = 150,948 finance leases + 5,000,000 OT Midco + 16,624,362 Waqoo minority | same; with 0% haircut the waterfall's net cash is the model's $147.05M |
+| Cash haircut | **40%** base; 0% and 60% sensitivity | user brief; JUDGMENT: a controlled company that has declared no dividend keeps the cash in Japan, and minority holders have no say in its use |
+| Haircutted net cash | $66.08M at 40% (= 202.428275 × 0.60 − 55.378443); $25.59M at 60% | computed |
+| Tax rate | 38.17% | 9M 2026 effective rate (above) |
+| EV / EBIT | scenario multiple × (1 − 0.3817): Bad 3.09x, Weak 4.33x, Expected 6.18x, Strong 8.04x | the same multiple on after-tax operating profit; today EV / TTM operating income = 465.33 ÷ 75.95 = 6.13x |
+| EBIT weight | 50% EV / EBIT, 50% EV / FCF | JUDGMENT (brief: both bases) |
+| Contingent reserve | **$5M base / $15M bear / $25M P95: MODELLED STRESS RANGE, not a filed figure** | user brief; the 8-K of 2026-11-19 says the company "is currently unable to reasonably estimate" the impact of the 2026-11-16 breach (1,624,000 people's basic data) and the clinics' TV advertising pause. Skipped in Bad, whose 11% margin already carries about 2.4 points for it. Monte Carlo: lognormal, median $5M, P95 $25M (sigma 0.9785 = ln 5 ÷ 1.6449) |
+| Warrants | 12,134,375 at $11.50, about October 2029 | 10-Q Note 15 (above); treasury stock method only where the year-3 price is above $11.50 |
+| r_f | **4.93%** | 10-year Treasury on 2026-11-30 (Massive `/fed/v1/treasury-yields`, `macro/snapshots.csv`, recorded 2026-12-01) |
+| Beta | **1.0** | JUDGMENT: market beta; the measured 0.57 rests on a 0.13 correlation and the downside beta is unstable (Market risk, above) |
+| ERP | **5.0%** | Kroll recommended US ERP 5.0%, reaffirmed for year-end 2025 (kroll.com, "Recommended US Equity Risk Premium and Corresponding Risk Free Rates"); this framework's own r_f + 5% (tools/base_rates.py) |
+| Small-cap premium | **0.0% added: MISSING** | no published size premium retrieved on 2026-12-02 (Kroll CRSP decile 10 is behind the Cost of Capital Navigator); see the Ke +2pp sensitivity |
+| Governance spread | **250bp** | user brief (control, related-party pricing, unremediated weaknesses) |
+| **Ke** | **12.43%** = 4.93% + 1.0 × 5.00% + 0.00% + 2.50% | computed |
+| FMV buy-below factor | (1.1243 ÷ 1.15)³ = 0.9344 | the price that earns 15% a year if value compounds at Ke |
+
+**Year-3 EBIT margins (JUDGMENT, anchored on filed operating margins):** FY2023 36.51% (70.66 ÷ 193.54), FY2024 34.22% reported and 47.89% before the $15.06M impairment and $13.02M warrant expense ((70.30 + 15.06 + 13.02) ÷ 205.42), FY2025 38.87% (67.49 ÷ 173.61, the year of the 2025-04-01 fee cut), 9M 2026 41.84% (63.10 ÷ 150.83), Q3 2026 45.09%.
+| Scenario | EBIT margin | Build |
+|---|---|---|
+| Bad | 30% | 9M 2026's 41.84% less another fee cut the size of 2025's (47.89% → 38.87% = −9.02 points) less about 2.4 points of breach costs = 30.42%, rounded down |
+| Weak | 36% | no further fee rise and paused advertising: between FY2023 (36.51%) and FY2025 (38.87%), rounded down |
+| Expected | 42% | 9M 2026 (41.84%) held: the full-year fee revisions offset by the breach |
+| Strong | 45% | Q3 2026 (45.09%) held |
+
+**5-year owner-earnings DCF (`fmv_config.dcf`):** terminal growth **2.0%** (JUDGMENT: below the 10-year inflation expectation of 2.67%, Massive `model_10_year` 2.6663096 for 2026-11-01, for a yen business with a shrinking home population); ROIC now **17.50%** (MetricDuck `compare_companies`, Peers above); sector median ROIC **12.83%** (median of the five peers' ROIC in the same table, SBC's own 17.50% left out: −3.51, 2.01, 12.83, 16.95, 17.33); terminal value 50% Gordon, 50% exit multiple (the scenario's year-3 multiple).
+
+### Waqoo, cash and dividends (read 2026-12-02 for "Inside Management's Mind")
+- **Tender offer** (8-K filed 2025-12-15, [0001193125-25-318331](https://www.sec.gov/Archives/edgar/data/1930313/000119312525318331/0001193125-25-318331-index.htm), Item 8.01; also 10-K FY2025 "Recent Developments"): SBC Medical Group Co., Ltd. offered **¥1,900 a share** for Waqoo (TSE Growth 4937), 2025-11-14 to 2025-12-12, maximum 575,000 shares; 637,817 tendered, 575,052 bought pro rata (24.93% of voting rights); "a special related party, the largest shareholder of Waqoo" transferred all its remaining shares off-market on 2025-12-19, taking SBC above 50%. That block is the 989,802 shares bought from the CEO at **¥1,445** (DEF 14A, above): **23.9% below** the price offered to public holders (1,445 ÷ 1,900 − 1 = −0.2395).
+- **Cash kept:** $198,428,275 at 2026-09-30 vs $163,773,838 at 2025-12-31, **+$34,654,437 in nine months**; working capital $199,190,891 (10-Q Q3 2026, MD&A Liquidity).
+- **Dividends:** none declared; the Q3 2026 10-Q says the company "continues to evaluate alternative methods for deployment of capital, including in the form of dividends to stockholders and repurchases" (MD&A Liquidity). The 10-K's Item 5 dividend paragraph was not extracted by MetricDuck: its exact wording is MISSING.
+
+### Report arithmetic (2026-12-02)
+- Secondary-offering costs paid by SBC vs market value: 1.4 ÷ 612.38 = 0.229% (about 0.23%).
+- Monte Carlo CVaR 5% as a loss: 2.633077 ÷ 5.97 − 1 = −55.9% (about −56%).
+- Monte Carlo FMV_0 P50 vs price: 5.97 ÷ 4.222298 − 1 = +41.4% (margin of safety −41.4%, `monte_carlo_summary.json` `fmv0_vs_price`).
+
+### Engine run (v2.1, 2026-12-02)
+`python3 terminal.py value SBC --mc --pdf`: **WATCH**; every scenario price, return, buy-below ($4.70) and trim-above ($6.18) as on 2026-12-01. Gate 4 now passes (floor 3.37 vs Bad 2.77); the loss budget passes; still failing: buy-below (5.97 vs 4.70), compounded return (1.4%/yr vs 5%) and the analyst hold. Buy window: **at or below $4.70** (no lower bound on the v2.1 floor). FMV_0: deterministic base (Expected) $5.96, scenario-weighted $4.87; margin of safety −0.1% / −22.7%; FMV buy-below $5.57 / $4.55. 5-year DCF: $5.43 (−9.0% vs FMV_0) / $4.59 (−5.7%).
+
+### Core Monte Carlo (v2.1, `engine/montecarlo.py`, 2026-12-02)
+10,000 paths, `numpy.random.default_rng(42)`, the 2026-12-01 calibration from `mc_config`, plus the breach reserve; two runs byte-identical. Regression: with the reserve off, the first four paths' FX-translated year-3 prices equal the retired one-off's (9.132555, 3.630084, 16.931068, 4.501645) to 5e-7 (`tests/test_v21.py`). Results: `monte_carlo_summary.json`. **CALIBRATION WARNING:** the Expected case sits at percentile 80.2 of the simulated year-3 prices (79.8 of FMV_0).
+
+### Changes after the first run
+None to the scenarios. 2026-12-02: `historical_trough`, `fmv_config`, `mc_config` and `_hold_toggle` added (new v2.1 inputs, not changes to any 2026-12-01 input); the rating stays WATCH.

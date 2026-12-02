@@ -2,7 +2,6 @@
 calibration audit, and their wiring into daily_watch.py and check_coverage.py."""
 import csv
 import io
-import json
 import os
 import pathlib
 import shutil
@@ -356,9 +355,13 @@ class DailyWatchScores(unittest.TestCase):
             shutil.copy(ROOT / "watchlist" / "history.csv", pathlib.Path(t) / "history.csv")
             before = (pathlib.Path(t) / "history.csv").read_bytes()
             with mock.patch.object(daily_watch, "WATCH", pathlib.Path(t)):
-                self.assertEqual(daily_watch.append_history(rows), 0)      # 2026-11-27 already recorded
+                self.assertEqual(daily_watch.append_history(rows), 0)      # this day is already recorded
                 self.assertEqual((pathlib.Path(t) / "history.csv").read_bytes(), before)
-                later = [dict(r, date="2026-11-30") for r in rows]
+                # A date after every recorded one (dynamic since 2026-12-02: the 2026-11-30 catch-up recorded the
+                # date this test used to borrow).
+                with open(pathlib.Path(t) / "history.csv", newline="") as fh:
+                    last = max(r["date"] for r in csv.DictReader(fh))
+                later = [dict(r, date=(date.fromisoformat(last) + timedelta(days=1)).isoformat()) for r in rows]
                 self.assertEqual(daily_watch.append_history(later), len(rows))
                 self.assertEqual(daily_watch.append_history(later), 0)
             raw = (pathlib.Path(t) / "history.csv").read_bytes()

@@ -1,14 +1,17 @@
-"""Run a company file: python3 -m engine <company.json> [out.csv]
+"""Run a company file: python3 -m engine <company.json | coverage/<TICKER> | TICKER> [out.csv]
 
 The file's "type" picks the model: "growth", "financial", "biotech" or "real_asset" (REITs, infrastructure,
 regulated utilities; added 2026-11-28).
 """
 import csv
 import json
+import pathlib
 import sys
 
-from . import biotech, financials, growth, real_assets
+from . import biotech, financials, fmv, growth, real_assets
 from .common import HORIZON, decide, load_config, summarize
+
+FRAMEWORK_ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 MODELS = {"growth": growth, "financial": financials, "biotech": biotech, "real_asset": real_assets}
 
@@ -28,6 +31,22 @@ def stressed(c, factor=0.8):
     return d
 
 
+def model_path(arg):
+    """The model file for a command-line argument, wherever the shell is (added 2026-12-02): an existing path as
+    given, else the same path under framework-v2/, else a coverage folder's model.json, else coverage/<TICKER>/."""
+    p = pathlib.Path(arg)
+    for cand in ([p] if p.is_absolute() else [p, FRAMEWORK_ROOT / p]):
+        if cand.is_file():
+            return cand
+        if cand.is_dir() and (cand / "model.json").is_file():
+            return cand / "model.json"
+    for name in (str(arg), str(arg).upper()):
+        cand = FRAMEWORK_ROOT / "coverage" / name / "model.json"
+        if "/" not in name and cand.is_file():
+            return cand
+    sys.exit(f"engine: no model file for {arg!r} (give a model.json path, a coverage folder or a ticker)")
+
+
 def run(c, cfg=None, today=None, stress=True):
     """Value one company and decide. Targets come from config/framework.yaml, never the model file."""
     cfg = cfg or load_config()
@@ -41,6 +60,12 @@ def run(c, cfg=None, today=None, stress=True):
                        trim_return=t["trim_return_per_year"])
     result["warnings"] = model.warnings(c, scenarios, detail)
     result["decision"] = decide(c, result, result["warnings"], cfg, today)
+    if stress:
+        # v2.1 (2026-12-02): present-day FMV_0 and the 5-year DCF cross-check for models with fmv_config; None
+        # (and no key) for every other model, so legacy output is unchanged. It never changes the decision.
+        f = fmv.evaluate(c, scenarios, detail, result, cfg)
+        if f is not None:
+            result["fmv"] = f
     if stress:
         _, _, r2 = run(stressed(c), cfg, today, stress=False)
         result["multiples_20pct_lower"] = {k: r2[k] for k in (
@@ -62,8 +87,10 @@ def run(c, cfg=None, today=None, stress=True):
 
 def main(argv):
     if len(argv) not in (2, 3):
-        sys.exit("usage: python3 -m engine <company.json> [out.csv]")
-    c = json.load(open(argv[1]))
+        sys.exit("usage: python3 -m engine <company.json | coverage/<TICKER> | TICKER> [out.csv]")
+    path = model_path(argv[1])
+    with open(path) as fh:          # closed (fixed 2026-12-02: json.load(open(...)) leaked a file handle)
+        c = json.load(fh)
     scenarios, detail, r = run(c)
 
     print(f"{c['ticker']} ({c['type']}) at {c['price']} on {c.get('price_date', 'DATE MISSING')}, horizon {HORIZON} years\n")
@@ -108,6 +135,9 @@ def main(argv):
         kind += ", small-cap tier"
     print(f"  Size limit {d['max_size']:.0%} ({kind}); "
           f"worst case at that size costs the portfolio {d['portfolio_loss_at_worst']:.1%}")
+    if "fmv" in r:
+        for line in fmv.render(r["fmv"], c["price"], c.get("price_date", "DATE MISSING")):
+            print(line)
     if c["type"] == "real_asset":
         print(f"\nAFFO per share now {c['affo_per_share0']:.2f}; P/AFFO now {detail[0]['price_to_affo_start']:.1f}x; "
               f"net debt / EBITDA {c.get('net_debt_to_ebitda', 'MISSING')}"

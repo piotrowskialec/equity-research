@@ -237,12 +237,14 @@ def main(argv):
             return 2
         q = full(a.today, hist)
     con = _schema_only(a.today, q["drop"])
-    for k, v in q.items():
-        if k == "drop":
-            continue
-        validate(v, con)
-        print(f"-- {k}\n{v};\n")
-    con.close()
+    try:                       # closed even when a query fails validation (fixed 2026-12-02: ResourceWarning)
+        for k, v in q.items():
+            if k == "drop":
+                continue
+            validate(v, con)
+            print(f"-- {k}\n{v};\n")
+    finally:
+        con.close()
     print("-- afterwards, free the workspace (rule 20): " + ", ".join(f"query_data(action='drop_table', table='{t}')"
                                                                      for t in q["drop"]))
     return 0

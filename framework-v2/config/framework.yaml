@@ -13,6 +13,11 @@ targets:
   drawdown_history_years: 5               # worst_drawdown_2y must come from at least this much price history (or since listing)
   # Gate 4 stays strict (user decision 2026-11-26): the Bad case's loss from the price being rated must be at
   # least the real worst 2-year fall. It is not measured from a lower "fall already happened" base.
+  # v2.1 (user brief 2026-12-02): a model with a "historical_trough" block uses the dollar / multiple floor instead:
+  # the Bad case's year-3 value at or below the trough x (1 + trough_tolerance), adjusted for net cash per share
+  # since the trough, or its multiple at or below the trough multiple on the same basis. Legacy models keep the
+  # strict test above until they are migrated on evidence.
+  trough_tolerance: 0.05
 
 limits:
   max_per_company: 0.05                 # share of portfolio at cost
@@ -26,6 +31,10 @@ limits:
   small_cap_min_market_value_usd_mn: 200
   small_cap_min_daily_trading_usd_mn: 1
   max_per_small_cap_company: 0.02
+  # v2.1 loss budget (2026-12-02; JUDGMENT, open for the user to confirm): for models on the v2.1 floor gate, the size
+  # limit x the Bad case's loss from the price may cost at most this share of the portfolio (half of a full 5%
+  # position). Legacy models are not tested against it.
+  max_single_name_loss: 0.025
 
 universe:
   # Expanded 2026-11-28 (user brief) from [biotech, financials, growth] to every US equity facet. The hard

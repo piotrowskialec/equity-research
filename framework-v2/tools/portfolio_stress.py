@@ -138,13 +138,15 @@ def risk_tags(path=ROOT / "portfolio" / "risk_tags.csv"):
         return list(csv.DictReader(fh))
 
 
-def bars_closes(ticker, root=ROOT):
-    """[(date, close)] from watchlist/bars_2y/<T>.csv (daily, split-adjusted), or None when there is no file."""
+def bars_closes(ticker, root=ROOT, upto=None):
+    """[(date, close)] from watchlist/bars_2y/<T>.csv (daily, split-adjusted), or None when there is no file.
+    upto (YYYY-MM-DD): bars after it are left out, so a run for a past prices file sees only what was known then
+    (point-in-time; fixed 2026-12-02: the 2026-11-30 and 2026-12-01 bars changed every re-run "as of 2026-11-27")."""
     p = root / "watchlist" / "bars_2y" / f"{ticker}.csv"
     if not p.exists():
         return None
     with open(p, newline="") as fh:
-        return [(r["date"], float(r["close"])) for r in csv.DictReader(fh)]
+        return [(r["date"], float(r["close"])) for r in csv.DictReader(fh) if upto is None or r["date"] <= upto]
 
 
 def daily_returns(rows):
@@ -196,7 +198,7 @@ def build(prices_path=None, root=ROOT, data_dir=macro_regime.DATA):
     with open(root / "watchlist" / "master.csv", newline="") as fh:
         master = {r["ticker"]: r for r in csv.DictReader(fh)}
     held = positions(root / "portfolio" / "positions.md")
-    spy_rows = bars_closes("SPY", root)
+    spy_rows = bars_closes("SPY", root, day.isoformat())
     spy = daily_returns(spy_rows) if spy_rows else {}
     mret = {k: math.log(hist.spx[k] / hist.spx[k - 1]) for k in hist.spx if k - 1 in hist.spx}
     names = []
@@ -211,7 +213,7 @@ def build(prices_path=None, root=ROOT, data_dir=macro_regime.DATA):
         n = {"ticker": t, "type": c["type"], "sector": master.get(t, {}).get("sector", ""),
              "single": d["single_event"], "weight": held.get(t, d["max_size"]), "bad": r["worst_total_return"],
              "dd": c.get("worst_drawdown_2y")}
-        rows = bars_closes(t, root)
+        rows = bars_closes(t, root, day.isoformat())
         if rows and spy:
             n["daily"] = daily_returns(rows)
             b, days = beta(n["daily"], spy, MIN_DAYS)

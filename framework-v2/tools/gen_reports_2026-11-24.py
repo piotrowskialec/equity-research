@@ -1,5 +1,16 @@
-import json, csv, sys
-sys.path.insert(0,'.')
+"""Historical one-off (2026-11-24): generated the first six reports and their sources.md files.
+
+Kept as the record of how those reports were made. Running it again would OVERWRITE six sources.md files and write
+report-2026-11-24.md files from today's models, so it refuses unless asked explicitly (hardened 2026-12-02: it used
+paths relative to the working directory and wrote without a guard).
+"""
+import json, os, pathlib, sys
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+if __name__ == "__main__" and "--i-know-this-overwrites-sources" not in sys.argv:
+    sys.exit("gen_reports_2026-11-24.py is a historical record; it would overwrite coverage/*/sources.md. "
+             "Pass --i-know-this-overwrites-sources to run it anyway.")
+os.chdir(ROOT)                       # its paths are relative to framework-v2/
+sys.path.insert(0, str(ROOT))
 from engine.__main__ import run
 D="2026-11-24"
 CORRECTION = ("\n> **Corrected 2026-11-25.** The growth model now counts the cash the company keeps and charges "

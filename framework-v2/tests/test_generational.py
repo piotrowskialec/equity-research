@@ -140,7 +140,7 @@ class MacroHelpers(unittest.TestCase):
         self.assertIsNone(mr.sahm({}))
 
     def test_live_sahm_from_the_ledger(self):
-        live = mr.Live(mr.read_ledger(), date(2026, 11, 27))
+        live = mr.Live(mr.read_ledger(recorded_by=date(2026, 11, 27)), date(2026, 11, 27))
         un = {mr.mkey(d): v for d, v in live.series("labor-market", "unemployment_rate")}
         k, v, cur, low = mr.sahm(un)
         self.assertEqual(mr.mlabel(k), "2026-10")
@@ -203,7 +203,7 @@ class AnalogsAreCausal(unittest.TestCase):
         self.assertIsNone(mr.outcome(HIST, max(HIST.spx) - 36))  # no complete 36 months after the entry
 
     def test_repo_analogs_invariants(self):
-        st = mr.state(HIST, mr.read_ledger(), date(2026, 11, 27))
+        st = mr.state(HIST, mr.read_ledger(recorded_by=date(2026, 11, 27)), date(2026, 11, 27))
         a = mr.analogs(HIST, st)
         last = max(HIST.spx)
         self.assertLessEqual(mr.mkey(a["window"][1]) + 1 + 36, last)
@@ -297,10 +297,10 @@ class MacroLedger(unittest.TestCase):
         self.assertEqual(mr.latest_10y(date(2026, 11, 27))[:2], (4.85, "2026-11-25"))
 
     def test_rows_after_the_as_of_date_are_never_used(self):
-        live = mr.Live(mr.read_ledger(), date(2026, 11, 27))
+        live = mr.Live(mr.read_ledger(recorded_by=date(2026, 11, 27)), date(2026, 11, 27))
         d, v = live.last("funding-conditions", "interest_on_reserve_balances")
         self.assertEqual(d, date(2026, 11, 27))                # the 2026-11-29 / 30 rows are later
-        st = mr.state(HIST, mr.read_ledger(), date(2026, 11, 27))
+        st = mr.state(HIST, mr.read_ledger(recorded_by=date(2026, 11, 27)), date(2026, 11, 27))
         rates = {m["name"]: m for m in st["axes"]["1. Rates & curve"]}
         self.assertAlmostEqual(rates["2s10s spread"]["value"], (4.85 - 4.61) * 100)
         self.assertAlmostEqual(rates["10Y 12-month change"]["value"], (4.85 - 4.01) * 100)
@@ -650,6 +650,7 @@ class DislocationSQL(unittest.TestCase):
     def test_thin_baseline_is_not_an_air_pocket(self):
         # 2026-11-27: a symbol fell 28.9% on 113.65x a previous session that traded about $10k.
         con = sqlite3.connect(":memory:")
+        self.addCleanup(con.close)                       # 2026-12-02: no unclosed-database ResourceWarning
         ds.fixture(con, "prev", [("THIN", 48.13, 200.0, 48.13), ("LIQ", 50.0, 100_000.0, 50.0)])
         ds.fixture(con, "today", [("THIN", 34.23, 32_000.0, 34.23), ("LIQ", 39.0, 400_000.0, 39.0)])
         _, rows = ds.validate(ds.pulse("today", "prev")["extreme_air_pocket"], con)
@@ -784,7 +785,9 @@ class LegacyReadmission(unittest.TestCase):
 
 
 class DailyWatchIdempotent(unittest.TestCase):
-    """A copy of framework-v2: two runs on 2026-11-27 leave the same bytes and no duplicate history rows."""
+    """A copy of framework-v2: two runs on the latest prices day leave the same bytes and no duplicate history rows.
+    Dynamic since 2026-12-02: it used to replay 2026-11-27, which pinned the test to the engine of that day (an older
+    daily report is the record of what the engine said then, not a fixture)."""
 
     def test_two_runs_same_bytes(self):
         d = pathlib.Path(tempfile.mkdtemp())
@@ -792,8 +795,8 @@ class DailyWatchIdempotent(unittest.TestCase):
         fv = d / "framework-v2"
         shutil.copytree(ROOT, fv, ignore=shutil.ignore_patterns("__pycache__", "*.pdf"))
         shutil.copytree(ROOT.parent / "data" / "history", d / "data" / "history")
-        prices = fv / "watchlist" / "prices" / "2026-11-27.csv"
-        files = [fv / "watchlist" / "daily" / "2026-11-27.md", fv / "watchlist" / "history.csv",
+        prices = sorted((fv / "watchlist" / "prices").glob("*.csv"))[-1]
+        files = [fv / "watchlist" / "daily" / f"{prices.stem}.md", fv / "watchlist" / "history.csv",
                  fv / "watchlist" / "master.csv"]
         snap = [f.read_bytes() for f in files]
         for _ in range(2):

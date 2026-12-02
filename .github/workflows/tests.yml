@@ -61,3 +61,15 @@ jobs:
       - name: daily bars take the latest closes without a conflict
         working-directory: framework-v2
         run: python tools/update_bars.py
+      # v2.1 (2026-12-02): the command center runs from both directories and the core Monte Carlo is deterministic.
+      - name: terminal dashboard and audit run
+        run: |
+          set -e
+          python -m compileall -q framework-v2/terminal.py
+          python framework-v2/terminal.py dashboard > /dev/null
+          (cd framework-v2 && python terminal.py audit SBC > /dev/null)
+      - name: core Monte Carlo reproduces its committed output byte for byte
+        working-directory: framework-v2
+        run: |
+          python -m engine.montecarlo SBC > /dev/null
+          git diff --exit-code -- coverage/SBC/monte_carlo_summary.json coverage/SBC/monte_carlo_paths.csv

@@ -480,14 +480,21 @@ def render_tape(pulse):
     return L
 
 
-def read_ledger(path=LEDGER):
-    """endpoint -> {date: {field: value}}; for a repeated (date, endpoint, field) the later row wins."""
+def read_ledger(path=LEDGER, recorded_by=None):
+    """endpoint -> {date: {field: value}}; for a repeated (date, endpoint, field) the later row wins.
+
+    recorded_by (a date or YYYY-MM-DD): point-in-time view, only rows whose recorded_on is on or before it, i.e. what
+    the ledger knew on that market date. Added 2026-12-02: the 2026-11-30 snapshot recorded the 2026-11-27 10-year
+    yield late, which silently changed every re-run "as of 2026-11-27"; a past as-of now always reads the same rows."""
     path = pathlib.Path(path)
     out = {}
     if not path.exists():
         return out
+    cut = recorded_by.isoformat() if hasattr(recorded_by, "isoformat") else recorded_by
     with open(path, newline="") as fh:
         for r in csv.DictReader(fh):
+            if cut and (r.get("recorded_on") or "") > cut:
+                continue
             v = _f(r.get("value"))
             if v is None:
                 continue
@@ -630,7 +637,7 @@ def latest_10y(as_of=None, ledger_path=LEDGER, data_dir=DATA):
     """(yield in %, date, source) of the latest 10-year Treasury yield: the ledger's last yield_10_year on or
     before as_of, else the last ust10y_monthly average. Used by base_rates.py (no network)."""
     as_of = as_of or default_as_of(read_ledger(ledger_path), data_dir)
-    live = Live(read_ledger(ledger_path), as_of).last("treasury-yields", "yield_10_year")
+    live = Live(read_ledger(ledger_path, recorded_by=as_of), as_of).last("treasury-yields", "yield_10_year")
     if live:
         return live[1], live[0].isoformat(), "Massive /fed/v1/treasury-yields (macro/snapshots.csv)"
     rows = [(r["Date"], _f(r["Rate"])) for r in _read(pathlib.Path(data_dir) / "ust10y_monthly.csv") if _f(r["Rate"])]
@@ -961,7 +968,7 @@ PLAYBOOK = {
     },
 }
 MIXED = {"title": "Mixed / transition: no tilt", "facets": ["run the full A-H rotation in order"],
-         "discipline": ["no regime tilt; the 7 engine gates decide as always"]}
+         "discipline": ["no regime tilt; the engine gates decide as always"]}
 
 
 def active_regimes(flags):
@@ -1237,7 +1244,7 @@ def render_analogs(a):
 
 
 def render_playbook(st):
-    L = ["## Regime-to-facet playbook (read-only guidance; never overrides the 7 engine gates)", ""]
+    L = ["## Regime-to-facet playbook (read-only guidance; never overrides the engine gates)", ""]
     regs = st["regimes"]
     if not regs:
         L += [f"- **{MIXED['title']}**: " + "; ".join(MIXED["facets"] + MIXED["discipline"]) + ".", ""]
@@ -1256,6 +1263,7 @@ def build(args, which):
     hist = History(args.data_dir)
     ledger = read_ledger(args.ledger)
     as_of = args.as_of or default_as_of(ledger, args.data_dir)
+    ledger = read_ledger(args.ledger, recorded_by=as_of)      # point-in-time (2026-12-02)
     st = state(hist, ledger, as_of)
     L = []
     if which in ("regime",):

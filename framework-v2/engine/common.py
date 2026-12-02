@@ -5,6 +5,7 @@ Settings come from config/framework.yaml, the single source for targets and limi
 """
 import math
 import os
+import re
 from datetime import date, datetime
 
 import yaml
@@ -114,6 +115,87 @@ def _history_gate(c, result, t):
                 f"({yrs:.1f} years of prices)")
 
 
+# ------------------------------------------------------------------------------------------ v2.1 Gate 4
+# The legacy Gate 4 measures the Bad case's loss from the price being rated against the real worst 2-year fall, so a
+# stock that has already fallen fails more as it gets cheaper (SBC, 2026-12-01: it had to rally to $9.29 to pass).
+# v2.1 (user brief 2026-12-02) replaces it, for every model that carries a "historical_trough" block, with a stress
+# floor that does not move with the price: the Bad case must reach the stock's real trough, in dollars (adjusted for
+# the change in net cash per share since then) or as a multiple. A separate loss-budget gate keeps the history's
+# lesson in the sizing. Models without the block keep the legacy gate unchanged (backward compatible: no rating of a
+# legacy report moves until its model is migrated on evidence).
+MULTIPLE_KEY = {"growth": "multiple_y3", "financial": "price_to_book_y3", "real_asset": "price_to_affo_y3"}
+MULTIPLE_BASIS = {"growth": "EV / FCF after stock pay", "financial": "P / TBV", "real_asset": "P / AFFO"}
+
+
+def _basis(text):
+    return re.sub(r"[^a-z]", "", str(text).lower())
+
+
+def uses_floor_gate(c):
+    """True when the model opts into the v2.1 dollar / multiple floor (a "historical_trough" block)."""
+    return isinstance(c.get("historical_trough"), dict)
+
+
+def max_size_for(c, cfg):
+    """The engine's size limit: 5%, 2% single-event, capped at 2% for the Small-Cap Tier."""
+    lim = cfg["limits"]
+    single = bool(c.get("single_event", c["type"] == "biotech"))
+    size = lim["max_per_single_event_company"] if single else lim["max_per_company"]
+    if c.get("small_cap", False):
+        size = min(size, lim.get("max_per_small_cap_company", size))
+    return size
+
+
+def trough_floor(c, result, t):
+    """v2.1 Gate 4. (passed, reason, detail): the Bad case's year-3 value (price + dividends) at or below the
+    historical trough x (1 + trough_tolerance), the trough adjusted for the change in net cash per share since then;
+    or the Bad case's year-3 multiple at or below the trough multiple, when both are on the model's own basis."""
+    tr = c["historical_trough"]
+    try:
+        trough, when = float(tr["price"]), date.fromisoformat(tr["date"]).isoformat()
+    except (KeyError, TypeError, ValueError):
+        return False, "bad historical_trough: it needs a price and a YYYY-MM-DD date", {}
+    tol = t.get("trough_tolerance", 0.05)
+    adj, cash_note = trough, ""
+    ncps = tr.get("net_cash_per_share")
+    if ncps is not None and c.get("net_debt_mn") is not None and c.get("shares_mn"):
+        now = -c["net_debt_mn"] / c["shares_mn"]
+        adj = trough + (now - float(ncps))
+        cash_note = f" + net cash per share {now - float(ncps):+.2f} since then ({float(ncps):.2f} -> {now:.2f})"
+    threshold = adj * (1 + tol)
+    bad, worst = result["worst_end"], result["worst_scenario"]
+    price_ok = bad <= threshold + 1e-9
+    detail = {"trough": trough, "date": when, "adjusted_trough": adj, "threshold": threshold, "bad_value": bad,
+              "price_ok": price_ok, "multiple_ok": None}
+    mult_txt = "multiple path n/a (no trough multiple)"
+    tm, key = tr.get("ev_multiple"), MULTIPLE_KEY.get(c["type"])
+    if tm is not None and key and worst in c.get("scenarios", {}):
+        bad_m = c["scenarios"][worst][key]
+        if _basis(tr.get("multiple_basis", "")) == _basis(MULTIPLE_BASIS[c["type"]]):
+            detail["multiple_ok"] = bad_m <= float(tm) + 1e-9
+            mult_txt = (f"multiple path: Bad {bad_m:g}x vs trough {float(tm):g}x "
+                        f"({'pass' if detail['multiple_ok'] else 'fail'})")
+        else:
+            mult_txt = (f"multiple path n/a (trough {float(tm):g}x is {tr.get('multiple_basis', 'basis not given')}, "
+                        f"the model's is {MULTIPLE_BASIS[c['type']]})")
+    ok = price_ok or bool(detail["multiple_ok"])
+    reason = (f"v2.1 floor: Bad case {bad:.2f} at year 3 vs trough {trough:.2f} ({when}){cash_note} x {1 + tol:.2f} = "
+              f"{threshold:.2f} ({'pass' if price_ok else 'fail'}); {mult_txt}")
+    return ok, reason, detail
+
+
+def loss_budget(c, result, cfg, max_size=None):
+    """(passed, reason): the size limit times the Bad case's loss from the price stays inside the single-name loss
+    budget (limits.max_single_name_loss). v2.1 models only."""
+    budget = cfg["limits"].get("max_single_name_loss")
+    size = max_size if max_size is not None else max_size_for(c, cfg)
+    loss = size * result["worst_total_return"]
+    if budget is None:
+        return False, "MISSING limits.max_single_name_loss in config/framework.yaml"
+    return -loss <= budget + 1e-12, (f"size {size:.0%} x Bad case {result['worst_total_return']:.0%} = {loss:.2%} of "
+                                     f"the portfolio vs budget -{budget:.1%}")
+
+
 def buy_window(c, result, cfg, years=HORIZON):
     """The prices at which the three price-dependent gates pass together, at these scenario values.
 
@@ -128,6 +210,25 @@ def buy_window(c, result, cfg, years=HORIZON):
     t = cfg["targets"]
     high = min(result["buy_below"],
                result["geometric_mean_end"] / (1 + t["min_compounded_return_per_year"]) ** years)
+    if uses_floor_gate(c):
+        # v2.1: the floor does not move with the price, so there is no lower bound; the loss budget caps the top.
+        ok, why, d = trough_floor(c, result, t)
+        if not ok:
+            return {"low": None, "high": high, "exists": False,
+                    "why": (f"no price passes every price gate: the Bad case ({result['worst_end']:.2f}) never "
+                            f"reaches the trough floor ({d.get('threshold', float('nan')):.2f}) and the floor does "
+                            "not move with the price; rebuild the Bad case on evidence or accept WATCH")}
+        size, budget = max_size_for(c, cfg), cfg["limits"].get("max_single_name_loss")
+        cap_note = ""
+        if budget is not None and budget < size:
+            cap = result["worst_end"] / (1 - budget / size)
+            if cap < high:
+                high, cap_note = cap, f" (capped by the {budget:.1%} loss budget at a {size:.0%} size)"
+        if high <= 0:
+            return {"low": None, "high": high, "exists": False, "why": "no positive price passes the return gates"}
+        return {"low": None, "high": high, "exists": True,
+                "why": (f"a price at or below {high:.2f} passes the price gates{cap_note} (other gates permitting); "
+                        "the v2.1 Bad-case floor holds at any price")}
     dd = c.get("worst_drawdown_2y")
     if dd is None or dd <= -1:
         return {"low": None, "high": high, "exists": False, "why": "MISSING worst_drawdown_2y"}
@@ -143,6 +244,15 @@ def buy_window(c, result, cfg, years=HORIZON):
             "why": f"a price from {low:.2f} to {high:.2f} passes the price gates (other gates permitting)"}
 
 
+def window_text(w, sep="–"):
+    """A buy window as text: "19.58–20.57", or "≤ 4.70" when it has no floor (v2.1 models), or "none"."""
+    if not w.get("exists"):
+        return "none"
+    if w.get("low") is None:
+        return f"≤ {w['high']:.2f}"
+    return f"{w['low']:.2f}{sep}{w['high']:.2f}"
+
+
 def decide(c, result, warnings, cfg, today=None):
     """BUY only if every gate passes; otherwise WATCH, with the reasons.
 
@@ -155,6 +265,10 @@ def decide(c, result, warnings, cfg, today=None):
          at least drawdown_history_years of prices (model field "drawdown_since": first close used;
          "listed_on" for younger stocks). Added 2026-11-25: three models used 2 years only and
          understated the real fall (ACGL, AX, NMIH).
+         v2.1 (2026-12-02), for models with a "historical_trough" block: the Bad case's year-3 value is at or
+         below the real trough x (1 + trough_tolerance), adjusted for net cash per share since then, or its
+         multiple is at or below the trough multiple on the same basis (trough_floor); plus
+      4b. "worst case within the loss budget": size limit x Bad-case loss <= limits.max_single_name_loss.
       5. no critical model warning
       6. no analyst hold (model field "hold_reason", e.g. a sum-of-parts check still to do)
       7. an event within 30 days of the price date has its options-implied move recorded
@@ -164,7 +278,7 @@ def decide(c, result, warnings, cfg, today=None):
     Also returns the size limit (capped for "small_cap": true models) and what the worst case would cost the
     portfolio.
     """
-    t, lim = cfg["targets"], cfg["limits"]
+    t = cfg["targets"]
     today = today or ny_today()  # New York date, not UTC (fixed 2026-11-28)
     if isinstance(today, str):  # fixed 2026-11-25: a string silently failed the freshness gate
         today = date.fromisoformat(today)
@@ -186,7 +300,12 @@ def decide(c, result, warnings, cfg, today=None):
                   f"compounded {result['compounded_return_per_year']:.1%}/yr vs "
                   f"{t['min_compounded_return_per_year']:.0%} floor"))
 
-    gates.append(("bad case at least as bad as history",) + _history_gate(c, result, t))
+    if uses_floor_gate(c):
+        ok, why, _ = trough_floor(c, result, t)
+        gates.append(("bad case at least as bad as history", ok, why))
+        gates.append(("worst case within the loss budget",) + loss_budget(c, result, cfg))
+    else:
+        gates.append(("bad case at least as bad as history",) + _history_gate(c, result, t))
 
     hold = c.get("hold_reason")
     gates.append(("no analyst hold", not hold, hold or "none"))
@@ -212,13 +331,11 @@ def decide(c, result, warnings, cfg, today=None):
     gates.append(("no critical model warning", not critical, "; ".join(critical) or "none"))
 
     single = bool(c.get("single_event", c["type"] == "biotech"))
-    max_size = lim["max_per_single_event_company"] if single else lim["max_per_company"]
     # Small-Cap Discrepancy Tier (added 2026-11-28): a model with "small_cap": true ($200M-$500M market value,
     # $1M-$5M average daily trading) is capped at max_per_small_cap_company. Omitted means False, so no existing
     # model's size changes. It changes no gate.
     small = bool(c.get("small_cap", False))
-    if small:
-        max_size = min(max_size, lim.get("max_per_small_cap_company", max_size))
+    max_size = max_size_for(c, cfg)
     rating = "BUY" if all(ok for _, ok, _ in gates) else "WATCH"
     return {"rating": rating, "gates": gates, "single_event": single, "small_cap": small, "max_size": max_size,
             "portfolio_loss_at_worst": max_size * result["worst_total_return"],

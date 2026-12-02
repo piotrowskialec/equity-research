@@ -46,7 +46,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 
-from engine.common import load_config  # noqa: E402
+from engine.common import load_config, trough_floor, uses_floor_gate, window_text  # noqa: E402
 from engine.financials import fair_price_to_book  # noqa: E402
 from engine.growth import implied_growth  # noqa: E402
 import daily_watch  # noqa: E402
@@ -97,6 +97,13 @@ def watchlist(prices_path=None, root=ROOT):
         actual = r["expected_value_at_horizon"] / r["worst_end"] if r["worst_end"] > 0 else math.inf
         need = required_asymmetry(dd, hurdle)
         w = r["decision"]["buy_window"]
+        floor = None
+        if uses_floor_gate(c):
+            # v2.1 model (2026-12-02): Gate 4 is the trough floor, which does not depend on the price, so the
+            # "gap" is the floor's headroom (threshold / Bad V3 - 1; >= 0 means the floor passes).
+            _, _, fd = trough_floor(c, r, cfg["targets"])
+            floor = fd.get("threshold")
+            need = None
         if c["type"] == "growth":
             g = r.get("growth_price_assumes_10y", {}).get(0.15)
             lens = f"implied 10y FCF growth {g:.1%} @15%" if g is not None else "implied growth n/a (FCF <= 0)"
@@ -111,24 +118,27 @@ def watchlist(prices_path=None, root=ROOT):
         else:
             lens = "biotech: see engine catalyst and runway"
         rows.append({"ticker": t, "type": c["type"], "price": px, "priced": day.isoformat() if t in prices else c["price_date"],
-                     "dd": dd, "actual": actual, "required": need,
-                     "gap": (actual / need - 1) if need else None, "window": w, "rating": r["decision"]["rating"],
-                     "lens": lens, "blocker": blocker(r, px)})
+                     "dd": dd, "actual": actual, "required": need, "floor": floor,
+                     "gap": ((floor / r["worst_end"] - 1) if floor and r["worst_end"] > 0 else math.inf) if floor
+                     else ((actual / need - 1) if need else None), "window": w, "rating": r["decision"]["rating"],
+                     "lens": lens, "blocker": blocker(r, px, v21=floor is not None)})
     rows.sort(key=lambda x: (-(x["gap"] if x["gap"] is not None else -9), x["ticker"]))
     return day, rf, rows
 
 
-def blocker(r, price):
+def blocker(r, price, v21=False):
     d = r["decision"]
     w = d["buy_window"]
     failed = [(n, why) for n, ok, why in d["gates"] if not ok]
     if d["rating"] == "BUY":
         return "none (every gate passes)"
+    if not w["exists"] and v21:
+        return "no buy window: the Bad case does not reach the v2.1 trough floor (Gate 4)"
     if not w["exists"]:
         return "no buy window: Bad case vs real drawdown (Gate 4) conflicts with the return gates"
     if price > w["high"]:
         return f"price {price / w['high'] - 1:+.1%} above the window (Gates 2/3)"
-    if price < w["low"]:
+    if w.get("low") is not None and price < w["low"]:
         return "price below the window floor: rebuild the Bad case (Gate 4)"
     other = [n for n, _ in failed]
     return "in window, blocked by: " + ("; ".join(other) if other else "nothing")
@@ -137,17 +147,20 @@ def blocker(r, price):
 def render_watchlist(day, rf, rows):
     L = [f"# Asymmetry & discrepancy matrix: {day}", "",
          f"*tools/discrepancy.py on coverage/*/model.json at the closes in watchlist/prices/{day}.csv (model price "
-         f"where a close is missing). Required asymmetry = 1.15^3 / (1 + dd), the Gate 2 + strict Gate 4 law; r_f "
+         f"where a close is missing). Required asymmetry = 1.15^3 / (1 + dd), the Gate 2 + strict Gate 4 law (v2.1 "
+         f"models: the trough floor, gap = floor / Bad V3 - 1); r_f "
          f"{rf:.2%} for the fair P/TBV. Research only, not advice.*", "",
          "| Ticker | Type | Price (date) | dd | E[V3] / Bad V3 | Required | Asymmetry gap | Window? | Gap to window | Valuation lens | Primary blocker |",
          "|---|---|---|---|---|---|---|---|---|---|---|"]
     for x in rows:
         w = x["window"]
-        win = f"{w['low']:.2f}–{w['high']:.2f}" if w["exists"] else "none"
+        win = window_text(w)
         to = daily_watch.window_distance(x["price"], w) if w["exists"] else (
-            f"needs asymmetry {x['required']:.2f}x" if x["required"] else "n/a")
+            f"needs asymmetry {x['required']:.2f}x" if x["required"] else
+            f"needs Bad V3 <= {x['floor']:.2f}" if x.get("floor") else "n/a")
+        req = f"{x['required']:.2f}x" if x["required"] else (f"v2.1 floor {x['floor']:.2f}" if x.get("floor") else "n/a")
         L.append(f"| {x['ticker']} | {x['type']} | {x['price']:.2f} ({x['priced']}) | "
-                 f"{x['dd']:.0%} | {x['actual']:.2f}x | {x['required']:.2f}x | {x['gap']:+.1%} | {win} | {to} | "
+                 f"{x['dd']:.0%} | {x['actual']:.2f}x | {req} | {x['gap']:+.1%} | {win} | {to} | "
                  f"{x['lens']} | {x['blocker']} |" if x["dd"] is not None else
                  f"| {x['ticker']} | {x['type']} | {x['price']:.2f} | MISSING | | | | {win} | | {x['lens']} | {x['blocker']} |")
     n = sum(1 for x in rows if x["window"]["exists"])

@@ -47,15 +47,26 @@ def closes_for(day, root=ROOT):
     if pf.exists():
         with open(pf, newline="") as fh:
             for r in csv.DictReader(fh):
-                out[r["ticker"]] = (float(r["close"]), r.get("source", "") or f"watchlist/prices/{day}.csv",
-                                    r["close"].strip())
+                close = _close(r.get("close"))
+                if close is not None:   # a blank or bad close reads as "no close", reported by update() (2026-12-02)
+                    out[r["ticker"]] = (close, r.get("source", "") or f"watchlist/prices/{day}.csv",
+                                        r["close"].strip())
     tape = root / "macro" / "market_tape.csv"
     if tape.exists():
         with open(tape, newline="") as fh:
             for r in csv.DictReader(fh):
-                if r["date"] == day and r["ticker"] == "SPY":
-                    out["SPY"] = (float(r["close"]), r["source"], r["close"].strip())
+                if r["date"] == day and r["ticker"] == "SPY" and _close(r.get("close")) is not None:
+                    out["SPY"] = (_close(r["close"]), r["source"], r["close"].strip())
     return out
+
+
+def _close(raw):
+    """A positive float from a close cell, or None for a blank, non-numeric or non-positive cell."""
+    try:
+        v = float(str(raw).strip())
+    except (TypeError, ValueError):
+        return None
+    return v if v > 0 else None
 
 
 BARS_FIELDS = ["date", "close", "source"]
@@ -106,6 +117,11 @@ def update(day, root=ROOT):
     """(appended, skipped, problems) for one day."""
     closes = closes_for(day, root)
     appended, skipped, problems = [], [], []
+    if not (root / "watchlist" / "prices" / f"{day}.csv").exists():
+        # No live bars for the day (holiday, not yet published, connector down): say so once, write nothing.
+        problems.append(f"no watchlist/prices/{day}.csv: no closes saved for {day} (holiday, unpublished bar or "
+                        "connector problem); nothing appended")
+        return appended, skipped, problems
     for t in ["SPY"] + valued_tickers(root):
         path = root / "watchlist" / "bars_2y" / f"{t}.csv"
         if not path.exists():

@@ -28,6 +28,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from engine.__main__ import run  # noqa: E402
+from engine.common import window_text  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "tools"))
 import compounder  # noqa: E402
@@ -43,9 +44,27 @@ HISTORY_FIELDS = ["date", "ticker", "price", "buy_below", "trim_above", "expecte
                   "worst", "rating", "gap_to_buy_below", "model_price_date"]
 
 
-def load_prices(path):
+def load_prices_checked(path):
+    """(ticker -> close, problems). A row whose close is blank, not a number or not positive is reported as a data
+    problem and left out, never a traceback (fixed 2026-12-02: one bad cell stopped the whole daily run)."""
+    prices, problems = {}, []
     with open(path, newline="") as fh:
-        return {r["ticker"]: float(r["close"]) for r in csv.DictReader(fh)}
+        for i, r in enumerate(csv.DictReader(fh), 2):
+            t = (r.get("ticker") or "").strip()
+            raw = (r.get("close") or "").strip()
+            try:
+                close = float(raw)
+            except ValueError:
+                close = None
+            if not t or close is None or not close > 0:
+                problems.append(f"{pathlib.Path(path).name} line {i}: bad row (ticker {t!r}, close {raw!r}); skipped")
+                continue
+            prices[t] = close
+    return prices, problems
+
+
+def load_prices(path):
+    return load_prices_checked(path)[0]
 
 
 def load_master(path=WATCH / "master.csv"):
@@ -56,7 +75,7 @@ def load_master(path=WATCH / "master.csv"):
 def latest_prices_file():
     files = sorted((WATCH / "prices").glob("*.csv"))
     if not files:
-        sys.exit("no price file in watchlist/prices/")
+        sys.exit("DATA PROBLEM: no price file in watchlist/prices/ (save the day's closes first: DAILY_ROUTINE step 3)")
     return files[-1]
 
 
@@ -77,11 +96,11 @@ def alerts_for(t, model, r, price, day, prev_price=None):
     w = d["buy_window"]
     if d["rating"] == "BUY":
         out.append("BUY: every gate passes at today's price. Re-check the report and size before acting")
-    elif w["exists"] and w["low"] <= price <= w["high"]:
+    elif w["exists"] and (w["low"] or 0) <= price <= w["high"]:
         out.append("IN BUY WINDOW, blocked by: " + "; ".join(failed))
     elif w["exists"] and price > w["high"] and price / w["high"] - 1 <= NEAR:
-        out.append(f"NEAR BUY WINDOW: {price / w['high'] - 1:.1%} above its top ({w['low']:.2f} to {w['high']:.2f})")
-    elif w["exists"] and price < w["low"]:
+        out.append(f"NEAR BUY WINDOW: {price / w['high'] - 1:.1%} above its top ({window_text(w, ' to ')})")
+    elif w["exists"] and w["low"] is not None and price < w["low"]:
         out.append(f"BELOW BUY WINDOW ({w['low']:.2f}): the Bad case is no longer as bad as the real drawdown; rebuild it")
     elif not w["exists"] and gap <= NEAR:
         out.append(f"NO BUY PRICE although {gap:.1%} from buy-below: {w['why']}")
@@ -165,11 +184,11 @@ def consistency(t, model, price, day):
 
 def build(prices_path):
     day = date.fromisoformat(pathlib.Path(prices_path).stem)
-    prices = load_prices(prices_path)
+    prices, problems = load_prices_checked(prices_path)
     master = load_master()
     prev = previous_prices(day)
     prev_all = previous_file_prices(day)
-    valued, unvalued, problems = [], [], []
+    valued, unvalued = [], []
     for row in master:
         t = row["ticker"]
         mp = ROOT / "coverage" / t / "model.json"
@@ -181,11 +200,20 @@ def build(prices_path):
             continue
         price = prices[t]
         if mp.exists() and row["status"] in ("RATED", "FIRST_PASS"):
-            model = json.loads(mp.read_text())
+            try:
+                model = json.loads(mp.read_text())
+            except json.JSONDecodeError as e:
+                problems.append(f"{t}: coverage/{t}/model.json is not valid JSON ({e}); not re-priced")
+                continue
             msg = consistency(t, model, price, day)
             if msg:
                 problems.append(msg)
-            r = revalue(model, price, day)
+            try:
+                r = revalue(model, price, day)
+            except (KeyError, TypeError, ValueError, ZeroDivisionError) as e:
+                # One broken model is a data problem for that name, not the end of the run (2026-12-02).
+                problems.append(f"{t}: engine error on coverage/{t}/model.json: {type(e).__name__}: {e}")
+                continue
             valued.append({"row": row, "model": model, "r": r, "price": price,
                            "gap": price / r["buy_below"] - 1,
                            "alerts": alerts_for(t, model, r, price, day, prev.get(t))})
@@ -232,7 +260,7 @@ def window_distance(price, w):
         return "none"
     if price > w["high"]:
         return f"{price / w['high'] - 1:+.1%} above top"
-    if price < w["low"]:
+    if w.get("low") is not None and price < w["low"]:
         return f"{price / w['low'] - 1:+.1%} below floor"
     return "in window"
 
@@ -270,7 +298,7 @@ def report(day, valued, unvalued, problems, scores=None):
         r = v["r"]
         failed = ", ".join(n for n, ok, _ in r["decision"]["gates"] if not ok) or "none"
         w = r["decision"]["buy_window"]
-        win = f"{w['low']:.2f}–{w['high']:.2f}" if w["exists"] else "none"
+        win = window_text(w)
         if quality:
             q = compounder.label(scores.get(v["row"]["ticker"])) or compounder.UNSCORED
             win += f" | {window_distance(v['price'], w)} | {q}"

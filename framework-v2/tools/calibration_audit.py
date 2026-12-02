@@ -29,8 +29,10 @@ import sys
 from datetime import date
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 
+from engine.common import window_text  # noqa: E402
 import compounder  # noqa: E402
 import discovery  # noqa: E402
 
@@ -262,7 +264,7 @@ def section_integrations(root, as_of):
     L = ["## 5. Macro regime and 155-year analogs", ""]
     try:
         hist = macro_regime.History()
-        ledger = macro_regime.read_ledger(root / "macro" / "snapshots.csv")
+        ledger = macro_regime.read_ledger(root / "macro" / "snapshots.csv", recorded_by=as_of)
         st = macro_regime.state(hist, ledger, as_of)
         a = macro_regime.analogs(hist, st)
         on = [k for k, v in st["flags"].items() if v]
@@ -285,7 +287,7 @@ def section_integrations(root, as_of):
         day, rf, rows = discrepancy.watchlist(files[-1], root)
         win = [x for x in rows if x["window"]["exists"]]
         L.append(f"- {len(win)} of {len(rows)} name(s) with a buy window at the {day} closes: "
-                 + (", ".join(f"{x['ticker']} ({x['window']['low']:.2f}-{x['window']['high']:.2f})" for x in win) or "none") + ".")
+                 + (", ".join(f"{x['ticker']} ({window_text(x['window'], '-')})" for x in win) or "none") + ".")
         L.append("- Closest by asymmetry gap (actual / required - 1): "
                  + ", ".join(f"{x['ticker']} {x['gap']:+.1%}" for x in rows[:3] if x["gap"] is not None) + ".")
         L.append("")

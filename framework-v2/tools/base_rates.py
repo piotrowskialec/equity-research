@@ -239,6 +239,7 @@ def audit(tickers=None, rf=None, as_of=None, root=ROOT, data_dir=macro_regime.DA
     ledger_path = ledger_path or root / "macro" / "snapshots.csv"
     ledger = macro_regime.read_ledger(ledger_path)
     as_of = as_of or macro_regime.default_as_of(ledger, data_dir)
+    ledger = macro_regime.read_ledger(ledger_path, recorded_by=as_of)   # point-in-time (2026-12-02)
     if rf is None:
         y, when, src = macro_regime.latest_10y(as_of, ledger_path, data_dir)
         rf, rf_note = y / 100, f"{y:.2f}% on {when} ({src})"
@@ -307,7 +308,7 @@ def audit(tickers=None, rf=None, as_of=None, root=ROOT, data_dir=macro_regime.DA
     if not n:
         L.append("- none")
     L += ["", f"{n} finding(s) in {len(folders)} model(s). A WARNING or FLAG is a question for the report, not a "
-          "rating change: the engine's 7 gates decide.", ""]
+          "rating change: the engine's gates decide (7, or 8 on a v2.1 model with the loss budget).", ""]
     return "\n".join(L), findings
 
 

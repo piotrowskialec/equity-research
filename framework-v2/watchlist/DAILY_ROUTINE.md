@@ -89,6 +89,7 @@ The engine's gates (15%/yr expected, 5%/yr compounded, Bad case at least as bad 
 **3. Watchlist price export and run.**
 - Save the closes as `prices/<date>.csv` (`ticker,close,day_value_mn,source`, LF line endings, `master.csv` symbols).
 - Run `python3 tools/daily_watch.py`, plus `python3 tools/sync_watchlist.py` after any model change. It exits 1 on a data problem (missing price, or a model priced that day that disagrees with the file): fix that first.
+- **Or, since 2026-12-02, in one command:** `python3 terminal.py daily [--date YYYY-MM-DD]` runs steps 2c and 3 in order (`update_bars.py` → `daily_watch.py` → `sync_watchlist.py` → `check_daily.py` → `portfolio_stress.py`), verifies each new bar against the day's close and fingerprints the bars (sha256). A day with no saved closes prints "NO LIVE BARS" and writes nothing. A missed day is caught up oldest first with `--date`; `python3 terminal.py doctor` lists every trading day with no prices file.
 
 **4. Fresh SEC filing sweep and top-down alert triage.**
 - Run `python3 tools/catalyst_radar.py` (no network): every dated event, deadline and passed event in the next 45 days, ethics-exclusion expiries counted down (INTU 2027-01-22), each valued name's 5-day buy-window velocity split into price and model, research freshness against the 30-day and 90-day marks, and the unvalued names with an event inside the window. An event inside 30 days with no implied move goes to Tier 1.
@@ -185,6 +186,7 @@ Record the step in the report's "Step taken forward today", with the files chang
   python3 tools/check_daily.py <today>                   # report filled, mistakes logged, handoff written
   python3 tools/session_guard.py --expect-branch claude/cool-brown-mganav   # still on the branch, nothing diverged
   for d in coverage/*/; do python3 tools/check_report.py "$d"; done   # 0 untraced numbers (folders with no report say so and pass)
+  python3 terminal.py doctor                             # v2.1: coverage, both pytest suites, missed days, stale dates, CRLF ledgers
   python3 tools/macro_regime.py > /dev/null && python3 tools/base_rates.py > /dev/null   # read-only tools still run
   python3 tools/discrepancy.py watchlist > /dev/null && python3 tools/portfolio_stress.py > /dev/null
   python3 tools/catalyst_radar.py > /dev/null && python3 tools/update_bars.py   # radar runs; bars take the day's closes

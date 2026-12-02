@@ -5,8 +5,11 @@ Finds stocks in any US equity facet (growth, compounder, financial, biotech, cyc
 ## Folders
 ```
 CLAUDE.md               Rules
+terminal.py             v2.1 command center: dashboard, daily, value <T> [--mc] [--pdf], audit <T>, doctor (any directory)
 config/framework.yaml   Targets, limits, allowed sectors, data sources
 engine/                 The models (growth, financial, biotech, real_asset, earnings tools) + examples/ (sotp-example.json is for tools/sotp_check.py)
+engine/fmv.py           v2.1: present-day FMV_0 waterfall, cash-haircut sensitivity, 5-year owner-earnings DCF (models with fmv_config)
+engine/montecarlo.py    v2.1: core Monte Carlo (seed 42, Cholesky-correlated drivers, FX and contingent shocks, calibration warning)
 macro/snapshots.csv     Massive /fed/v1 replies, one row per (date, endpoint, field); CRLF, append-only, written by macro_regime.py record
 tests/                  Checks the models against hand-worked answers
 .claude/skills/         valuation-3y: how to build a company report
@@ -21,12 +24,14 @@ coverage/<TICKER>/      One folder per company:
     model.json            Inputs, each with a source
     projection.csv        Year-by-year output from the engine
     sources.md            Every figure with its link and date
+    monte_carlo_summary.json, monte_carlo_paths.csv   v2.1 Monte Carlo output (models with mc_config)
 portfolio/
     watchlist.md        One row per company: rating, price, buy-below, trim-above, next event
     positions.md        What is owned and why
 reports/                Periodic portfolio reports
 logs/                   Data-source checks and run notes
 tools/connector_check.md  Start-of-session data check
+tools/_paths.py           Resolves a ticker, coverage folder or report path from any working directory (used by every CLI)
 tools/market_date.py      The close a run may query (New York date; never a UTC future date or a weekend)
 tools/gen_reports_*.py    Builds reports from the models, so text and numbers can't drift
 tools/check_report.py     Traces every number in a report to the engine output, sources.md or model.json

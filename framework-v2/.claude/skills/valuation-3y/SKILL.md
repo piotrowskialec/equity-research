@@ -210,7 +210,7 @@ If a gate fails because an input is wrong, fix the input and say so in `sources.
 5. **Then look for the same mistake in every other covered name.** NMIH's errors were in 9 other reports.
 
 ## 5. Write the report
-Use `templates/company-report.md`:
+Use `templates/company-report.md` (v2.1, 2026-12-02: executive verdict with FMV_0, section 3 Monte Carlo, section 5 Inside Management's Mind with Filed Facts kept apart from labelled Behavioral Inferences). For a v2.1 model add `historical_trough`, `fmv_config` and `mc_config` to `model.json` (SBC is the worked example) and run `python3 terminal.py value <T> --mc --pdf`:
 - Plain words. Bad case first.
 - Copy the engine's numbers, gates and warnings exactly; no number in the text that the engine run didn't produce or `sources.md` doesn't hold.
 - **Never write "it becomes a buy at <buy-below>" or "buy up to X% at ≤ <buy-below> once every gate passes".** The price at which a name becomes a buy is the engine's buy window, and it is often none: below buy-below the Bad case can be a smaller fall than the real drawdown. Quote the engine's "Buy window" line in the report: its range, or that no price passes (with the Bad case's fall at buy-below, which the engine prints). `check_coverage.py` fails a latest report that doesn't state it. (NMIH's 2026-11-25 report said "a buy at $32.89"; AII, SEIC and SLDE said "buy ... at ≤ buy-below once every gate passes"; every window was empty.)
