@@ -84,7 +84,12 @@ def cli(argv):
     if len(argv) not in (2, 3):
         sys.exit(__doc__)
     folder = pathlib.Path(argv[1])
-    report = argv[2] if len(argv) == 3 else sorted(folder.glob("report-*.md"))[-1]
+    if len(argv) == 3:
+        report = argv[2]
+    elif folder.is_file():  # a report path alone renders that report (added 2026-12-01, as in check_report.py)
+        report = folder
+    else:
+        report = sorted(folder.glob("report-*.md"))[-1]
     print("Wrote", render(report))
     return 0
 

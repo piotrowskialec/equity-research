@@ -1,0 +1,6 @@
+date,close,source
+2024-09-19,7.11,MetricDuck get_stock_price (IEX) 2024-09-18..2024-12-01; first close of the window (no IEX close on the 2024-09-18 listing day)
+2024-09-20,5.52,MetricDuck get_stock_price (IEX); lowest close in that window
+2024-09-27,9.62,MetricDuck get_stock_price (IEX); highest close in that window
+2024-11-25,6.475,MetricDuck get_stock_price (IEX); lowest close after 2024-09-27
+2024-11-27,7.26,MetricDuck get_stock_price (IEX); last close of that window (Massive's first bar is 2024-12-02)

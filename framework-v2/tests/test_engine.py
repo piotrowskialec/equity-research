@@ -463,6 +463,23 @@ class CodeFixes20261125(unittest.TestCase):
                 self.assertEqual(check_report.cli(["check_report.py", d]), 0)
             self.assertIn("no report", buf.getvalue())
 
+    def test_report_path_alone_checks_that_report(self):
+        """`check_report.py coverage/<T>/report-<date>.md` used to raise IndexError (2026-12-01, SBC brief):
+        a report path alone now means that report in its folder, same result as the two-argument form."""
+        self._tools()
+        import contextlib
+        import io
+        import check_report
+        folder = EXAMPLES.parent.parent / "coverage" / "GNTX"
+        report = sorted(folder.glob("report-*.md"))[-1]
+        outs = []
+        for argv in (["check_report.py", str(report)], ["check_report.py", str(folder), str(report)]):
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = check_report.cli(argv)
+            outs.append((rc, buf.getvalue()))
+        self.assertEqual(outs[0], outs[1])
+
 
 class MarketDate(unittest.TestCase):
     """tools/market_date.py (added 2026-11-28): never a UTC future date, never a weekend."""

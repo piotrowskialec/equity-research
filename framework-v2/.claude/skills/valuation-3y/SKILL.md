@@ -123,6 +123,11 @@ The growth model refuses to price a year with FCF ≤ 0 (critical warning). If a
 - **Next-event basis when no IR calendar is harvested:** `get_company_events(ticker)` lists the 8-K Item 2.02 results dates; last year's same release + 52 weeks, labelled est. (Massive's tagged 8-K history did not reach January-March 2026 on 2026-11-28).
 - **Massive's 2 years roll with the calendar:** on 2026-11-28 the 2-year pull started 2024-11-29, not 2024-11-27. The second MetricDuck window must run to the day before Massive's first bar.
 - **PDF:** `tools/report_pdf.py` needs the Python `markdown` package (in `requirements.txt` since 2026-11-28) and Playwright's Chromium.
+- **Related-party revenue** (SBC, 2026-12-01): when most revenue comes from entities a controlling family runs, the fee level is a decision that can be reversed (SBC's fees were cut on 2025-04-01 and raised on 2026-06-01). Read the related-party note's revenue table, put a reversal in the Bad case, and never lift the Expected margin to pay for it.
+- **SPAC listings:** `listed_on` is the first trading day under the new ticker; pre-merger prints (trust value, squeezes) are a recorded sensitivity, not the drawdown. Massive's daily bars may not reach the listing day: fill from MetricDuck and say which close is first.
+- **Lumpy related-party working capital:** when TTM operating cash flow swings by tens of millions on related-party receivables, use a multi-quarter average for `fcf0` and show the alternatives in `sources.md`.
+- **A newly valued name** also needs its `watchlist/bars_2y/` backfill (checksum), its close in the latest `watchlist/prices/` file, a `tools/daily_watch.py` re-run, and the test suite (lessons rule 60).
+- **Report checks take a path or a folder:** `python3 tools/check_report.py coverage/<T>/report-<date>.md` and `python3 tools/report_pdf.py coverage/<T>/report-<date>.md` work as well as the folder form (2026-12-01).
 
 ## 4. Write `model.json` and run
 Format: `engine/examples/<type>-example.json`.

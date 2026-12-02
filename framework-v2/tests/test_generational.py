@@ -94,10 +94,18 @@ class SmallCapCap(unittest.TestCase):
         _, d = self.decide_for(small_cap=True, single_event=True)
         self.assertEqual(d["max_size"], 0.02)
 
+    # Names valued into the Small-Cap Tier after the tier was added (2026-11-28), with the measured reason.
+    SMALL_CAP_TIER = {"SBC": "20-day average trading $2.65M a day, below the $5M Core floor (2026-12-01)"}
+
     def test_no_existing_model_sets_small_cap(self):
+        """The tier changed no model valued before it existed; a later name in the tier must set the flag."""
         for p in (ROOT / "coverage").glob("*/model.json"):
             with self.subTest(p.parent.name):
-                self.assertNotIn("small_cap", json.loads(p.read_text()))
+                c = json.loads(p.read_text())
+                if p.parent.name in self.SMALL_CAP_TIER:
+                    self.assertIs(c.get("small_cap"), True)
+                else:
+                    self.assertNotIn("small_cap", c)
 
 
 # ------------------------------------------------------------------------------------------- macro

@@ -2,7 +2,7 @@
 
 Mistakes made, or nearly made, while doing the work, and the rule that prevents each one. The **standing rules** below are the digest: read them before any screen, data pull, valuation or event score. The dated logs underneath are the evidence behind each rule. At the end of every session, add a dated log entry and, if it changes how work is done, update the digest and the agent or skill that does that work.
 
-## Standing rules (digest, updated 2026-11-28)
+## Standing rules (digest, updated 2026-12-01)
 
 **Sources and evidence**
 1. No figure, fact or reason from memory. If it isn't checked, write "not yet checked" or `MISSING`.
@@ -76,6 +76,8 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 57. Three policies are permanent (user decision 2026-11-28, first set 2026-11-25): the 5%/yr compounded-return floor (Gate 3, `config/framework.yaml` targets); cyclicals, commodity producers included, are valued on 5-year normalized owner FCF and never as growth on peak margins; pawn and buy-now-pay-later lenders count as predatory lending and are excluded. A screen applies them without asking again.
 58. Proxies rank, measured inputs decide (2026-11-28). A triage score that rests on a labelled proxy (P/B for P/TBV, FCF yield for AFFO, a 2-year drawdown for a 5-year one) can stage a name, never make it the flagship: choose the name to underwrite from rows whose inputs were measured, and log why a higher-scoring proxy row was passed over. A claim in a brief ("11 insider buyers") is checked against the file on disk before it is used.
 59. Measure what you value; bound what you screen; recount before you report (2026-11-28). A full 5-year price history (MetricDuck 18-month windows, about 10k tokens each) is pulled for a name being valued. A screened name carries its 2-year Massive fall labelled "2 years only", or a bound ("at least X deep") when the 2-year fall already decides its Gate-4 fit. Every count, verdict and date in a briefing, handoff or log is re-read from the files written that session, never recalled: three slips on 2026-11-28 (FOXA's merger called "rejected", a "DOJ second request" in no file, "26" Massive calls that were 23).
+60. Valuing a new name is not finished until the daily machinery knows it (2026-12-01, SBC). In one commit: the `master.csv`, `compounder_scores.csv`, calendar and scorecard rows (`tools/csvrow.py`), the watchlist row (`tools/sync_watchlist.py` then rewrites 0), a `watchlist/bars_2y/` backfill by checksum (rule 55), the name's close in the latest `watchlist/prices/` file with its source on the row, a `tools/daily_watch.py` re-run on that file (two runs byte-identical), then `python3 -m unittest discover tests`: four tests count the valued names.
+61. Fees set inside a controlling family are a decision, not a market price (2026-12-01, SBC: 89.64% of revenue from clinics whose members are two-thirds the CEO's relatives; fees cut on 2025-04-01, raised on 2026-06-01). Put their reversal in the Bad case; never lift the Expected margin to pay for it. Third-party quant ratings and share counts are comparison only: check each against the filing and the date (Morningstar's 5-star and 2-star blocks were three days apart across an earnings release; three vendors used three stale share counts).
 
 ## 2026-11-24: Finviz screen → implied-move scores → first pick
 
@@ -453,3 +455,19 @@ A review of the 2026-11-28 sessions (live activation, final decisions, expansion
 | A fresh container could not render a PDF | `requirements.txt` now lists `markdown` (CI installs it on 3.11 and 3.13) |
 
 **Signal Lessons:** none (no event outcome yet). Rules 1-58 unchanged; rule 59 added.
+
+## 2026-12-01: SBC Medical Group Holdings valued (first Small-Cap Tier name; first Monte Carlo layer)
+
+A user brief asked for a full 3-year report on SBC with third-party reports (LSEG, SmartConsensus, Morningstar) to verify against the filings, and a 10,000-path Monte Carlo on top of the engine. Engine: **WATCH**, buy-below $4.70 vs $5.97, no buy window (Bad −54% vs −70% since listing), plus an ethics hold for the user (a run-off patient-loan book). `coverage/SBC/`.
+
+| What happened | Rule or fix |
+|---|---|
+| `python tools/check_report.py coverage/SBC/report-2026-12-01.md` (the brief's form) raised IndexError: the CLI took only a folder. `tools/report_pdf.py` had the same gap. | Both accept a report path alone; a test pins that the two forms agree. No engine change. |
+| Adding the 14th valued name failed 7 tests: no close in the latest prices file, no `history.csv` row, no bars file, and four tests that count valued names; one test forbade `small_cap` in any model. | Followed the JKHY and GNTX precedents (close added with its source on the row, `daily_watch.py` re-run, two runs byte-identical); bars backfilled by checksum; counts updated with dated comments; the small-cap test now lists the tier's names with the measured reason. Rule 60. |
+| SBC listed 2024-09-18 through a SPAC; IEX shows SPAC-era prints up to $16.95. | `listed_on` is the first day as SBC; the pre-merger prints are a recorded sensitivity (−83.07%), not the drawdown. Skill trap added. |
+| TTM operating cash flow ($102.21M, 52.62% of revenue) was flattered by a Q4 2025 reversal of 2025's related-party working-capital build. | fcf0 = the 8-quarter average FCF after stock pay; the base-rate margin FLAG (+730bp) is answered as cash conversion recovering, with the reversible fee level in the Bad case. Rule 61. |
+| Morningstar showed 5 stars / $8.33 and 2 stars / $5.65 in one PDF; LSEG, SmartConsensus and Morningstar used three different share counts. | Reconciled in `coverage/SBC/sources.md` (a timing artifact across the Q3 release; stale counts from 2024-09-30 and 2024-12-31); none used as an input. Rule 61. |
+| The Monte Carlo mean ($6.62) sat below the engine's E[V] ($7.15). | Bridged in the summary JSON: convexity +$0.32, full co-movement of the engine's scenarios +$0.43, discreteness +$0.18. The engine's four scenarios are comonotonic; a simulation with partial correlation is lower by construction. |
+| The Massive workspace expired after an hour mid-session. | Re-stored the tables; queries that feed files are re-run in one block before writing. |
+
+**Signal Lessons:** none (no event outcome). Watch: the SBC data breach of 2026-11-16 (1,624,000 people; TV advertising paused) in the FY2026 results, 2027-03-26 (est.).

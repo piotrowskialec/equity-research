@@ -139,6 +139,11 @@ def cli(argv):
     if len(argv) not in (2, 3):
         sys.exit(__doc__)
     folder = pathlib.Path(argv[1])
+    if len(argv) == 2 and folder.is_file():
+        # A report path alone (coverage/<T>/report-<date>.md) means that report in its folder.
+        # Added 2026-12-01: the SBC brief ran the check this way and it raised IndexError.
+        argv = [argv[0], str(folder.parent), str(folder)]
+        folder = folder.parent
     if len(argv) == 2 and folder.is_dir() and not list(folder.glob("report-*.md")):
         print(f"no report in {folder} (first pass or not valued): nothing to check")
         return 0

@@ -169,9 +169,9 @@ class UpdateBars(unittest.TestCase):
 
     def test_repo_bars_are_clean_and_current(self):
         self.assertEqual(update_bars.bars_problems(ROOT), [])
-        self.assertEqual(len(update_bars.valued_tickers()), 13)          # GNTX valued 2026-11-28
+        self.assertEqual(len(update_bars.valued_tickers()), 14)          # GNTX valued 2026-11-28, SBC 2026-12-01
         app, skip, prob = update_bars.update(DAY.isoformat())             # a no-op: every 2026-11-27 bar is there
-        self.assertEqual((app, len(skip), prob), ([], 14, []))
+        self.assertEqual((app, len(skip), prob), ([], 15, []))          # 14 valued names + SPY (SBC valued 2026-12-01)
         rows = update_bars.read_bars(ROOT / "watchlist" / "bars_2y" / "SPY.csv")
         self.assertEqual((rows[0][0], rows[-1][0], len(rows)), ("2024-11-27", "2026-11-27", 501))
         for t in ("ACGL", "HCI", "MSFT"):                                  # bars are never the drawdown anchors file
@@ -212,7 +212,7 @@ class DailyBetas(unittest.TestCase):
             b = ps.build(ROOT / "watchlist" / "prices" / "2026-11-27.csv")
         names = {n["ticker"]: n for n in b["names"]}
         self.assertEqual(b["spy_days"], 500)
-        self.assertEqual(len(names), 13)                                    # GNTX valued 2026-11-28
+        self.assertEqual(len(names), 14)                                    # GNTX valued 2026-11-28, SBC 2026-12-01
         for t, n in names.items():
             with self.subTest(t):
                 self.assertEqual(n["basis"], "daily")
@@ -283,7 +283,7 @@ class CatalystRadar(unittest.TestCase):
         days = {x["ticker"]: x["days"] for x in a["items"] if x["kind"] == "event"}
         self.assertEqual((days["HALO"], days["KURA"]), (3, 15))
         v = {x["ticker"]: x for x in a["velocity"]}
-        self.assertEqual(len(v), 13)
+        self.assertEqual(len(v), 14)                                        # SBC valued 2026-12-01
         self.assertFalse(v["AII"]["model_changed"])                          # moved on price alone
         self.assertAlmostEqual(v["AII"]["change"], v["AII"]["price_only"], places=3)
         self.assertTrue(v["HCI"]["model_changed"])                           # buy-below 163.03 -> 149.97 (model rebuilt)
@@ -304,7 +304,7 @@ class CatalystRadar(unittest.TestCase):
         text = calibration_audit.audit(ROOT, DAY)
         self.assertIn("## 9. Catalyst, velocity and expiry radar", text)
         self.assertIn("INTU 2027-01-22 (56 days)", text)
-        self.assertIn("13 of 13 from daily closes", text)
+        self.assertIn("14 of 14 from daily closes", text)  # SBC valued 2026-12-01
         self.assertIn("Return clusters (|rho| >= 0.60): SEIC + TROW.", text)
 
 
