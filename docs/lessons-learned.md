@@ -453,3 +453,15 @@ A review of the 2026-11-28 sessions (live activation, final decisions, expansion
 | A fresh container could not render a PDF | `requirements.txt` now lists `markdown` (CI installs it on 3.11 and 3.13) |
 
 **Signal Lessons:** none (no event outcome yet). Rules 1-58 unchanged; rule 59 added.
+
+## 2026-12-01: the missed Monday run
+
+| Mistake | Fix |
+|---|---|
+| No run on Monday 2026-11-30: no prices file, no log, no commit. The weekly macro snapshot and calibration ran a day late, and HALO's 2026-11-30 trial date passed with nobody recording it. Nothing in the repo said a session was missing; the next run only noticed because the latest handoff was dated 2026-11-27. | `tools/session_guard.py` now prints `MISSED SESSIONS` (weekdays with no `watchlist/prices/` file between the last one and the market date); `DAILY_ROUTINE.md` step 0 says what to do (weekly steps owed by a missed Monday; events on missed days are EVENT PASSED). Regression test `MissedSessionsTest` (fails on the old code: no such function). |
+| **Nine repo-state tests were pinned to the 2026-11-27 data** (the 10Y "4.85%", 500 SPY days, a 2-date tape, 501 bars, HALO "3 days", tape line 46, the 2026-11-27 daily report bytes). The first daily run after they were written appended data as the routine requires, and step 9's "every test must pass" failed on correct data. | The 9 tests now check invariants: values are derived from the ledger rows on or before the as-of date, counts are lower bounds plus the appended rows, the idempotency test uses the newest prices file, the radar test reads HALO's date from `master.csv`. Each still fails on the bug it was written for (later-dated rows used; a duplicate tape row; a missing bars file). **Rule: a test on repo data asserts what must stay true as the routine appends, never today's count.** |
+| The scheduled prompt still fetches `claude/gifted-mayer-dma6a6`, which is gone from the remote (second run in a row). | User action, repeated in the handoff. The run dropped the missing ref and carried on; `session_guard.py` already finds any diverging `claude/*` branch. |
+
+**Observation, not yet a lesson:** the `funding_stress` flag (SOFR − IORB ≥ 10bp, threshold locked 2026-11-28) switched on from one print, +13bp on 2026-11-30, a month-end date; on 2026-11-23 and 2026-11-24 SOFR was 3.92 and 3.94 against IORB 3.90 (+2 and +4bp, `macro/snapshots.csv`). Whether month-end prints should be skipped is a threshold question for the user, not changed here.
+
+**Signal Lessons:** none (no event outcome yet; HALO's trial has no result).

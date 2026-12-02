@@ -495,3 +495,26 @@ class CalibrationAudit(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MissedSessionsTest(unittest.TestCase):
+    """2026-12-01: the 2026-11-30 run never happened and nothing said so."""
+
+    def test_lists_weekdays_without_a_prices_file(self):
+        import tempfile
+        from datetime import date
+        sys.path.insert(0, str(ROOT / "tools"))
+        import session_guard
+        with tempfile.TemporaryDirectory() as d:
+            for day in ("2026-11-25", "2026-11-27"):
+                (pathlib.Path(d) / f"{day}.csv").write_text("ticker,close\n")
+            # Friday 11-27 has a file; Monday 11-30 doesn't; the close queried is Tuesday 12-01.
+            self.assertEqual(session_guard.missed_sessions(d, date(2026, 12, 1)), [date(2026, 11, 30)])
+            # Nothing missed when the newest file is the previous weekday.
+            (pathlib.Path(d) / "2026-11-30.csv").write_text("ticker,close\n")
+            self.assertEqual(session_guard.missed_sessions(d, date(2026, 12, 1)), [])
+            # Weekends are never "missed"; a file dated on the close itself is ignored.
+            (pathlib.Path(d) / "2026-12-01.csv").write_text("ticker,close\n")
+            self.assertEqual(session_guard.missed_sessions(d, date(2026, 12, 1)), [])
+            self.assertEqual(session_guard.missed_sessions(d, date(2026, 12, 7)),
+                             [date(2026, 12, 2), date(2026, 12, 3), date(2026, 12, 4)])

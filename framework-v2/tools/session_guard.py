@@ -14,6 +14,11 @@ Checks, in order:
      --hours (default 48). On 2026-11-27 two runs did the same close on separate branches and
      nobody noticed until a hand merge. Each is listed with its commit count, newest commit and the
      merge command. Exits 1 if any.
+  4. (since 2026-12-01) weekdays between the newest `watchlist/prices/<date>.csv` and the market
+     date with no prices file: a run that never happened (2026-11-30 was missed and nobody was
+     told). Printed as MISSED SESSIONS; it doesn't change the exit code. Holidays aren't known,
+     so a listed day may have been a closed market. A missed Monday means the weekly steps (1b, 7)
+     are due today.
 Exit 0 means: right branch, nothing recent left unmerged. Read-only except for what you run.
 It reads the remote refs as they are; run `git fetch origin` first (the routine does).
 Added 2026-11-28.
@@ -63,6 +68,26 @@ def unmerged_recent(repo, now, hours=48, prefix="refs/remotes/origin/claude/"):
     return out
 
 
+def missed_sessions(prices_dir, close):
+    """Weekdays after the newest prices file and before `close` with no prices file (oldest first)."""
+    from datetime import date
+    dates = []
+    for f in pathlib.Path(prices_dir).glob("*.csv"):
+        try:
+            dates.append(date.fromisoformat(f.stem))
+        except ValueError:
+            continue
+    have = {d for d in dates if d < close}
+    if not have:
+        return []
+    day, out = max(have) + timedelta(days=1), []
+    while day < close:
+        if day.weekday() < 5 and day not in have:
+            out.append(day)
+        day += timedelta(days=1)
+    return out
+
+
 def market_lines(now):
     ny = now.astimezone(market_date.NY)
     close = market_date.market_date(now)
@@ -88,6 +113,12 @@ def run(expect, repo=REPO, now=None, hours=48):
         return 2, lines
     lines.append(f"Branch OK: {branch}")
     lines += market_lines(now)
+    missed = missed_sessions(repo / "framework-v2" / "watchlist" / "prices", market_date.market_date(now))
+    if missed:
+        lines.append("MISSED SESSIONS (no prices file; holidays not known here): "
+                     + ", ".join(f"{d.isoformat()} {d:%A}" for d in missed)
+                     + ". Do any weekly step a missed Monday owed (1b macro snapshot, 7 calibration) and "
+                     "check events that passed meanwhile (lesson 2026-12-01).")
     stray = unmerged_recent(repo, now, hours)
     if stray:
         lines.append(f"UNMERGED: {len(stray)} remote claude/* branch(es) have commits from the last {hours}h "

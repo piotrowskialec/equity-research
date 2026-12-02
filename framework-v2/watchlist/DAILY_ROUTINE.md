@@ -72,6 +72,7 @@ The engine's gates (15%/yr expected, 5%/yr compounded, Bad case at least as bad 
   - Exit 2: wrong branch. Run the printed fix command first.
   - Exit 1: another `claude/*` branch has commits from the last 48 hours that this branch lacks. Another run may have done this close: `git merge --no-edit` each listed branch, continue its files, and don't start a second copy (lesson 2026-11-27). On a conflict, `git merge --abort` and stop.
   - Exit 0: carry on, using the market date it printed (Dates, above).
+  - Any exit: a `MISSED SESSIONS` line lists weekdays with no prices file since the last run. A missed Monday means steps 1b and 7 are due today; any event dated on a missed day is EVENT PASSED today. Don't backfill the missed close unless a step needs it (lesson 2026-12-01).
 - Read the latest handoff, then the standing rules in `../../docs/lessons-learned.md`.
 
 **1. Connectors.** Run `tools/connector_check.md` and log the result in `../logs/<today>/connectors.md`. In a scheduled task the tools exist only if the connectors are saved on that task. If ToolSearch finds no MetricDuck or Massive tools, stop and say so.

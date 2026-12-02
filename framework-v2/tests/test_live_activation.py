@@ -58,7 +58,7 @@ class MarketTape(unittest.TestCase):
         self.assertEqual(mr.tape_problems(mr.TAPE), [])
         self.assertEqual(check_coverage.crlf_problems(mr.TAPE), [])
         tape = mr.read_tape()
-        self.assertEqual(sorted(tape), ["2026-11-25", "2026-11-27"])
+        self.assertEqual(sorted(tape)[:2], ["2026-11-25", "2026-11-27"])     # later runs append dates
         for d in tape:
             self.assertEqual(set(tape[d]), set(mr.TAPE_TICKERS))
         self.assertEqual(len(mr.TAPE_TICKERS), 22)
@@ -173,7 +173,9 @@ class UpdateBars(unittest.TestCase):
         app, skip, prob = update_bars.update(DAY.isoformat())             # a no-op: every 2026-11-27 bar is there
         self.assertEqual((app, len(skip), prob), ([], 14, []))
         rows = update_bars.read_bars(ROOT / "watchlist" / "bars_2y" / "SPY.csv")
-        self.assertEqual((rows[0][0], rows[-1][0], len(rows)), ("2024-11-27", "2026-11-27", 501))
+        self.assertEqual(rows[0][0], "2024-11-27")
+        self.assertGreaterEqual(rows[-1][0], "2026-11-27")                    # later runs append closes
+        self.assertEqual(len(rows), 501 + sum(1 for r in rows if r[0] > "2026-11-27"))
         for t in ("ACGL", "HCI", "MSFT"):                                  # bars are never the drawdown anchors file
             self.assertNotEqual((ROOT / "coverage" / t / "prices.csv").read_bytes()[:40],
                                 (ROOT / "watchlist" / "bars_2y" / f"{t}.csv").read_bytes()[:40])
@@ -211,7 +213,7 @@ class DailyBetas(unittest.TestCase):
         with no_network():
             b = ps.build(ROOT / "watchlist" / "prices" / "2026-11-27.csv")
         names = {n["ticker"]: n for n in b["names"]}
-        self.assertEqual(b["spy_days"], 500)
+        self.assertGreaterEqual(b["spy_days"], 500)                         # grows by one each daily run
         self.assertEqual(len(names), 13)                                    # GNTX valued 2026-11-28
         for t, n in names.items():
             with self.subTest(t):
@@ -219,12 +221,12 @@ class DailyBetas(unittest.TestCase):
                 self.assertFalse(n["beta_assumed"])
                 self.assertGreaterEqual(n["beta_n"], ps.MIN_DAYS)
                 self.assertIsNotNone(n["beta_down"])
-        self.assertEqual(names["AII"]["beta_n"], 391)                        # listed 2025-05-08
+        self.assertGreaterEqual(names["AII"]["beta_n"], 391)                 # listed 2025-05-08
         self.assertEqual(b["clusters"], [["SEIC", "TROW"]])
         flagged = [(a, c) for a, c, r, _ in b["pairs"] if r is not None and abs(r) >= ps.CORR_FLAG]
         self.assertEqual(flagged, [("SEIC", "TROW")])
         text = ps.render(b)
-        self.assertIn("SEIC/TROW 0.64 (500 days)", text)
+        self.assertRegex(text, r"SEIC/TROW 0\.6\d \(\d{3} days\)")
         self.assertIn("Risk tag florida_hurricane (AII, HCI, SLDE): average pairwise rho", text)
 
 
@@ -281,7 +283,10 @@ class CatalystRadar(unittest.TestCase):
         self.assertEqual([(str(x["date"]), x["days"]) for x in intu], [("2027-01-22", 56)])
         self.assertEqual(catalyst_radar.radar(ROOT, date(2026, 11, 30))["expiries"][0]["days"], 53)
         days = {x["ticker"]: x["days"] for x in a["items"] if x["kind"] == "event"}
-        self.assertEqual((days["HALO"], days["KURA"]), (3, 15))
+        self.assertEqual(days["KURA"], 15)
+        halo = check_coverage.master_rows()["HALO"]["next_event_date"]
+        if halo > DAY.isoformat():                                       # re-dated as the trial moves on
+            self.assertEqual(days["HALO"], (date.fromisoformat(halo) - DAY).days)
         v = {x["ticker"]: x for x in a["velocity"]}
         self.assertEqual(len(v), 13)
         self.assertFalse(v["AII"]["model_changed"])                          # moved on price alone
@@ -370,7 +375,7 @@ class CoverageWiring(unittest.TestCase):
         tape.write_bytes(tape.read_bytes() + b"2026-11-27,SPY,1,1,dup\r\n")
         (r / "watchlist" / "bars_2y" / "TROW.csv").unlink()
         text = " | ".join(check_coverage.check_ledgers(master, r))
-        self.assertIn("macro/market_tape.csv: line 46: duplicate", text)
+        self.assertIn("duplicate (2026-11-27, SPY)", text)
         self.assertIn("watchlist/bars_2y/TROW.csv: missing", text)
 
 

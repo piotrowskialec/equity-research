@@ -269,3 +269,46 @@ date,endpoint,field,value,source,recorded_on
 2026-11-24,funding-conditions,fed_overnight_reverse_repo_treasury_amount,0.301,Massive /fed/v1/funding-conditions limit=2 sort=date.desc date.lte=2026-11-24 (fetched 2026-11-28 UTC),2026-11-27
 2026-11-24,funding-conditions,fed_overnight_repo_treasury_amount,0.002,Massive /fed/v1/funding-conditions limit=2 sort=date.desc date.lte=2026-11-24 (fetched 2026-11-28 UTC),2026-11-27
 2026-11-24,funding-conditions,nonfinancial_commercial_paper_90d_rate,4.29,Massive /fed/v1/funding-conditions limit=2 sort=date.desc date.lte=2026-11-24 (fetched 2026-11-28 UTC),2026-11-27
+2026-11-27,treasury-yields,yield_1_month,4.27,Massive /fed/v1/treasury-yields sort=date.desc limit=2 date.lte=2026-12-01,2026-12-02
+2026-11-27,treasury-yields,yield_3_month,4.35,Massive /fed/v1/treasury-yields sort=date.desc limit=2 date.lte=2026-12-01,2026-12-02
+2026-11-27,treasury-yields,yield_1_year,4.61,Massive /fed/v1/treasury-yields sort=date.desc limit=2 date.lte=2026-12-01,2026-12-02
+2026-11-27,treasury-yields,yield_2_year,4.69,Massive /fed/v1/treasury-yields sort=date.desc limit=2 date.lte=2026-12-01,2026-12-02
+2026-11-27,treasury-yields,yield_5_year,4.74,Massive /fed/v1/treasury-yields sort=date.desc limit=2 date.lte=2026-12-01,2026-12-02
+2026-11-27,treasury-yields,yield_10_year,4.94,Massive /fed/v1/treasury-yields sort=date.desc limit=2 date.lte=2026-12-01,2026-12-02
+2026-11-27,treasury-yields,yield_30_year,5.33,Massive /fed/v1/treasury-yields sort=date.desc limit=2 date.lte=2026-12-01,2026-12-02
+2026-11-30,treasury-yields,yield_1_month,4.28,Massive /fed/v1/treasury-yields sort=date.desc limit=2 date.lte=2026-12-01,2026-12-02
+2026-11-30,treasury-yields,yield_3_month,4.32,Massive /fed/v1/treasury-yields sort=date.desc limit=2 date.lte=2026-12-01,2026-12-02
+2026-11-30,treasury-yields,yield_1_year,4.64,Massive /fed/v1/treasury-yields sort=date.desc limit=2 date.lte=2026-12-01,2026-12-02
+2026-11-30,treasury-yields,yield_2_year,4.74,Massive /fed/v1/treasury-yields sort=date.desc limit=2 date.lte=2026-12-01,2026-12-02
+2026-11-30,treasury-yields,yield_5_year,4.76,Massive /fed/v1/treasury-yields sort=date.desc limit=2 date.lte=2026-12-01,2026-12-02
+2026-11-30,treasury-yields,yield_10_year,4.93,Massive /fed/v1/treasury-yields sort=date.desc limit=2 date.lte=2026-12-01,2026-12-02
+2026-11-30,treasury-yields,yield_30_year,5.31,Massive /fed/v1/treasury-yields sort=date.desc limit=2 date.lte=2026-12-01,2026-12-02
+2026-09-01,labor-market,job_openings,7525.0,Massive /fed/v1/labor-market sort=date.desc limit=3,2026-12-02
+2026-10-01,labor-market,job_openings,7739.0,Massive /fed/v1/labor-market sort=date.desc limit=3,2026-12-02
+2026-11-29,funding-conditions,effective_fed_funds_rate,3.88,Massive /fed/v1/funding-conditions sort=date.desc limit=3 date.lte=2026-12-01,2026-12-02
+2026-11-29,funding-conditions,fed_funds_target_upper,4.0,Massive /fed/v1/funding-conditions sort=date.desc limit=3 date.lte=2026-12-01,2026-12-02
+2026-11-29,funding-conditions,fed_funds_target_lower,3.75,Massive /fed/v1/funding-conditions sort=date.desc limit=3 date.lte=2026-12-01,2026-12-02
+2026-11-30,funding-conditions,effective_fed_funds_rate,3.89,Massive /fed/v1/funding-conditions sort=date.desc limit=3 date.lte=2026-12-01,2026-12-02
+2026-11-30,funding-conditions,fed_funds_target_upper,4.0,Massive /fed/v1/funding-conditions sort=date.desc limit=3 date.lte=2026-12-01,2026-12-02
+2026-11-30,funding-conditions,fed_funds_target_lower,3.75,Massive /fed/v1/funding-conditions sort=date.desc limit=3 date.lte=2026-12-01,2026-12-02
+2026-11-30,funding-conditions,secured_overnight_financing_rate,4.03,Massive /fed/v1/funding-conditions sort=date.desc limit=3 date.lte=2026-12-01,2026-12-02
+2026-11-30,funding-conditions,sofr_volume,3445.0,Massive /fed/v1/funding-conditions sort=date.desc limit=3 date.lte=2026-12-01,2026-12-02
+2026-11-30,funding-conditions,sofr_25th_percentile,4.0,Massive /fed/v1/funding-conditions sort=date.desc limit=3 date.lte=2026-12-01,2026-12-02
+2026-11-30,funding-conditions,sofr_75th_percentile,4.07,Massive /fed/v1/funding-conditions sort=date.desc limit=3 date.lte=2026-12-01,2026-12-02
+2026-11-30,funding-conditions,overnight_bank_funding_rate,3.89,Massive /fed/v1/funding-conditions sort=date.desc limit=3 date.lte=2026-12-01,2026-12-02
+2026-11-30,funding-conditions,obfr_volume,162.0,Massive /fed/v1/funding-conditions sort=date.desc limit=3 date.lte=2026-12-01,2026-12-02
+2026-11-30,funding-conditions,obfr_25th_percentile,3.88,Massive /fed/v1/funding-conditions sort=date.desc limit=3 date.lte=2026-12-01,2026-12-02
+2026-11-30,funding-conditions,obfr_75th_percentile,3.89,Massive /fed/v1/funding-conditions sort=date.desc limit=3 date.lte=2026-12-01,2026-12-02
+2026-11-30,funding-conditions,effective_fed_funds_volume,93.0,Massive /fed/v1/funding-conditions sort=date.desc limit=3 date.lte=2026-12-01,2026-12-02
+2026-11-30,funding-conditions,tri_party_general_collateral_rate,3.99,Massive /fed/v1/funding-conditions sort=date.desc limit=3 date.lte=2026-12-01,2026-12-02
+2026-11-30,funding-conditions,tri_party_general_collateral_volume,1269.0,Massive /fed/v1/funding-conditions sort=date.desc limit=3 date.lte=2026-12-01,2026-12-02
+2026-11-30,funding-conditions,tgcr_25th_percentile,3.99,Massive /fed/v1/funding-conditions sort=date.desc limit=3 date.lte=2026-12-01,2026-12-02
+2026-11-30,funding-conditions,tgcr_75th_percentile,4.0,Massive /fed/v1/funding-conditions sort=date.desc limit=3 date.lte=2026-12-01,2026-12-02
+2026-11-30,funding-conditions,fed_overnight_reverse_repo_treasury_amount,0.242,Massive /fed/v1/funding-conditions sort=date.desc limit=3 date.lte=2026-12-01,2026-12-02
+2026-11-30,funding-conditions,fed_overnight_repo_treasury_amount,8.216,Massive /fed/v1/funding-conditions sort=date.desc limit=3 date.lte=2026-12-01,2026-12-02
+2026-11-30,funding-conditions,financial_commercial_paper_90d_rate,4.26,Massive /fed/v1/funding-conditions sort=date.desc limit=3 date.lte=2026-12-01,2026-12-02
+2026-12-01,funding-conditions,interest_on_reserve_balances,3.9,Massive /fed/v1/funding-conditions sort=date.desc limit=3 date.lte=2026-12-01,2026-12-02
+2026-12-01,funding-conditions,fed_funds_target_upper,4.0,Massive /fed/v1/funding-conditions sort=date.desc limit=3 date.lte=2026-12-01,2026-12-02
+2026-12-01,funding-conditions,fed_funds_target_lower,3.75,Massive /fed/v1/funding-conditions sort=date.desc limit=3 date.lte=2026-12-01,2026-12-02
+2026-12-01,funding-conditions,fed_overnight_reverse_repo_treasury_amount,0.57,Massive /fed/v1/funding-conditions sort=date.desc limit=3 date.lte=2026-12-01,2026-12-02
+2026-12-01,funding-conditions,fed_overnight_repo_treasury_amount,22.354,Massive /fed/v1/funding-conditions sort=date.desc limit=3 date.lte=2026-12-01,2026-12-02

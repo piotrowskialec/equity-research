@@ -286,7 +286,7 @@ class MacroLedger(unittest.TestCase):
         self.assertEqual(l["treasury-yields"]["2025-11-25"]["yield_10_year"], 4.01)
         self.assertEqual(l["funding-conditions"]["2026-11-24"]["secured_overnight_financing_rate"], 3.94)
         self.assertNotIn("cpi", l["inflation"]["2025-10-01"])          # missing in Massive's reply: not invented
-        self.assertEqual(mr.latest_10y(date(2026, 11, 27))[:2], (4.85, "2026-11-25"))
+        self.assertEqual(mr.latest_10y(date(2026, 11, 26))[:2], (4.85, "2026-11-25"))   # Thanksgiving: the day before
 
     def test_rows_after_the_as_of_date_are_never_used(self):
         live = mr.Live(mr.read_ledger(), date(2026, 11, 27))
@@ -294,10 +294,18 @@ class MacroLedger(unittest.TestCase):
         self.assertEqual(d, date(2026, 11, 27))                # the 2026-11-29 / 30 rows are later
         st = mr.state(HIST, mr.read_ledger(), date(2026, 11, 27))
         rates = {m["name"]: m for m in st["axes"]["1. Rates & curve"]}
-        self.assertAlmostEqual(rates["2s10s spread"]["value"], (4.85 - 4.61) * 100)
-        self.assertAlmostEqual(rates["10Y 12-month change"]["value"], (4.85 - 4.01) * 100)
+        # Expected values come from the newest ledger rows on or before the as-of date, so the test survives rows
+        # appended by later runs (2026-12-01) while still proving later-dated rows are never used.
+        led = mr.read_ledger()
+        ty = led["treasury-yields"][max(k for k in led["treasury-yields"] if k <= "2026-11-27")]
+        self.assertAlmostEqual(rates["2s10s spread"]["value"], (ty["yield_10_year"] - ty["yield_2_year"]) * 100)
+        self.assertAlmostEqual(rates["10Y 12-month change"]["value"], (ty["yield_10_year"] - 4.01) * 100)
+        fc = led["funding-conditions"]
+        sofr = fc[max(k for k in fc if k <= "2026-11-27" and "secured_overnight_financing_rate" in fc[k])]
         credit = {m["name"]: m for m in st["axes"]["3. Credit & funding"]}
-        self.assertAlmostEqual(credit["SOFR - IORB"]["value"], (3.94 - 3.9) * 100)
+        self.assertLess(credit["SOFR - IORB"]["value"], 10)                 # the +13bp of 2026-11-30 is later
+        self.assertAlmostEqual(credit["SOFR - IORB"]["value"],
+                               (sofr["secured_overnight_financing_rate"] - 3.9) * 100)
 
     def test_no_ledger_falls_back_to_the_archive(self):
         st = mr.state(HIST, {}, date(2026, 10, 6))
@@ -406,7 +414,9 @@ class BaseRates(unittest.TestCase):
     def test_repo_audit_flags_msft_and_is_offline(self):
         with no_network():
             text, findings = base_rates.audit(as_of=date(2026, 11, 27))
-        self.assertIn("4.85%", text)
+        # The 10Y is the latest ledger row on or before the as-of date; rows recorded later for that date count
+        # (2026-12-01: a 2026-11-27 row of 4.94 arrived after this test was written with 4.85).
+        self.assertIn(f"{mr.latest_10y(date(2026, 11, 27))[0]:.2f}%", text)
         msft = " ".join(findings["MSFT"])
         self.assertIn("WARNING Expected", msft)
         self.assertIn("top-decile persistence", msft)
@@ -784,8 +794,10 @@ class DailyWatchIdempotent(unittest.TestCase):
         fv = d / "framework-v2"
         shutil.copytree(ROOT, fv, ignore=shutil.ignore_patterns("__pycache__", "*.pdf"))
         shutil.copytree(ROOT.parent / "data" / "history", d / "data" / "history")
-        prices = fv / "watchlist" / "prices" / "2026-11-27.csv"
-        files = [fv / "watchlist" / "daily" / "2026-11-27.md", fv / "watchlist" / "history.csv",
+        # The newest committed close and its report (2026-12-01: pinned to 2026-11-27, it broke as soon as
+        # master.csv moved on, although the run itself was idempotent).
+        prices = max((fv / "watchlist" / "prices").glob("*.csv"))
+        files = [fv / "watchlist" / "daily" / f"{prices.stem}.md", fv / "watchlist" / "history.csv",
                  fv / "watchlist" / "master.csv"]
         snap = [f.read_bytes() for f in files]
         for _ in range(2):
