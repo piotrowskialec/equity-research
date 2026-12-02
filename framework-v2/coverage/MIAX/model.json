@@ -1,14 +1,10 @@
 {
   "type": "growth",
   "ticker": "MIAX",
+  "name": "Miami International Holdings",
   "_sources": "coverage/MIAX/sources.md; scenarios are judgment. Asset managers / exchanges valued on FCF after stock pay (lessons-learned 2026-11-24).",
   "price": 37.75,
   "price_date": "2026-11-24",
-  "worst_drawdown_2y": -0.4801,
-  "drawdown_since": "2025-08-14",
-  "single_event": false,
-  "next_event_date": "2027-02-24",
-  "next_event_basis": "8-K last year 2026-02-25 + 1 year (estimate)",
   "shares_mn": 99.945378,
   "net_debt_mn": -697.33,
   "revenue0_mn": 1500.0,
@@ -47,7 +43,5 @@
       "multiple_y3": 22,
       "share_change": 0.0
     }
-  },
-  "listed_on": "2025-08-14",
-  "_drawdown_note": "Worst 2-year fall over all trading since listing, measured 2026-11-26 from MetricDuck (IEX) and Massive closes; key closes in prices.csv"
+  }
 }

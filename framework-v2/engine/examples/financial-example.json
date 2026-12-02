@@ -4,8 +4,6 @@
   "_note": "Made-up numbers to show the format. Replace every input with a sourced figure.",
   "price": 60.0,
   "price_date": "2026-11-24",
-  "worst_drawdown_2y": -0.5,
-  "drawdown_since": "2021-11-24",
   "tangible_book_per_share": 40.0,
   "payout_ratio": 0.35,
   "scenarios": {
@@ -37,7 +35,5 @@
       "price_to_book_y3": 2.1,
       "share_change": -0.03
     }
-  },
-  "single_event": false,
-  "next_event_date": "2027-02-20"
+  }
 }

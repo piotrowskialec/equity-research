@@ -19,45 +19,12 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m compileall -q desk backtests models tests
       - run: python -m unittest discover tests -v
-      - name: framework-v2 unit tests
+      - name: framework-v2 tests
         working-directory: framework-v2
         run: python -m unittest discover tests -v
-      # The validators below also run inside the unit tests in part; running them directly makes
-      # each failure name its own step (added 2026-11-28).
       - name: framework-v2 compile
         working-directory: framework-v2
-        run: python -m compileall -q engine tools tests
-      - name: coverage matches the engine
-        working-directory: framework-v2
-        run: python tools/check_coverage.py
-      - name: latest daily run is complete
-        working-directory: framework-v2
-        run: python tools/check_daily.py
-      - name: every report traces
-        working-directory: framework-v2
-        run: |
-          set -e
-          for d in coverage/*/; do python tools/check_report.py "${d%/}"; done
-      - name: calibration audit runs
-        working-directory: framework-v2
-        run: python tools/calibration_audit.py > /dev/null
-      # Read-only, offline tools added 2026-11-28: each must keep running on the committed files.
-      - name: macro regime and 155-year analogs run
-        working-directory: framework-v2
-        run: python tools/macro_regime.py > /dev/null
-      - name: base-rate audit runs
-        working-directory: framework-v2
-        run: python tools/base_rates.py > /dev/null
-      - name: asymmetry matrix runs
-        working-directory: framework-v2
-        run: python tools/discrepancy.py watchlist > /dev/null
-      - name: portfolio stress runs
-        working-directory: framework-v2
-        run: python tools/portfolio_stress.py > /dev/null
-      # Live activation (2026-11-28): the daily bars stay valid and the catalyst radar keeps running offline.
-      - name: catalyst radar runs
-        working-directory: framework-v2
-        run: python tools/catalyst_radar.py > /dev/null
-      - name: daily bars take the latest closes without a conflict
-        working-directory: framework-v2
-        run: python tools/update_bars.py
+        run: python -m compileall -q engine tools tests terminal.py
+      # The one measurement: every model runs, every fair value card matches its model, ledgers are CRLF.
+      - name: models, cards and ledgers are consistent
+        run: python framework-v2/terminal.py check --no-tests

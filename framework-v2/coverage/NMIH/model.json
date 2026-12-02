@@ -1,13 +1,9 @@
 {
   "type": "financial",
   "ticker": "NMIH",
+  "name": "NMI Holdings",
   "price": 39.46,
   "price_date": "2026-11-25",
-  "worst_drawdown_2y": -0.4182,
-  "drawdown_since": "2021-11-26",
-  "next_event_date": "2027-02-09",
-  "next_event_basis": "Q4 2026 results: the Tuesday one year after last year's Q4 8-K (filed Tuesday 2026-02-10); estimate until the company confirms",
-  "single_event": false,
   "tangible_book_per_share": 36.08,
   "payout_ratio": 0.0,
   "scenarios": {

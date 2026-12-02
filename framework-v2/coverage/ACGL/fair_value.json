@@ -1,0 +1,77 @@
+{
+  "ticker": "ACGL",
+  "name": "Arch Capital Group",
+  "type": "financial",
+  "price": 109.69,
+  "price_date": "2026-11-24",
+  "fair_value": {
+    "p10": 63.368,
+    "p25": 78.3784,
+    "p50": 96.169,
+    "mean": 93.6742,
+    "p75": 109.7342,
+    "p90": 119.1919,
+    "scenario_weighted": 93.6409
+  },
+  "p_undervalued": 0.2507,
+  "upside_to_median": -0.1233,
+  "verdict": "FAIRLY VALUED",
+  "correlation_check": {
+    "p_undervalued": {
+      "0": 0.1931,
+      "1": 0.2713
+    },
+    "verdict": {
+      "0": "OVERVALUED",
+      "1": "FAIRLY VALUED"
+    },
+    "verdict_holds": false
+  },
+  "cost_of_equity": 0.0993,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0493,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.0,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.2,
+      "value_y3": 74.7215,
+      "fair_value": 56.2467
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.25,
+      "value_y3": 117.055,
+      "fair_value": 88.1132
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.4,
+      "value_y3": 138.9902,
+      "fair_value": 104.625
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.15,
+      "value_y3": 163.9612,
+      "fair_value": 123.4219
+    }
+  ],
+  "drivers": {
+    "price_to_book_y3": 0.9299,
+    "roe_y1": 0.7691,
+    "roe_y3": 0.7173,
+    "share_change": -0.5392
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}

@@ -1,13 +1,10 @@
-"""Render a company report to PDF (US Letter, page numbers, "not advice" footer).
+"""Render a fair value card (or any markdown page) to PDF: US Letter, page numbers, "not advice" footer.
 
-    python3 tools/report_pdf.py coverage/<TICKER> [report.md]
+    python3 tools/report_pdf.py <TICKER | coverage/<TICKER> | path/to/page.md>
 
-Writes <report>.pdf next to the report (default: the folder's latest report). Needs the Python
-`markdown` package and Node with Playwright and its Chromium (preinstalled in the cloud sessions).
-The PDF is a rendering only: check the markdown with tools/check_report.py first; edit the markdown,
-never the PDF. Added 2026-11-26: the first NMIH PDF was made with a one-off script outside the repo,
-so nobody could rebuild it, and a list run into its paragraph because this markdown dialect needs a
-blank line before a list.
+A ticker or folder renders coverage/<T>/fair_value.md. Writes <page>.pdf next to it. Needs the Python `markdown`
+package and Node with Playwright and its Chromium (preinstalled in the cloud sessions). Edit the markdown (or re-run
+`python3 terminal.py value <T>`), never the PDF.
 """
 import pathlib
 import re
@@ -16,6 +13,10 @@ import sys
 import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+
+from _paths import TargetError, rel, resolve_target  # noqa: E402
+
 ITEM = re.compile(r"\s*(?:[-*]|\d+\.)\s")
 
 CSS = """
@@ -51,13 +52,15 @@ PRINT_JS = r"""const { chromium } = require('playwright');
 
 def to_html(md_text):
     """Markdown -> standalone HTML. Inserts the blank line python-markdown needs before a list and
-    widens 2-space nested items to 4 (GitHub renders both without it)."""
+    widens 2- and 3-space nested items to 4 (GitHub renders both without it)."""
     import markdown  # noqa: PLC0415 - optional dependency, only for PDFs
     fixed = []
     for ln in md_text.splitlines():
         if ITEM.match(ln) and fixed and fixed[-1].strip() and not ITEM.match(fixed[-1]) and not fixed[-1].startswith("|"):
             fixed.append("")
-        fixed.append(re.sub(r"^  (?=[-*] )", "    ", ln))
+        # 2- or 3-space nested items (a bullet under "1. ") become 4 spaces; python-markdown needs 4 (fixed
+        # 2026-12-02: the SBC report's numbered audit list ran its sub-bullets into the paragraph)
+        fixed.append(re.sub(r"^ {2,3}(?=[-*] )", "    ", ln))
     md = "\n".join(fixed)
     body = markdown.markdown(md, extensions=["tables", "sane_lists"])
     title = md.splitlines()[0].lstrip("# ").strip()
@@ -69,8 +72,8 @@ def render(report):
     report = pathlib.Path(report).resolve()
     html, title = to_html(report.read_text())
     m = re.match(r"(.+?) \((\w+)\)", title)
-    date = re.search(r"report-(\d{4}-\d{2}-\d{2})", report.name)
-    footer = f"{m.group(1)} ({m.group(2)}) · 3-year report · {date.group(1) if date else ''} · Research, not personal financial advice" if m else "Research, not personal financial advice"
+    footer = (f"{m.group(1)} ({m.group(2)}) · fair value vs price · Research, not personal financial advice" if m
+              else "Research, not personal financial advice")
     pdf = report.with_suffix(".pdf")
     with tempfile.TemporaryDirectory() as tmp:
         h, j = pathlib.Path(tmp) / "r.html", pathlib.Path(tmp) / "print.js"
@@ -81,11 +84,21 @@ def render(report):
 
 
 def cli(argv):
-    if len(argv) not in (2, 3):
+    if len(argv) != 2:
         sys.exit(__doc__)
-    folder = pathlib.Path(argv[1])
-    report = argv[2] if len(argv) == 3 else sorted(folder.glob("report-*.md"))[-1]
-    print("Wrote", render(report))
+    arg = pathlib.Path(argv[1])
+    if arg.suffix == ".md" and arg.is_file():
+        page = arg
+    else:
+        try:
+            page = resolve_target(argv[1]).folder / "fair_value.md"
+        except TargetError as e:
+            print(f"report_pdf: {e}")
+            return 2
+    if not page.exists():
+        print(f"report_pdf: {page} does not exist (run python3 terminal.py value <TICKER> first)")
+        return 2
+    print("Wrote", rel(render(page)))
     return 0
 
 

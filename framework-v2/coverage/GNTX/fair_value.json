@@ -1,0 +1,78 @@
+{
+  "ticker": "GNTX",
+  "name": "Gentex Corporation",
+  "type": "growth",
+  "price": 19.89,
+  "price_date": "2026-12-01",
+  "fair_value": {
+    "p10": 11.8613,
+    "p25": 15.8885,
+    "p50": 22.4156,
+    "mean": 23.1448,
+    "p75": 29.5917,
+    "p90": 35.9508,
+    "scenario_weighted": 23.7642
+  },
+  "p_undervalued": 0.5951,
+  "upside_to_median": 0.127,
+  "verdict": "FAIRLY VALUED",
+  "correlation_check": {
+    "p_undervalued": {
+      "0": 0.6148,
+      "1": 0.6334
+    },
+    "verdict": {
+      "0": "FAIRLY VALUED",
+      "1": "FAIRLY VALUED"
+    },
+    "verdict_holds": true
+  },
+  "cost_of_equity": 0.0993,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0493,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.0,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.25,
+      "value_y3": 13.4012,
+      "fair_value": 10.0877
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.25,
+      "value_y3": 26.9326,
+      "fair_value": 20.2735
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.35,
+      "value_y3": 38.0249,
+      "fair_value": 28.6233
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.15,
+      "value_y3": 54.5177,
+      "fair_value": 41.0382
+    }
+  ],
+  "drivers": {
+    "margin_y3": 0.874,
+    "multiple_y3": 0.8596,
+    "growth_y1": 0.7527,
+    "growth_y3": 0.7133,
+    "share_change": -0.6835
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}

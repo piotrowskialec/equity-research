@@ -1,15 +1,10 @@
 {
   "type": "financial",
   "ticker": "AX",
+  "name": "Axos Financial",
   "_note": "FIRST PASS 2026-11-25 (ranking only, not a full valuation-3y report). See sources.md.",
   "price": 87.1,
   "price_date": "2026-11-24",
-  "worst_drawdown_2y": -0.4625,
-  "drawdown_since": "2021-11-24",
-  "next_event_date": "2027-01-28",
-  "next_event_basis": "FQ2 2027 results: last year's FQ2 8-K filed 2026-01-29 + 1 year (estimate)",
-  "single_event": false,
-  "hold_reason": "First pass only (full report not built). Ethics searches done 2026-11-26: no regulator finding; private suits allege misleading UFB Direct rate advertising (pending)",
   "tangible_book_per_share": 53.53,
   "payout_ratio": 0.0,
   "scenarios": {

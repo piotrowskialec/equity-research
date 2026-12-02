@@ -1,0 +1,77 @@
+{
+  "ticker": "SLDE",
+  "name": "Slide Insurance",
+  "type": "financial",
+  "price": 25.09,
+  "price_date": "2026-11-24",
+  "fair_value": {
+    "p10": 11.1279,
+    "p25": 14.6534,
+    "p50": 20.7431,
+    "mean": 21.637,
+    "p75": 28.0492,
+    "p90": 33.5769,
+    "scenario_weighted": 21.6912
+  },
+  "p_undervalued": 0.3439,
+  "upside_to_median": -0.1733,
+  "verdict": "FAIRLY VALUED",
+  "correlation_check": {
+    "p_undervalued": {
+      "0": 0.2834,
+      "1": 0.374
+    },
+    "verdict": {
+      "0": "FAIRLY VALUED",
+      "1": "FAIRLY VALUED"
+    },
+    "verdict_holds": true
+  },
+  "cost_of_equity": 0.0993,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0493,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.0,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.25,
+      "value_y3": 13.4711,
+      "fair_value": 10.1404
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.25,
+      "value_y3": 22.7554,
+      "fair_value": 17.1292
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.35,
+      "value_y3": 35.622,
+      "fair_value": 26.8145
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.15,
+      "value_y3": 48.6101,
+      "fair_value": 36.5913
+    }
+  ],
+  "drivers": {
+    "price_to_book_y3": 0.924,
+    "roe_y1": 0.8027,
+    "roe_y3": 0.7351,
+    "share_change": -0.5714
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}

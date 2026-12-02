@@ -4,8 +4,6 @@
   "_note": "Made-up numbers to show the format. Replace every input with a sourced figure.",
   "price": 100.0,
   "price_date": "2026-11-24",
-  "worst_drawdown_2y": -0.5,
-  "drawdown_since": "2021-11-24",
   "shares_mn": 200,
   "net_debt_mn": -500,
   "revenue0_mn": 2000,
@@ -43,7 +41,5 @@
       "multiple_y3": 38,
       "share_change": 0.0
     }
-  },
-  "single_event": false,
-  "next_event_date": "2027-02-20"
+  }
 }

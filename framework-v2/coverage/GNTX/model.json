@@ -1,14 +1,10 @@
 {
   "type": "growth",
   "ticker": "GNTX",
-  "_sources": "coverage/GNTX/sources.md; scenarios are judgment (scenario build sheet written before the first run). Compounder valued on FCF after stock pay.",
-  "price": 19.87,
-  "price_date": "2026-11-27",
-  "worst_drawdown_2y": -0.4385,
-  "drawdown_since": "2021-11-26",
-  "single_event": false,
-  "next_event_date": "2027-01-29",
-  "next_event_basis": "FY2025 results 8-K 2026-01-30 + 52 weeks, the Friday one year after (estimate)",
+  "name": "Gentex Corporation",
+  "_sources": "coverage/GNTX/sources.md. Scenarios are judgment (build sheet written before the first run); compounder valued on FCF after stock pay; price is the 2026-12-01 close.",
+  "price": 19.89,
+  "price_date": "2026-12-01",
   "shares_mn": 205.342546,
   "net_debt_mn": -249.08,
   "revenue0_mn": 2618.85,
@@ -47,6 +43,5 @@
       "multiple_y3": 16,
       "share_change": -0.04
     }
-  },
-  "_drawdown_note": "Worst 2-year fall over 5 years, measured 2026-11-28 from MetricDuck (IEX) and Massive closes; key closes in prices.csv; tools/drawdown.py"
+  }
 }
