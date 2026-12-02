@@ -49,6 +49,18 @@ class Board(unittest.TestCase):
         self.assertIn("ZZZ", text)                                          # candidates still to value
         self.assertIn("⚑", text)                                            # SBC's open eligibility question
 
+    def test_a_verdict_that_rests_on_the_correlation_is_marked(self):
+        d = fixture(self)
+        day, rows, problems = terminal.board(root=d, cfg=CFG)
+        for s in rows:
+            s["correlation_check"] = dict(s["correlation_check"], verdict_holds=s["ticker"] != "GNTX")
+        text = terminal.render_board(day, rows, problems, CFG)
+        gntx = next(ln for ln in text.splitlines() if "(GNTX)" in ln)
+        sbc = next(ln for ln in text.splitlines() if "(SBC)" in ln)
+        self.assertTrue(gntx.rstrip(" |").endswith("*") and not sbc.rstrip(" |").endswith("*"))
+        self.assertIn("The verdict changes if the scenario inputs move independently or fully together", text)
+        self.assertIn(": GNTX.", text)
+
     def test_history_is_crlf_and_a_rerun_changes_nothing(self):
         d = fixture(self)
         for i in range(2):

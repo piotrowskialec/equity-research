@@ -15,12 +15,14 @@
 | 9 | Slide Insurance (SLDE) | $24.30 | $20.81 | $11.14–$33.72 | -14.4% | 37% | FAIRLY VALUED |
 | 10 | Axos Financial (AX) | $86.17 | $75.71 | $38.70–$110.53 | -12.1% | 34% | FAIRLY VALUED |
 | 11 | Arch Capital Group (ACGL) | $105.62 | $96.50 | $63.41–$119.69 | -8.6% | 33% | FAIRLY VALUED |
-| 12 | T. Rowe Price (TROW) | $104.77 | $84.30 | $38.85–$118.80 | -19.5% | 25% | OVERVALUED |
-| 13 | SBC Medical Group Holdings (SBC) ⚑ | $5.95 | $3.47 | $1.35–$7.27 | -41.7% | 20% | OVERVALUED |
+| 12 | T. Rowe Price (TROW) | $104.77 | $84.30 | $38.85–$118.80 | -19.5% | 25% | OVERVALUED* |
+| 13 | SBC Medical Group Holdings (SBC) ⚑ | $5.95 | $3.47 | $1.35–$7.27 | -41.7% | 20% | OVERVALUED* |
 | 14 | Microsoft (MSFT) | $475.46 | $238.23 | $156.19–$421.46 | -49.9% | 3% | OVERVALUED |
 
 0 UNDERVALUED, 11 FAIRLY VALUED, 3 OVERVALUED.
 
-⚑ Open eligibility question (ethics): SBC: Ethics question for the user: from February 2023 to November 2025 SBC made unsecured 3-month-to-5-year installment loans to patients of the related-party clinics (run-off book $6.29M at 2026-09-30, no new loans since November 2025). Does this fall under the predatory-lending / buy-now-pay-later exclusion (lessons rule 57)?
+\* The verdict changes if the scenario inputs move independently or fully together (input correlation 0 or 1 instead of 0.6): TROW, SBC. See each card.
+
+⚑ Open eligibility question (ethics): SBC: Ethics question for the user (rule 57: buy-now-pay-later lenders are excluded): from February 2023 to November 2025 SBC's 75%-owned Medical Payment Co., Ltd. lent patients of the related-party clinics the price of their treatment (unsecured, interest-bearing, 3 months to 5 years; $14M-$21M financed a year; run-off book $6.29M at 2026-09-30, no new loans since). The rate is not disclosed: implied yield about 6-9% a year, credit-loss provisions about 1-3% of the book, interest income at most 0.7% of revenue, no regulator finding found (sources.md, 2026-12-02). Exclude, or clear with re-open triggers?
 
 Not valued yet (28 candidates in `watchlist/master.csv`): ADSK, DECK, DHR, DUOL, EIKN, FICO, GRBK, HST, JANX, JKHY, KLIC, KRT, KURA, MLI, NFLX, NVDA, O, OSPN, PCTY, QNST, SPG, SSD, STC, TIPT, VEEV, WVE, XZO, ZION.

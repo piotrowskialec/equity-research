@@ -63,7 +63,7 @@ Every model adds the dividends paid over the 3 years.
 ```
 python3 terminal.py value <TICKER> [--pdf]
 ```
-The card gives the median fair value and its 80% range, the chance the stock is worth more than its price, the upside, the scenario table, and which inputs move fair value most. **UNDERVALUED** needs at least 75% of the 10,000 simulated fair values above the price (`config/framework.yaml` `verdict`). If one input dominates the drivers table, check its source first: that is where the answer is most fragile.
+The card gives the median fair value and its 80% range, the chance the stock is worth more than its price, the upside, the scenario table, and which inputs move fair value most. **UNDERVALUED** needs at least 75% of the 10,000 simulated fair values above the price (`config/framework.yaml` `verdict`). If one input dominates the drivers table, check its source first: that is where the answer is most fragile. The card also gives the chance at input correlation 0 and 1: if the verdict changes there, say that it rests on the correlation judgment and name the inputs (from the drivers table) and adjustments that would move it.
 
 ## 6. Finish
 Set the company's `watchlist/master.csv` row to `VALUED` with `research` = `coverage/<T>/fair_value.md` and the next re-value date in `next_step` (`python3 tools/csvrow.py watchlist/master.csv --set <T> status=VALUED research=coverage/<T>/fair_value.md next_step='...'`; the file is CRLF). `python3 terminal.py check` (models, cards, master statuses, ledgers, tests) must pass, then commit the model, sources and card together. Tell the user: the verdict, price vs median fair value, the chance it is undervalued, the top driver and the weakest input.

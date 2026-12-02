@@ -23,7 +23,9 @@ MONTE CARLO (every company, the same way; seed 42, 10,000 paths)
 
 THE ANSWER
     Fair value percentiles, the chance the stock is worth more than its price P(FV > price), the upside to the median
-    fair value, which inputs move fair value most, and one verdict:
+    fair value, which inputs move fair value most, the same chance with the inputs moving independently (correlation 0)
+    and fully together (1) so the card shows whether the verdict rests on the correlation judgment (added 2026-12-02),
+    and one verdict:
         UNDERVALUED     P(FV > price) >= verdict.undervalued_probability
         OVERVALUED      P(FV > price) <= verdict.overvalued_probability
         FAIRLY VALUED   in between
@@ -125,8 +127,16 @@ def simulate(c, cfg=None, n=None, seed=None):
     n = n or mc["paths"]
     seed = mc["seed"] if seed is None else seed
     rho = c.get("input_correlation", mc["input_correlation"])
+    fv, drivers, draws, reserves = _fair_values(c, cfg, n, seed, rho)
+    check = None
+    if c["type"] != "biotech":                       # same seed and shocks, inputs independent (0) and in lockstep (1)
+        check = {str(r): float(np.mean(_fair_values(c, cfg, n, seed, r)[0] > c["price"])) for r in (0, 1)}
+    return summary(c, cfg, fv, drivers, draws, reserves, n, seed, rho, check)
+
+
+def _fair_values(c, cfg, n, seed, rho):
+    """(fair values, input names, input draws, contingent draws or None) for one input correlation."""
     rng = np.random.default_rng(seed)
-    price = c["price"]
     base = {k: v for k, v in c.items() if k != "scenarios"}
     fx_vol = c.get("fx_vol", 0.0)
     drivers, draws = [], {}
@@ -160,21 +170,25 @@ def simulate(c, cfg=None, n=None, seed=None):
         reserves = np.zeros(n)
     fv = np.array([fair_value(c, cfg, v3, p3, sh, float(fx[i]), float(reserves[i]))
                    for i, (v3, p3, sh) in enumerate(v3s)])
-    return summary(c, cfg, fv, drivers, draws, reserves if cont else None, n, seed, rho)
+    return fv, drivers, draws, reserves if cont else None
 
 
 def _rank(a):
     return np.argsort(np.argsort(a, kind="stable"), kind="stable").astype(float)
 
 
-def summary(c, cfg, fv, drivers, draws, reserves, n, seed, rho):
+def verdict_for(p_under, cfg):
+    v = cfg["verdict"]
+    return ("UNDERVALUED" if p_under >= v["undervalued_probability"] else
+            "OVERVALUED" if p_under <= v["overvalued_probability"] else "FAIRLY VALUED")
+
+
+def summary(c, cfg, fv, drivers, draws, reserves, n, seed, rho, check=None):
     price = c["price"]
     ke, parts = cost_of_equity(c, cfg)
     q = np.percentile(fv, [10, 25, 50, 75, 90])
     p_under = float(np.mean(fv > price))
-    vcfg = cfg["verdict"]
-    verdict = ("UNDERVALUED" if p_under >= vcfg["undervalued_probability"] else
-               "OVERVALUED" if p_under <= vcfg["overvalued_probability"] else "FAIRLY VALUED")
+    verdict = verdict_for(p_under, cfg)
     sens = {k: float(np.corrcoef(_rank(draws[k]), _rank(fv))[0, 1]) if np.ptp(draws[k]) > 0 else 0.0
             for k in drivers}
     if reserves is not None:
@@ -190,6 +204,9 @@ def summary(c, cfg, fv, drivers, draws, reserves, n, seed, rho):
         "p_undervalued": p_under,
         "upside_to_median": float(q[2]) / price - 1,
         "verdict": verdict,
+        "correlation_check": None if check is None else {
+            "p_undervalued": check, "verdict": {r: verdict_for(p, cfg) for r, p in check.items()},
+            "verdict_holds": all(verdict_for(p, cfg) == verdict for p in check.values())},
         "cost_of_equity": ke, "cost_of_equity_parts": parts,
         "adjustments_per_share": adjustments_per_share(c),
         "scenarios": table,
@@ -220,6 +237,19 @@ def _r(o, nd=4):
     return o
 
 
+def _check_line(s):
+    """The correlation check as one card line (none for biotech)."""
+    k = s.get("correlation_check")
+    if not k:
+        return []
+    p, v = k["p_undervalued"], k["verdict"]
+    tail = ("the verdict holds" if k["verdict_holds"] else
+            "the verdict rests on the correlation judgment (" + ", ".join(
+                f"{v[r]} at {r}" for r in ("0", "1") if v[r] != s["verdict"]) + ")")
+    return [f"- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): "
+            f"{p['0']:.0%} / {p['1']:.0%}: {tail}"]
+
+
 def card(s, c=None):
     """The fair value card (markdown) for one company: generated, never typed by hand."""
     f, pct = s["fair_value"], lambda x: f"{x * 100:+.1f}%"
@@ -230,6 +260,7 @@ def card(s, c=None):
          f"{s['monte_carlo']['paths']:,} simulations; 80% range ${f['p10']:.2f} to ${f['p90']:.2f}).", "",
          f"- Chance the stock is worth more than its price: **{s['p_undervalued']:.0%}**",
          f"- Upside to the median fair value: **{pct(s['upside_to_median'])}**",
+         *_check_line(s),
          f"- Scenario-weighted fair value: ${f['scenario_weighted']:.2f}", ""]
     if s.get("hold_reason"):
         L += [f"**Open eligibility question:** {s['hold_reason']}", ""]
@@ -247,8 +278,9 @@ def card(s, c=None):
              if s["adjustments_per_share"] else "") + ".",
           f"- Cost of equity {s['cost_of_equity']:.2%} = risk-free {ke['risk_free_rate']:.2%} + beta {ke['beta']:.2f} × "
           f"equity risk premium {ke['equity_risk_premium']:.2%}{prem}.",
-          f"- Monte Carlo: {s['monte_carlo']['paths']:,} paths, seed {s['monte_carlo']['seed']}, inputs drawn along the "
-          f"scenario ladder with correlation {s['monte_carlo']['input_correlation']:.2f}"
+          f"- Monte Carlo: {s['monte_carlo']['paths']:,} paths, seed {s['monte_carlo']['seed']}, "
+          + ("drug outcomes sampled by their chances" if s["type"] == "biotech" else
+             f"inputs drawn along the scenario ladder with correlation {s['monte_carlo']['input_correlation']:.2f}")
           + (f"; shocks: {', '.join(s['monte_carlo']['shocks'])}" if s["monte_carlo"]["shocks"] else "") + "."]
     if c is not None:
         for a in c.get("adjustments") or []:

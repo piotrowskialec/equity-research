@@ -138,5 +138,35 @@ class MonteCarlo(unittest.TestCase):
             self.assertIn(want, text)
 
 
+class CorrelationCheck(unittest.TestCase):
+    """Every card shows the chance at input correlation 0 and 1 (same seed and shocks), and whether the verdict holds."""
+
+    def test_the_ends_equal_a_run_at_that_correlation(self):
+        for rho in (0, 1):
+            with self.subTest(rho=rho):
+                s = value.simulate(dict(TWO, input_correlation=rho), CFG, n=2000)
+                self.assertEqual(s["correlation_check"]["p_undervalued"][str(rho)], s["p_undervalued"])
+
+    def test_the_verdict_holds_only_when_both_ends_agree(self):
+        far = value.simulate(dict(TWO, price=1.0), CFG, n=1000)          # far below every fair value
+        self.assertTrue(far["correlation_check"]["verdict_holds"])
+        self.assertIn("the verdict holds", value.card(far, TWO))
+        # find a price where the ends disagree: the chance at correlation 1 vs 0 differs in the tails
+        s = value.simulate(TWO, CFG, n=2000)
+        lo, hi = s["fair_value"]["p10"], s["fair_value"]["p90"]
+        prices = np.linspace(lo, hi, 25)
+        shaky = [p for p in prices if not value.simulate(dict(TWO, price=float(p)), CFG, n=2000)
+                 ["correlation_check"]["verdict_holds"]]
+        self.assertTrue(shaky, "some price inside the range should make the verdict rest on the correlation")
+        t = value.simulate(dict(TWO, price=float(shaky[0])), CFG, n=2000)
+        self.assertIn("rests on the correlation judgment", value.card(t, TWO))
+
+    def test_biotech_has_no_correlation_check(self):
+        c = json.loads((EXAMPLES / "biotech-example.json").read_text())
+        s = value.simulate(c, CFG, n=500)
+        self.assertIsNone(s["correlation_check"])
+        self.assertNotIn("correlation 0", value.card(s, c))
+
+
 if __name__ == "__main__":
     unittest.main()

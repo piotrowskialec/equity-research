@@ -102,11 +102,16 @@ def render_board(day, rows, problems, cfg, master=None):
     for i, s in enumerate(rows, 1):
         f = s["fair_value"]
         flag = " ⚑" if s.get("hold_reason") else ""
+        shaky = "*" if s.get("correlation_check") and not s["correlation_check"]["verdict_holds"] else ""
         L.append(f"| {i} | {s['name']} ({s['ticker']}){flag} | ${s['price']:.2f} | ${f['p50']:.2f} | "
                  f"${f['p10']:.2f}–${f['p90']:.2f} | {s['upside_to_median'] * 100:+.1f}% | {s['p_undervalued']:.0%} | "
-                 f"{s['verdict']} |")
+                 f"{s['verdict']}{shaky} |")
     counts = {k: sum(1 for s in rows if s["verdict"] == k) for k in ("UNDERVALUED", "FAIRLY VALUED", "OVERVALUED")}
     L += ["", ", ".join(f"{n} {k}" for k, n in counts.items()) + "."]
+    shaky = [s["ticker"] for s in rows if s.get("correlation_check") and not s["correlation_check"]["verdict_holds"]]
+    if shaky:
+        L += ["", "\\* The verdict changes if the scenario inputs move independently or fully together (input correlation 0 "
+              "or 1 instead of " + f"{cfg['monte_carlo']['input_correlation']}): " + ", ".join(shaky) + ". See each card."]
     held = [s for s in rows if s.get("hold_reason")]
     if held:
         L += ["", "⚑ Open eligibility question (ethics): " + "; ".join(f"{s['ticker']}: {s['hold_reason']}" for s in held)]

@@ -4,9 +4,10 @@
 
 - Chance the stock is worth more than its price: **20%**
 - Upside to the median fair value: **-41.9%**
+- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 9% / 27%: the verdict rests on the correlation judgment (FAIRLY VALUED at 1)
 - Scenario-weighted fair value: $4.17
 
-**Open eligibility question:** Ethics question for the user: from February 2023 to November 2025 SBC made unsecured 3-month-to-5-year installment loans to patients of the related-party clinics (run-off book $6.29M at 2026-09-30, no new loans since November 2025). Does this fall under the predatory-lending / buy-now-pay-later exclusion (lessons rule 57)?
+**Open eligibility question:** Ethics question for the user (rule 57: buy-now-pay-later lenders are excluded): from February 2023 to November 2025 SBC's 75%-owned Medical Payment Co., Ltd. lent patients of the related-party clinics the price of their treatment (unsecured, interest-bearing, 3 months to 5 years; $14M-$21M financed a year; run-off book $6.29M at 2026-09-30, no new loans since). The rate is not disclosed: implied yield about 6-9% a year, credit-loss provisions about 1-3% of the book, interest income at most 0.7% of revenue, no regulator finding found (sources.md, 2026-12-02). Exclude, or clear with re-open triggers?
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|

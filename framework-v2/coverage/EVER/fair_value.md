@@ -4,6 +4,7 @@
 
 - Chance the stock is worth more than its price: **39%**
 - Upside to the median fair value: **-15.7%**
+- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 28% / 44%: the verdict holds
 - Scenario-weighted fair value: $26.55
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |

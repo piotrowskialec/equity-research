@@ -311,3 +311,67 @@ None to the scenarios. 2026-12-02: `historical_trough`, `fmv_config`, `mc_config
 
 ### v3 (2026-12-02): fair value vs price
 The system now has one measurement (user brief, 2026-12-02): fair value today = the model's 3-year value per share ÷ (1 + cost of equity)³ + adjustments, with one Monte Carlo (`engine/value.py`). The v2.1 blocks (`historical_trough`, `fmv_config`, `mc_config`) were removed from `model.json`; the judgment inputs above moved, unchanged, into v3 fields: `beta` 1.0, `premiums.governance` 0.025 (cost of equity 4.93% + 1.0 × 5.0% + 2.5% = 12.43%; small-cap premium still MISSING), `adjustments` −$80.97M (40% haircut on cash and time deposits, 202.428275 × 0.40), `contingent` $5M median / $25M 95th percentile (modelled stress range, not a filed figure), `warrants` 12.134375M at $11.50 and `fx_vol` 0.0897. No scenario input changed. Result at $5.97 (2026-11-30): median fair value $3.47, 80% range $1.35–$7.27, 20% chance worth more than the price, **OVERVALUED** (`fair_value.md`). The ethics question (`hold_reason`) is still open.
+
+## Ethics review (2026-12-02, user request: "look into SBC's ethics")
+Research only. The decision on the loan book is the user's (rule 24); the evidence and my reading are below.
+
+### The patient-loan book, from the filings
+| Item | Value | Source |
+|---|---|---|
+| Who lent | **Medical Payment Co., Ltd.** (Japan, incorporated 2022-06-30, 75% owned, principal activity "Loan services") | 10-K FY2025 Note 1, subsidiaries table ([0001193125-26-127557](https://www.sec.gov/Archives/edgar/data/1930313/000119312526127557/sbc-20251231.htm)) |
+| What | From February 2023, loans "to finance an End Customer's purchase" at the related-party clinics; unsecured, interest-bearing, 3 months to 5 years at the customer's choice, monthly installments; issuance fees or discounts amortized into interest income. To January 2025 SBC settled each purchase with an interest-free promissory note to the clinic; from January 2025 in cash the next month. "The loan services were suspended in November 2025"; **no reason given** | 10-K FY2025 Note 2(k); 10-Q Q3 2026 Note 2(f) |
+| Purchases financed | $15,396,709 (2023, from February), $20,524,499 (2024), $14,219,401 (2025; the Q3 2025 10-Q shows $14,362,902 for nine months, so the two filings differ slightly) | XBRL `IssuanceOfPromissoryNotesToRelatedPartiesInConnectionWithLoanServicesProvided` (FY2024 10-K) and `PayablesToRelatedPartiesInConnectionWithLoanServicesProvided` (FY2025 10-K, Q3 2026 10-Q) |
+| Book, net of allowance (current + non-current) | $14,928,778 (2023-12-31), $22,715,387 (2024-09-30), $15,406,088 (2024-12-31), $13,429,607 (2025-03-31), $16,487,259 (2025-06-30), $13,530,976 (2025-12-31), $6,291,820 (2026-09-30) | XBRL `ContractWithCustomerReceivableAfterAllowanceForCreditLossCurrent` / `...Noncurrent`, each period's 10-Q / 10-K |
+| Interest income (in revenue) | $1,075,094 (2024), $1,212,626 (2025), $638,221 (9M 2026) = 0.52%, 0.70% and 0.42% of revenue ($205.42M, $173.61M, $150.83M) | 10-K FY2025 Note 2(k); 10-Q Q3 2026 Note 2(f); revenue table above |
+| Credit-loss provision | $169,968 (2024), $375,963 (2025), a $22,236 reversal (9M 2026) | same notes |
+| Rate charged to patients (APR) | **MISSING**: not in any filing (MetricDuck `search_sec_filings`, 2023-2026) and not on a public web page found (searches below) | — |
+| Licence | **MISSING**: whether Medical Payment Co., Ltd. was registered as a money lender (Money Lending Business Act) or a credit-purchase intermediary (Installment Sales Act). The FSA and METI registries are form searches this session cannot run; web searches for the company name found no record either way, so this is a gap, not evidence of no licence | searches below |
+
+**Estimates from the filed figures (my arithmetic, not disclosed figures):**
+- **Implied yield** = interest income ÷ average book (net of allowance): 2024 **7.1%** (average of the two year-ends, $15,167,433) or 6.1% (adding 2024-09-30, $17,683,418); 2025 **8.2%** (four quarter-ends, $14,713,482); 9M 2026 annualized ($638,221 × 365/272 = $856,436) **8.6%** (average $9,911,398). Range **about 6-9% a year**. This is SBC's net yield after amortized issuance costs; the patients' APR could be somewhat higher by those costs (size not disclosed).
+- **Credit-loss provisions** ÷ average book: about **1.0-1.1%** (2024) and **2.6%** (2025), with a reversal in 2026.
+- **Legal ceiling for comparison:** Japan's Interest Rate Restriction Act (Art. 1) voids interest above 20% a year on principal under ¥100,000, 18% from ¥100,000 to under ¥1M and 15% from ¥1M ([Japanese Law Translation, MOJ](https://www.japaneselawtranslation.go.jp/en/laws/view/4046/ja)).
+
+### Searches (2026-12-02; one per regulator or question, rule 41)
+| Where (search words) | Finding |
+|---|---|
+| SEC filings, SBC only: `"loan services" suspended`; `"Money Lending Business Act" OR "money lending business" OR "Installment Sales Act"`; `"Medical Payment"` (MetricDuck, 2023-2026) | The notes above; no licence, rate or reason for the suspension in any filing |
+| Web: `湘南美容クリニック 医療ローン 金利 実質年率`; `湘南美容クリニック 自社ローン OR SBCローン OR 湘南ローン 金利`; `s-b-c.net お支払い方法 医療ローン` | No page states the clinics' own loan rate; results were other clinics' credit-company loans |
+| Web: `"メディカルペイメント株式会社" 貸金業 登録`; `登録個別信用購入あっせん業者一覧 経済産業省 メディカルペイメント`; `"メディカルペイメント" SBC 相川 OR 湘南` | No registry record or company page found (see Licence above) |
+| Web: `湘南美容クリニック ローン 停止 2025年11月` | Nothing on why lending stopped; results were the 2026-11 data breach |
+| Japan Consumer Affairs Agency: `消費者庁 措置命令 美容クリニック 2026年11月` | No order against a cosmetic clinic in November 2026 (the 2026-11-17 order was against UNI SOUND, a buy-back business: [caa.go.jp](https://www.caa.go.jp/notice/entry/048138/)) |
+| Personal Information Protection Commission: `個人情報保護委員会 湘南美容クリニック 不正アクセス 2026` | No published PPC action on the 2026-11-16 breach. Press: passwords in the breached system were stored unencrypted ([TechnoEdge, 2026-11-19](https://www.techno-edge.net/article/2026/11/19/5773.html)); 1,624,000 people's basic data (8-K of 2026-11-19, above). A security failing, not a deceptive-practice finding (rule 42) |
+| National Consumer Affairs Center: `国民生活センター 美容医療 ローン 契約 トラブル 2026` | Industry-wide warnings, no clinic named in the summaries read: same-day contracts on 3-year installment plans after cheap hair-removal ads ([2026-01-20](https://www.kokusen.go.jp/news/data/n-20260120_1.html); [2026-07-16, No. 233](https://www.kokusen.go.jp/mimamori/kmj_mailmag/kmj-support233.html)); 10,744 cosmetic-medicine consultations in FY2024 (figure from the search summary; the page it came from was not confirmed). Search summaries; the pages were not read in full |
+| Web, English: `SBC Medical Group "loan" patients Shonan Beauty Clinic financing short seller OR investigation` | No short-seller report, regulatory probe or patient-loan complaint found |
+
+### Reading (judgment, for the user's decision)
+- **Against the exclusion:** SBC is not a lender by business (interest income at most 0.7% of revenue); the implied yield (about 6-9%) sits well under Japan's 15-20% legal ceilings; credit-loss provisions of about 1-3% do not look like lending to people who cannot repay; the program stopped in November 2025 and is running off; no regulator finding was found.
+- **For caution:** this was point-of-sale credit for elective cosmetic treatment, sold by clinics the CEO's family controls (whose sales drive SBC's fees), in a sector where Japan's consumer centre warns about same-day contracts paid over years; the APR, fees, licence and reason for stopping are all undisclosed.
+- **Options:** (a) clear the hold, re-opening it if lending restarts, if a regulator or court finds against the clinics' sales or credit practices, or if a patient APR above the legal ceiling comes to light; (b) exclude SBC as a precaution.
+- **No practical effect today:** at $5.95 the card is OVERVALUED (20% chance worth more than the price); the stock would have to fall to about $2.08 to be UNDERVALUED.
+- **Other ethics points, not exclusion triggers under the current rules** (already priced through the 2.5% governance premium and the 40% cash haircut): 81.7% founder control; related-party deals (resort sold to the CEO for ¥1 with ¥826M of loans deemed settled, aircraft price raised after the sale, Waqoo shares bought from the CEO); material weaknesses not remediated; FY2024 misappropriation at a subsidiary; the breach above.
+
+## Monte Carlo audit (2026-12-02, user request)
+Scripts run from the scratchpad on the engine's own functions (`engine/value.py`), price $5.95 (2026-12-01 close); not part of the repo.
+- **Convergence:** 30 seeds × 10,000 paths: median fair value $3.51 average, standard deviation $0.04 (range $3.43-$3.59); P(fair value > price) 20.7% average, standard deviation 0.5 points (19.8%-21.8%). 200,000 paths: median $3.50, P 20.6%. Seed noise does not move the verdict.
+- **The ladder is unbiased:** with correlation 1, no FX shock and no warrants, the simulated mean ($4.15) is within 1% of the scenario-weighted fair value ($4.19). The published mean ($3.93) is lower mainly because correlation 0.6 makes "everything goes right at once" rarer than the Strong scenario implies.
+- **Sensitivity (one change at a time; P = chance worth more than $5.95):**
+
+| Change | Median | P | Verdict |
+|---|---|---|---|
+| Card as published (correlation 0.6, Ke 12.43%, 40% cash haircut) | $3.47 | 20% | OVERVALUED |
+| Input correlation 0 / 0.3 / 0.8 / 1.0 | $3.33 / $3.35 / $3.58 / $3.72 | 9% / 14% / 24% / 27% | OVERVALUED except FAIRLY VALUED at 1.0 |
+| No governance premium (Ke 9.93%) | $3.77 | 24% | OVERVALUED |
+| Small-cap premium +2pp (Ke 14.43%) | $3.25 | 17% | OVERVALUED |
+| Measured beta 0.57 (Ke 10.28%) | $3.73 | 24% | OVERVALUED |
+| Cash haircut 0% / 100% | $4.26 / $2.29 | 28% / 11% | FAIRLY VALUED / OVERVALUED |
+| No FX shock / no contingent cost / no warrants | $3.49 / $3.56 / $3.47 | 20% / 21% / 20% | OVERVALUED |
+| Contingent cost ×3 (median $15M, P95 $75M) | $3.32 | 19% | OVERVALUED |
+| 10pp of chance Bad → Expected / Bad → Strong / Expected → Bad | $4.07 / $4.30 / $2.89 | 24% / 29% / 16% | OVERVALUED / FAIRLY VALUED / OVERVALUED |
+| Year-3 multiples +2 turns in every scenario | $4.09 | 28% | FAIRLY VALUED |
+| All of: no haircut, no governance premium, correlation 1 | $4.83 | 38% | FAIRLY VALUED |
+| ... and multiples +2 turns | $5.52 | 46% | FAIRLY VALUED |
+| ... and 10pp Bad → Strong | $6.58 | 56% | FAIRLY VALUED |
+
+- **Reading:** the price sits above the median fair value in every single change tested, and the chance of being undervalued never passes 50% unless four favourable judgments are stacked. "Priced above most of its fair value range" is robust; "OVERVALUED" rather than "FAIRLY VALUED" is a boundary call (P 20% vs the 25% line), and it rests on the correlation, the cash haircut and the scenario chances. Verdict prices on the published card: UNDERVALUED at or below $2.08, OVERVALUED above $5.44.
+- **Change made:** every card now shows the chance at input correlation 0 and 1 and says whether the verdict holds; the board marks verdicts that do not with \*. Across the 14 companies at the 2026-12-01 closes only SBC and TROW change (both FAIRLY VALUED at correlation 1).

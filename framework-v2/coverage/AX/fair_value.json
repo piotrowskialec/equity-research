@@ -16,6 +16,17 @@
   "p_undervalued": 0.329,
   "upside_to_median": -0.1309,
   "verdict": "FAIRLY VALUED",
+  "correlation_check": {
+    "p_undervalued": {
+      "0": 0.2772,
+      "1": 0.3613
+    },
+    "verdict": {
+      "0": "FAIRLY VALUED",
+      "1": "FAIRLY VALUED"
+    },
+    "verdict_holds": true
+  },
   "cost_of_equity": 0.0993,
   "cost_of_equity_parts": {
     "risk_free_rate": 0.0493,
