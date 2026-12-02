@@ -1,14 +1,10 @@
 {
   "type": "financial",
   "ticker": "AII",
+  "name": "American Integrity Insurance",
   "_sources": "coverage/AII/sources.md; scenarios are judgment",
   "price": 29.79,
   "price_date": "2026-11-24",
-  "worst_drawdown_2y": -0.3753,
-  "drawdown_since": "2025-05-08",
-  "single_event": true,
-  "next_event_date": "2027-02-24",
-  "next_event_basis": "IR calendar last year 2026-02-25 + 1 year (estimate)",
   "tangible_book_per_share": 19.9775,
   "payout_ratio": 0.19,
   "scenarios": {
@@ -40,7 +36,5 @@
       "price_to_book_y3": 1.9,
       "share_change": 0.0
     }
-  },
-  "listed_on": "2025-05-08",
-  "_drawdown_note": "Worst 2-year fall over all trading since listing, measured 2026-11-26 from MetricDuck (IEX) and Massive closes; key closes in prices.csv"
+  }
 }

@@ -1,0 +1,73 @@
+{
+  "ticker": "SBC",
+  "name": "SBC Medical Group Holdings",
+  "type": "growth",
+  "price": 5.97,
+  "price_date": "2026-11-30",
+  "fair_value": {
+    "p10": 1.3516,
+    "p25": 2.0788,
+    "p50": 3.4691,
+    "mean": 3.9323,
+    "p75": 5.4363,
+    "p90": 7.2678,
+    "scenario_weighted": 4.1723
+  },
+  "p_undervalued": 0.2006,
+  "upside_to_median": -0.4189,
+  "verdict": "OVERVALUED",
+  "cost_of_equity": 0.1243,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0493,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05,
+    "premium_governance": 0.025
+  },
+  "adjustments_per_share": -0.7894,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.25,
+      "value_y3": 2.7714,
+      "fair_value": 1.1119
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.2,
+      "value_y3": 4.9771,
+      "fair_value": 2.664
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.4,
+      "value_y3": 8.6846,
+      "fair_value": 5.2727
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.15,
+      "value_y3": 13.2496,
+      "fair_value": 8.3493
+    }
+  ],
+  "drivers": {
+    "margin_y3": 0.8228,
+    "multiple_y3": 0.7982,
+    "growth_y1": 0.7532,
+    "growth_y3": 0.6769,
+    "share_change": -0.6141,
+    "contingent cost": -0.0367
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": [
+      "fx",
+      "contingent",
+      "warrants"
+    ]
+  },
+  "warnings": [],
+  "hold_reason": "Ethics question for the user: from February 2023 to November 2025 SBC made unsecured 3-month-to-5-year installment loans to patients of the related-party clinics (run-off book $6.29M at 2026-09-30, no new loans since November 2025). Does this fall under the predatory-lending / buy-now-pay-later exclusion (lessons rule 57)?"
+}

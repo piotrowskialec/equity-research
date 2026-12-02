@@ -1,0 +1,66 @@
+{
+  "ticker": "AII",
+  "name": "American Integrity Insurance",
+  "type": "financial",
+  "price": 29.79,
+  "price_date": "2026-11-24",
+  "fair_value": {
+    "p10": 15.0767,
+    "p25": 20.8286,
+    "p50": 30.1991,
+    "mean": 31.0183,
+    "p75": 40.0788,
+    "p90": 48.777,
+    "scenario_weighted": 31.4714
+  },
+  "p_undervalued": 0.5128,
+  "upside_to_median": 0.0137,
+  "verdict": "FAIRLY VALUED",
+  "cost_of_equity": 0.0993,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0493,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.0,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.25,
+      "value_y3": 17.7223,
+      "fair_value": 13.3405
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.25,
+      "value_y3": 34.4355,
+      "fair_value": 25.9213
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.35,
+      "value_y3": 50.8038,
+      "fair_value": 38.2426
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.15,
+      "value_y3": 73.2512,
+      "fair_value": 55.1399
+    }
+  ],
+  "drivers": {
+    "price_to_book_y3": 0.9491,
+    "roe_y1": 0.7753,
+    "roe_y3": 0.7286,
+    "share_change": 0.0
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}

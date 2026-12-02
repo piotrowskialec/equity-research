@@ -1,0 +1,67 @@
+{
+  "ticker": "SEIC",
+  "name": "SEI Investments",
+  "type": "growth",
+  "price": 102.8,
+  "price_date": "2026-11-24",
+  "fair_value": {
+    "p10": 63.8582,
+    "p25": 77.0778,
+    "p50": 97.6573,
+    "mean": 100.4677,
+    "p75": 121.4313,
+    "p90": 142.8775,
+    "scenario_weighted": 101.8542
+  },
+  "p_undervalued": 0.4377,
+  "upside_to_median": -0.05,
+  "verdict": "FAIRLY VALUED",
+  "cost_of_equity": 0.0993,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0493,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.0,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.2,
+      "value_y3": 74.3181,
+      "fair_value": 55.943
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.25,
+      "value_y3": 110.0373,
+      "fair_value": 82.8307
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.4,
+      "value_y3": 152.7692,
+      "fair_value": 114.9971
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.15,
+      "value_y3": 212.1917,
+      "fair_value": 159.7275
+    }
+  ],
+  "drivers": {
+    "multiple_y3": 0.9133,
+    "margin_y3": 0.8,
+    "growth_y3": 0.757,
+    "growth_y1": 0.7502,
+    "share_change": -0.6512
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}

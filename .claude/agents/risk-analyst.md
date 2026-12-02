@@ -1,1 +1,0 @@
-../../framework-v2/.claude/agents/risk-analyst.md

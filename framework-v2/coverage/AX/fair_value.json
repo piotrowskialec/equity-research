@@ -1,0 +1,66 @@
+{
+  "ticker": "AX",
+  "name": "Axos Financial",
+  "type": "financial",
+  "price": 87.1,
+  "price_date": "2026-11-24",
+  "fair_value": {
+    "p10": 38.6972,
+    "p25": 55.2177,
+    "p50": 75.7028,
+    "mean": 74.9801,
+    "p75": 94.3152,
+    "p90": 110.5076,
+    "scenario_weighted": 75.9396
+  },
+  "p_undervalued": 0.329,
+  "upside_to_median": -0.1309,
+  "verdict": "FAIRLY VALUED",
+  "cost_of_equity": 0.0993,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0493,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.0,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.2,
+      "value_y3": 43.3734,
+      "fair_value": 32.6494
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.25,
+      "value_y3": 88.8171,
+      "fair_value": 66.8571
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.4,
+      "value_y3": 116.968,
+      "fair_value": 88.0478
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.15,
+      "value_y3": 154.7779,
+      "fair_value": 116.5092
+    }
+  ],
+  "drivers": {
+    "price_to_book_y3": 0.9729,
+    "roe_y1": 0.7104,
+    "roe_y3": 0.6997,
+    "share_change": -0.4538
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}

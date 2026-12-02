@@ -1,0 +1,66 @@
+{
+  "ticker": "NMIH",
+  "name": "NMI Holdings",
+  "type": "financial",
+  "price": 39.46,
+  "price_date": "2026-11-25",
+  "fair_value": {
+    "p10": 19.9143,
+    "p25": 29.1984,
+    "p50": 38.7733,
+    "mean": 37.2371,
+    "p75": 45.8103,
+    "p90": 51.7958,
+    "scenario_weighted": 37.639
+  },
+  "p_undervalued": 0.4704,
+  "upside_to_median": -0.0174,
+  "verdict": "FAIRLY VALUED",
+  "cost_of_equity": 0.0993,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0493,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.0,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.2,
+      "value_y3": 22.3135,
+      "fair_value": 16.7965
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.25,
+      "value_y3": 46.8791,
+      "fair_value": 35.2883
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.4,
+      "value_y3": 57.5026,
+      "fair_value": 43.2852
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.15,
+      "value_y3": 72.123,
+      "fair_value": 54.2906
+    }
+  ],
+  "drivers": {
+    "price_to_book_y3": 0.9683,
+    "roe_y1": 0.7209,
+    "roe_y3": 0.7009,
+    "share_change": -0.6302
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}

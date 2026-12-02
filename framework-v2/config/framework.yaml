@@ -1,76 +1,37 @@
-# Settings. CLAUDE.md says the rules; this file holds the numbers.
+# One goal: find undervalued US companies and measure their fair value against the current market price.
+# CLAUDE.md says how; this file holds the numbers. Simplified 2026-12-02 (v3, user brief): the buy/watch gates,
+# event and implied-move rules, position limits and every side tool were removed (they are in git history).
 
 investor:
   motto: "an ethical investor, not a gambler"
-  horizon_years: 3
-  instruments: [stocks]                 # no options trading, leverage or shorts; options data is read only
+horizon_years: 3                        # the engine models value each company 3 years out
 
-targets:
-  buy_return_per_year: 0.15             # buy below the price that gives this expected return
-  trim_return_per_year: 0.05            # trim above the price where expected return falls to this
-  min_compounded_return_per_year: 0.05  # loss-weighted floor: blocks long shots whose average hides an 80% chance of loss
-  out_of_date_days: 30
-  drawdown_history_years: 5               # worst_drawdown_2y must come from at least this much price history (or since listing)
-  # Gate 4 stays strict (user decision 2026-11-26): the Bad case's loss from the price being rated must be at
-  # least the real worst 2-year fall. It is not measured from a lower "fall already happened" base.
-  # v2.1 (user brief 2026-12-02): a model with a "historical_trough" block uses the dollar / multiple floor instead:
-  # the Bad case's year-3 value at or below the trough x (1 + trough_tolerance), adjusted for net cash per share
-  # since the trough, or its multiple at or below the trough multiple on the same basis. Legacy models keep the
-  # strict test above until they are migrated on evidence.
-  trough_tolerance: 0.05
+valuation:                              # cost of equity Ke = risk_free_rate + beta x equity_risk_premium + model premiums
+  risk_free_rate: 0.0493                # 10-year Treasury on 2026-11-30 (Massive /fed/v1/treasury-yields); refresh weekly
+  risk_free_date: "2026-11-30"
+  equity_risk_premium: 0.05             # Kroll recommended US ERP 5.0% (year-end 2025)
+  beta: 1.0                             # default; a model may set its own "beta" with a "beta_note"
 
-limits:
-  max_per_company: 0.05                 # share of portfolio at cost
-  max_per_single_event_company: 0.02    # value hinges on one trial or FDA decision
-  max_all_single_event_companies: 0.10
-  min_market_value_usd_mn: 500          # Core Tier
-  min_daily_trading_usd_mn: 5           # Core Tier, 20-day average
-  # Small-Cap Discrepancy Tier (added 2026-11-28, user brief): $200M-$500M market value and $1M-$5M 20-day
-  # average trading. Same gates, same ethics; a model sets "small_cap": true and engine/common.decide caps its
-  # size at min(the normal or single-event limit, max_per_small_cap_company).
-  small_cap_min_market_value_usd_mn: 200
-  small_cap_min_daily_trading_usd_mn: 1
-  max_per_small_cap_company: 0.02
-  # v2.1 loss budget (set 2026-12-02; confirmed as the repo default by the user the same day): for models on the
-  # v2.1 floor gate, the size limit x the Bad case's loss from the price may cost at most this share of the portfolio
-  # (half of a full 5% position). A volatile name that fails it at its normal size is sized down to 2-3% with a
-  # model "size_cap" and "size_cap_reason" (engine/common.max_size_for); the budget is never loosened for a name.
-  # Legacy models are not tested against it.
-  max_single_name_loss: 0.025
+monte_carlo:
+  paths: 10000
+  seed: 42
+  input_correlation: 0.6                # JUDGMENT: how closely a model's inputs move together along its scenario ladder
 
-universe:
-  # Expanded 2026-11-28 (user brief) from [biotech, financials, growth] to every US equity facet. The hard
-  # "< 15% revenue growth is out" rule is gone: >= 15% stays labelled growth, and a slower durable business is
-  # a compounder or a cyclical, judged by the same 3-year engine and the same 15% expected / 5% compounded /
-  # strict Gate 4 hurdles. Every exclusion below is unchanged.
-  sectors: [growth, compounder, financial, biotech, cyclical, real_assets, special_situation]
-  gics_map:                             # the 11 GICS sectors -> the facet a name usually starts in (check per name)
-    Information Technology: [growth, compounder]
-    Communication Services: [growth, compounder]
-    Consumer Discretionary: [growth, compounder, cyclical]
-    Consumer Staples: [compounder]       # tobacco stays excluded
-    Health Care: [biotech, growth, compounder]
-    Financials: [financial]              # predatory or payday lending stays excluded
-    Industrials: [compounder, cyclical]  # controversial weapons stay excluded
-    Materials: [cyclical]
-    Energy: [cyclical]
-    Real Estate: [real_assets]
-    Utilities: [real_assets]
-    Special Situations: [special_situation]   # spin-offs, holding companies, sum-of-parts, net-cash stubs
-  engine_types:                         # facet -> the engine model that values it
-    growth: growth
-    compounder: growth
-    financial: financial                 # capital-light financials (asset managers, exchanges): growth
-    biotech: biotech
-    cyclical: growth                     # on 5-year normalized owner FCF, never peak margins
-    real_assets: real_asset
-    special_situation: growth            # plus tools/sotp_check.py for the separable assets
-  growth_definition: revenue growth >= 15% in each of the last two trailing-twelve-month periods (latest TTM vs a year earlier, and that vs a year before); fiscal years are shown for context only
-  compounder_definition: revenue growth < 15% with a durable business (5-year FCF after stock pay positive every year); valued like growth, with no growth exemption anywhere
-  cyclical_definition: industrials, materials, energy and homebuilders; valued on 5-year normalized owner FCF, and a TTM margin above 1.35x its 5-year median is a peak-margin trap
+verdict:                                # from P(fair value > price), the share of simulated fair values above the price
+  undervalued_probability: 0.75         # UNDERVALUED at or above this
+  overvalued_probability: 0.25          # OVERVALUED at or below this; FAIRLY VALUED in between
+
+universe:                               # who may be valued: US-listed companies, minus the exclusions
   never: [gambling, predatory or payday lending, tobacco, controversial weapons]
   never_tickers: [BRK.A, BRK.B, COST, LLY]
-  deceptive_practice_lookback_years: 3
+  deceptive_practice_lookback_years: 3  # a regulator finding of deceptive practice in this window excludes the name
+  model_for:                            # the engine model that values each kind of company
+    growth and compounders (FCF after stock pay): growth
+    cyclicals (5-year normalized owner FCF, never peak margins): growth
+    banks, insurers, brokers, lenders (tangible book): financial
+    asset managers, exchanges: growth
+    REITs, infrastructure, regulated utilities (AFFO): real_asset
+    clinical-stage biotech (drug outcomes): biotech
 
 biotech_defaults:                       # BIO / Informa / QLS, 2011-2020 (2021 report); check before use
   pass_rate: {phase1: 0.520, phase2: 0.289, phase3: 0.578, filed: 0.906}
@@ -79,13 +40,5 @@ biotech_defaults:                       # BIO / Informa / QLS, 2011-2020 (2021 r
 
 data:
   fundamentals: MetricDuck
-  prices_and_options: Massive
+  prices: Massive
   web: [company releases, ClinicalTrials.gov, FDA, news]
-  off:                                  # failed 2026-11-25; test again before using
-    Bigdata.com: out of credits
-    FMP: plan too low
-  hosts_to_allow_if_needed: [clinicaltrials.gov, www.fda.gov, www.sec.gov]
-
-skills:
-  main: valuation-3y
-  also: [anthropic-skills:deep-research, dataviz, anthropic-skills:pdf, loop]

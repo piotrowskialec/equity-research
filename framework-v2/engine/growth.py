@@ -10,22 +10,6 @@ added to the return as cash (not reinvested). Added 2026-11-24 for dividend paye
 from .common import HORIZON, interp
 
 
-def implied_growth(ev, fcf0, rate, terminal=0.03, years=10):
-    """FCF growth per year for 10 years that today's EV assumes, at a given required return."""
-    def value(g):
-        v, f = 0.0, fcf0
-        for t in range(1, years + 1):
-            f *= 1 + g
-            v += f / (1 + rate) ** t
-        return v + f * (1 + terminal) / (rate - terminal) / (1 + rate) ** years
-
-    lo, hi = -0.5, 1.5
-    for _ in range(200):
-        mid = (lo + hi) / 2
-        lo, hi = (mid, hi) if value(mid) < ev else (lo, mid)
-    return mid
-
-
 def project(c):
     """Returns (scenarios for summarize, year-by-year rows)."""
     price, shares = c["price"], c["shares_mn"]
@@ -69,25 +53,6 @@ def project(c):
                          "shares_mn": round(sh, 2), "dividend": round(div_ps, 2), "price": round(px, 2)})
         scenarios[name] = {"prob": s["prob"], "price": px, "divs": divs}
     return scenarios, rows
-
-
-def needed_for_return(c, target, scenario="Expected", key="margin_y3", lo=0.0, hi=1.0):
-    """The value of one scenario input (margin_y3 or multiple_y3) at which that scenario alone
-    returns `target` a year, holding everything else fixed. None if not reachable in [lo, hi].
-    Added 2026-11-25 after the MSFT run, where this was worked out by hand."""
-    def ret(x):
-        d = {**c, "scenarios": {scenario: {**c["scenarios"][scenario], key: x, "prob": 1.0}}}
-        s = project(d)[0][scenario]
-        total = (s["price"] + s["divs"]) / c["price"]
-        return total ** (1 / HORIZON) - 1 if total > 0 else -1.0
-    if ret(hi) < target:
-        return None
-    if ret(lo) >= target:
-        return lo
-    for _ in range(100):
-        mid = (lo + hi) / 2
-        lo, hi = (mid, hi) if ret(mid) < target else (lo, mid)
-    return hi
 
 
 def warnings(c, scenarios, rows):

@@ -1,24 +1,10 @@
 {
   "type": "growth",
   "ticker": "SBC",
-  "_sources": "coverage/SBC/sources.md; scenarios are judgment (scenario build sheet written before the first run). Facet other: management services to related-party clinics in Japan, valued on FCF after stock pay; USD/JPY held flat in the engine. v2.1 (2026-12-02): historical_trough, fmv_config and mc_config added from sources.md ('v2.1 inputs'); engine/montecarlo.py adds FX, warrants, the breach reserve and input spread.",
+  "name": "SBC Medical Group Holdings",
+  "_sources": "coverage/SBC/sources.md. Scenarios are judgment (build sheet written before the first run). v3 (2026-12-02): beta, premiums, adjustments, contingent, warrants and fx_vol carry the v2.1 inputs (sources.md 'v2.1 inputs and re-run'); the fair value is engine/value.py.",
   "price": 5.97,
   "price_date": "2026-11-30",
-  "worst_drawdown_2y": -0.7017,
-  "drawdown_since": "2024-09-19",
-  "listed_on": "2024-09-18",
-  "historical_trough": {
-    "price": 2.87,
-    "date": "2026-05-18",
-    "net_cash_per_share": 1.0904,
-    "ev_multiple": 4.48,
-    "multiple_basis": "EV / TTM net income",
-    "_source": "prices.csv (Massive close 2026-05-18, the low of the worst 2-year fall); net cash then $111.85M = 2026-03-31 cash 167.305095 - borrowings 40.435018 - minority interest 15.022510 (sources.md, 'SBC's own range'), / 102.576943M shares = 1.0904; EV / TTM net income 4.48x is not the model's EV / FCF basis, so the engine reports the multiple path as n/a"
-  },
-  "single_event": false,
-  "small_cap": true,
-  "next_event_date": "2027-03-26",
-  "next_event_basis": "FY2025 results 8-K filed Friday 2026-03-27 + 52 weeks, the Friday one year after (estimate; LSEG expects 2027-03-25)",
   "hold_reason": "Ethics question for the user: from February 2023 to November 2025 SBC made unsecured 3-month-to-5-year installment loans to patients of the related-party clinics (run-off book $6.29M at 2026-09-30, no new loans since November 2025). Does this fall under the predatory-lending / buy-now-pay-later exclusion (lessons rule 57)?",
   "shares_mn": 102.576943,
   "net_debt_mn": -147.05,
@@ -58,160 +44,26 @@
       "share_change": -0.015
     }
   },
-  "_drawdown_note": "Worst 2-year fall since the 2024-09-18 listing, measured 2026-12-01 from MetricDuck (IEX) 2024-09-18..2024-12-01 and Massive 2024-12-02..2026-11-30 closes; key closes in prices.csv; tools/drawdown.py",
-  "_hold_toggle": "OPEN USER TOGGLE (unchanged since 2026-12-01): hold_reason stays until the user rules on the run-off patient-loan book ($6.29M at 2026-09-30, no new loans since November 2025) under rule 57. If the answer is 'not predatory lending', delete hold_reason; if 'predatory lending', set the master.csv status to EXCLUDED with the reason.",
-  "fmv_config": {
-    "_sources": "sources.md 'v2.1 inputs (2026-12-02)'; every judgment input labelled there",
-    "cash_mn": 198.428275,
-    "other_cash_mn": 4.0,
-    "debt_mn": 33.603133,
-    "other_claims_mn": 21.77531,
-    "other_claims_detail": "finance lease liabilities 0.150948 + OT Midco commitment 5.0 + Waqoo non-controlling interest 16.624362",
-    "cash_haircut": 0.4,
-    "cash_haircut_sensitivity": [
-      0.0,
-      0.4,
-      0.6
-    ],
-    "tax_rate": 0.3817,
-    "ebit_weight": 0.5,
-    "contingent_liability": {
-      "base_mn": 5,
-      "bear_mn": 15,
-      "p95_mn": 25,
-      "skip_scenarios": [
-        "Bad"
-      ],
-      "label": "MODELED STRESS RANGE, not a filed figure: the 2026-11-16 breach (1,624,000 people's basic data) and the clinics' TV advertising pause; the 8-K of 2026-11-19 says the company 'is currently unable to reasonably estimate' the impact. Bad already carries about 2.4 points of margin for it (skipped)."
-    },
-    "warrants": {
-      "count_mn": 12.134375,
-      "strike": 11.5,
-      "expiry": "about October 2029 (10-Q Note 15: 3.05 years left at 2026-09-30)"
-    },
-    "ke": {
-      "rf": 0.0493,
-      "rf_source": "10-year Treasury 4.93% on 2026-11-30 (Massive /fed/v1/treasury-yields; macro/snapshots.csv)",
-      "beta": 1.0,
-      "beta_note": "JUDGMENT: market beta. Measured 0.57 on 499 days rests on a 0.13 correlation and the downside beta is unstable (sources.md, Market risk), so the regression beta is not used",
-      "erp": 0.05,
-      "erp_source": "Kroll recommended US ERP 5.0% (reaffirmed for year-end 2025) and this framework's own r_f + 5% convention (tools/base_rates.py)",
-      "small_cap_premium": 0.0,
-      "small_cap_premium_note": "MISSING: no published size premium retrieved (Kroll CRSP decile 10 not accessible on 2026-12-02); nothing added, see the Ke +2pp sensitivity",
-      "governance_spread_bps": 250
-    },
-    "ke_sensitivity": [
-      -0.02,
-      0.0,
-      0.02
-    ],
-    "base_scenario": "Expected",
-    "scenarios": {
-      "Bad": {
-        "ebit_margin_y3": 0.3
-      },
-      "Weak": {
-        "ebit_margin_y3": 0.36
-      },
-      "Expected": {
-        "ebit_margin_y3": 0.42
-      },
-      "Strong": {
-        "ebit_margin_y3": 0.45
-      }
-    },
-    "dcf": {
-      "terminal_growth": 0.02,
-      "roic_now": 0.175,
-      "sector_median_roic": 0.1283,
-      "terminal_blend": 0.5
-    }
+  "beta": 1.0,
+  "beta_note": "JUDGMENT (user-confirmed 2026-12-02): market beta; the measured 0.57 rests on a 0.13 correlation (sources.md, Market risk)",
+  "premiums": {
+    "governance": 0.025
   },
-  "mc_config": {
-    "_sources": "calibration of the 2026-12-01 one-off (sources.md, Monte Carlo), moved into the model unchanged; every marginal and correlation is judgment",
-    "iterations": 10000,
-    "seed": 42,
-    "fx_vol": 0.0897,
-    "drivers": {
-      "g1": {
-        "dist": "triangular",
-        "low": -0.2,
-        "mode": 0.1,
-        "high": 0.25
-      },
-      "g3": {
-        "dist": "triangular",
-        "low": -0.06,
-        "mode": 0.05,
-        "high": 0.12
-      },
-      "margin_y3": {
-        "dist": "truncnorm",
-        "mean": 0.2,
-        "sd": 0.06,
-        "low": 0.06,
-        "high": 0.32
-      },
-      "multiple_y3": {
-        "dist": "truncnorm",
-        "mean": 8.6,
-        "sd": 2.6,
-        "low": 4.0,
-        "high": 15.0
-      },
-      "share_change": {
-        "dist": "truncnorm",
-        "mean": -0.005,
-        "sd": 0.006,
-        "low": -0.02,
-        "high": 0.01
-      }
-    },
-    "correlation": {
-      "order": [
-        "g1",
-        "g3",
-        "margin_y3",
-        "multiple_y3",
-        "share_change"
-      ],
-      "matrix": [
-        [
-          1.0,
-          0.6,
-          0.6,
-          0.4,
-          0.0
-        ],
-        [
-          0.6,
-          1.0,
-          0.5,
-          0.4,
-          0.0
-        ],
-        [
-          0.6,
-          0.5,
-          1.0,
-          0.3,
-          -0.3
-        ],
-        [
-          0.4,
-          0.4,
-          0.3,
-          1.0,
-          0.0
-        ],
-        [
-          0.0,
-          0.0,
-          -0.3,
-          0.0,
-          1.0
-        ]
-      ]
+  "premiums_note": "governance 250bp (user brief 2026-12-02: control, related-party pricing, unremediated weaknesses); small-cap premium MISSING (no published figure retrieved), nothing added",
+  "adjustments": [
+    {
+      "label": "40% haircut on cash and time deposits (202.428275 x 0.40): a controlled company that has declared no dividend (user-confirmed 2026-12-02)",
+      "amount_mn": -80.97131
     }
-  }
+  ],
+  "contingent": {
+    "median_mn": 5,
+    "p95_mn": 25,
+    "label": "MODELLED STRESS RANGE, not a filed figure: the 2026-11-16 data breach and TV advertising pause"
+  },
+  "warrants": {
+    "count_mn": 12.134375,
+    "strike": 11.5
+  },
+  "fx_vol": 0.0897
 }

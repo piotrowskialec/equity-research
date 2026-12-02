@@ -1,13 +1,10 @@
-"""Render a company report to PDF (US Letter, page numbers, "not advice" footer).
+"""Render a fair value card (or any markdown page) to PDF: US Letter, page numbers, "not advice" footer.
 
-    python3 tools/report_pdf.py <TICKER | coverage/<TICKER> | coverage/<TICKER>/report-<date>.md> [report.md]
+    python3 tools/report_pdf.py <TICKER | coverage/<TICKER> | path/to/page.md>
 
-Writes <report>.pdf next to the report (default: the folder's latest report). Needs the Python
-`markdown` package and Node with Playwright and its Chromium (preinstalled in the cloud sessions).
-The PDF is a rendering only: check the markdown with tools/check_report.py first; edit the markdown,
-never the PDF. Added 2026-11-26: the first NMIH PDF was made with a one-off script outside the repo,
-so nobody could rebuild it, and a list run into its paragraph because this markdown dialect needs a
-blank line before a list.
+A ticker or folder renders coverage/<T>/fair_value.md. Writes <page>.pdf next to it. Needs the Python `markdown`
+package and Node with Playwright and its Chromium (preinstalled in the cloud sessions). Edit the markdown (or re-run
+`python3 terminal.py value <T>`), never the PDF.
 """
 import pathlib
 import re
@@ -75,8 +72,8 @@ def render(report):
     report = pathlib.Path(report).resolve()
     html, title = to_html(report.read_text())
     m = re.match(r"(.+?) \((\w+)\)", title)
-    date = re.search(r"report-(\d{4}-\d{2}-\d{2})", report.name)
-    footer = f"{m.group(1)} ({m.group(2)}) · 3-year report · {date.group(1) if date else ''} · Research, not personal financial advice" if m else "Research, not personal financial advice"
+    footer = (f"{m.group(1)} ({m.group(2)}) · fair value vs price · Research, not personal financial advice" if m
+              else "Research, not personal financial advice")
     pdf = report.with_suffix(".pdf")
     with tempfile.TemporaryDirectory() as tmp:
         h, j = pathlib.Path(tmp) / "r.html", pathlib.Path(tmp) / "print.js"
@@ -87,23 +84,21 @@ def render(report):
 
 
 def cli(argv):
-    """report_pdf.py TARGET [REPORT]: TARGET is a ticker, a coverage folder or a report path (tools/_paths.py)."""
-    if len(argv) not in (2, 3):
+    if len(argv) != 2:
         sys.exit(__doc__)
-    try:
-        t = resolve_target(argv[1], allow_outside=True)
-    except TargetError as e:
-        print(f"report_pdf: {e}")
-        return 2
-    if len(argv) == 3:
-        given = pathlib.Path(argv[2])
-        report = next((p for p in (given, t.folder / given.name, ROOT / given) if p.is_file()), None)
+    arg = pathlib.Path(argv[1])
+    if arg.suffix == ".md" and arg.is_file():
+        page = arg
     else:
-        report = t.report or t.latest_report()
-    if report is None:
-        print(f"report_pdf: no report to render in {t.folder}")
+        try:
+            page = resolve_target(argv[1]).folder / "fair_value.md"
+        except TargetError as e:
+            print(f"report_pdf: {e}")
+            return 2
+    if not page.exists():
+        print(f"report_pdf: {page} does not exist (run python3 terminal.py value <TICKER> first)")
         return 2
-    print("Wrote", rel(render(report)))
+    print("Wrote", rel(render(page)))
     return 0
 
 

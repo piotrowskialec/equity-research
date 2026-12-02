@@ -165,3 +165,6 @@ Centred on the engine's probability-weighted inputs: year-1 growth 3.05% (triang
 
 ### Changes after the first run
 2026-12-02: price 19.87 (2026-11-27) → 19.89 (2026-12-01), a re-pricing at the latest close; v2.1 blocks added. No scenario input changed; the rating moves from WATCH to BUY only because Gate 4 changed (user decision).
+
+### v3 (2026-12-02): fair value vs price
+The system now has one measurement (user brief, 2026-12-02): fair value today = the model's 3-year value per share ÷ (1 + cost of equity)³, with one Monte Carlo (`engine/value.py`). The v2.1 blocks (`historical_trough`, `fmv_config`, `mc_config`) were removed from `model.json` (the trough multiple of 14.10x above stays as research, not as an input); the cost of equity is the default 9.93% (4.93% + 1.0 × 5.0%). No scenario input changed. Result at $19.89 (2026-12-01): median fair value $22.42, 80% range $11.86–$35.95, 60% chance worth more than the price, **FAIRLY VALUED** (`fair_value.md`).

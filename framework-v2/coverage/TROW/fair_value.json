@@ -1,0 +1,67 @@
+{
+  "ticker": "TROW",
+  "name": "T. Rowe Price",
+  "type": "growth",
+  "price": 103.09,
+  "price_date": "2026-11-24",
+  "fair_value": {
+    "p10": 38.863,
+    "p25": 56.2807,
+    "p50": 84.3333,
+    "mean": 80.9111,
+    "p75": 104.6284,
+    "p90": 118.8324,
+    "scenario_weighted": 85.4211
+  },
+  "p_undervalued": 0.2712,
+  "upside_to_median": -0.1819,
+  "verdict": "FAIRLY VALUED",
+  "cost_of_equity": 0.0993,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0493,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.0,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.2,
+      "value_y3": 39.6983,
+      "fair_value": 29.883
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.25,
+      "value_y3": 102.908,
+      "fair_value": 77.4641
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.4,
+      "value_y3": 134.6109,
+      "fair_value": 101.3285
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.15,
+      "value_y3": 173.1171,
+      "fair_value": 130.314
+    }
+  ],
+  "drivers": {
+    "margin_y3": 0.8459,
+    "multiple_y3": 0.8453,
+    "growth_y1": 0.7893,
+    "growth_y3": 0.7313,
+    "share_change": -0.6711
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}

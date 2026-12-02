@@ -1,14 +1,10 @@
 {
   "type": "growth",
   "ticker": "RELY",
+  "name": "Remitly",
   "_sources": "Every input is in coverage/RELY/sources.md. Scenario chances, margins and multiples are judgment.",
   "price": 21.46,
   "price_date": "2026-11-24",
-  "worst_drawdown_2y": -0.7316,
-  "drawdown_since": "2021-11-24",
-  "single_event": false,
-  "next_event_date": "2027-02-17",
-  "next_event_basis": "8-K last year 2026-02-18 + 1 year (estimate)",
   "shares_mn": 223.553,
   "net_debt_mn": -666.144,
   "revenue0_mn": 1900.0,
@@ -46,6 +42,5 @@
       "multiple_y3": 22,
       "share_change": -0.015
     }
-  },
-  "_drawdown_note": "Worst 2-year fall over 5 years, measured 2026-11-26 from MetricDuck (IEX) and Massive closes; key closes in prices.csv"
+  }
 }

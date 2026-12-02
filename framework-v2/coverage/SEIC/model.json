@@ -1,14 +1,10 @@
 {
   "type": "growth",
   "ticker": "SEIC",
+  "name": "SEI Investments",
   "_sources": "coverage/SEIC/sources.md; scenarios are judgment. Asset managers / exchanges valued on FCF after stock pay (lessons-learned 2026-11-24).",
   "price": 102.8,
   "price_date": "2026-11-24",
-  "worst_drawdown_2y": -0.2558,
-  "drawdown_since": "2021-11-24",
-  "single_event": false,
-  "next_event_date": "2027-01-27",
-  "next_event_basis": "8-K last year 2026-01-28 + 1 year (estimate)",
   "shares_mn": 118.942181,
   "net_debt_mn": -363.07,
   "revenue0_mn": 2530.0,
@@ -47,6 +43,5 @@
       "multiple_y3": 23,
       "share_change": -0.04
     }
-  },
-  "_drawdown_note": "Worst 2-year fall over 5 years, measured 2026-11-26 from MetricDuck (IEX) and Massive closes; key closes in prices.csv"
+  }
 }

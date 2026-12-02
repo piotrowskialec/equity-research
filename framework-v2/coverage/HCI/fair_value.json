@@ -1,0 +1,68 @@
+{
+  "ticker": "HCI",
+  "name": "HCI Group",
+  "type": "financial",
+  "price": 189.69,
+  "price_date": "2026-11-24",
+  "fair_value": {
+    "p10": 43.6058,
+    "p25": 88.1334,
+    "p50": 168.5174,
+    "mean": 164.6079,
+    "p75": 235.1866,
+    "p90": 282.2679,
+    "scenario_weighted": 171.4505
+  },
+  "p_undervalued": 0.4211,
+  "upside_to_median": -0.1116,
+  "verdict": "FAIRLY VALUED",
+  "cost_of_equity": 0.0993,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0493,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.0,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.25,
+      "value_y3": 42.1379,
+      "fair_value": 31.7194
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.25,
+      "value_y3": 200.056,
+      "fair_value": 150.5924
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.35,
+      "value_y3": 298.471,
+      "fair_value": 224.6743
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.15,
+      "value_y3": 418.3465,
+      "fair_value": 314.9107
+    }
+  ],
+  "drivers": {
+    "price_to_book_y3": 0.9345,
+    "roe_y1": 0.7893,
+    "roe_y3": 0.7213,
+    "share_change": -0.5894
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [
+    "Bad: loss years pay no dividend (payout applied to profits only)"
+  ],
+  "hold_reason": null
+}

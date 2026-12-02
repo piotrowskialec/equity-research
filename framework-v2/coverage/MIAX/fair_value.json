@@ -1,0 +1,67 @@
+{
+  "ticker": "MIAX",
+  "name": "Miami International Holdings",
+  "type": "growth",
+  "price": 37.75,
+  "price_date": "2026-11-24",
+  "fair_value": {
+    "p10": 16.7496,
+    "p25": 24.4236,
+    "p50": 37.7432,
+    "mean": 38.191,
+    "p75": 50.5855,
+    "p90": 61.3968,
+    "scenario_weighted": 40.3105
+  },
+  "p_undervalued": 0.4998,
+  "upside_to_median": -0.0002,
+  "verdict": "FAIRLY VALUED",
+  "cost_of_equity": 0.0993,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0493,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.0,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.2,
+      "value_y3": 16.903,
+      "fair_value": 12.7238
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.25,
+      "value_y3": 42.9783,
+      "fair_value": 32.3519
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.4,
+      "value_y3": 63.3752,
+      "fair_value": 47.7057
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.15,
+      "value_y3": 93.8375,
+      "fair_value": 70.6363
+    }
+  ],
+  "drivers": {
+    "multiple_y3": 0.8615,
+    "margin_y3": 0.8445,
+    "growth_y1": 0.7859,
+    "growth_y3": 0.7339,
+    "share_change": -0.6545
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}

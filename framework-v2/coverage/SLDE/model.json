@@ -1,14 +1,10 @@
 {
   "type": "financial",
   "ticker": "SLDE",
+  "name": "Slide Insurance",
   "_sources": "coverage/SLDE/sources.md; scenarios are judgment",
   "price": 25.09,
   "price_date": "2026-11-24",
-  "worst_drawdown_2y": -0.4532,
-  "drawdown_since": "2025-06-18",
-  "single_event": true,
-  "next_event_date": "2027-02-23",
-  "next_event_basis": "8-K last year 2026-02-24 + 1 year (estimate)",
   "tangible_book_per_share": 10.8496,
   "payout_ratio": 0.0,
   "scenarios": {
@@ -40,7 +36,5 @@
       "price_to_book_y3": 2.4,
       "share_change": -0.06
     }
-  },
-  "listed_on": "2025-06-18",
-  "_drawdown_note": "Worst 2-year fall over all trading since listing, measured 2026-11-26 from MetricDuck (IEX) and Massive closes; key closes in prices.csv"
+  }
 }

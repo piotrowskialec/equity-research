@@ -2,14 +2,13 @@
 
     from _paths import FRAMEWORK_ROOT, resolve_target, resolve_model
 
-Every tool used to anchor its own lookups at `Path(__file__).resolve().parent.parent` (good) but read its command-line
-argument relative to the shell's working directory (fragile): `python3 framework-v2/tools/check_report.py coverage/SBC`
-from the repo root failed, because `coverage/SBC` only exists under `framework-v2/`. Added 2026-12-02 (v2.1 rescue).
+A command-line argument used to be read relative to the shell's working directory, so the same command failed from
+the repo root. Added 2026-12-02.
 
 A target may be written as any of:
   - a ticker:            SBC   (case-insensitive: sbc works too)
   - a coverage folder:   coverage/SBC, framework-v2/coverage/SBC, ./coverage/SBC/, an absolute path
-  - a file in it:        coverage/SBC/report-2026-12-01.md, coverage/SBC/model.json
+  - a file in it:        coverage/SBC/fair_value.md, coverage/SBC/model.json
 Paths are tried relative to the working directory first, then to framework-v2/, then to the repo root. The folder must
 be a direct child of framework-v2/coverage/: anything else is refused with a clear message (never a traceback).
 """
@@ -27,26 +26,17 @@ class TargetError(ValueError):
 
 
 class Target:
-    """ticker, folder (absolute) and report (absolute, or None when none was named)."""
+    """ticker, folder (absolute) and the file named inside it (absolute, or None when a ticker or folder was given)."""
 
-    def __init__(self, ticker, folder, report=None, file=None):
-        self.ticker, self.folder, self.report, self.file = ticker, folder, report, file
+    def __init__(self, ticker, folder, file=None):
+        self.ticker, self.folder, self.file = ticker, folder, file
 
     @property
     def model(self):
         return self.folder / "model.json"
 
-    def latest_report(self):
-        return latest_report(self.folder)
-
     def __repr__(self):
-        return f"Target({self.ticker!r}, {self.folder}, report={self.report})"
-
-
-def latest_report(folder):
-    """The folder's latest report-*.md (report-2026-11-26.md sorts before report-2026-11-26b.md), or None."""
-    reports = sorted(pathlib.Path(folder).glob("report-*.md"))
-    return reports[-1] if reports else None
+        return f"Target({self.ticker!r}, {self.folder}, file={self.file})"
 
 
 def _candidates(arg, cwd):
@@ -56,13 +46,10 @@ def _candidates(arg, cwd):
     return [cwd / p, FRAMEWORK_ROOT / p, REPO_ROOT / p]
 
 
-def resolve_target(arg, cwd=None, allow_outside=False):
-    """Target for a ticker, a coverage folder or a file inside one. Raises TargetError otherwise.
-
-    allow_outside=True also accepts an existing folder (or a file in one) outside coverage/, e.g. a test fixture:
-    check_report.py and report_pdf.py work on any folder that holds a model and reports."""
+def resolve_target(arg, cwd=None):
+    """Target for a ticker, a coverage folder or a file inside one. Raises TargetError otherwise."""
     if arg is None or not str(arg).strip():
-        raise TargetError("no target given: pass a ticker (SBC), a folder (coverage/SBC) or a report path")
+        raise TargetError("no target given: pass a ticker (SBC), a folder (coverage/SBC) or a file in one")
     arg = str(arg).strip()
     cwd = pathlib.Path(cwd) if cwd else pathlib.Path.cwd()
     hit = next((c.resolve() for c in _candidates(arg, cwd) if c.exists()), None)
@@ -74,10 +61,9 @@ def resolve_target(arg, cwd=None, allow_outside=False):
     if hit is None:
         raise TargetError(f"{arg!r} is not a ticker with a coverage folder, nor a path under framework-v2/coverage/")
     folder, file = (hit.parent, hit) if hit.is_file() else (hit, None)
-    if folder.parent != COVERAGE.resolve() and not allow_outside:
+    if folder.parent != COVERAGE.resolve():
         raise TargetError(f"{arg!r} resolves to {folder}, which is not a coverage/<TICKER> folder")
-    report = file if file is not None and file.name.startswith("report-") and file.suffix == ".md" else None
-    return Target(folder.name, folder, report, file)
+    return Target(folder.name, folder, file)
 
 
 def resolve_model(arg, cwd=None):

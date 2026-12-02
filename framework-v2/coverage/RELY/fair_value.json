@@ -1,0 +1,67 @@
+{
+  "ticker": "RELY",
+  "name": "Remitly",
+  "type": "growth",
+  "price": 21.46,
+  "price_date": "2026-11-24",
+  "fair_value": {
+    "p10": 5.2777,
+    "p25": 10.6756,
+    "p50": 20.7956,
+    "mean": 21.505,
+    "p75": 30.7507,
+    "p90": 39.8146,
+    "scenario_weighted": 23.5529
+  },
+  "p_undervalued": 0.4805,
+  "upside_to_median": -0.031,
+  "verdict": "FAIRLY VALUED",
+  "cost_of_equity": 0.0993,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0493,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.0,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.2,
+      "value_y3": 5.2543,
+      "fair_value": 3.9552
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.25,
+      "value_y3": 22.6705,
+      "fair_value": 17.0653
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.4,
+      "value_y3": 37.7664,
+      "fair_value": 28.4287
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.15,
+      "value_y3": 63.0934,
+      "fair_value": 47.4936
+    }
+  ],
+  "drivers": {
+    "margin_y3": 0.8953,
+    "multiple_y3": 0.8076,
+    "growth_y1": 0.7471,
+    "growth_y3": 0.74,
+    "share_change": -0.6819
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}
