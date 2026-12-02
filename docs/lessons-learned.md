@@ -524,3 +524,17 @@ User brief: "Make this system simpler and more effective. One goal: find underva
 - **Monte Carlo audit (SBC, then all 14):** numerically sound (seeds, 200,000 paths, ladder mean within 1% of the scenario-weighted value at correlation 1). The levers are judgment: input correlation (SBC 9%-27%), cash haircut (11%-28%), scenario chances, multiples. Across the board only SBC and TROW change verdict between correlation 0 and 1. Change: every card now prints the chance at both ends and whether the verdict holds; the board marks the ones that do not (rule 69).
 - **Mistake caught by a new test:** biotech cards said "inputs drawn along the scenario ladder with correlation 0.60"; biotech samples its drug outcomes. The card now says so.
 - **Source discipline:** two figures in the first draft of the ethics notes were pinned to URLs seen only in search summaries; they now cite the 8-K, or say the source page was not confirmed (rule 32).
+
+## 2026-12-01: the missed Monday run (parallel branch claude/cool-brown-mganav, merged 2026-12-02)
+
+*Merged after v3. Its fixes (`tools/session_guard.py` MISSED SESSIONS, nine invariant tests, the macro ledger) were in files v3 removed, so only the lessons are kept; the code is in history at 8efea64. v3's `terminal.py check` and this file's 2026-11-30 entry cover the missed-day problem.*
+
+| Mistake | Fix |
+|---|---|
+| No run on Monday 2026-11-30: no prices file, no log, no commit. The weekly macro snapshot and calibration ran a day late, and HALO's 2026-11-30 trial date passed with nobody recording it. Nothing in the repo said a session was missing; the next run only noticed because the latest handoff was dated 2026-11-27. | `tools/session_guard.py` now prints `MISSED SESSIONS` (weekdays with no `watchlist/prices/` file between the last one and the market date); `DAILY_ROUTINE.md` step 0 says what to do (weekly steps owed by a missed Monday; events on missed days are EVENT PASSED). Regression test `MissedSessionsTest` (fails on the old code: no such function). |
+| **Nine repo-state tests were pinned to the 2026-11-27 data** (the 10Y "4.85%", 500 SPY days, a 2-date tape, 501 bars, HALO "3 days", tape line 46, the 2026-11-27 daily report bytes). The first daily run after they were written appended data as the routine requires, and step 9's "every test must pass" failed on correct data. | The 9 tests now check invariants: values are derived from the ledger rows on or before the as-of date, counts are lower bounds plus the appended rows, the idempotency test uses the newest prices file, the radar test reads HALO's date from `master.csv`. Each still fails on the bug it was written for (later-dated rows used; a duplicate tape row; a missing bars file). **Rule: a test on repo data asserts what must stay true as the routine appends, never today's count.** |
+| The scheduled prompt still fetches `claude/gifted-mayer-dma6a6`, which is gone from the remote (second run in a row). | User action, repeated in the handoff. The run dropped the missing ref and carried on; `session_guard.py` already finds any diverging `claude/*` branch. |
+
+**Observation, not yet a lesson:** the `funding_stress` flag (SOFR − IORB ≥ 10bp, threshold locked 2026-11-28) switched on from one print, +13bp on 2026-11-30, a month-end date; on 2026-11-23 and 2026-11-24 SOFR was 3.92 and 3.94 against IORB 3.90 (+2 and +4bp, `macro/snapshots.csv`). Whether month-end prints should be skipped is a threshold question for the user, not changed here.
+
+**Signal Lessons:** none (no event outcome yet; HALO's trial has no result).
