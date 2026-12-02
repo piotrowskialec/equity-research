@@ -31,9 +31,11 @@ limits:
   small_cap_min_market_value_usd_mn: 200
   small_cap_min_daily_trading_usd_mn: 1
   max_per_small_cap_company: 0.02
-  # v2.1 loss budget (2026-12-02; JUDGMENT, open for the user to confirm): for models on the v2.1 floor gate, the size
-  # limit x the Bad case's loss from the price may cost at most this share of the portfolio (half of a full 5%
-  # position). Legacy models are not tested against it.
+  # v2.1 loss budget (set 2026-12-02; confirmed as the repo default by the user the same day): for models on the
+  # v2.1 floor gate, the size limit x the Bad case's loss from the price may cost at most this share of the portfolio
+  # (half of a full 5% position). A volatile name that fails it at its normal size is sized down to 2-3% with a
+  # model "size_cap" and "size_cap_reason" (engine/common.max_size_for); the budget is never loosened for a name.
+  # Legacy models are not tested against it.
   max_single_name_loss: 0.025
 
 universe:

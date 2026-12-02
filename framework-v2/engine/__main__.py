@@ -133,6 +133,8 @@ def main(argv):
     kind = "single-event" if d["single_event"] else "normal"
     if d.get("small_cap"):
         kind += ", small-cap tier"
+    if d.get("size_cap"):
+        kind += f", size cap: {c.get('size_cap_reason')}"
     print(f"  Size limit {d['max_size']:.0%} ({kind}); "
           f"worst case at that size costs the portfolio {d['portfolio_loss_at_worst']:.1%}")
     if "fmv" in r:

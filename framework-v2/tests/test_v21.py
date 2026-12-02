@@ -280,6 +280,24 @@ class FixedDownsideGate(unittest.TestCase):
         self.assertLessEqual(w["high"], cap + 1e-9)
         self.assertEqual(window_text(w), f"≤ {w['high']:.2f}")
 
+    def test_size_cap_sizes_down_instead_of_loosening_the_budget(self):
+        """User decision 2026-12-02: a name failing the 2.5% budget at 5% is sized down (size_cap), never re-budgeted."""
+        c = dict(FALLEN, historical_trough=TROUGH)
+        g, r = self.gate(c, 50.0)                                  # Bad case loss is deep at this price
+        ok, why = g["worst case within the loss budget"]
+        self.assertFalse(ok)
+        fit = CFG["limits"]["max_single_name_loss"] / -r["worst_total_return"]
+        self.assertIn(f"fits the budget at a size of {fit:.1%} or less", why)
+        capped = dict(c, size_cap=round(fit - 0.0005, 4), size_cap_reason="test: volatile name sized down")
+        g2, r2 = self.gate(capped, 50.0)
+        self.assertTrue(g2["worst case within the loss budget"][0])
+        self.assertAlmostEqual(r2["decision"]["max_size"], round(fit - 0.0005, 4))
+        self.assertTrue(r2["decision"]["size_cap"])
+        with self.assertRaises(ValueError):                          # a cap can only lower the limit
+            self.gate(dict(c, size_cap=0.06, size_cap_reason="x"), 3.0)
+        with self.assertRaises(ValueError):                          # and needs a reason
+            self.gate(dict(c, size_cap=0.03), 3.0)
+
     def test_check_coverage_reads_a_window_without_floor(self):
         w = {"exists": True, "low": None, "high": 4.70}
         self.assertEqual(check_coverage.check_buy_window_stated("r", "Buy window: at or below $4.70", w), [])
@@ -441,13 +459,28 @@ class MonteCarlo(unittest.TestCase):
                                                            key=lambda d: abs(s["spearman"]["price_y3"][d])))
         self.assertLessEqual(s["price_y3"]["cvar_5pct"], s["price_y3"]["p5"])
 
+    def test_a_dividend_payer_is_valued_on_the_engine_basis(self):
+        """2026-12-02 (GNTX): the paths dropped dividend_payout_of_fcf. A path at the Expected inputs must equal the
+        engine's Expected year-3 price plus dividends, and the calibration must compare on that basis."""
+        g = json.loads((ROOT / "coverage" / "GNTX" / "model.json").read_text())
+        self.assertGreater(g.get("dividend_payout_of_fcf", 0), 0)
+        scen, _, _ = run(g, CFG)
+        inputs = {k: v for k, v in g["scenarios"]["Expected"].items() if k != "prob"}
+        value = montecarlo.value_path(g, montecarlo._base(g), inputs)[0]
+        self.assertAlmostEqual(value, scen["Expected"]["price"] + scen["Expected"]["divs"], places=9)
+        s = montecarlo.simulate(g, n=300)[0]
+        self.assertAlmostEqual(s["calibration"]["base_price_y3"],
+                               round(scen["Expected"]["price"], 2) + scen["Expected"]["divs"], places=9)
+
     def test_bad_inputs_are_refused(self):
         m = copy.deepcopy(self.SBC)
         m["mc_config"]["correlation"]["matrix"][0][1] = m["mc_config"]["correlation"]["matrix"][1][0] = 1.5
         with self.assertRaises(np.linalg.LinAlgError):
             montecarlo.simulate(m, n=10)
         with self.assertRaises(ValueError):
-            montecarlo.simulate(json.loads((ROOT / "coverage" / "GNTX" / "model.json").read_text()), n=10)
+            legacy = {k: v for k, v in json.loads((ROOT / "coverage" / "GNTX" / "model.json").read_text()).items()
+                      if k not in ("mc_config", "fmv_config", "historical_trough")}   # a model without mc_config
+            montecarlo.simulate(legacy, n=10)
 
     def test_inverse_cdfs(self):
         u = np.array([0.0, 0.25, 0.5, 0.75, 1.0])

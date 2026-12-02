@@ -290,7 +290,11 @@ class CatalystRadar(unittest.TestCase):
         self.assertEqual([(str(x["date"]), x["days"]) for x in intu], [("2027-01-22", 56)])
         self.assertEqual(catalyst_radar.radar(ROOT, date(2026, 11, 30))["expiries"][0]["days"], 53)
         days = {x["ticker"]: x["days"] for x in a["items"] if x["kind"] == "event"}
-        self.assertEqual((days["HALO"], days["KURA"]), (3, 15))
+        # Dynamic (2026-12-02): each name's days-to-event comes from its master.csv date (HALO moved to its trial's end).
+        with open(ROOT / "watchlist" / "master.csv", newline="") as fh:
+            when = {r["ticker"]: r["next_event_date"] for r in csv.DictReader(fh)}
+        for t in ("HALO", "KURA"):
+            self.assertEqual(days[t], (date.fromisoformat(when[t]) - DAY).days, t)
         v = {x["ticker"]: x for x in a["velocity"]}
         self.assertEqual(set(v), set(update_bars.valued_tickers()))         # dynamic (2026-12-02)
         self.assertFalse(v["AII"]["model_changed"])                          # moved on price alone

@@ -9,7 +9,7 @@ One row per company. Levels come from each report and go stale after 30 days. Gr
 | RELY | WATCH | $21.46 (2026-11-24) | $20.57 (+4% away) | $27.03 | 13.4% / 4.1% | −76% | Q4 FY26, ~2027-02-17 (est.) | [report](../coverage/RELY/report-2026-11-26b.md) |
 | AII | WATCH | $29.79 (2026-11-24) | $27.49 (+8% away) | $36.12 | 12.0% / 7.9% | −41% | Q4 FY26, 2027-02-24 (est.) | [report](../coverage/AII/report-2026-11-26b.md) |
 | HCI | WATCH | $189.69 (2026-11-24) | $149.76 (+27% away) | $196.75 | 6.3% / -2.8% | −78% | Q4 FY26, 2027-02-24 (est.) | [report](../coverage/HCI/report-2026-11-28.md) |
-| GNTX | WATCH | $19.87 (2026-11-27) | $20.76 (-4% away) | $27.27 | 16.7% / 12.6% | −33% | Q4 FY26, 2027-01-29 (est.) | [report](../coverage/GNTX/report-2026-11-28.md) |
+| GNTX | BUY | $19.89 (2026-12-01) | $20.76 (-4% away) | $27.27 | 16.6% / 12.6% | −33% | Q4 FY26, 2027-01-29 (est.) | [report](../coverage/GNTX/report-2026-12-02.md) |
 | SEIC | WATCH | $102.80 (2026-11-24) | $88.97 (+16% away) | $116.89 | 9.6% / 7.6% | −28% | Q4 FY26, 2027-01-27 (est.) | [report](../coverage/SEIC/report-2026-11-26b.md) |
 | MIAX | WATCH | $37.75 (2026-11-24) | $35.21 (+7% away) | $46.26 | 12.4% / 7.4% | −55% | Q4 FY26, 2027-02-24 (est.) | [report](../coverage/MIAX/report-2026-11-26c.md) |
 | TROW | WATCH | $103.09 (2026-11-24) | $74.61 (+38% away) | $98.03 | 3.3% / -0.2% | −61% | Q4 FY26, 2027-02-03 (est.) | [report](../coverage/TROW/report-2026-11-26c.md) |

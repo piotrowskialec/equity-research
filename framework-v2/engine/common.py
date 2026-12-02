@@ -137,12 +137,22 @@ def uses_floor_gate(c):
 
 
 def max_size_for(c, cfg):
-    """The engine's size limit: 5%, 2% single-event, capped at 2% for the Small-Cap Tier."""
+    """The engine's size limit: 5%, 2% single-event, capped at 2% for the Small-Cap Tier, and lowered further by an
+    optional model "size_cap" (user decision 2026-12-02: a volatile name that fails the loss budget at its normal size
+    is sized down, to 2-3%, never given a looser budget). A size_cap needs a "size_cap_reason" and can only lower the
+    limit."""
     lim = cfg["limits"]
     single = bool(c.get("single_event", c["type"] == "biotech"))
     size = lim["max_per_single_event_company"] if single else lim["max_per_company"]
     if c.get("small_cap", False):
         size = min(size, lim.get("max_per_small_cap_company", size))
+    cap = c.get("size_cap")
+    if cap is not None:
+        if not 0 < cap <= size:
+            raise ValueError(f"size_cap {cap} must be above 0 and at most the engine's limit {size}")
+        if not c.get("size_cap_reason"):
+            raise ValueError("size_cap needs a size_cap_reason")
+        size = cap
     return size
 
 
@@ -192,8 +202,13 @@ def loss_budget(c, result, cfg, max_size=None):
     loss = size * result["worst_total_return"]
     if budget is None:
         return False, "MISSING limits.max_single_name_loss in config/framework.yaml"
-    return -loss <= budget + 1e-12, (f"size {size:.0%} x Bad case {result['worst_total_return']:.0%} = {loss:.2%} of "
-                                     f"the portfolio vs budget -{budget:.1%}")
+    ok = -loss <= budget + 1e-12
+    why = (f"size {size:.0%} x Bad case {result['worst_total_return']:.0%} = {loss:.2%} of the portfolio vs budget "
+           f"-{budget:.1%}")
+    if not ok and result["worst_total_return"] < 0:
+        why += (f"; fits the budget at a size of {budget / -result['worst_total_return']:.1%} or less (size_cap; "
+                "never a looser budget)")
+    return ok, why
 
 
 def buy_window(c, result, cfg, years=HORIZON):
@@ -338,6 +353,7 @@ def decide(c, result, warnings, cfg, today=None):
     max_size = max_size_for(c, cfg)
     rating = "BUY" if all(ok for _, ok, _ in gates) else "WATCH"
     return {"rating": rating, "gates": gates, "single_event": single, "small_cap": small, "max_size": max_size,
+            "size_cap": c.get("size_cap") is not None,
             "portfolio_loss_at_worst": max_size * result["worst_total_return"],
             "buy_window": buy_window(c, result, cfg)}
 

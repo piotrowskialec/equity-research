@@ -120,3 +120,48 @@ Kill switches: (1) FCF after stock pay below 12% of revenue over 4 trailing quar
 
 ## Changes after the first run
 None.
+
+## v2.1 migration (2026-12-02; user decision: GNTX is the first legacy model moved to the v2.1 Gate 4)
+No scenario input changed (chances, growth, margins, multiples, share changes and the dividend share are the frozen 2026-11-28 build sheet). New: `historical_trough`, `fmv_config`, `mc_config`; the price moves to the latest close, **$19.89 on 2026-12-01** (Massive grouped daily bar, `watchlist/prices/2026-12-01.csv`; added to `prices.csv`, which leaves the drawdown unchanged: −0.4385 since 2021-11-26).
+
+### Trough multiple, from primary filings (`historical_trough`)
+| Item | Value | Source |
+|---|---|---|
+| Trough close | $20.83 on 2025-04-08 (the low of the worst 2-year fall) | `prices.csv` (Massive daily bars) |
+| Shares | 224,817,117 at 2025-03-31 (balance sheet) | 10-Q Q1 2025, [0000355811-25-000029](https://www.sec.gov/Archives/edgar/data/355811/000035581125000029/gntx-20250331.htm), filed 2025-05-06 |
+| Cash and equivalents | $286,558,598 at 2025-03-31 | same |
+| Debt securities | short-term $9,512,428 = 2,879,688 asset-backed + 750,500 CDs + 4,174,845 corporate + 903,473 municipal + 803,922 other; long-term $100,165,221 = 32,523,142 asset-backed + 42,793,418 corporate + 24,848,661 municipal (the $48,478,560 VOXX common stock left out, as equity stakes are) | same, XBRL InvestmentsFairValueDisclosure |
+| Debt | $0 | same |
+| VOXX paid on 2025-04-01 | cash consideration $148,256,998 less cash acquired $9,077,136 = $139,179,862 | 10-Q Q2 2025, [0000355811-25-000041](https://www.sec.gov/Archives/edgar/data/355811/000035581125000041/gntx-20250630.htm), XBRL PaymentsToAcquireBusinessesGross, CashAcquiredFromAcquisition |
+| Net cash on the trough date (estimate) | $257.056385M = 286.558598 + 9.512428 + 100.165221 − 139.179862 (cash flow and buybacks between 2025-04-01 and 2025-04-08 not known) | computed |
+| Market value and EV | $4,682.94M = 20.83 × 224.817117; EV $4,425.88M | computed |
+| FCF after stock pay the market knew | FY2024 $314.00M = 498.21 − 144.67 − 39.54 (Q1 2025 was filed on 2025-05-06, after the trough) | FY2024 10-K, table above |
+| **Trough EV / FCF after stock pay** | **14.10x** = 4,425.88 ÷ 314.00 (13.65x on the pre-deal net cash, $396.24M: 4,286.70 ÷ 314.00) | computed; the model's own basis |
+| Net cash per share then and now | 1.1434 = 257.056385 ÷ 224.817117; now 1.2130 = 249.08 ÷ 205.342546; change +0.0696 | computed |
+| Floor | (20.83 + 0.0696) × 1.05 = 21.94; the Bad case's year-3 value $13.40 passes; Bad 8x vs trough 14.1x passes too | engine |
+This replaces the rough "about 15x FY2024" in Peers above (market value, not EV, on an estimated share count).
+
+### FMV_0 inputs (`fmv_config`)
+| Input | Value | Basis |
+|---|---|---|
+| Cash; other cash | $136.444273M; $112.638355M of debt securities (9.225472 + 103.412883) | 10-Q Q3 2026 (Balance sheet above); with no debt the waterfall's net cash is the model's $249.08M |
+| Cash haircut | **0%** base (0% / 40% / 60% shown) | JUDGMENT: no controlling holder, and FY2025 buybacks $315.50M plus dividends $105.45M = $420.95M returned 99.9% of FCF after stock pay ($421.39M): no trapped cash |
+| Tax rate | 16% | low end of the 2026 guidance (16%-16.5%, 8-K 2026-10-23) |
+| EBIT margins | Bad 10.99%, Weak 15.88%, Expected 18.32%, Strong 20.76% | JUDGMENT: each scenario's FCF margin × 1.2212, today's ratio of operating margin to FCF-after-stock-pay margin (19.10% ÷ 15.64%), held constant; Expected 18.32% sits near FY2025's 18.70%, Strong near FY2023's 21.56% |
+| EV / EBIT | multiple × (1 − 16%): 6.72x, 9.24x, 10.92x, 13.44x | engine/fmv.py default |
+| Contingent reserve, warrants | none | 10-K FY2025 Item 3: no material pending proceedings; no warrants |
+| Ke | **9.93%** = r_f 4.93% (2026-11-30) + beta 1.0 × ERP 5.0% + small-cap premium 0 (not applicable: Core Tier, $4,080.16M) + governance 0bp | beta 1.0 is the house JUDGMENT floor (measured 0.62 would give 8.03%); governance 0bp is JUDGMENT (no control or related-party pricing; the 2023 SEC accrual order is in the report's management section) |
+| 5-year DCF | terminal growth 2.0% (JUDGMENT, below the 2.67% 10-year inflation expectation); ROIC now 16.70%; sector median ROIC **8.95%** = median of ALV 15.41, APTV 6.53, BWA 5.78, LEA 8.95, VC 9.17 (Peers above) | MetricDuck `compare_companies` |
+
+### Monte Carlo inputs (`mc_config`; JUDGMENT)
+Centred on the engine's probability-weighted inputs: year-1 growth 3.05% (triangular −10% / +7% / +12%, mean 3.0%), year-3 growth 3.70% (triangular −3% / +4% / +10%, mean 3.67%), year-3 margin 13.3% (truncated normal sd 3% on 7%-19%: below FY2022's 9% trough level and above FY2025's 16.63%), year-3 multiple 11.7x (sd 2.8x on 6x-18x: below LEA's 7.2x, under the 2025 trough's 14.1x and 2024's 27x), share change −3.075% a year (−3% ± 1% on −5% to 0%; 11.6M shares, 5.38% of the 2025-12-31 count, bought in 9 months of 2026); correlations as SBC's (growth with margin 0.6, with multiple 0.4); no FX (US dollar reporter); seed 42, 10,000 paths. Values on the engine's basis: year-3 price plus dividends paid (`engine/montecarlo.py` carries the 25% payout since 2026-12-02).
+
+### Engine and Monte Carlo (2026-12-02)
+`python3 terminal.py value GNTX --mc --pdf`: **BUY**: every gate passes (v2.1 floor $13.40 vs $21.94; loss budget 5% × −33% = −1.63% vs −2.5%; event 2027-01-29 is 59 days out). Buy window: at or below $20.76. FMV_0 $29.21 deterministic base, $24.38 weighted; Monte Carlo FMV_0 P50 $22.24, mean $23.17.
+- Cross-check arithmetic: the Monte Carlo mean year-3 value $29.858 gives (29.858 ÷ 19.89)^(1/3) − 1 = **14.5% a year**, under the 15% hurdle; its buy-below equivalent $19.63 is 1.3% under the price (19.89 ÷ 19.632136 − 1 = 0.0131); the FMV buy-below at the P50 ($19.42) is 2.4% under it (19.89 ÷ 19.422612 − 1 = 0.0241). The Expected case sits at percentile 79.4 (CALIBRATION WARNING).
+- 20-day price move: $20.56 (2026-11-02) to $19.89 (2026-12-01) = −3.3% (`watchlist/bars_2y/GNTX.csv`): under 15%, no cause needed.
+- Bad case vs the trough: 13.40 ÷ 20.83 − 1 = −35.7% (about 36% below). Engine buy-below vs price: 20.76 ÷ 19.89 − 1 = +4.4%.
+- VOXX's first quarter inside Gentex (2025-04-01..2025-06-30): revenue $78.8M, net loss $4.0M (10-Q Q2 2025, [0000355811-25-000041](https://www.sec.gov/Archives/edgar/data/355811/000035581125000041/gntx-20250630.htm), XBRL BusinessCombinationProFormaInformationRevenueOfAcquireeSinceAcquisitionDateActual and ...EarningsOrLossOfAcquireeSinceAcquisitionDateActual).
+
+### Changes after the first run
+2026-12-02: price 19.87 (2026-11-27) → 19.89 (2026-12-01), a re-pricing at the latest close; v2.1 blocks added. No scenario input changed; the rating moves from WATCH to BUY only because Gate 4 changed (user decision).

@@ -91,14 +91,16 @@ def percentile_of(x, v):
 
 # ---------------------------------------------------------------------------------------------- one path
 def _base(model):
-    return {k: model[k] for k in ("price", "shares_mn", "net_debt_mn", "revenue0_mn", "fcf0_mn") if k in model}
+    # dividend_payout_of_fcf added 2026-12-02 (GNTX): without it a dividend payer's paths kept the cash it pays out.
+    return {k: model[k] for k in ("price", "shares_mn", "net_debt_mn", "revenue0_mn", "fcf0_mn",
+                                  "dividend_payout_of_fcf") if k in model}
 
 
 def project_path(base, inputs):
-    """The engine's growth model on one path: (year-3 price, rows)."""
+    """The engine's growth model on one path: (year-3 price, rows, dividends paid per share over the 3 years)."""
     c = {**base, "scenarios": {"P": {"prob": 1.0, **inputs}}}
     scen, rows = growth.project(c)
-    return max(scen["P"]["price"], 0.0), rows
+    return max(scen["P"]["price"], 0.0), rows, scen["P"].get("divs", 0.0)
 
 
 def ebit_map(model):
@@ -109,15 +111,18 @@ def ebit_map(model):
 
 
 def value_path(model, base, inputs, fx=1.0, reserve=0.0, haircut=None, ke=None, emap=None):
-    """(year-3 price, FMV_0, warrants exercised, year-3 row) for one set of driver values."""
+    """(year-3 value, FMV_0, warrants exercised, year-3 row, value at constant FX, value after FX) for one set of
+    driver values. The year-3 value is the engine's basis: the year-3 price plus the dividends paid over the 3 years
+    (0 for a company that pays none, so SBC's paths are unchanged)."""
     fc = model.get("fmv_config")
-    p_const, rows = project_path(base, inputs)
+    p_const, rows, divs = project_path(base, inputs)
     y3 = rows[-1]
     war = (fc or {}).get("warrants") or {}
     p_fx = max(p_const - reserve / y3["shares_mn"], 0.0) * fx
-    exercised = bool(war) and p_fx > war["strike"]
+    exercised = bool(war) and p_fx > war["strike"]          # warrants follow the price, not the dividends
     price_y3 = ((p_fx * y3["shares_mn"] + war["strike"] * war["count_mn"]) / (y3["shares_mn"] + war["count_mn"])
-                if exercised else p_fx)
+                if exercised else p_fx) + divs * fx
+    p_const, p_fx = p_const + divs, p_fx + divs * fx
     fmv0 = None
     if fc:
         emap = emap or ebit_map(model)
@@ -186,8 +191,11 @@ def simulate(model, cfg=None, n=None, seed=None):
     cagr = np.array([p["cagr_3y"] for p in paths])
     f0 = np.array([p["fmv0"] for p in paths]) if fc else None
 
-    _, detail, r = run(model, cfg)
-    scen_prices = {row["scenario"]: row["price"] for row in detail if row["year"] == HORIZON}
+    scen, detail, r = run(model, cfg)
+    # The engine's year-3 value per scenario: price plus dividends (summarize's basis), so the calibration compares like
+    # with like for a dividend payer (fixed 2026-12-02).
+    scen_prices = {row["scenario"]: row["price"] + scen[row["scenario"]].get("divs", 0.0)
+                   for row in detail if row["year"] == HORIZON}
     base_price = scen_prices.get(base_name)
     pct_price = percentile_of(p3, base_price) if base_price is not None else None
     calibration = {"band": list(CALIBRATION_BAND), "base_scenario": base_name,
@@ -243,6 +251,7 @@ def simulate(model, cfg=None, n=None, seed=None):
     summary = {
         "ticker": model["ticker"], "price": price0, "price_date": model.get("price_date"), "horizon_years": HORIZON,
         "engine": "engine/montecarlo.py (v2.1)", "iterations": n, "seed": seed,
+        "value_basis": "year-3 price plus dividends paid over the 3 years (the engine's basis); price_y3 below is that value",
         "rng": f"numpy.random.default_rng({seed})",
         "hurdle_return_per_year": hurdle, "compounded_floor_per_year": floor,
         "inputs": {d: mc["drivers"][d] for d in order} | {"fx_vol": mc.get("fx_vol", 0.0)},

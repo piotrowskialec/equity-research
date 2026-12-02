@@ -316,3 +316,22 @@ date,endpoint,field,value,source,recorded_on
 2026-12-01,funding-conditions,fed_overnight_repo_treasury_amount,22.354,Massive /fed/v1/funding-conditions limit=2 sort=date.desc date.lte=2026-12-01 (fetched 2026-12-02 UTC),2026-12-01
 2026-09-01,labor-market,job_openings,7525.0,Massive /fed/v1/labor-market limit=15 sort=date.desc (fetched 2026-12-02 UTC),2026-12-01
 2026-10-01,labor-market,job_openings,7739.0,Massive /fed/v1/labor-market limit=15 sort=date.desc (fetched 2026-12-02 UTC),2026-12-01
+2026-11-29,funding-conditions,effective_fed_funds_rate,3.88,Massive /fed/v1/funding-conditions limit=4 sort=date.desc date.lte=2026-12-02 (fetched 2026-12-02 UTC 15:1x),2026-12-01
+2026-11-29,funding-conditions,fed_funds_target_upper,4.0,Massive /fed/v1/funding-conditions limit=4 sort=date.desc date.lte=2026-12-02 (fetched 2026-12-02 UTC 15:1x),2026-12-01
+2026-11-29,funding-conditions,fed_funds_target_lower,3.75,Massive /fed/v1/funding-conditions limit=4 sort=date.desc date.lte=2026-12-02 (fetched 2026-12-02 UTC 15:1x),2026-12-01
+2026-12-01,funding-conditions,secured_overnight_financing_rate,4.02,Massive /fed/v1/funding-conditions limit=4 sort=date.desc date.lte=2026-12-02 (fetched 2026-12-02 UTC 15:1x),2026-12-01
+2026-12-01,funding-conditions,sofr_volume,3332.0,Massive /fed/v1/funding-conditions limit=4 sort=date.desc date.lte=2026-12-02 (fetched 2026-12-02 UTC 15:1x),2026-12-01
+2026-12-01,funding-conditions,sofr_25th_percentile,4.0,Massive /fed/v1/funding-conditions limit=4 sort=date.desc date.lte=2026-12-02 (fetched 2026-12-02 UTC 15:1x),2026-12-01
+2026-12-01,funding-conditions,sofr_75th_percentile,4.07,Massive /fed/v1/funding-conditions limit=4 sort=date.desc date.lte=2026-12-02 (fetched 2026-12-02 UTC 15:1x),2026-12-01
+2026-12-01,funding-conditions,overnight_bank_funding_rate,3.88,Massive /fed/v1/funding-conditions limit=4 sort=date.desc date.lte=2026-12-02 (fetched 2026-12-02 UTC 15:1x),2026-12-01
+2026-12-01,funding-conditions,obfr_volume,182.0,Massive /fed/v1/funding-conditions limit=4 sort=date.desc date.lte=2026-12-02 (fetched 2026-12-02 UTC 15:1x),2026-12-01
+2026-12-01,funding-conditions,obfr_25th_percentile,3.87,Massive /fed/v1/funding-conditions limit=4 sort=date.desc date.lte=2026-12-02 (fetched 2026-12-02 UTC 15:1x),2026-12-01
+2026-12-01,funding-conditions,obfr_75th_percentile,3.89,Massive /fed/v1/funding-conditions limit=4 sort=date.desc date.lte=2026-12-02 (fetched 2026-12-02 UTC 15:1x),2026-12-01
+2026-12-01,funding-conditions,effective_fed_funds_volume,102.0,Massive /fed/v1/funding-conditions limit=4 sort=date.desc date.lte=2026-12-02 (fetched 2026-12-02 UTC 15:1x),2026-12-01
+2026-12-01,funding-conditions,tri_party_general_collateral_rate,4.0,Massive /fed/v1/funding-conditions limit=4 sort=date.desc date.lte=2026-12-02 (fetched 2026-12-02 UTC 15:1x),2026-12-01
+2026-12-01,funding-conditions,tri_party_general_collateral_volume,1266.0,Massive /fed/v1/funding-conditions limit=4 sort=date.desc date.lte=2026-12-02 (fetched 2026-12-02 UTC 15:1x),2026-12-01
+2026-12-01,funding-conditions,tgcr_25th_percentile,4.0,Massive /fed/v1/funding-conditions limit=4 sort=date.desc date.lte=2026-12-02 (fetched 2026-12-02 UTC 15:1x),2026-12-01
+2026-12-01,funding-conditions,tgcr_75th_percentile,4.01,Massive /fed/v1/funding-conditions limit=4 sort=date.desc date.lte=2026-12-02 (fetched 2026-12-02 UTC 15:1x),2026-12-01
+2026-12-02,funding-conditions,interest_on_reserve_balances,3.9,Massive /fed/v1/funding-conditions limit=4 sort=date.desc date.lte=2026-12-02 (fetched 2026-12-02 UTC 15:1x),2026-12-01
+2026-12-02,funding-conditions,fed_funds_target_upper,4.0,Massive /fed/v1/funding-conditions limit=4 sort=date.desc date.lte=2026-12-02 (fetched 2026-12-02 UTC 15:1x),2026-12-01
+2026-12-02,funding-conditions,fed_funds_target_lower,3.75,Massive /fed/v1/funding-conditions limit=4 sort=date.desc date.lte=2026-12-02 (fetched 2026-12-02 UTC 15:1x),2026-12-01

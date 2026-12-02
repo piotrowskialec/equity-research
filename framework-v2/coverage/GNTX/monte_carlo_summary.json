@@ -1,0 +1,272 @@
+{
+  "ticker": "GNTX",
+  "price": 19.89,
+  "price_date": "2026-12-01",
+  "horizon_years": 3,
+  "engine": "engine/montecarlo.py (v2.1)",
+  "iterations": 10000,
+  "seed": 42,
+  "value_basis": "year-3 price plus dividends paid over the 3 years (the engine's basis); price_y3 below is that value",
+  "rng": "numpy.random.default_rng(42)",
+  "hurdle_return_per_year": 0.15,
+  "compounded_floor_per_year": 0.05,
+  "inputs": {
+    "g1": {
+      "dist": "triangular",
+      "low": -0.1,
+      "mode": 0.07,
+      "high": 0.12
+    },
+    "g3": {
+      "dist": "triangular",
+      "low": -0.03,
+      "mode": 0.04,
+      "high": 0.1
+    },
+    "margin_y3": {
+      "dist": "truncnorm",
+      "mean": 0.133,
+      "sd": 0.03,
+      "low": 0.07,
+      "high": 0.19
+    },
+    "multiple_y3": {
+      "dist": "truncnorm",
+      "mean": 11.7,
+      "sd": 2.8,
+      "low": 6.0,
+      "high": 18.0
+    },
+    "share_change": {
+      "dist": "truncnorm",
+      "mean": -0.03,
+      "sd": 0.01,
+      "low": -0.05,
+      "high": 0.0
+    },
+    "fx_vol": 0.0
+  },
+  "input_sample_means": {
+    "g1": 0.02925,
+    "g3": 0.036436,
+    "margin_y3": 0.132292,
+    "multiple_y3": 11.73692,
+    "share_change": -0.029526,
+    "fx_factor": 1.0
+  },
+  "correlation_matrix": {
+    "order": [
+      "g1",
+      "g3",
+      "margin_y3",
+      "multiple_y3",
+      "share_change"
+    ],
+    "matrix": [
+      [
+        1.0,
+        0.6,
+        0.6,
+        0.4,
+        0.0
+      ],
+      [
+        0.6,
+        1.0,
+        0.5,
+        0.4,
+        0.0
+      ],
+      [
+        0.6,
+        0.5,
+        1.0,
+        0.3,
+        -0.3
+      ],
+      [
+        0.4,
+        0.4,
+        0.3,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -0.3,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "contingent_liability": null,
+  "warrants": null,
+  "ke": 0.0993,
+  "price_y3": {
+    "mean": 29.858025,
+    "std": 10.279404,
+    "skewness": 0.591358,
+    "p5": 15.173868,
+    "p10": 17.438904,
+    "p25": 22.150219,
+    "p50": 28.51686,
+    "p75": 36.199749,
+    "p90": 43.981378,
+    "p95": 49.159669,
+    "cvar_5pct": 13.337257
+  },
+  "cagr_3y": {
+    "mean": 0.129935,
+    "std": 0.131251,
+    "skewness": 0.052095,
+    "p5": -0.086264,
+    "p10": -0.042891,
+    "p25": 0.036528,
+    "p50": 0.127601,
+    "p75": 0.220929,
+    "p90": 0.302801,
+    "p95": 0.352046,
+    "cvar_5pct": -0.125779
+  },
+  "fmv0": {
+    "mean": 23.165476,
+    "std": 7.477069,
+    "skewness": 0.539788,
+    "p5": 12.445419,
+    "p10": 14.040725,
+    "p25": 17.492426,
+    "p50": 22.235785,
+    "p75": 27.877796,
+    "p90": 33.483262,
+    "p95": 37.083191,
+    "cvar_5pct": 11.094811
+  },
+  "fmv0_vs_price": {
+    "price": 19.89,
+    "buy_below_factor": 0.873484,
+    "p50": {
+      "fmv0": 22.235785,
+      "margin_of_safety": 0.105496,
+      "buy_below": 19.422612
+    },
+    "mean": {
+      "fmv0": 23.165476,
+      "margin_of_safety": 0.141395,
+      "buy_below": 20.234682
+    }
+  },
+  "probabilities": {
+    "p_price_y3_above_current": 0.8254,
+    "p_irr_at_or_above_hurdle": 0.4393,
+    "p_cagr_at_or_above_compounded_floor": 0.7161,
+    "p_loss_more_than_25pct": 0.046,
+    "p_loss_more_than_50pct": 0.0004,
+    "p_loss_at_least_real_drawdown": 0.0048,
+    "p_fmv0_above_price": 0.6272
+  },
+  "spearman": {
+    "price_y3": {
+      "g1": 0.734054,
+      "g3": 0.651687,
+      "margin_y3": 0.809229,
+      "multiple_y3": 0.738902,
+      "share_change": -0.137225,
+      "fx_factor": -0.007398
+    },
+    "fmv0": {
+      "g1": 0.737193,
+      "g3": 0.652283,
+      "margin_y3": 0.805546,
+      "multiple_y3": 0.74268,
+      "share_change": -0.127297,
+      "fx_factor": -0.007576
+    }
+  },
+  "sensitivity_ranking": [
+    "margin_y3",
+    "multiple_y3",
+    "g1",
+    "g3",
+    "share_change",
+    "fx_factor"
+  ],
+  "one_at_a_time_swing": {
+    "price_all_medians": 29.208896,
+    "drivers": {
+      "g1": {
+        "p10_input": -0.039965,
+        "p90_input": 0.08656,
+        "price_at_p10": 26.262677,
+        "price_at_p90": 31.271876,
+        "range": 5.009199
+      },
+      "g3": {
+        "p10_input": -0.000572,
+        "p90_input": 0.071815,
+        "price_at_p10": 27.806906,
+        "price_at_p90": 30.505127,
+        "range": 2.698221
+      },
+      "margin_y3": {
+        "p10_input": 0.096737,
+        "p90_input": 0.166915,
+        "price_at_p10": 22.025633,
+        "price_at_p90": 36.107582,
+        "range": 14.08195
+      },
+      "multiple_y3": {
+        "p10_input": 8.330066,
+        "p90_input": 15.216917,
+        "price_at_p10": 22.701312,
+        "price_at_p90": 36.060757,
+        "range": 13.359445
+      },
+      "share_change": {
+        "p10_input": -0.04147,
+        "p90_input": -0.017232,
+        "price_at_p10": 29.323096,
+        "price_at_p90": 29.090214,
+        "range": 0.232882
+      }
+    }
+  },
+  "calibration": {
+    "band": [
+      40.0,
+      60.0
+    ],
+    "base_scenario": "Expected",
+    "base_price_y3": 38.026731,
+    "base_price_percentile": 79.39,
+    "warnings": [
+      "CALIBRATION WARNING: the deterministic Expected case's year-3 price (38.03) sits at percentile 79.4 of the simulated year-3 prices, outside the 40-60 band: the Expected case is not the middle outcome",
+      "CALIBRATION WARNING: the deterministic Expected FMV_0 (29.21) sits at percentile 79.4 of the simulated FMV_0, outside the 40-60 band"
+    ],
+    "base_fmv0": 29.207385,
+    "base_fmv0_percentile": 79.42
+  },
+  "reconciliation": {
+    "engine_rating": "BUY",
+    "engine_scenario_prices_y3": {
+      "Bad": 13.397909,
+      "Weak": 26.929372,
+      "Expected": 38.026731,
+      "Strong": 54.518806
+    },
+    "engine_expected_value_y3": 31.569817,
+    "engine_expected_return_per_year": 0.166485,
+    "engine_compounded_return_per_year": 0.125663,
+    "engine_buy_below": 20.757667,
+    "engine_fmv0_base": 29.207385,
+    "engine_fmv0_weighted": 24.38051,
+    "mc_percentile_of_engine_scenarios": {
+      "Bad": 2.18,
+      "Weak": 43.52,
+      "Expected": 79.39,
+      "Strong": 98.12
+    },
+    "mc_buy_below_equivalent": 19.632136,
+    "mc_compounded_return_per_year": 0.122236
+  }
+}

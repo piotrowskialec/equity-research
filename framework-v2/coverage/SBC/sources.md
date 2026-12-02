@@ -298,3 +298,13 @@ User brief 2026-12-02: re-value SBC on the v2.1 engine (dollar / multiple trough
 
 ### Changes after the first run
 None to the scenarios. 2026-12-02: `historical_trough`, `fmv_config`, `mc_config` and `_hold_toggle` added (new v2.1 inputs, not changes to any 2026-12-01 input); the rating stays WATCH.
+
+## User decisions and loan-book terms (2026-12-02)
+- **Decisions (user, 2026-12-02):** the v2.1 judgment inputs stay: 40% cash haircut, beta 1.0, small-cap premium MISSING (0 added) with the +2pp Ke sensitivity shown; the 2.5% single-name loss budget is the repo default (a name that fails it at 5% is sized down to 2-3% with `size_cap`, never re-budgeted). SBC passes the budget at its 2% Small-Cap cap. No input changed.
+- **Patient-loan terms, as filed** (10-Q Q3 2026, [0001193125-26-459250](https://www.sec.gov/Archives/edgar/data/1930313/000119312526459250/sbc-20260930.htm), Note 2(f) "Customer Loans Receivable"; read 2026-12-02 through MetricDuck):
+  - started February 2023 for "certain customers of the related-party MCs ('End Customers')"; "unsecured, interest-bearing, and due in three months to five years, depending on the End Customers' choice of the loan service term"; repaid in monthly installments; SBC paid the transaction amount "directly in cash to the MC on behalf of the End Customer in the month following the purchase";
+  - recorded "at gross loan receivables less unamortized costs of issuance fees or discounts, which are amortized over the life of the loan to interest income";
+  - interest income (in revenue): $178,363 in Q3 2026 vs $326,049 in Q3 2025; $638,221 in 9M 2026 vs $914,692 in 9M 2025;
+  - credit losses: provision $22,517 in Q3 2026 and $22,211 in Q3 2025; for nine months a reversal of $22,236 (2026) and a provision of $375,963 (2025); a loan "is charged off against the allowance after all means of collection have been exhausted and the potential for recovery is considered remote";
+  - "The loan services were suspended in November 2025, no new loans have been originated since then, and all related payables to MCs were settled by December 31, 2025."
+  - **MISSING:** the interest rate or APR, the size of the issuance fees, the allowance balance and any charge-off amounts. Neither the 10-Q note nor the FY2025 10-K accounting-policy note states a rate (MetricDuck `search_sec_filings` "End Customers" "interest rate", 10-K and 10-Q since 2023-06-01: no loan-rate passage). The rule 57 question stays with the user on these terms.

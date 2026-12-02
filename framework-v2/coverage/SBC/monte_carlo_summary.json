@@ -6,6 +6,7 @@
   "engine": "engine/montecarlo.py (v2.1)",
   "iterations": 10000,
   "seed": 42,
+  "value_basis": "year-3 price plus dividends paid over the 3 years (the engine's basis); price_y3 below is that value",
   "rng": "numpy.random.default_rng(42)",
   "hurdle_return_per_year": 0.15,
   "compounded_floor_per_year": 0.05,

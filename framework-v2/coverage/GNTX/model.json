@@ -1,11 +1,19 @@
 {
   "type": "growth",
   "ticker": "GNTX",
-  "_sources": "coverage/GNTX/sources.md; scenarios are judgment (scenario build sheet written before the first run). Compounder valued on FCF after stock pay.",
-  "price": 19.87,
-  "price_date": "2026-11-27",
+  "_sources": "coverage/GNTX/sources.md; scenarios are judgment (scenario build sheet written before the first run). Compounder valued on FCF after stock pay. v2.1 migration 2026-12-02 (user decision): historical_trough, fmv_config and mc_config from sources.md 'v2.1 migration'; scenarios unchanged; price moved to the 2026-12-01 close.",
+  "price": 19.89,
+  "price_date": "2026-12-01",
   "worst_drawdown_2y": -0.4385,
   "drawdown_since": "2021-11-26",
+  "historical_trough": {
+    "price": 20.83,
+    "date": "2025-04-08",
+    "net_cash_per_share": 1.1434,
+    "ev_multiple": 14.1,
+    "multiple_basis": "EV / FCF after stock pay",
+    "_source": "prices.csv (Massive close 2025-04-08, the low of the worst 2-year fall). EV = 20.83 x 224.817117M shares (10-Q Q1 2025 balance sheet, 0000355811-25-000029) - net cash 257.056385 (2025-03-31 cash 286.558598 + debt securities 9.512428 + 100.165221 - VOXX cash paid 148.256998 net of 9.077136 acquired on 2025-04-01, 10-Q Q2 2025 0000355811-25-000041) = 4,425.88; / FY2024 FCF after stock pay 314.00 (10-K 0000355811-25-000009) = 14.10x (13.65x on the pre-deal net cash). Net cash per share 257.056385 / 224.817117 = 1.1434"
+  },
   "single_event": false,
   "next_event_date": "2027-01-29",
   "next_event_basis": "FY2025 results 8-K 2026-01-30 + 52 weeks, the Friday one year after (estimate)",
@@ -48,5 +56,146 @@
       "share_change": -0.04
     }
   },
-  "_drawdown_note": "Worst 2-year fall over 5 years, measured 2026-11-28 from MetricDuck (IEX) and Massive closes; key closes in prices.csv; tools/drawdown.py"
+  "_drawdown_note": "Worst 2-year fall over 5 years, measured 2026-11-28 from MetricDuck (IEX) and Massive closes; key closes in prices.csv; tools/drawdown.py",
+  "fmv_config": {
+    "_sources": "sources.md 'v2.1 migration (2026-12-02)'; every judgment input labelled there",
+    "cash_mn": 136.444273,
+    "other_cash_mn": 112.638355,
+    "debt_mn": 0.0,
+    "other_claims_mn": 0.0,
+    "other_claims_detail": "none: no debt, no minority interest (10-Q Q3 2026 balance sheet); venture and equity stakes left out, as in net_debt_mn",
+    "cash_haircut": 0.0,
+    "cash_haircut_sensitivity": [
+      0.0,
+      0.4,
+      0.6
+    ],
+    "tax_rate": 0.16,
+    "ebit_weight": 0.5,
+    "ke": {
+      "rf": 0.0493,
+      "rf_source": "10-year Treasury 4.93% on 2026-11-30 (Massive /fed/v1/treasury-yields; macro/snapshots.csv)",
+      "beta": 1.0,
+      "beta_note": "JUDGMENT: market beta, the house floor (as for SBC); measured 0.62 on 499 days would give Ke 8.03%, inside the -2pp sensitivity",
+      "erp": 0.05,
+      "erp_source": "Kroll recommended US ERP 5.0% (year-end 2025); this framework's r_f + 5% (tools/base_rates.py)",
+      "small_cap_premium": 0.0,
+      "small_cap_premium_note": "not applicable: market value $4,080.16M (Core Tier, not small cap)",
+      "governance_spread_bps": 0,
+      "governance_note": "JUDGMENT: no controlling holder and no related-party pricing; the 2023 SEC accrual order (outside the 3-year lookback since 2026-02-07; the CFO it names is still CFO) is carried in the report's management section"
+    },
+    "ke_sensitivity": [
+      -0.02,
+      0.0,
+      0.02
+    ],
+    "base_scenario": "Expected",
+    "scenarios": {
+      "Bad": {
+        "ebit_margin_y3": 0.1099
+      },
+      "Weak": {
+        "ebit_margin_y3": 0.1588
+      },
+      "Expected": {
+        "ebit_margin_y3": 0.1832
+      },
+      "Strong": {
+        "ebit_margin_y3": 0.2076
+      }
+    },
+    "dcf": {
+      "terminal_growth": 0.02,
+      "roic_now": 0.167,
+      "sector_median_roic": 0.0895,
+      "terminal_blend": 0.5
+    }
+  },
+  "mc_config": {
+    "_sources": "JUDGMENT: centred on the engine's probability-weighted inputs, ranges anchored on the scenarios (sources.md 'v2.1 migration')",
+    "iterations": 10000,
+    "seed": 42,
+    "fx_vol": 0.0,
+    "drivers": {
+      "g1": {
+        "dist": "triangular",
+        "low": -0.1,
+        "mode": 0.07,
+        "high": 0.12
+      },
+      "g3": {
+        "dist": "triangular",
+        "low": -0.03,
+        "mode": 0.04,
+        "high": 0.1
+      },
+      "margin_y3": {
+        "dist": "truncnorm",
+        "mean": 0.133,
+        "sd": 0.03,
+        "low": 0.07,
+        "high": 0.19
+      },
+      "multiple_y3": {
+        "dist": "truncnorm",
+        "mean": 11.7,
+        "sd": 2.8,
+        "low": 6.0,
+        "high": 18.0
+      },
+      "share_change": {
+        "dist": "truncnorm",
+        "mean": -0.03,
+        "sd": 0.01,
+        "low": -0.05,
+        "high": 0.0
+      }
+    },
+    "correlation": {
+      "order": [
+        "g1",
+        "g3",
+        "margin_y3",
+        "multiple_y3",
+        "share_change"
+      ],
+      "matrix": [
+        [
+          1.0,
+          0.6,
+          0.6,
+          0.4,
+          0.0
+        ],
+        [
+          0.6,
+          1.0,
+          0.5,
+          0.4,
+          0.0
+        ],
+        [
+          0.6,
+          0.5,
+          1.0,
+          0.3,
+          -0.3
+        ],
+        [
+          0.4,
+          0.4,
+          0.3,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -0.3,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  }
 }
