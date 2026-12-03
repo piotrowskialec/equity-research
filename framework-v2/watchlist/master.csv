@@ -16,7 +16,7 @@ QNST,CANDIDATE,growth,screens/2026-11-25-candidates/README.md,2026-11-25,2027-02
 ZION,CANDIDATE,financial,screens/2026-11-25-candidates/README.md,2026-11-25,2027-01-19,Q4 results (est.),Value (regional bank: deposits and commercial real estate)
 JANX,CANDIDATE,biotech,screens/2026-11-25-candidates/README.md,2026-11-25,,JANX007 data 1H 2027 (company guidance),Value (trades below cash; measured 2-year fall -85%)
 WVE,CANDIDATE,biotech,screens/2026-11-25-candidates/README.md,2026-11-25,,WVE-007 Phase 2a data 2027 (company guidance),Value (runway about 8 quarters)
-KURA,CANDIDATE,biotech,screens/2026-11-25-candidates/README.md,2026-11-27,2026-12-12,ASH 2026: KOMET-008 oral #66 on 2026-12-12 (est.: company abstract list via BioPharmaWatch; ASH program not yet checked),"Value before the 2026-12-12 ASH readout (est.) with the biotech model, or note why not"
+KURA,VALUED,biotech,coverage/KURA/fair_value.md,2026-12-03,2026-12-14,ASH 2026: KOMET-007 long-term poster 2026-12-14 (10-Q); KOMET-008 and KOMET-007+quizartinib orals (date not confirmed),"Re-value after ASH data and at Q4/FY2026 results (~2027-02-25, est.); KOMET-017 topline 2028 is the key catalyst"
 FICO,CANDIDATE,growth,Diamond screen 2026-11-25 (chat),2026-11-25,,,Value: revenue +27% at about 20x FCF after stock pay; old 2026-10-12 screen excluded it for debt
 NVDA,CANDIDATE,growth,../memos/NVDA-foundation-memo-2026-10-12.md,2026-10-12,,,Value on 3 years (TTM revenue +83%; check the second TTM period)
 ADSK,CANDIDATE,growth,../memos/ADSK-foundation-memo-2026-10-12.md,2026-10-12,,,Value on 3 years (TTM revenue +17.9%)

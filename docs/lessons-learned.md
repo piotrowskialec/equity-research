@@ -538,3 +538,10 @@ User brief: "Make this system simpler and more effective. One goal: find underva
 **Observation, not yet a lesson:** the `funding_stress` flag (SOFR − IORB ≥ 10bp, threshold locked 2026-11-28) switched on from one print, +13bp on 2026-11-30, a month-end date; on 2026-11-23 and 2026-11-24 SOFR was 3.92 and 3.94 against IORB 3.90 (+2 and +4bp, `macro/snapshots.csv`). Whether month-end prints should be skipped is a threshold question for the user, not changed here.
 
 **Signal Lessons:** none (no event outcome yet; HALO's trial has no result).
+
+## 2026-12-03: daily run for the 2026-12-02 closes
+
+| Mistake | Fix |
+|---|---|
+| A fresh container had neither numpy nor pytest; the first `terminal.py board` failed with a traceback and `check` said NEEDS ATTENTION. pytest was not in `requirements.txt` (rule 65). | `pytest>=8.0` added to `requirements.txt`; run `python3 -m pip install -r requirements.txt` at session start. |
+| `master.csv` had KURA's ASH date as 2026-12-12 (est., from a third-party abstract list); the 10-Q gives the KOMET-007 poster as 2026-12-14. | Event dates come from the filing or the company release; the row now says 2026-12-14 and that the oral dates are unconfirmed. |

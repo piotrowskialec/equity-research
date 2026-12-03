@@ -1,0 +1,75 @@
+{
+  "ticker": "KURA",
+  "name": "Kura Oncology, Inc.",
+  "type": "biotech",
+  "price": 8.61,
+  "price_date": "2026-12-02",
+  "fair_value": {
+    "p10": 2.1831,
+    "p25": 2.9365,
+    "p50": 8.486,
+    "mean": 8.7491,
+    "p75": 13.4413,
+    "p90": 17.1578,
+    "scenario_weighted": 8.8094
+  },
+  "p_undervalued": 0.4292,
+  "upside_to_median": -0.0144,
+  "margin_of_safety": -0.0146,
+  "verdict": "FAIRLY VALUED",
+  "correlation_check": null,
+  "cost_of_equity": 0.1006,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0506,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.9723,
+  "scenarios": [
+    {
+      "scenario": "fail / Bad market",
+      "prob": 0.1055,
+      "value_y3": 1.6142,
+      "fair_value": 2.1831
+    },
+    {
+      "scenario": "fail / Normal",
+      "prob": 0.211,
+      "value_y3": 2.6186,
+      "fair_value": 2.9365
+    },
+    {
+      "scenario": "fail / Good market",
+      "prob": 0.1055,
+      "value_y3": 3.3719,
+      "fair_value": 3.5015
+    },
+    {
+      "scenario": "success / Bad market",
+      "prob": 0.1445,
+      "value_y3": 10.0171,
+      "fair_value": 8.486
+    },
+    {
+      "scenario": "success / Normal",
+      "prob": 0.289,
+      "value_y3": 16.6234,
+      "fair_value": 13.4413
+    },
+    {
+      "scenario": "success / Good market",
+      "prob": 0.1445,
+      "value_y3": 21.5781,
+      "fair_value": 17.1578
+    }
+  ],
+  "drivers": {},
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}
