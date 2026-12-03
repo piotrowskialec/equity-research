@@ -19,13 +19,11 @@
 | 13 | AX | $86.17 | $75.47 | -14.2% | 34% | $36.26 | $74.31 | FAIRLY VALUED |
 | 14 | ACGL | $105.62 | $96.13 | -9.9% | 32% | $61.10 | $93.23 | FAIRLY VALUED |
 | 15 | TROW | $104.77 | $84.11 | -24.6% | 24% | $35.60 | $80.10 | OVERVALUED* |
-| 16 | SBC ⚑ | $5.95 | $3.48 | -71.2% | 21% | $1.19 | $3.91 | OVERVALUED* |
+| 16 | SBC | $5.95 | $3.48 | -71.2% | 21% | $1.19 | $3.91 | OVERVALUED* |
 | 17 | MSFT | $475.46 | $237.89 | -99.9% | 5% | $152.40 | $265.33 | OVERVALUED |
 
 0 UNDERVALUED, 14 FAIRLY VALUED, 3 OVERVALUED.
 
 \* The verdict changes if the scenario inputs move independently or fully together (input correlation 0 or 1 instead of 0.3-0.9): LULU, TROW, SBC. See each card.
-
-⚑ Open eligibility question (ethics): SBC: Ethics question for the user (rule 57: buy-now-pay-later lenders are excluded): from February 2023 to November 2025 SBC's 75%-owned Medical Payment Co., Ltd. lent patients of the related-party clinics the price of their treatment (unsecured, interest-bearing, 3 months to 5 years; $14M-$21M financed a year; run-off book $6.29M at 2026-09-30, no new loans since). The rate is not disclosed: implied yield about 6-9% a year, credit-loss provisions about 1-3% of the book, interest income at most 0.7% of revenue, no regulator finding found (sources.md, 2026-12-02). Exclude, or clear with re-open triggers?
 
 Not valued yet (31 candidates in `watchlist/master.csv`): ADSK, CRUS, DECK, DFIN, DHR, DUOL, EIKN, FICO, GAP, GRBK, HST, JANX, JKHY, KLIC, KRT, KURA, MLI, NFLX, NVDA, O, OSPN, PCTY, QNST, SPG, SSD, STC, TIPT, VEEV, WVE, XZO, ZION.

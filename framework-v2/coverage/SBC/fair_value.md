@@ -1,15 +1,13 @@
 # SBC Medical Group Holdings (SBC): OVERVALUED
 
-**Price $5.97 (2026-11-30) vs fair value $3.48** (median of 10,000 simulations; 80% range $1.19 to $7.35).
+**Price $5.95 (2026-12-01) vs fair value $3.48** (median of 10,000 simulations; 80% range $1.19 to $7.35).
 
-- Chance the stock is worth more than its price: **20%**
-- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-71.8%**
-- Upside to the median fair value: **-41.8%**
-- Downside (P10 fair value): $1.19, -80.1% vs the price
+- Chance the stock is worth more than its price: **21%**
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-71.2%**
+- Upside to the median fair value: **-41.6%**
+- Downside (P10 fair value): $1.19, -80.0% vs the price
 - Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 9% / 27%: the verdict rests on the correlation judgment (FAIRLY VALUED at 1)
-- Scenario-weighted fair value: $4.15
-
-**Open eligibility question:** Ethics question for the user (rule 57: buy-now-pay-later lenders are excluded): from February 2023 to November 2025 SBC's 75%-owned Medical Payment Co., Ltd. lent patients of the related-party clinics the price of their treatment (unsecured, interest-bearing, 3 months to 5 years; $14M-$21M financed a year; run-off book $6.29M at 2026-09-30, no new loans since). The rate is not disclosed: implied yield about 6-9% a year, credit-loss provisions about 1-3% of the book, interest income at most 0.7% of revenue, no regulator finding found (sources.md, 2026-12-02). Exclude, or clear with re-open triggers?
+- Scenario-weighted fair value: $4.16
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|

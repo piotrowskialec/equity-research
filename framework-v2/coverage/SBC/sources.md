@@ -375,3 +375,9 @@ Scripts run from the scratchpad on the engine's own functions (`engine/value.py`
 
 - **Reading:** the price sits above the median fair value in every single change tested, and the chance of being undervalued never passes 50% unless four favourable judgments are stacked. "Priced above most of its fair value range" is robust; "OVERVALUED" rather than "FAIRLY VALUED" is a boundary call (P 20% vs the 25% line), and it rests on the correlation, the cash haircut and the scenario chances. Verdict prices on the published card: UNDERVALUED at or below $2.08, OVERVALUED above $5.44.
 - **Change made:** every card now shows the chance at input correlation 0 and 1 and says whether the verdict holds; the board marks verdicts that do not with \*. Across the 14 companies at the 2026-12-01 closes only SBC and TROW change (both FAIRLY VALUED at correlation 1).
+
+## Ethics decision (2026-12-03, user: "clear all ethics questions for SBC")
+- **Cleared:** the patient-loan question (rule 57) and the other ethics points in the 2026-12-02 review. `hold_reason` removed from `model.json`; the board no longer flags SBC (⚑).
+- **Re-open triggers** (also in `model.json` `ethics_cleared`): patient lending restarts; a regulator or court finds against the clinics' sales or credit practices; a patient APR above Japan's 15-20% legal ceiling comes to light; a deceptive-practice finding or data-protection order follows the 2026-11-16 breach.
+- **Unchanged valuation inputs:** governance premium 2.5% and the 40% cash haircut price control, related-party dealing and weak controls into the fair value. They are not ethics holds.
+- **Re-valued** at the 2026-12-01 close $5.95 (was $5.97 on 2026-11-30), Monte Carlo v3.1, cost of equity 5.06% + 1.0 × 5.0% + 2.5% = 12.56%.

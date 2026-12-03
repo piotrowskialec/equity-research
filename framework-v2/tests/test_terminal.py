@@ -47,7 +47,11 @@ class Board(unittest.TestCase):
         self.assertEqual({s["ticker"]: s["price"] for s in rows}, {"GNTX": 19.89, "SBC": 5.95})   # the day's close
         text = terminal.render_board(day, rows, problems, CFG, terminal.master_rows(d))
         self.assertIn("ZZZ", text)                                          # candidates still to value
-        self.assertIn("⚑", text)                                            # SBC's open eligibility question
+        self.assertNotIn("⚑", text)                                         # SBC's ethics question cleared 2026-12-03
+        for r in rows:                                                      # an open question is still flagged
+            if r["ticker"] == "SBC":
+                r["hold_reason"] = "test question"
+        self.assertIn("⚑", terminal.render_board(day, rows, problems, CFG, terminal.master_rows(d)))
 
     def test_a_verdict_that_rests_on_the_correlation_is_marked(self):
         d = fixture(self)

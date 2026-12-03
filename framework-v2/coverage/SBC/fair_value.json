@@ -2,25 +2,25 @@
   "ticker": "SBC",
   "name": "SBC Medical Group Holdings",
   "type": "growth",
-  "price": 5.97,
-  "price_date": "2026-11-30",
+  "price": 5.95,
+  "price_date": "2026-12-01",
   "fair_value": {
     "p10": 1.1886,
     "p25": 1.9853,
-    "p50": 3.4756,
-    "mean": 3.9086,
-    "p75": 5.4414,
-    "p90": 7.3485,
-    "scenario_weighted": 4.1549
+    "p50": 3.4757,
+    "mean": 3.9087,
+    "p75": 5.4416,
+    "p90": 7.3488,
+    "scenario_weighted": 4.155
   },
-  "p_undervalued": 0.2025,
-  "upside_to_median": -0.4178,
-  "margin_of_safety": -0.7177,
+  "p_undervalued": 0.2053,
+  "upside_to_median": -0.4158,
+  "margin_of_safety": -0.7119,
   "verdict": "OVERVALUED",
   "correlation_check": {
     "p_undervalued": {
-      "0": 0.088,
-      "1": 0.2662
+      "0": 0.0891,
+      "1": 0.2685
     },
     "verdict": {
       "0": "OVERVALUED",
@@ -52,14 +52,14 @@
     {
       "scenario": "Expected",
       "prob": 0.4,
-      "value_y3": 8.6846,
-      "fair_value": 5.2516
+      "value_y3": 8.6848,
+      "fair_value": 5.2518
     },
     {
       "scenario": "Strong",
       "prob": 0.15,
-      "value_y3": 13.2496,
-      "fair_value": 8.3175
+      "value_y3": 13.2501,
+      "fair_value": 8.3178
     }
   ],
   "drivers": {
@@ -67,7 +67,7 @@
     "multiple_y3": 0.8063,
     "growth_y1": 0.7607,
     "growth_y3": 0.6913,
-    "share_change": -0.6281,
+    "share_change": -0.6282,
     "contingent cost": -0.0348
   },
   "monte_carlo": {
@@ -84,5 +84,5 @@
     ]
   },
   "warnings": [],
-  "hold_reason": "Ethics question for the user (rule 57: buy-now-pay-later lenders are excluded): from February 2023 to November 2025 SBC's 75%-owned Medical Payment Co., Ltd. lent patients of the related-party clinics the price of their treatment (unsecured, interest-bearing, 3 months to 5 years; $14M-$21M financed a year; run-off book $6.29M at 2026-09-30, no new loans since). The rate is not disclosed: implied yield about 6-9% a year, credit-loss provisions about 1-3% of the book, interest income at most 0.7% of revenue, no regulator finding found (sources.md, 2026-12-02). Exclude, or clear with re-open triggers?"
+  "hold_reason": null
 }
