@@ -82,6 +82,20 @@ class FairValueByHand(unittest.TestCase):
         self.assertLess(s["drivers"]["contingent cost"], 0)
 
 
+class CashAtFace(unittest.TestCase):
+    """v3.2 (2026-12-03): today's net cash counts at face value, not discounted for 3 years at the cost of equity."""
+
+    def test_a_dollar_of_cash_today_adds_a_dollar_of_fair_value(self):
+        rich = dict(TWO, net_debt_mn=-100.0)                                # $1.00 a share of net cash (100M shares)
+        on, off = cfg_with(), copy.deepcopy(CFG)
+        off["valuation"]["cash_at_face"] = False
+        on["valuation"]["cash_at_face"] = True
+        gain = lambda cfg: (value.scenario_table(rich, cfg)[0]["fair_value"] - value.scenario_table(TWO, cfg)[0]["fair_value"])
+        self.assertAlmostEqual(gain(on), 1.0, places=6)                     # fails under v3.1: about 0.75 at Ke 10.06%
+        self.assertAlmostEqual(gain(off), 1 / (1 + KE) ** 3, places=6)
+        self.assertEqual(value.cash_at_face_per_share(dict(TWO, type="financial", net_debt_mn=-100.0), on), 0.0)
+
+
 class MonteCarlo(unittest.TestCase):
     def test_same_seed_same_answer_and_a_new_seed_differs(self):
         a, b = value.simulate(TWO, CFG, n=800), value.simulate(TWO, CFG, n=800)

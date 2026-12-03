@@ -1,26 +1,26 @@
 # SEI Investments (SEIC): FAIRLY VALUED
 
-**Price $102.80 (2026-11-24) vs fair value $97.29** (median of 10,000 simulations; 80% range $62.03 to $143.72).
+**Price $102.80 (2026-11-24) vs fair value $98.05** (median of 10,000 simulations; 80% range $62.79 to $144.48).
 
-- Chance the stock is worth more than its price: **43%**
-- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-5.7%**
-- Upside to the median fair value: **-5.4%**
-- Downside (P10 fair value): $62.03, -39.7% vs the price
-- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 38% / 45%: the verdict holds
-- Scenario-weighted fair value: $101.49
+- Chance the stock is worth more than its price: **44%**
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-4.8%**
+- Upside to the median fair value: **-4.6%**
+- Downside (P10 fair value): $62.79, -38.9% vs the price
+- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 40% / 46%: the verdict holds
+- Scenario-weighted fair value: $102.26
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $62.03 | $76.83 | $97.29 | $100.12 | $120.89 | $143.72 |
+| per share | $62.79 | $77.59 | $98.05 | $100.88 | $121.65 | $144.48 |
 
 ## Scenarios (bad case first)
 
 | Scenario | Chance | Value in 3 years (price + dividends) | Fair value today |
 |---|---|---|---|
-| Bad | 20% | $74.32 | $55.74 |
-| Weak | 25% | $110.04 | $82.54 |
-| Expected | 40% | $152.77 | $114.59 |
-| Strong | 15% | $212.19 | $159.16 |
+| Bad | 20% | $74.32 | $56.51 |
+| Weak | 25% | $110.04 | $83.30 |
+| Expected | 40% | $152.77 | $115.35 |
+| Strong | 15% | $212.19 | $159.93 |
 
 ## What moves fair value most
 

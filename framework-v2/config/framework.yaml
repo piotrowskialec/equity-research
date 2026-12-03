@@ -10,6 +10,7 @@ valuation:                              # cost of equity Ke = risk_free_rate + b
   risk_free_rate: 0.0506                # user-set base hurdle 2026-12-02 (~5.06%); measured 10-year was 4.93% on 2026-11-30 (Massive /fed/v1/treasury-yields)
   risk_free_date: "2026-12-02"
   equity_risk_premium: 0.05             # Kroll recommended US ERP 5.0% (year-end 2025)
+  cash_at_face: true                    # v3.2 (2026-12-03): today's net cash / net debt at face value in fair value (engine/value.py cash_at_face_per_share); false = v3.1
   beta: 1.0                             # default; a model may set its own "beta" with a "beta_note"
 
 monte_carlo:

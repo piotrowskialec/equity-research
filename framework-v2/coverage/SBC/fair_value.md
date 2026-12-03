@@ -1,26 +1,26 @@
 # SBC Medical Group Holdings (SBC): OVERVALUED
 
-**Price $5.95 (2026-12-01) vs fair value $3.48** (median of 10,000 simulations; 80% range $1.19 to $7.35).
+**Price $5.95 (2026-12-01) vs fair value $3.90** (median of 10,000 simulations; 80% range $1.62 to $7.78).
 
-- Chance the stock is worth more than its price: **21%**
-- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-71.2%**
-- Upside to the median fair value: **-41.6%**
-- Downside (P10 fair value): $1.19, -80.0% vs the price
-- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 9% / 27%: the verdict rests on the correlation judgment (FAIRLY VALUED at 1)
-- Scenario-weighted fair value: $4.16
+- Chance the stock is worth more than its price: **24%**
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-52.4%**
+- Upside to the median fair value: **-34.4%**
+- Downside (P10 fair value): $1.62, -72.8% vs the price
+- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 12% / 31%: the verdict rests on the correlation judgment (FAIRLY VALUED at 1)
+- Scenario-weighted fair value: $4.58
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $1.19 | $1.99 | $3.48 | $3.91 | $5.44 | $7.35 |
+| per share | $1.62 | $2.41 | $3.90 | $4.34 | $5.87 | $7.78 |
 
 ## Scenarios (bad case first)
 
 | Scenario | Chance | Value in 3 years (price + dividends) | Fair value today |
 |---|---|---|---|
-| Bad | 25% | $2.77 | $1.11 |
-| Weak | 20% | $4.98 | $2.65 |
-| Expected | 40% | $8.68 | $5.25 |
-| Strong | 15% | $13.25 | $8.32 |
+| Bad | 25% | $2.77 | $1.53 |
+| Weak | 20% | $4.98 | $3.08 |
+| Expected | 40% | $8.68 | $5.68 |
+| Strong | 15% | $13.25 | $8.75 |
 
 ## What moves fair value most
 

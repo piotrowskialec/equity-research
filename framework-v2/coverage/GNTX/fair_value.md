@@ -1,26 +1,26 @@
 # Gentex Corporation (GNTX): FAIRLY VALUED
 
-**Price $19.89 (2026-12-01) vs fair value $22.33** (median of 10,000 simulations; 80% range $10.88 to $36.13).
+**Price $19.89 (2026-12-01) vs fair value $22.64** (median of 10,000 simulations; 80% range $11.18 to $36.44).
 
-- Chance the stock is worth more than its price: **59%**
-- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **+10.9%**
-- Upside to the median fair value: **+12.3%**
-- Downside (P10 fair value): $10.88, -45.3% vs the price
-- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 59% / 63%: the verdict holds
-- Scenario-weighted fair value: $23.68
+- Chance the stock is worth more than its price: **61%**
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **+12.1%**
+- Upside to the median fair value: **+13.8%**
+- Downside (P10 fair value): $11.18, -43.8% vs the price
+- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 60% / 64%: the verdict holds
+- Scenario-weighted fair value: $23.98
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $10.88 | $15.55 | $22.33 | $22.94 | $29.44 | $36.13 |
+| per share | $11.18 | $15.86 | $22.64 | $23.24 | $29.74 | $36.44 |
 
 ## Scenarios (bad case first)
 
 | Scenario | Chance | Value in 3 years (price + dividends) | Fair value today |
 |---|---|---|---|
-| Bad | 25% | $13.40 | $10.05 |
-| Weak | 25% | $26.93 | $20.20 |
-| Expected | 35% | $38.02 | $28.52 |
-| Strong | 15% | $54.52 | $40.89 |
+| Bad | 25% | $13.40 | $10.36 |
+| Weak | 25% | $26.93 | $20.50 |
+| Expected | 35% | $38.02 | $28.83 |
+| Strong | 15% | $54.52 | $41.20 |
 
 ## What moves fair value most
 

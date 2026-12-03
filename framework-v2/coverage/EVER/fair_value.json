@@ -5,22 +5,22 @@
   "price": 27.53,
   "price_date": "2026-11-24",
   "fair_value": {
-    "p10": 6.583,
-    "p25": 12.5635,
-    "p50": 23.0543,
-    "mean": 24.3547,
-    "p75": 34.1012,
-    "p90": 44.4582,
-    "scenario_weighted": 26.4555
+    "p10": 8.1969,
+    "p25": 14.1774,
+    "p50": 24.6682,
+    "mean": 25.9686,
+    "p75": 35.7151,
+    "p90": 46.0721,
+    "scenario_weighted": 28.0694
   },
-  "p_undervalued": 0.3844,
-  "upside_to_median": -0.1626,
-  "margin_of_safety": -0.1941,
+  "p_undervalued": 0.4236,
+  "upside_to_median": -0.104,
+  "margin_of_safety": -0.116,
   "verdict": "FAIRLY VALUED",
   "correlation_check": {
     "p_undervalued": {
-      "0": 0.282,
-      "1": 0.4342
+      "0": 0.3408,
+      "1": 0.4631
     },
     "verdict": {
       "0": "FAIRLY VALUED",
@@ -40,25 +40,25 @@
       "scenario": "Bad",
       "prob": 0.2,
       "value_y3": 8.2945,
-      "fair_value": 6.2216
+      "fair_value": 7.8355
     },
     {
       "scenario": "Weak",
       "prob": 0.25,
       "value_y3": 23.0349,
-      "fair_value": 17.2782
+      "fair_value": 18.8921
     },
     {
       "scenario": "Expected",
       "prob": 0.4,
       "value_y3": 43.6536,
-      "fair_value": 32.744
+      "fair_value": 34.3579
     },
     {
       "scenario": "Strong",
       "prob": 0.15,
       "value_y3": 69.2726,
-      "fair_value": 51.9605
+      "fair_value": 53.5743
     }
   ],
   "drivers": {

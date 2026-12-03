@@ -1,26 +1,26 @@
 # Microsoft (MSFT): OVERVALUED
 
-**Price $496.13 (2026-11-24) vs fair value $237.84** (median of 10,000 simulations; 80% range $152.37 to $424.69).
+**Price $496.13 (2026-11-24) vs fair value $236.43** (median of 10,000 simulations; 80% range $150.96 to $423.27).
 
 - Chance the stock is worth more than its price: **3%**
-- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-108.6%**
-- Upside to the median fair value: **-52.1%**
-- Downside (P10 fair value): $152.37, -69.3% vs the price
-- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 0% / 7%: the verdict holds
-- Scenario-weighted fair value: $264.88
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-109.8%**
+- Upside to the median fair value: **-52.3%**
+- Downside (P10 fair value): $150.96, -69.6% vs the price
+- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 0% / 6%: the verdict holds
+- Scenario-weighted fair value: $263.47
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $152.37 | $187.19 | $237.84 | $265.27 | $329.53 | $424.69 |
+| per share | $150.96 | $185.77 | $236.43 | $263.86 | $328.12 | $423.27 |
 
 ## Scenarios (bad case first)
 
 | Scenario | Chance | Value in 3 years (price + dividends) | Fair value today |
 |---|---|---|---|
-| Bad | 20% | $197.88 | $148.43 |
-| Weak | 25% | $236.66 | $177.51 |
-| Expected | 40% | $391.72 | $293.82 |
-| Strong | 15% | $651.38 | $488.59 |
+| Bad | 20% | $197.88 | $147.02 |
+| Weak | 25% | $236.66 | $176.10 |
+| Expected | 40% | $391.72 | $292.41 |
+| Strong | 15% | $651.38 | $487.18 |
 
 ## What moves fair value most
 

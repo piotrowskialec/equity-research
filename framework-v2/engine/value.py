@@ -88,7 +88,20 @@ def fair_value(c, cfg, v3, price3=None, shares3=None, fx=1.0, contingent_mn=None
     else:
         v3 = v3 * fx
     reserve = c["contingent"]["median_mn"] if contingent_mn is None and c.get("contingent") else (contingent_mn or 0.0)
-    return v3 / (1 + ke) ** HORIZON + adjustments_per_share(c) - (reserve / c["shares_mn"] if reserve else 0.0)
+    return (v3 / (1 + ke) ** HORIZON + adjustments_per_share(c) + cash_at_face_per_share(c, cfg)
+            - (reserve / c["shares_mn"] if reserve else 0.0))
+
+
+def cash_at_face_per_share(c, cfg):
+    """v3.2 (2026-12-03): today's net cash (or net debt) at face value, not discounted at the cost of equity.
+    The growth model carries today's net cash through the 3 years at 0% interest, so discounting V3 at Ke valued
+    $1 in the bank at 1 / (1 + Ke)^3 (about $0.70 at 12.6%). Cash is a riskless asset today: this adds back the
+    discount on today's net cash (and charges it back on net debt). Year-1 to year-3 FCF the company keeps is
+    future cash and stays discounted. A control haircut on cash goes in `adjustments`, as before."""
+    if c.get("type") != "growth" or not cfg.get("valuation", {}).get("cash_at_face", False):
+        return 0.0
+    ke, _ = cost_of_equity(c, cfg)
+    return -c.get("net_debt_mn", 0.0) * (1 - 1 / (1 + ke) ** HORIZON) / c["shares_mn"]
 
 
 def scenario_table(c, cfg):

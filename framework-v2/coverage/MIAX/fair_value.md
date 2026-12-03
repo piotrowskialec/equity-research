@@ -1,26 +1,26 @@
 # Miami International Holdings (MIAX): FAIRLY VALUED
 
-**Price $37.75 (2026-11-24) vs fair value $37.59** (median of 10,000 simulations; 80% range $15.30 to $61.80).
+**Price $37.75 (2026-11-24) vs fair value $39.34** (median of 10,000 simulations; 80% range $17.04 to $63.55).
 
-- Chance the stock is worth more than its price: **50%**
-- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-0.4%**
-- Upside to the median fair value: **-0.4%**
-- Downside (P10 fair value): $15.30, -59.5% vs the price
-- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 40% / 54%: the verdict holds
-- Scenario-weighted fair value: $40.17
+- Chance the stock is worth more than its price: **53%**
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **+4.0%**
+- Upside to the median fair value: **+4.2%**
+- Downside (P10 fair value): $17.04, -54.9% vs the price
+- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 45% / 58%: the verdict holds
+- Scenario-weighted fair value: $41.91
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $15.30 | $23.88 | $37.59 | $37.97 | $50.21 | $61.80 |
+| per share | $17.04 | $25.62 | $39.34 | $39.71 | $51.96 | $63.55 |
 
 ## Scenarios (bad case first)
 
 | Scenario | Chance | Value in 3 years (price + dividends) | Fair value today |
 |---|---|---|---|
-| Bad | 20% | $16.90 | $12.68 |
-| Weak | 25% | $42.98 | $32.24 |
-| Expected | 40% | $63.38 | $47.54 |
-| Strong | 15% | $93.84 | $70.39 |
+| Bad | 20% | $16.90 | $14.42 |
+| Weak | 25% | $42.98 | $33.98 |
+| Expected | 40% | $63.38 | $49.28 |
+| Strong | 15% | $93.84 | $72.13 |
 
 ## What moves fair value most
 

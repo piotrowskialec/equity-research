@@ -1,26 +1,26 @@
 # T. Rowe Price (TROW): FAIRLY VALUED
 
-**Price $103.09 (2026-11-24) vs fair value $84.12** (median of 10,000 simulations; 80% range $35.61 to $119.19).
+**Price $103.09 (2026-11-24) vs fair value $88.54** (median of 10,000 simulations; 80% range $40.02 to $123.61).
 
-- Chance the stock is worth more than its price: **26%**
-- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-22.6%**
-- Upside to the median fair value: **-18.4%**
-- Downside (P10 fair value): $35.61, -65.5% vs the price
-- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 12% / 32%: the verdict rests on the correlation judgment (OVERVALUED at 0)
-- Scenario-weighted fair value: $85.12
+- Chance the stock is worth more than its price: **32%**
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-16.4%**
+- Upside to the median fair value: **-14.1%**
+- Downside (P10 fair value): $40.02, -61.2% vs the price
+- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 17% / 37%: the verdict rests on the correlation judgment (OVERVALUED at 0)
+- Scenario-weighted fair value: $89.54
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $35.61 | $54.82 | $84.12 | $80.12 | $104.14 | $119.19 |
+| per share | $40.02 | $59.23 | $88.54 | $84.54 | $108.56 | $123.61 |
 
 ## Scenarios (bad case first)
 
 | Scenario | Chance | Value in 3 years (price + dividends) | Fair value today |
 |---|---|---|---|
-| Bad | 20% | $39.70 | $29.78 |
-| Weak | 25% | $102.91 | $77.19 |
-| Expected | 40% | $134.61 | $100.97 |
-| Strong | 15% | $173.12 | $129.85 |
+| Bad | 20% | $39.70 | $34.19 |
+| Weak | 25% | $102.91 | $81.61 |
+| Expected | 40% | $134.61 | $105.39 |
+| Strong | 15% | $173.12 | $134.27 |
 
 ## What moves fair value most
 
@@ -36,7 +36,7 @@
 
 - Fair value today = value in 3 years ÷ (1 + 10.06%)³.
 - Cost of equity 10.06% = risk-free 5.06% + beta 1.00 × equity risk premium 5.00%.
-- Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.30-0.90 (drawn per path); the Bad and Strong bands extend past their scenarios (each band averages its scenario); sampling error of the chance ±0.4%.
+- Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.30-0.90 (drawn per path); the Bad and Strong bands extend past their scenarios (each band averages its scenario); sampling error of the chance ±0.5%.
 
 Inputs: `coverage/TROW/model.json`; every source: `coverage/TROW/sources.md`. Scenario chances, multiples and the cost-of-equity inputs are judgment.
 

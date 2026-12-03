@@ -1,26 +1,26 @@
 # EverQuote (EVER): FAIRLY VALUED
 
-**Price $27.53 (2026-11-24) vs fair value $23.05** (median of 10,000 simulations; 80% range $6.58 to $44.46).
+**Price $27.53 (2026-11-24) vs fair value $24.67** (median of 10,000 simulations; 80% range $8.20 to $46.07).
 
-- Chance the stock is worth more than its price: **38%**
-- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-19.4%**
-- Upside to the median fair value: **-16.3%**
-- Downside (P10 fair value): $6.58, -76.1% vs the price
-- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 28% / 43%: the verdict holds
-- Scenario-weighted fair value: $26.46
+- Chance the stock is worth more than its price: **42%**
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-11.6%**
+- Upside to the median fair value: **-10.4%**
+- Downside (P10 fair value): $8.20, -70.2% vs the price
+- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 34% / 46%: the verdict holds
+- Scenario-weighted fair value: $28.07
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $6.58 | $12.56 | $23.05 | $24.35 | $34.10 | $44.46 |
+| per share | $8.20 | $14.18 | $24.67 | $25.97 | $35.72 | $46.07 |
 
 ## Scenarios (bad case first)
 
 | Scenario | Chance | Value in 3 years (price + dividends) | Fair value today |
 |---|---|---|---|
-| Bad | 20% | $8.29 | $6.22 |
-| Weak | 25% | $23.03 | $17.28 |
-| Expected | 40% | $43.65 | $32.74 |
-| Strong | 15% | $69.27 | $51.96 |
+| Bad | 20% | $8.29 | $7.84 |
+| Weak | 25% | $23.03 | $18.89 |
+| Expected | 40% | $43.65 | $34.36 |
+| Strong | 15% | $69.27 | $53.57 |
 
 ## What moves fair value most
 

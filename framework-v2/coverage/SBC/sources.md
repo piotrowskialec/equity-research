@@ -381,3 +381,25 @@ Scripts run from the scratchpad on the engine's own functions (`engine/value.py`
 - **Re-open triggers** (also in `model.json` `ethics_cleared`): patient lending restarts; a regulator or court finds against the clinics' sales or credit practices; a patient APR above Japan's 15-20% legal ceiling comes to light; a deceptive-practice finding or data-protection order follows the 2026-11-16 breach.
 - **Unchanged valuation inputs:** governance premium 2.5% and the 40% cash haircut price control, related-party dealing and weak controls into the fair value. They are not ethics holds.
 - **Re-valued** at the 2026-12-01 close $5.95 (was $5.97 on 2026-11-30), Monte Carlo v3.1, cost of equity 5.06% + 1.0 × 5.0% + 2.5% = 12.56%.
+
+## Deeper look (2026-12-03, user: "look deeper, I believe it's undervalued")
+No SBC filing since the 2026-11-19 breach 8-K (MetricDuck `list_filings`), so no input is stale.
+
+**Engine flaw found and fixed (v3.2, every growth model):** today's net cash was carried 3 years at 0% and then discounted at the cost of equity, so $1 in the bank counted as $0.70 at SBC's 12.56%. On top of the 40% haircut that left SBC's $147.05M net cash worth about $22M (= 147.05 / 1.4263 − 80.97). The v2.1 waterfall the haircut came from applied it to face cash ($66.08M). Net cash now counts at face (`cash_at_face`), the haircut stays: $66.08M, as in v2.1. Effect: median $3.48 → $3.90, chance 21% → 24%.
+
+**Each judgment lever alone, after the fix** (engine, 10,000 paths, price $5.95; script in the session scratchpad, not in the repo):
+
+| Change | Median | Chance worth more | Verdict |
+|---|---|---|---|
+| Model as is | $3.90 | 24% | OVERVALUED |
+| No cash haircut (keep 2.5% governance premium) | $4.69 | 33% | FAIRLY VALUED |
+| No governance premium (keep 40% haircut) | $4.14 | 28% | FAIRLY VALUED |
+| Haircut 20% instead of 40% | $4.30 | 28% | FAIRLY VALUED |
+| Neither haircut nor premium | $4.93 | 37% | FAIRLY VALUED |
+| Year-3 multiples +2 turns (7/9/12/15) | $4.51 | 33% | FAIRLY VALUED |
+| Year-1 growth on the full Q3 fee step-up (−5/+8/+18/+25%) | $4.21 | 28% | FAIRLY VALUED |
+| Bad 15% (was 25%), Expected 50% (was 40%) | $4.51 | 30% | FAIRLY VALUED |
+| No breach reserve | $3.98 | 25% | OVERVALUED |
+| No haircut + multiples +2 + Bad 15% together | $5.99 | 51% | FAIRLY VALUED |
+
+**Reading:** no single lever, and not the most generous combination, gets to UNDERVALUED (75%). The gap is cash conversion: SBC earns $51.89M (TTM net income) but its 8-quarter FCF after stock pay is $31.79M, because related-party receivables and leased equipment absorb cash; the Expected case already assumes FCF reaches 24% of revenue. The current model reaches UNDERVALUED at about $2.10. What would have to be true for $5.95 to be cheap: FCF converts near net income (about 27% of revenue) and holds there, the market pays 12x or more in 3 years, and the cash is treated as fully the minority's (no haircut). Each is possible; none is shown in the filings yet. Inputs not changed: they were set before the first run and user-confirmed on 2026-12-02.

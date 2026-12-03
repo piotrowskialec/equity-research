@@ -1,26 +1,26 @@
 # lululemon athletica (LULU): FAIRLY VALUED
 
-**Price $103.89 (2026-12-01) vs fair value $133.86** (median of 10,000 simulations; 80% range $70.83 to $239.19).
+**Price $103.89 (2026-12-01) vs fair value $137.12** (median of 10,000 simulations; 80% range $74.09 to $242.45).
 
-- Chance the stock is worth more than its price: **69%**
-- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **+22.4%**
-- Upside to the median fair value: **+28.8%**
-- Downside (P10 fair value): $70.83, -31.8% vs the price
-- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 77% / 67%: the verdict rests on the correlation judgment (UNDERVALUED at 0)
-- Scenario-weighted fair value: $148.83
+- Chance the stock is worth more than its price: **71%**
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **+24.2%**
+- Upside to the median fair value: **+32.0%**
+- Downside (P10 fair value): $74.09, -28.7% vs the price
+- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 80% / 68%: the verdict rests on the correlation judgment (UNDERVALUED at 0)
+- Scenario-weighted fair value: $152.09
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $70.83 | $95.25 | $133.86 | $144.81 | $184.66 | $239.19 |
+| per share | $74.09 | $98.51 | $137.12 | $148.07 | $187.92 | $242.45 |
 
 ## Scenarios (bad case first)
 
 | Scenario | Chance | Value in 3 years (price + dividends) | Fair value today |
 |---|---|---|---|
-| Bad | 25% | $88.59 | $66.45 |
-| Weak | 25% | $151.16 | $113.38 |
-| Expected | 35% | $236.98 | $177.76 |
-| Strong | 15% | $370.23 | $277.70 |
+| Bad | 25% | $88.59 | $69.71 |
+| Weak | 25% | $151.16 | $116.64 |
+| Expected | 35% | $236.98 | $181.02 |
+| Strong | 15% | $370.23 | $280.96 |
 
 ## What moves fair value most
 

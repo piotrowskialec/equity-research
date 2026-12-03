@@ -1,26 +1,26 @@
 # Yelp Inc. (YELP): FAIRLY VALUED
 
-**Price $19.61 (2026-12-01) vs fair value $24.31** (median of 10,000 simulations; 80% range $12.90 to $43.38).
+**Price $19.61 (2026-12-01) vs fair value $24.51** (median of 10,000 simulations; 80% range $13.11 to $43.59).
 
 - Chance the stock is worth more than its price: **67%**
-- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **+19.3%**
-- Upside to the median fair value: **+24.0%**
-- Downside (P10 fair value): $12.90, -34.2% vs the price
-- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 74% / 65%: the verdict holds
-- Scenario-weighted fair value: $26.95
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **+20.0%**
+- Upside to the median fair value: **+25.0%**
+- Downside (P10 fair value): $13.11, -33.2% vs the price
+- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 75% / 65%: the verdict holds
+- Scenario-weighted fair value: $27.16
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $12.90 | $17.34 | $24.31 | $26.29 | $33.49 | $43.38 |
+| per share | $13.11 | $17.54 | $24.51 | $26.49 | $33.70 | $43.59 |
 
 ## Scenarios (bad case first)
 
 | Scenario | Chance | Value in 3 years (price + dividends) | Fair value today |
 |---|---|---|---|
-| Bad | 25% | $16.12 | $12.09 |
-| Weak | 25% | $27.37 | $20.53 |
-| Expected | 35% | $42.86 | $32.15 |
-| Strong | 15% | $67.08 | $50.31 |
+| Bad | 25% | $16.12 | $12.29 |
+| Weak | 25% | $27.37 | $20.73 |
+| Expected | 35% | $42.86 | $32.36 |
+| Strong | 15% | $67.08 | $50.52 |
 
 ## What moves fair value most
 

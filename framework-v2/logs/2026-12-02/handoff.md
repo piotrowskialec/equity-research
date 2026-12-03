@@ -49,3 +49,8 @@
 ## 2026-12-03: Monte Carlo v3.1, all 17 re-valued
 - Per-path input correlation (0.3-0.9) and extended Bad/Strong tails (`config/framework.yaml` `monte_carlo`); sampling error on every card.
 - No verdict changed; P10 downsides lower everywhere; medians within 1%. Board still on 2026-12-01 closes (2026-12-02 close not yet available from Massive or MetricDuck).
+
+## 2026-12-03 (later): SBC ethics cleared; v3.2 cash at face
+- SBC ethics cleared by the user (re-open triggers in `model.json`). Deeper look: still OVERVALUED (median $3.90, 24%); lever table in `coverage/SBC/sources.md`.
+- Engine v3.2: today's net cash at face value for growth models. All 17 re-run on the 2026-12-01 closes.
+- Open for the user: SBC's 40% cash haircut and 2.5% governance premium both price founder control (user-confirmed 2026-12-02). Keeping both is a choice; dropping the haircut alone gives median $4.69, 33%.

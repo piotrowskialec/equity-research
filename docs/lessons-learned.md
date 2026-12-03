@@ -89,6 +89,7 @@ Mistakes made, or nearly made, while doing the work, and the rule that prevents 
 68. One measurement, generated (2026-12-02, v3). Fair value today = the model's 3-year value per share (price plus dividends) ÷ (1 + cost of equity)³ + any one-off adjustments; the Monte Carlo (`engine/value.py`, the same for every company) draws every scenario input along the Bad → Strong ladder and returns the fair value distribution, P(fair value > price) and one verdict (UNDERVALUED ≥ 75%, OVERVALUED ≤ 25%). The card is written by `terminal.py value`, never by hand, and `terminal.py check` fails a card that no longer matches its model. Judgment lives in three places only, each with a note: the scenarios, the cost-of-equity inputs, the adjustments.
 69. A verdict near a threshold is a judgment, so say which one (2026-12-02, Monte Carlo audit). Every card gives the chance at input correlation 0 and 1; when the verdict changes there (the board marks it \*), report it as resting on that judgment and test the other big levers (cash haircut, scenario chances, multiples) before writing a conclusion. Seed noise is small (30 seeds: median fair value ±$0.04, chance ±0.5 points on SBC) and is never the reason.
 70. A Monte Carlo of judgment scenarios must not make the scenario ends the worst and best outcomes (2026-12-03, v3.1). Each end band averages to its scenario (`tails: extend`), so P10 can sit below the Bad case; quote P10 as the downside, not the Bad case alone.
+71. Cash in the bank is not an equity-risk asset (2026-12-03, v3.2). A model that carries today's net cash forward must not discount it at the cost of equity; check that a control haircut is not stacked on that discount.
 
 ## 2026-11-24: Finviz screen → implied-move scores → first pick
 
@@ -546,3 +547,8 @@ User brief: "Make this system simpler and more effective. One goal: find underva
 - **No verdict changed.** Best name still LULU (MoS +22.4%, 69%, P10 $70.83).
 - **Prices:** the 2026-12-02 close was not available (Massive NOT_ENTITLED for that day; MetricDuck ends at 2026-12-01), so the board stays on the 2026-12-01 closes. Re-run `terminal.py board` once the day's file is saved.
 - Rule 70: a Monte Carlo of judgment scenarios must not make the scenario ends the worst and best outcomes; each band averages to its scenario.
+
+## 2026-12-03: SBC deeper look and the cash-discount flaw (v3.2)
+- **Mistake (mine, in the v3 migration of 2026-12-02):** SBC's 40% cash haircut moved into `adjustments` while the same cash stayed in `net_debt_mn`, where the engine carries it 3 years at 0% and discounts it at Ke. Net cash $147.05M counted as about $22M. The same discount (without the haircut) hit every growth model holding cash: LULU $1.39B, TROW, MIAX, EVER, RELY.
+- **Fix:** `cash_at_face_per_share` adds back the discount on today's net cash (charges it on net debt). Board: no name became UNDERVALUED; TROW OVERVALUED → FAIRLY VALUED; LULU 69% → 71%; SBC 21% → 24%; MSFT a little lower (net debt).
+- **The user's view (SBC undervalued) was tested lever by lever** (`coverage/SBC/sources.md`): the most generous combination gives a median of $5.99 at a $5.95 price, 51%. Not changed to fit the view; what would need to be true is written down. Rule 71.

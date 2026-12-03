@@ -1,26 +1,26 @@
 # Remitly (RELY): FAIRLY VALUED
 
-**Price $21.46 (2026-11-24) vs fair value $20.69** (median of 10,000 simulations; 80% range $4.50 to $40.13).
+**Price $21.46 (2026-11-24) vs fair value $21.43** (median of 10,000 simulations; 80% range $5.24 to $40.88).
 
-- Chance the stock is worth more than its price: **48%**
-- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-3.7%**
-- Upside to the median fair value: **-3.6%**
-- Downside (P10 fair value): $4.50, -79.0% vs the price
-- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 37% / 53%: the verdict holds
-- Scenario-weighted fair value: $23.47
+- Chance the stock is worth more than its price: **50%**
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-0.1%**
+- Upside to the median fair value: **-0.1%**
+- Downside (P10 fair value): $5.24, -75.6% vs the price
+- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 40% / 55%: the verdict holds
+- Scenario-weighted fair value: $24.21
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $4.50 | $10.25 | $20.69 | $21.44 | $30.48 | $40.13 |
+| per share | $5.24 | $11.00 | $21.43 | $22.18 | $31.22 | $40.88 |
 
 ## Scenarios (bad case first)
 
 | Scenario | Chance | Value in 3 years (price + dividends) | Fair value today |
 |---|---|---|---|
-| Bad | 20% | $5.25 | $3.94 |
-| Weak | 25% | $22.67 | $17.00 |
-| Expected | 40% | $37.77 | $28.33 |
-| Strong | 15% | $63.09 | $47.33 |
+| Bad | 20% | $5.25 | $4.69 |
+| Weak | 25% | $22.67 | $17.75 |
+| Expected | 40% | $37.77 | $29.07 |
+| Strong | 15% | $63.09 | $48.07 |
 
 ## What moves fair value most
 
