@@ -1,17 +1,17 @@
 # Slide Insurance (SLDE): FAIRLY VALUED
 
-**Price $25.09 (2026-11-24) vs fair value $20.67** (median of 10,000 simulations; 80% range $11.09 to $33.46).
+**Price $25.09 (2026-11-24) vs fair value $20.58** (median of 10,000 simulations; 80% range $10.48 to $33.81).
 
 - Chance the stock is worth more than its price: **34%**
-- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-21.4%**
-- Upside to the median fair value: **-17.6%**
-- Downside (P10 fair value): $11.09, -55.8% vs the price
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-21.9%**
+- Upside to the median fair value: **-18.0%**
+- Downside (P10 fair value): $10.48, -58.2% vs the price
 - Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 28% / 37%: the verdict holds
 - Scenario-weighted fair value: $21.61
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $11.09 | $14.60 | $20.67 | $21.56 | $27.95 | $33.46 |
+| per share | $10.48 | $14.52 | $20.58 | $21.46 | $28.04 | $33.81 |
 
 ## Scenarios (bad case first)
 
@@ -26,16 +26,16 @@
 
 | Input | Rank correlation with fair value |
 |---|---|
-| price_to_book_y3 | +0.92 |
-| roe_y1 | +0.80 |
+| price_to_book_y3 | +0.93 |
+| roe_y1 | +0.81 |
 | roe_y3 | +0.74 |
-| share_change | -0.57 |
+| share_change | -0.58 |
 
 ## How it is measured
 
 - Fair value today = value in 3 years ÷ (1 + 10.06%)³.
 - Cost of equity 10.06% = risk-free 5.06% + beta 1.00 × equity risk premium 5.00%.
-- Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.60.
+- Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.30-0.90 (drawn per path); the Bad and Strong bands extend past their scenarios (each band averages its scenario); sampling error of the chance ±0.5%.
 
 Inputs: `coverage/SLDE/model.json`; every source: `coverage/SLDE/sources.md`. Scenario chances, multiples and the cost-of-equity inputs are judgment.
 

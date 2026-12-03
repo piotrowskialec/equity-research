@@ -116,6 +116,22 @@ def ladder(c, cfg):
     return order, {k: (pos, [float(c["scenarios"][n][k]) for n in order]) for k in keys}
 
 
+def on_ladder(u, pos, vals, tails="extend"):
+    """Input values at ladder positions u (0-1). Between scenario midpoints: straight lines. Past the end midpoints:
+    "clamp" holds the Bad / Strong value (v3); "extend" continues the neighbouring slope (v3.1, 2026-12-03), so the
+    average over each end band equals its scenario value (the band [0, p_bad] averages to Bad instead of being better
+    than Bad on average). An input that is never negative in any scenario (multiples, margins) is floored at 0."""
+    u = np.asarray(u, dtype=float)
+    x = np.interp(u, pos, vals)
+    if tails == "extend" and len(pos) >= 2:
+        lo, hi = u < pos[0], u > pos[-1]
+        x[lo] = vals[0] + (vals[1] - vals[0]) / (pos[1] - pos[0]) * (u[lo] - pos[0])
+        x[hi] = vals[-1] + (vals[-1] - vals[-2]) / (pos[-1] - pos[-2]) * (u[hi] - pos[-1])
+        if min(vals) >= 0:
+            x = np.maximum(x, 0.0)
+    return x
+
+
 def _norm_cdf(x):
     return 0.5 * (1.0 + np.vectorize(math.erf)(x / math.sqrt(2.0)))
 
@@ -126,15 +142,17 @@ def simulate(c, cfg=None, n=None, seed=None):
     mc = cfg["monte_carlo"]
     n = n or mc["paths"]
     seed = mc["seed"] if seed is None else seed
+    fixed = "input_correlation" in c
     rho = c.get("input_correlation", mc["input_correlation"])
-    fv, drivers, draws, reserves = _fair_values(c, cfg, n, seed, rho)
+    spread = 0.0 if fixed else mc.get("input_correlation_spread", 0.0)
+    fv, drivers, draws, reserves = _fair_values(c, cfg, n, seed, rho, spread)
     check = None
     if c["type"] != "biotech":                       # same seed and shocks, inputs independent (0) and in lockstep (1)
         check = {str(r): float(np.mean(_fair_values(c, cfg, n, seed, r)[0] > c["price"])) for r in (0, 1)}
-    return summary(c, cfg, fv, drivers, draws, reserves, n, seed, rho, check)
+    return summary(c, cfg, fv, drivers, draws, reserves, n, seed, rho, check, spread)
 
 
-def _fair_values(c, cfg, n, seed, rho):
+def _fair_values(c, cfg, n, seed, rho, spread=0.0):
     """(fair values, input names, input draws, contingent draws or None) for one input correlation."""
     rng = np.random.default_rng(seed)
     base = {k: v for k, v in c.items() if k != "scenarios"}
@@ -153,9 +171,12 @@ def _fair_values(c, cfg, n, seed, rho):
         drivers = list(lad)
         common = rng.standard_normal(n)
         own = rng.standard_normal((n, len(drivers)))
-        u = _norm_cdf(math.sqrt(rho) * common[:, None] + math.sqrt(1 - rho) * own)
+        # v3.1: one correlation per path, uniform in rho +/- spread (drawn after the v3 draws, so spread 0 = v3 paths)
+        r = np.clip(rho + spread * (2 * rng.random(n) - 1), 0.0, 1.0) if spread else np.full(n, float(rho))
+        u = _norm_cdf(np.sqrt(r)[:, None] * common[:, None] + np.sqrt(1 - r)[:, None] * own)
+        tails = cfg["monte_carlo"].get("tails", "clamp")
         for j, k in enumerate(drivers):
-            draws[k] = np.interp(u[:, j], *lad[k])
+            draws[k] = on_ladder(u[:, j], *lad[k], tails=tails)
         v3s = []
         for i in range(n):
             inputs = {k: float(draws[k][i]) for k in drivers}
@@ -183,7 +204,7 @@ def verdict_for(p_under, cfg):
             "OVERVALUED" if p_under <= v["overvalued_probability"] else "FAIRLY VALUED")
 
 
-def summary(c, cfg, fv, drivers, draws, reserves, n, seed, rho, check=None):
+def summary(c, cfg, fv, drivers, draws, reserves, n, seed, rho, check=None, spread=0.0):
     price = c["price"]
     ke, parts = cost_of_equity(c, cfg)
     q = np.percentile(fv, [10, 25, 50, 75, 90])
@@ -212,7 +233,9 @@ def summary(c, cfg, fv, drivers, draws, reserves, n, seed, rho, check=None):
         "adjustments_per_share": adjustments_per_share(c),
         "scenarios": table,
         "drivers": dict(sorted(sens.items(), key=lambda kv: -abs(kv[1]))),
-        "monte_carlo": {"paths": n, "seed": seed, "input_correlation": rho,
+        "monte_carlo": {"paths": n, "seed": seed, "input_correlation": rho, "input_correlation_spread": spread,
+                        "tails": cfg["monte_carlo"].get("tails", "clamp"),
+                        "p_undervalued_se": math.sqrt(p_under * (1 - p_under) / n),
                         "shocks": [s for s, on in (("fx", bool(c.get("fx_vol"))), ("contingent", bool(c.get("contingent"))),
                                                    ("warrants", bool(c.get("warrants")))) if on]},
         "warnings": warnings,
@@ -283,8 +306,14 @@ def card(s, c=None):
           f"equity risk premium {ke['equity_risk_premium']:.2%}{prem}.",
           f"- Monte Carlo: {s['monte_carlo']['paths']:,} paths, seed {s['monte_carlo']['seed']}, "
           + ("drug outcomes sampled by their chances" if s["type"] == "biotech" else
-             f"inputs drawn along the scenario ladder with correlation {s['monte_carlo']['input_correlation']:.2f}")
-          + (f"; shocks: {', '.join(s['monte_carlo']['shocks'])}" if s["monte_carlo"]["shocks"] else "") + "."]
+             f"inputs drawn along the scenario ladder with correlation "
+             + (f"{s['monte_carlo']['input_correlation'] - s['monte_carlo'].get('input_correlation_spread', 0):.2f}-"
+                f"{s['monte_carlo']['input_correlation'] + s['monte_carlo'].get('input_correlation_spread', 0):.2f} (drawn per path)"
+                if s['monte_carlo'].get('input_correlation_spread') else f"{s['monte_carlo']['input_correlation']:.2f}")
+             + ("; the Bad and Strong bands extend past their scenarios (each band averages its scenario)"
+                if s['monte_carlo'].get('tails') == "extend" else ""))
+          + (f"; shocks: {', '.join(s['monte_carlo']['shocks'])}" if s["monte_carlo"]["shocks"] else "")
+          + f"; sampling error of the chance ±{s['monte_carlo'].get('p_undervalued_se', 0):.1%}."]
     if c is not None:
         for a in c.get("adjustments") or []:
             L.append(f"- Adjustment: {a['label']} (${a['amount_mn']:,.2f}M).")

@@ -1,17 +1,17 @@
 # EverQuote (EVER): FAIRLY VALUED
 
-**Price $27.53 (2026-11-24) vs fair value $23.12** (median of 10,000 simulations; 80% range $7.25 to $44.00).
+**Price $27.53 (2026-11-24) vs fair value $23.05** (median of 10,000 simulations; 80% range $6.58 to $44.46).
 
-- Chance the stock is worth more than its price: **39%**
-- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-19.1%**
-- Upside to the median fair value: **-16.0%**
-- Downside (P10 fair value): $7.25, -73.6% vs the price
+- Chance the stock is worth more than its price: **38%**
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-19.4%**
+- Upside to the median fair value: **-16.3%**
+- Downside (P10 fair value): $6.58, -76.1% vs the price
 - Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 28% / 43%: the verdict holds
 - Scenario-weighted fair value: $26.46
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $7.25 | $12.71 | $23.12 | $24.27 | $34.05 | $44.00 |
+| per share | $6.58 | $12.56 | $23.05 | $24.35 | $34.10 | $44.46 |
 
 ## Scenarios (bad case first)
 
@@ -36,7 +36,7 @@
 
 - Fair value today = value in 3 years ÷ (1 + 10.06%)³.
 - Cost of equity 10.06% = risk-free 5.06% + beta 1.00 × equity risk premium 5.00%.
-- Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.60.
+- Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.30-0.90 (drawn per path); the Bad and Strong bands extend past their scenarios (each band averages its scenario); sampling error of the chance ±0.5%.
 
 Inputs: `coverage/EVER/model.json`; every source: `coverage/EVER/sources.md`. Scenario chances, multiples and the cost-of-equity inputs are judgment.
 

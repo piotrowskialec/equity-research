@@ -111,7 +111,7 @@ def render_board(day, rows, problems, cfg, master=None):
     shaky = [s["ticker"] for s in rows if s.get("correlation_check") and not s["correlation_check"]["verdict_holds"]]
     if shaky:
         L += ["", "\\* The verdict changes if the scenario inputs move independently or fully together (input correlation 0 "
-              "or 1 instead of " + f"{cfg['monte_carlo']['input_correlation']}): " + ", ".join(shaky) + ". See each card."]
+              "or 1 instead of " + f"{cfg['monte_carlo']['input_correlation'] - cfg['monte_carlo'].get('input_correlation_spread', 0):.1f}-{cfg['monte_carlo']['input_correlation'] + cfg['monte_carlo'].get('input_correlation_spread', 0):.1f}): " + ", ".join(shaky) + ". See each card."]
     held = [s for s in rows if s.get("hold_reason")]
     if held:
         L += ["", "⚑ Open eligibility question (ethics): " + "; ".join(f"{s['ticker']}: {s['hold_reason']}" for s in held)]

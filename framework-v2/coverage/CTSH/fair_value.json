@@ -5,21 +5,21 @@
   "price": 62.7,
   "price_date": "2026-12-01",
   "fair_value": {
-    "p10": 36.0944,
-    "p25": 43.0162,
-    "p50": 54.5946,
-    "mean": 56.9385,
-    "p75": 68.857,
-    "p90": 82.6316,
+    "p10": 34.5514,
+    "p25": 42.6665,
+    "p50": 54.5246,
+    "mean": 56.7775,
+    "p75": 68.8941,
+    "p90": 83.4936,
     "scenario_weighted": 57.6367
   },
-  "p_undervalued": 0.3443,
-  "upside_to_median": -0.1293,
-  "margin_of_safety": -0.1485,
+  "p_undervalued": 0.3439,
+  "upside_to_median": -0.1304,
+  "margin_of_safety": -0.1499,
   "verdict": "FAIRLY VALUED",
   "correlation_check": {
     "p_undervalued": {
-      "0": 0.2539,
+      "0": 0.2541,
       "1": 0.3828
     },
     "verdict": {
@@ -62,16 +62,19 @@
     }
   ],
   "drivers": {
-    "multiple_y3": 0.9004,
-    "margin_y3": 0.8263,
-    "growth_y1": 0.751,
-    "growth_y3": 0.7397,
-    "share_change": -0.6841
+    "multiple_y3": 0.9031,
+    "margin_y3": 0.8283,
+    "growth_y1": 0.7553,
+    "growth_y3": 0.7444,
+    "share_change": -0.6914
   },
   "monte_carlo": {
     "paths": 10000,
     "seed": 42,
     "input_correlation": 0.6,
+    "input_correlation_spread": 0.3,
+    "tails": "extend",
+    "p_undervalued_se": 0.0048,
     "shocks": []
   },
   "warnings": [],

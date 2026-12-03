@@ -1,11 +1,11 @@
 # SBC Medical Group Holdings (SBC): OVERVALUED
 
-**Price $5.97 (2026-11-30) vs fair value $3.45** (median of 10,000 simulations; 80% range $1.34 to $7.24).
+**Price $5.97 (2026-11-30) vs fair value $3.48** (median of 10,000 simulations; 80% range $1.19 to $7.35).
 
 - Chance the stock is worth more than its price: **20%**
-- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-72.8%**
-- Upside to the median fair value: **-42.1%**
-- Downside (P10 fair value): $1.34, -77.5% vs the price
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-71.8%**
+- Upside to the median fair value: **-41.8%**
+- Downside (P10 fair value): $1.19, -80.1% vs the price
 - Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 9% / 27%: the verdict rests on the correlation judgment (FAIRLY VALUED at 1)
 - Scenario-weighted fair value: $4.15
 
@@ -13,7 +13,7 @@
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $1.34 | $2.07 | $3.45 | $3.92 | $5.41 | $7.24 |
+| per share | $1.19 | $1.99 | $3.48 | $3.91 | $5.44 | $7.35 |
 
 ## Scenarios (bad case first)
 
@@ -28,18 +28,18 @@
 
 | Input | Rank correlation with fair value |
 |---|---|
-| margin_y3 | +0.82 |
-| multiple_y3 | +0.80 |
-| growth_y1 | +0.75 |
-| growth_y3 | +0.68 |
-| share_change | -0.61 |
-| contingent cost | -0.04 |
+| margin_y3 | +0.83 |
+| multiple_y3 | +0.81 |
+| growth_y1 | +0.76 |
+| growth_y3 | +0.69 |
+| share_change | -0.63 |
+| contingent cost | -0.03 |
 
 ## How it is measured
 
 - Fair value today = value in 3 years ÷ (1 + 12.56%)³ − adjustments $0.79 a share.
 - Cost of equity 12.56% = risk-free 5.06% + beta 1.00 × equity risk premium 5.00% + governance 2.50%.
-- Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.60; shocks: fx, contingent, warrants.
+- Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.30-0.90 (drawn per path); the Bad and Strong bands extend past their scenarios (each band averages its scenario); shocks: fx, contingent, warrants; sampling error of the chance ±0.4%.
 - Adjustment: 40% haircut on cash and time deposits (202.428275 x 0.40): a controlled company that has declared no dividend (user-confirmed 2026-12-02) ($-80.97M).
 - Contingent cost: MODELLED STRESS RANGE, not a filed figure: the 2026-11-16 data breach and TV advertising pause (median $5M, P95 $25M).
 

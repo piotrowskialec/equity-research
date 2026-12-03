@@ -538,3 +538,10 @@ User brief: "Make this system simpler and more effective. One goal: find underva
 **Observation, not yet a lesson:** the `funding_stress` flag (SOFR − IORB ≥ 10bp, threshold locked 2026-11-28) switched on from one print, +13bp on 2026-11-30, a month-end date; on 2026-11-23 and 2026-11-24 SOFR was 3.92 and 3.94 against IORB 3.90 (+2 and +4bp, `macro/snapshots.csv`). Whether month-end prints should be skipped is a threshold question for the user, not changed here.
 
 **Signal Lessons:** none (no event outcome yet; HALO's trial has no result).
+
+## 2026-12-03: Monte Carlo v3.1 (user request: "adjust all valuations using an updated Monte Carlo sim")
+- **Clamped tails understated the downside.** v3 held every draw below the Bad midpoint at exactly Bad, so the worst band averaged better than the Bad case the analyst wrote and P10 sat on Bad. v3.1 extends the neighbouring slope past the end midpoints (each end band now averages to its scenario; non-negative inputs floored at 0). Effect on the 17 names: medians move under 1%; P10 falls 1%-26% (HCI $43.47 -> $32.10, the largest).
+- **One correlation number decided close calls** (LULU, YELP, TROW, SBC flipped between 0 and 1). v3.1 draws the correlation per path, uniform 0.3-0.9; the 0 and 1 check stays on every card. YELP no longer flips (73.8% at correlation 0, under the 75% bar once the Bad tail is extended).
+- **No verdict changed.** Best name still LULU (MoS +22.4%, 69%, P10 $70.83).
+- **Prices:** the 2026-12-02 close was not available (Massive NOT_ENTITLED for that day; MetricDuck ends at 2026-12-01), so the board stays on the 2026-12-01 closes. Re-run `terminal.py board` once the day's file is saved.
+- Rule 70: a Monte Carlo of judgment scenarios must not make the scenario ends the worst and best outcomes; each band averages to its scenario.

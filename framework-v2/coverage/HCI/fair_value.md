@@ -1,17 +1,17 @@
 # HCI Group (HCI): FAIRLY VALUED
 
-**Price $189.69 (2026-11-24) vs fair value $167.92** (median of 10,000 simulations; 80% range $43.45 to $281.27).
+**Price $189.69 (2026-11-24) vs fair value $168.31** (median of 10,000 simulations; 80% range $32.08 to $285.23).
 
 - Chance the stock is worth more than its price: **42%**
-- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-13.0%**
-- Upside to the median fair value: **-11.5%**
-- Downside (P10 fair value): $43.45, -77.1% vs the price
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-12.7%**
+- Upside to the median fair value: **-11.3%**
+- Downside (P10 fair value): $32.08, -83.1% vs the price
 - Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 34% / 45%: the verdict holds
 - Scenario-weighted fair value: $170.84
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $43.45 | $87.82 | $167.92 | $164.03 | $234.35 | $281.27 |
+| per share | $32.08 | $85.89 | $168.31 | $162.08 | $234.63 | $285.23 |
 
 ## Scenarios (bad case first)
 
@@ -29,13 +29,13 @@
 | price_to_book_y3 | +0.93 |
 | roe_y1 | +0.79 |
 | roe_y3 | +0.72 |
-| share_change | -0.59 |
+| share_change | -0.60 |
 
 ## How it is measured
 
 - Fair value today = value in 3 years ÷ (1 + 10.06%)³.
 - Cost of equity 10.06% = risk-free 5.06% + beta 1.00 × equity risk premium 5.00%.
-- Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.60.
+- Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.30-0.90 (drawn per path); the Bad and Strong bands extend past their scenarios (each band averages its scenario); sampling error of the chance ±0.5%.
 
 ## Model warnings
 

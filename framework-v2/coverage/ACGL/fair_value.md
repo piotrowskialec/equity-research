@@ -1,17 +1,17 @@
 # Arch Capital Group (ACGL): OVERVALUED
 
-**Price $109.69 (2026-11-24) vs fair value $95.83** (median of 10,000 simulations; 80% range $63.14 to $118.77).
+**Price $109.69 (2026-11-24) vs fair value $95.80** (median of 10,000 simulations; 80% range $61.06 to $119.40).
 
 - Chance the stock is worth more than its price: **24%**
 - Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-14.5%**
-- Upside to the median fair value: **-12.6%**
-- Downside (P10 fair value): $63.14, -42.4% vs the price
+- Upside to the median fair value: **-12.7%**
+- Downside (P10 fair value): $61.06, -44.3% vs the price
 - Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 19% / 27%: the verdict rests on the correlation judgment (FAIRLY VALUED at 1)
 - Scenario-weighted fair value: $93.31
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $63.14 | $78.10 | $95.83 | $93.34 | $109.35 | $118.77 |
+| per share | $61.06 | $78.05 | $95.80 | $92.93 | $109.35 | $119.40 |
 
 ## Scenarios (bad case first)
 
@@ -29,13 +29,13 @@
 | price_to_book_y3 | +0.93 |
 | roe_y1 | +0.77 |
 | roe_y3 | +0.72 |
-| share_change | -0.54 |
+| share_change | -0.55 |
 
 ## How it is measured
 
 - Fair value today = value in 3 years ÷ (1 + 10.06%)³.
 - Cost of equity 10.06% = risk-free 5.06% + beta 1.00 × equity risk premium 5.00%.
-- Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.60.
+- Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.30-0.90 (drawn per path); the Bad and Strong bands extend past their scenarios (each band averages its scenario); sampling error of the chance ±0.4%.
 
 Inputs: `coverage/ACGL/model.json`; every source: `coverage/ACGL/sources.md`. Scenario chances, multiples and the cost-of-equity inputs are judgment.
 

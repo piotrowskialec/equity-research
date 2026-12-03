@@ -1,17 +1,17 @@
 # Axos Financial (AX): FAIRLY VALUED
 
-**Price $87.10 (2026-11-24) vs fair value $75.43** (median of 10,000 simulations; 80% range $38.56 to $110.12).
+**Price $87.10 (2026-11-24) vs fair value $75.46** (median of 10,000 simulations; 80% range $36.26 to $110.65).
 
-- Chance the stock is worth more than its price: **33%**
-- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-15.5%**
+- Chance the stock is worth more than its price: **32%**
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-15.4%**
 - Upside to the median fair value: **-13.4%**
-- Downside (P10 fair value): $38.56, -55.7% vs the price
+- Downside (P10 fair value): $36.26, -58.4% vs the price
 - Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 27% / 36%: the verdict holds
 - Scenario-weighted fair value: $75.67
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $38.56 | $55.02 | $75.43 | $74.71 | $93.98 | $110.12 |
+| per share | $36.26 | $55.00 | $75.46 | $74.30 | $93.73 | $110.65 |
 
 ## Scenarios (bad case first)
 
@@ -29,13 +29,13 @@
 | price_to_book_y3 | +0.97 |
 | roe_y1 | +0.71 |
 | roe_y3 | +0.70 |
-| share_change | -0.45 |
+| share_change | -0.46 |
 
 ## How it is measured
 
 - Fair value today = value in 3 years ÷ (1 + 10.06%)³.
 - Cost of equity 10.06% = risk-free 5.06% + beta 1.00 × equity risk premium 5.00%.
-- Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.60.
+- Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.30-0.90 (drawn per path); the Bad and Strong bands extend past their scenarios (each band averages its scenario); sampling error of the chance ±0.5%.
 
 Inputs: `coverage/AX/model.json`; every source: `coverage/AX/sources.md`. Scenario chances, multiples and the cost-of-equity inputs are judgment.
 

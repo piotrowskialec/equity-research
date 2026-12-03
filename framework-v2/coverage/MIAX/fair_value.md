@@ -1,17 +1,17 @@
 # Miami International Holdings (MIAX): FAIRLY VALUED
 
-**Price $37.75 (2026-11-24) vs fair value $37.61** (median of 10,000 simulations; 80% range $16.69 to $61.18).
+**Price $37.75 (2026-11-24) vs fair value $37.59** (median of 10,000 simulations; 80% range $15.30 to $61.80).
 
 - Chance the stock is worth more than its price: **50%**
 - Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-0.4%**
 - Upside to the median fair value: **-0.4%**
-- Downside (P10 fair value): $16.69, -55.8% vs the price
+- Downside (P10 fair value): $15.30, -59.5% vs the price
 - Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 40% / 54%: the verdict holds
 - Scenario-weighted fair value: $40.17
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $16.69 | $24.34 | $37.61 | $38.06 | $50.41 | $61.18 |
+| per share | $15.30 | $23.88 | $37.59 | $37.97 | $50.21 | $61.80 |
 
 ## Scenarios (bad case first)
 
@@ -30,13 +30,13 @@
 | margin_y3 | +0.84 |
 | growth_y1 | +0.79 |
 | growth_y3 | +0.73 |
-| share_change | -0.65 |
+| share_change | -0.66 |
 
 ## How it is measured
 
 - Fair value today = value in 3 years ÷ (1 + 10.06%)³.
 - Cost of equity 10.06% = risk-free 5.06% + beta 1.00 × equity risk premium 5.00%.
-- Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.60.
+- Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.30-0.90 (drawn per path); the Bad and Strong bands extend past their scenarios (each band averages its scenario); sampling error of the chance ±0.5%.
 
 Inputs: `coverage/MIAX/model.json`; every source: `coverage/MIAX/sources.md`. Scenario chances, multiples and the cost-of-equity inputs are judgment.
 

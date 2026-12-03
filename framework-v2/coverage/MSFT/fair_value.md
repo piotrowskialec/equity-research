@@ -1,17 +1,17 @@
 # Microsoft (MSFT): OVERVALUED
 
-**Price $496.13 (2026-11-24) vs fair value $237.36** (median of 10,000 simulations; 80% range $155.63 to $419.80).
+**Price $496.13 (2026-11-24) vs fair value $237.84** (median of 10,000 simulations; 80% range $152.37 to $424.69).
 
-- Chance the stock is worth more than its price: **0%**
-- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-109.0%**
-- Upside to the median fair value: **-52.2%**
-- Downside (P10 fair value): $155.63, -68.6% vs the price
-- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 0% / 0%: the verdict holds
+- Chance the stock is worth more than its price: **3%**
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-108.6%**
+- Upside to the median fair value: **-52.1%**
+- Downside (P10 fair value): $152.37, -69.3% vs the price
+- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 0% / 7%: the verdict holds
 - Scenario-weighted fair value: $264.88
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $155.63 | $186.59 | $237.36 | $263.96 | $329.13 | $419.80 |
+| per share | $152.37 | $187.19 | $237.84 | $265.27 | $329.53 | $424.69 |
 
 ## Scenarios (bad case first)
 
@@ -27,16 +27,16 @@
 | Input | Rank correlation with fair value |
 |---|---|
 | multiple_y3 | +0.84 |
-| margin_y3 | +0.80 |
-| growth_y3 | +0.72 |
-| growth_y1 | +0.70 |
-| share_change | -0.63 |
+| margin_y3 | +0.79 |
+| growth_y3 | +0.73 |
+| growth_y1 | +0.71 |
+| share_change | -0.64 |
 
 ## How it is measured
 
 - Fair value today = value in 3 years ÷ (1 + 10.06%)³.
 - Cost of equity 10.06% = risk-free 5.06% + beta 1.00 × equity risk premium 5.00%.
-- Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.60.
+- Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.30-0.90 (drawn per path); the Bad and Strong bands extend past their scenarios (each band averages its scenario); sampling error of the chance ±0.2%.
 
 Inputs: `coverage/MSFT/model.json`; every source: `coverage/MSFT/sources.md`. Scenario chances, multiples and the cost-of-equity inputs are judgment.
 

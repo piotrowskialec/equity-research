@@ -1,17 +1,17 @@
 # T. Rowe Price (TROW): FAIRLY VALUED
 
-**Price $103.09 (2026-11-24) vs fair value $84.03** (median of 10,000 simulations; 80% range $38.73 to $118.41).
+**Price $103.09 (2026-11-24) vs fair value $84.12** (median of 10,000 simulations; 80% range $35.61 to $119.19).
 
-- Chance the stock is worth more than its price: **27%**
-- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-22.7%**
-- Upside to the median fair value: **-18.5%**
-- Downside (P10 fair value): $38.73, -62.4% vs the price
-- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 11% / 32%: the verdict rests on the correlation judgment (OVERVALUED at 0)
+- Chance the stock is worth more than its price: **26%**
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-22.6%**
+- Upside to the median fair value: **-18.4%**
+- Downside (P10 fair value): $35.61, -65.5% vs the price
+- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 12% / 32%: the verdict rests on the correlation judgment (OVERVALUED at 0)
 - Scenario-weighted fair value: $85.12
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $38.73 | $56.08 | $84.03 | $80.62 | $104.26 | $118.41 |
+| per share | $35.61 | $54.82 | $84.12 | $80.12 | $104.14 | $119.19 |
 
 ## Scenarios (bad case first)
 
@@ -26,8 +26,8 @@
 
 | Input | Rank correlation with fair value |
 |---|---|
-| margin_y3 | +0.85 |
-| multiple_y3 | +0.85 |
+| margin_y3 | +0.84 |
+| multiple_y3 | +0.84 |
 | growth_y1 | +0.79 |
 | growth_y3 | +0.73 |
 | share_change | -0.67 |
@@ -36,7 +36,7 @@
 
 - Fair value today = value in 3 years ÷ (1 + 10.06%)³.
 - Cost of equity 10.06% = risk-free 5.06% + beta 1.00 × equity risk premium 5.00%.
-- Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.60.
+- Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.30-0.90 (drawn per path); the Bad and Strong bands extend past their scenarios (each band averages its scenario); sampling error of the chance ±0.4%.
 
 Inputs: `coverage/TROW/model.json`; every source: `coverage/TROW/sources.md`. Scenario chances, multiples and the cost-of-equity inputs are judgment.
 

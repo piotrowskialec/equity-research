@@ -1,17 +1,17 @@
 # Remitly (RELY): FAIRLY VALUED
 
-**Price $21.46 (2026-11-24) vs fair value $20.72** (median of 10,000 simulations; 80% range $5.26 to $39.67).
+**Price $21.46 (2026-11-24) vs fair value $20.69** (median of 10,000 simulations; 80% range $4.50 to $40.13).
 
 - Chance the stock is worth more than its price: **48%**
-- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-3.6%**
-- Upside to the median fair value: **-3.4%**
-- Downside (P10 fair value): $5.26, -75.5% vs the price
-- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 38% / 53%: the verdict holds
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-3.7%**
+- Upside to the median fair value: **-3.6%**
+- Downside (P10 fair value): $4.50, -79.0% vs the price
+- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 37% / 53%: the verdict holds
 - Scenario-weighted fair value: $23.47
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $5.26 | $10.64 | $20.72 | $21.43 | $30.64 | $39.67 |
+| per share | $4.50 | $10.25 | $20.69 | $21.44 | $30.48 | $40.13 |
 
 ## Scenarios (bad case first)
 
@@ -26,8 +26,8 @@
 
 | Input | Rank correlation with fair value |
 |---|---|
-| margin_y3 | +0.90 |
-| multiple_y3 | +0.81 |
+| margin_y3 | +0.89 |
+| multiple_y3 | +0.80 |
 | growth_y1 | +0.75 |
 | growth_y3 | +0.74 |
 | share_change | -0.68 |
@@ -36,7 +36,7 @@
 
 - Fair value today = value in 3 years ÷ (1 + 10.06%)³.
 - Cost of equity 10.06% = risk-free 5.06% + beta 1.00 × equity risk premium 5.00%.
-- Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.60.
+- Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.30-0.90 (drawn per path); the Bad and Strong bands extend past their scenarios (each band averages its scenario); sampling error of the chance ±0.5%.
 
 Inputs: `coverage/RELY/model.json`; every source: `coverage/RELY/sources.md`. Scenario chances, multiples and the cost-of-equity inputs are judgment.
 

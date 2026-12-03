@@ -45,3 +45,7 @@
 - Board columns now: Ticker | Price | FMV_0 (P50) | MoS % | P(Undervalued) | Downside (P10) | Mean | Verdict.
 - Board: 0 UNDERVALUED. Best: LULU (MoS +22.6%, 69%; 80% at correlation 0), then YELP (+19.5%, 67%). CTSH 34%.
 - Next: LULU Q3 FY2026 results (early December, est.: date not confirmed) — re-value on them; value GAP next.
+
+## 2026-12-03: Monte Carlo v3.1, all 17 re-valued
+- Per-path input correlation (0.3-0.9) and extended Bad/Strong tails (`config/framework.yaml` `monte_carlo`); sampling error on every card.
+- No verdict changed; P10 downsides lower everywhere; medians within 1%. Board still on 2026-12-01 closes (2026-12-02 close not yet available from Massive or MetricDuck).

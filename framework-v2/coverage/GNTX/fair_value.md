@@ -1,17 +1,17 @@
 # Gentex Corporation (GNTX): FAIRLY VALUED
 
-**Price $19.89 (2026-12-01) vs fair value $22.34** (median of 10,000 simulations; 80% range $11.82 to $35.82).
+**Price $19.89 (2026-12-01) vs fair value $22.33** (median of 10,000 simulations; 80% range $10.88 to $36.13).
 
 - Chance the stock is worth more than its price: **59%**
-- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **+11.0%**
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **+10.9%**
 - Upside to the median fair value: **+12.3%**
-- Downside (P10 fair value): $11.82, -40.6% vs the price
-- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 61% / 63%: the verdict holds
+- Downside (P10 fair value): $10.88, -45.3% vs the price
+- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 59% / 63%: the verdict holds
 - Scenario-weighted fair value: $23.68
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $11.82 | $15.83 | $22.34 | $23.06 | $29.49 | $35.82 |
+| per share | $10.88 | $15.55 | $22.33 | $22.94 | $29.44 | $36.13 |
 
 ## Scenarios (bad case first)
 
@@ -26,17 +26,17 @@
 
 | Input | Rank correlation with fair value |
 |---|---|
-| margin_y3 | +0.87 |
+| margin_y3 | +0.88 |
 | multiple_y3 | +0.86 |
-| growth_y1 | +0.75 |
+| growth_y1 | +0.76 |
 | growth_y3 | +0.71 |
-| share_change | -0.68 |
+| share_change | -0.69 |
 
 ## How it is measured
 
 - Fair value today = value in 3 years ÷ (1 + 10.06%)³.
 - Cost of equity 10.06% = risk-free 5.06% + beta 1.00 × equity risk premium 5.00%.
-- Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.60.
+- Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.30-0.90 (drawn per path); the Bad and Strong bands extend past their scenarios (each band averages its scenario); sampling error of the chance ±0.5%.
 
 Inputs: `coverage/GNTX/model.json`; every source: `coverage/GNTX/sources.md`. Scenario chances, multiples and the cost-of-equity inputs are judgment.
 

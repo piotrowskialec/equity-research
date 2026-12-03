@@ -96,9 +96,36 @@ class MonteCarlo(unittest.TestCase):
         self.assertEqual(vals, [8.0, 16.0])
         self.assertEqual(float(np.interp(0.5, pos, vals)), 12.0)          # halfway between the two
         self.assertEqual(float(np.interp(0.05, pos, vals)), 8.0)          # clamped at the Bad case
+        self.assertEqual(float(value.on_ladder([0.05], pos, vals, "clamp")[0]), 8.0)   # v3 behaviour kept as an option
+
+    def test_extended_tails_average_each_end_band_to_its_scenario(self):
+        # v3.1 (2026-12-03): past the end midpoints the neighbouring slope continues, so the Bad band [0, 0.5) averages
+        # to Bad (8) instead of sitting above it; the worst draws are worse than Bad. Fails under the v3 clamp (mean 9.0).
+        order, lad = value.ladder(TWO, CFG)
+        pos, vals = lad["multiple_y3"]
+        u = (np.arange(100000) + 0.5) / 100000
+        x = value.on_ladder(u, pos, vals, "extend")
+        self.assertAlmostEqual(float(x[u < 0.5].mean()), 8.0, places=3)
+        self.assertAlmostEqual(float(x[u > 0.5].mean()), 16.0, places=3)
+        self.assertLess(float(x.min()), 8.0)
+        self.assertGreaterEqual(float(value.on_ladder([0.0], [0.25, 0.75], [1.0, 9.0], "extend")[0]), 0.0)  # floored at 0
+
+    def test_extended_tails_widen_the_downside(self):
+        a = value.simulate(TWO, cfg_with(tails="clamp", input_correlation_spread=0.0), n=4000)
+        b = value.simulate(TWO, cfg_with(tails="extend", input_correlation_spread=0.0), n=4000)
+        self.assertLess(b["fair_value"]["p10"], a["fair_value"]["p10"])
+        self.assertGreater(b["fair_value"]["p90"], a["fair_value"]["p90"])
+
+    def test_correlation_drawn_per_path_sits_between_the_ends(self):
+        s = value.simulate(dict(TWO, price=12.0), CFG, n=4000)
+        lo, hi = sorted(s["correlation_check"]["p_undervalued"].values())
+        self.assertTrue(lo <= s["p_undervalued"] <= hi)
+        self.assertEqual(s["monte_carlo"]["input_correlation_spread"], CFG["monte_carlo"]["input_correlation_spread"])
+        fixed = value.simulate(dict(TWO, input_correlation=0.6), CFG, n=500)  # a model's own correlation fixes it
+        self.assertEqual(fixed["monte_carlo"]["input_correlation_spread"], 0.0)
 
     def test_full_correlation_reproduces_the_scenarios_at_the_ends(self):
-        s = value.simulate(TWO, cfg_with(input_correlation=1.0), n=4000)
+        s = value.simulate(TWO, cfg_with(input_correlation=1.0, input_correlation_spread=0.0, tails="clamp"), n=4000)
         bad, strong = (r["fair_value"] for r in s["scenarios"])
         self.assertAlmostEqual(s["fair_value"]["p10"], bad, places=6)     # the lowest quarter sits on the Bad case
         self.assertAlmostEqual(s["fair_value"]["p90"], strong, places=6)
@@ -107,7 +134,9 @@ class MonteCarlo(unittest.TestCase):
     def test_verdicts_follow_the_probability(self):
         cheap = value.simulate(dict(TWO, price=1.0), CFG, n=500)
         dear = value.simulate(dict(TWO, price=1000.0), CFG, n=500)
-        self.assertEqual((cheap["p_undervalued"], cheap["verdict"]), (1.0, "UNDERVALUED"))
+        # v3.1: the extended Bad tail of this two-scenario toy reaches a 0% margin, so a few paths are worth ~0
+        self.assertEqual(cheap["verdict"], "UNDERVALUED")
+        self.assertGreaterEqual(cheap["p_undervalued"], 0.98)
         self.assertEqual((dear["p_undervalued"], dear["verdict"]), (0.0, "OVERVALUED"))
         mid = value.simulate(dict(TWO, price=value.simulate(TWO, CFG, n=500)["fair_value"]["p50"]), CFG, n=500)
         self.assertEqual(mid["verdict"], "FAIRLY VALUED")

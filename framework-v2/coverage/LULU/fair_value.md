@@ -1,17 +1,17 @@
 # lululemon athletica (LULU): FAIRLY VALUED
 
-**Price $103.89 (2026-12-01) vs fair value $134.28** (median of 10,000 simulations; 80% range $75.15 to $236.23).
+**Price $103.89 (2026-12-01) vs fair value $133.86** (median of 10,000 simulations; 80% range $70.83 to $239.19).
 
 - Chance the stock is worth more than its price: **69%**
-- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **+22.6%**
-- Upside to the median fair value: **+29.3%**
-- Downside (P10 fair value): $75.15, -27.7% vs the price
-- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 80% / 67%: the verdict rests on the correlation judgment (UNDERVALUED at 0)
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **+22.4%**
+- Upside to the median fair value: **+28.8%**
+- Downside (P10 fair value): $70.83, -31.8% vs the price
+- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 77% / 67%: the verdict rests on the correlation judgment (UNDERVALUED at 0)
 - Scenario-weighted fair value: $148.83
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $75.15 | $96.05 | $134.28 | $144.99 | $185.92 | $236.23 |
+| per share | $70.83 | $95.25 | $133.86 | $144.81 | $184.66 | $239.19 |
 
 ## Scenarios (bad case first)
 
@@ -30,13 +30,13 @@
 | margin_y3 | +0.87 |
 | growth_y1 | +0.73 |
 | growth_y3 | +0.72 |
-| share_change | -0.65 |
+| share_change | -0.66 |
 
 ## How it is measured
 
 - Fair value today = value in 3 years ÷ (1 + 10.06%)³.
 - Cost of equity 10.06% = risk-free 5.06% + beta 1.00 × equity risk premium 5.00%.
-- Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.60.
+- Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.30-0.90 (drawn per path); the Bad and Strong bands extend past their scenarios (each band averages its scenario); sampling error of the chance ±0.5%.
 
 Inputs: `coverage/LULU/model.json`; every source: `coverage/LULU/sources.md`. Scenario chances, multiples and the cost-of-equity inputs are judgment.
 

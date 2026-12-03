@@ -15,7 +15,9 @@ valuation:                              # cost of equity Ke = risk_free_rate + b
 monte_carlo:
   paths: 10000
   seed: 42
-  input_correlation: 0.6                # JUDGMENT: how closely a model's inputs move together along its scenario ladder
+  input_correlation: 0.6                # JUDGMENT: centre of how closely a model's inputs move together along its scenario ladder
+  input_correlation_spread: 0.3         # v3.1 (2026-12-03): each path draws its correlation uniformly in centre +/- spread (0.3-0.9), so no single correlation decides; a model's own "input_correlation" fixes it
+  tails: extend                         # v3.1: "extend" = the Bad and Strong bands continue the neighbouring slope past their midpoints, so each end band averages its scenario (the worst draws are worse than Bad); "clamp" = the v3 behaviour (flat at Bad and Strong)
 
 verdict:                                # from P(fair value > price), the share of simulated fair values above the price
   undervalued_probability: 0.75         # UNDERVALUED at or above this

@@ -1,17 +1,17 @@
 # SEI Investments (SEIC): FAIRLY VALUED
 
-**Price $102.80 (2026-11-24) vs fair value $97.31** (median of 10,000 simulations; 80% range $63.63 to $142.37).
+**Price $102.80 (2026-11-24) vs fair value $97.29** (median of 10,000 simulations; 80% range $62.03 to $143.72).
 
 - Chance the stock is worth more than its price: **43%**
-- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-5.6%**
-- Upside to the median fair value: **-5.3%**
-- Downside (P10 fair value): $63.63, -38.1% vs the price
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-5.7%**
+- Upside to the median fair value: **-5.4%**
+- Downside (P10 fair value): $62.03, -39.7% vs the price
 - Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 38% / 45%: the verdict holds
 - Scenario-weighted fair value: $101.49
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $63.63 | $76.81 | $97.31 | $100.11 | $121.00 | $142.37 |
+| per share | $62.03 | $76.83 | $97.29 | $100.12 | $120.89 | $143.72 |
 
 ## Scenarios (bad case first)
 
@@ -26,17 +26,17 @@
 
 | Input | Rank correlation with fair value |
 |---|---|
-| multiple_y3 | +0.91 |
+| multiple_y3 | +0.92 |
 | margin_y3 | +0.80 |
 | growth_y3 | +0.76 |
 | growth_y1 | +0.75 |
-| share_change | -0.65 |
+| share_change | -0.66 |
 
 ## How it is measured
 
 - Fair value today = value in 3 years ÷ (1 + 10.06%)³.
 - Cost of equity 10.06% = risk-free 5.06% + beta 1.00 × equity risk premium 5.00%.
-- Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.60.
+- Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.30-0.90 (drawn per path); the Bad and Strong bands extend past their scenarios (each band averages its scenario); sampling error of the chance ±0.5%.
 
 Inputs: `coverage/SEIC/model.json`; every source: `coverage/SEIC/sources.md`. Scenario chances, multiples and the cost-of-equity inputs are judgment.
 
