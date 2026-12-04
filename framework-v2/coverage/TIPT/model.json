@@ -1,0 +1,41 @@
+{
+  "type": "financial",
+  "ticker": "TIPT",
+  "name": "Tiptree Inc.",
+  "_sources": "coverage/TIPT/sources.md. Cash-rich insurance holding company after the Fortegra sale (2026-05-29); valued on book per diluted share (no goodwill or intangibles on the 2026-09-30 balance sheet). Scenarios are judgment (build sheet written before the first run); price is the 2026-12-03 close.",
+  "price": 17.19,
+  "price_date": "2026-12-03",
+  "tangible_book_per_share": 23.99,
+  "payout_ratio": 0.25,
+  "shares_mn": 36.877761,
+  "scenarios": {
+    "Bad": {
+      "prob": 0.25,
+      "roe_y1": -0.03,
+      "roe_y3": 0.02,
+      "price_to_book_y3": 0.6,
+      "share_change": 0.0
+    },
+    "Weak": {
+      "prob": 0.3,
+      "roe_y1": 0.0,
+      "roe_y3": 0.04,
+      "price_to_book_y3": 0.7,
+      "share_change": -0.01
+    },
+    "Expected": {
+      "prob": 0.3,
+      "roe_y1": 0.01,
+      "roe_y3": 0.07,
+      "price_to_book_y3": 0.85,
+      "share_change": -0.02
+    },
+    "Strong": {
+      "prob": 0.15,
+      "roe_y1": 0.03,
+      "roe_y3": 0.1,
+      "price_to_book_y3": 1.0,
+      "share_change": -0.03
+    }
+  }
+}

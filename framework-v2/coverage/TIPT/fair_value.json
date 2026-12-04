@@ -1,0 +1,80 @@
+{
+  "ticker": "TIPT",
+  "name": "Tiptree Inc.",
+  "type": "financial",
+  "price": 17.19,
+  "price_date": "2026-12-03",
+  "fair_value": {
+    "p10": 11.1298,
+    "p25": 12.37,
+    "p50": 14.7381,
+    "mean": 15.2607,
+    "p75": 17.8868,
+    "p90": 20.3063,
+    "scenario_weighted": 15.25
+  },
+  "p_undervalued": 0.3018,
+  "upside_to_median": -0.1426,
+  "margin_of_safety": -0.1664,
+  "verdict": "FAIRLY VALUED",
+  "correlation_check": {
+    "p_undervalued": {
+      "0": 0.26,
+      "1": 0.3152
+    },
+    "verdict": {
+      "0": "FAIRLY VALUED",
+      "1": "FAIRLY VALUED"
+    },
+    "verdict_holds": true
+  },
+  "cost_of_equity": 0.1006,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0506,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.0,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.25,
+      "value_y3": 14.2165,
+      "fair_value": 10.6636
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.3,
+      "value_y3": 18.0786,
+      "fair_value": 13.5605
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.3,
+      "value_y3": 23.2803,
+      "fair_value": 17.4623
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.15,
+      "value_y3": 29.1276,
+      "fair_value": 21.8482
+    }
+  ],
+  "drivers": {
+    "price_to_book_y3": 0.9695,
+    "roe_y3": 0.7263,
+    "roe_y1": 0.709,
+    "share_change": -0.6583
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [
+    "Bad: loss years pay no dividend (payout applied to profits only)"
+  ],
+  "hold_reason": null
+}

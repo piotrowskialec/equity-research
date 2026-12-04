@@ -545,3 +545,12 @@ User brief: "Make this system simpler and more effective. One goal: find underva
 |---|---|
 | A fresh container had neither numpy nor pytest; the first `terminal.py board` failed with a traceback and `check` said NEEDS ATTENTION. pytest was not in `requirements.txt` (rule 65). | `pytest>=8.0` added to `requirements.txt`; run `python3 -m pip install -r requirements.txt` at session start. |
 | `master.csv` had KURA's ASH date as 2026-12-12 (est., from a third-party abstract list); the 10-Q gives the KOMET-007 poster as 2026-12-14. | Event dates come from the filing or the company release; the row now says 2026-12-14 and that the oral dates are unconfirmed. |
+
+## 2026-12-04: daily run for the 2026-12-03 closes
+
+| Mistake | Fix |
+|---|---|
+| The scheduled prompt's single `git fetch origin claude/cool-brown-mganav main claude/gifted-mayer-dma6a6` failed outright ("couldn't find remote ref") because the gifted-mayer ref is gone, so nothing was fetched, and the follow-on `checkout`/`merge` of `origin/claude/cool-brown-mganav` failed too. Caught at once; fetched each ref on its own. | Fetch each named ref separately (`git fetch origin <ref>`), so one missing ref can't block the others; check `git ls-remote origin` before saying a branch is gone. The prompt fix stays a user action (handoff). |
+| TIPT's `master.csv` note said `coverage/TIPT/sotp.json` held a first sum-of-parts; no such file exists in any commit (`git log --all -- coverage/TIPT`). | A pointer to a file is checked before it is relied on; the TIPT row now points at the card. |
+
+**Valuation note (TIPT):** a cash-rich company at 0.72x book is not cheap by itself. At a 10% cost of equity, book that earns ~2% on idle cash is worth less than book. The value depends on the ROE of capital not yet deployed, and the Rule 3a-2 clock pushes management to deploy it.
