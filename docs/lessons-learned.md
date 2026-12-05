@@ -554,3 +554,10 @@ User brief: "Make this system simpler and more effective. One goal: find underva
 | TIPT's `master.csv` note said `coverage/TIPT/sotp.json` held a first sum-of-parts; no such file exists in any commit (`git log --all -- coverage/TIPT`). | A pointer to a file is checked before it is relied on; the TIPT row now points at the card. |
 
 **Valuation note (TIPT):** a cash-rich company at 0.72x book is not cheap by itself. At a 10% cost of equity, book that earns ~2% on idle cash is worth less than book. The value depends on the ROE of capital not yet deployed, and the Rule 3a-2 clock pushes management to deploy it.
+
+## 2026-12-05: daily run for the 2026-12-04 closes
+
+| Mistake | Fix |
+|---|---|
+| The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (fifth run in a row); the first `checkout` of `claude/cool-brown-mganav` failed because nothing had been fetched. | Same fix as 2026-12-04: fetch each ref on its own. Still a user action. |
+| The 2026-12-02 value screen listed GAP at a 5.9x P/E. That P/E came from about $683M of pre-tax one-offs in 9M FY2026 (net IEEPA tariff recovery $420M, interchange-fee gain $313M, less a $50M gift). Normalized, GAP is at 9.7x EV / owner FCF and comes out FAIRLY VALUED (26%). | A trailing P/E or FCF yield on a screen is checked against the 10-Q's MD&A for one-offs before the name is called cheap. 2026 tariff refunds will inflate many importers' trailing figures (rule 6: screen on owner FCF). |

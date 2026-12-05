@@ -1,0 +1,80 @@
+{
+  "ticker": "GAP",
+  "name": "Gap Inc.",
+  "type": "growth",
+  "price": 21.49,
+  "price_date": "2026-12-04",
+  "fair_value": {
+    "p10": 9.6733,
+    "p25": 11.745,
+    "p50": 15.8354,
+    "mean": 17.167,
+    "p75": 21.6664,
+    "p90": 27.049,
+    "scenario_weighted": 17.4779
+  },
+  "p_undervalued": 0.2568,
+  "upside_to_median": -0.2631,
+  "margin_of_safety": -0.3571,
+  "verdict": "FAIRLY VALUED",
+  "correlation_check": {
+    "p_undervalued": {
+      "0": 0.1615,
+      "1": 0.2879
+    },
+    "verdict": {
+      "0": "OVERVALUED",
+      "1": "FAIRLY VALUED"
+    },
+    "verdict_holds": false
+  },
+  "cost_of_equity": 0.1121,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0506,
+    "beta": 1.23,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.0,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.25,
+      "value_y3": 12.435,
+      "fair_value": 9.041
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.25,
+      "value_y3": 18.8991,
+      "fair_value": 13.7408
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.35,
+      "value_y3": 27.7692,
+      "fair_value": 20.1898
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.15,
+      "value_y3": 43.2429,
+      "fair_value": 31.4401
+    }
+  ],
+  "drivers": {
+    "margin_y3": 0.9437,
+    "multiple_y3": 0.7982,
+    "growth_y1": 0.6985,
+    "growth_y3": 0.6791,
+    "share_change": -0.6548,
+    "dividend_payout_of_fcf": -0.6537
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}

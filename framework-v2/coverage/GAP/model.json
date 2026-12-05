@@ -1,0 +1,52 @@
+{
+  "type": "growth",
+  "ticker": "GAP",
+  "name": "Gap Inc.",
+  "_sources": "coverage/GAP/sources.md. Scenarios, chances, multiples and payout are judgment (build sheet in sources.md, written before the first run). fcf0 = FY2023-FY2025 average operating cash flow minus TTM capex, TTM stock pay and after-tax net interest on net cash; the FY2026 IEEPA tariff refunds and interchange settlement are one-offs and excluded from fcf0 (their cash is in net debt). Price is the 2026-12-04 close.",
+  "price": 21.49,
+  "price_date": "2026-12-04",
+  "shares_mn": 352.0,
+  "net_debt_mn": -1479.0,
+  "revenue0_mn": 15395.0,
+  "fcf0_mn": 628.0,
+  "beta": 1.23,
+  "beta_note": "Measured: daily log returns vs SPY, 2024-12-04..2026-12-04 (500 days), Massive; correlation 0.40. Above the house 1.0 floor, so used as measured (apparel retail is cyclical).",
+  "scenarios": {
+    "Bad": {
+      "prob": 0.25,
+      "growth_y1": -0.04,
+      "growth_y3": -0.02,
+      "margin_y3": 0.022,
+      "multiple_y3": 5.5,
+      "share_change": -0.01,
+      "dividend_payout_of_fcf": 0.7
+    },
+    "Weak": {
+      "prob": 0.25,
+      "growth_y1": -0.01,
+      "growth_y3": 0.01,
+      "margin_y3": 0.033,
+      "multiple_y3": 7,
+      "share_change": -0.02,
+      "dividend_payout_of_fcf": 0.48
+    },
+    "Expected": {
+      "prob": 0.35,
+      "growth_y1": 0.01,
+      "growth_y3": 0.02,
+      "margin_y3": 0.045,
+      "multiple_y3": 8.5,
+      "share_change": -0.03,
+      "dividend_payout_of_fcf": 0.35
+    },
+    "Strong": {
+      "prob": 0.15,
+      "growth_y1": 0.03,
+      "growth_y3": 0.04,
+      "margin_y3": 0.06,
+      "multiple_y3": 10.5,
+      "share_change": -0.04,
+      "dividend_payout_of_fcf": 0.25
+    }
+  }
+}
