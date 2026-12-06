@@ -1,0 +1,80 @@
+{
+  "ticker": "STC",
+  "name": "Stewart Information Services Corp.",
+  "type": "growth",
+  "price": 45.52,
+  "price_date": "2026-12-04",
+  "fair_value": {
+    "p10": 8.8176,
+    "p25": 16.088,
+    "p50": 29.6431,
+    "mean": 34.315,
+    "p75": 49.188,
+    "p90": 68.0847,
+    "scenario_weighted": 35.6798
+  },
+  "p_undervalued": 0.2876,
+  "upside_to_median": -0.3488,
+  "margin_of_safety": -0.5356,
+  "verdict": "FAIRLY VALUED",
+  "correlation_check": {
+    "p_undervalued": {
+      "0": 0.1885,
+      "1": 0.3072
+    },
+    "verdict": {
+      "0": "OVERVALUED",
+      "1": "FAIRLY VALUED"
+    },
+    "verdict_holds": false
+  },
+  "cost_of_equity": 0.1006,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0506,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.0,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.25,
+      "value_y3": 8.2487,
+      "fair_value": 6.1872
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.3,
+      "value_y3": 31.8145,
+      "fair_value": 23.8636
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.3,
+      "value_y3": 62.2779,
+      "fair_value": 46.7138
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.15,
+      "value_y3": 115.185,
+      "fair_value": 86.3987
+    }
+  ],
+  "drivers": {
+    "margin_y3": 0.9244,
+    "multiple_y3": 0.8102,
+    "growth_y1": 0.7484,
+    "growth_y3": 0.7125,
+    "share_change": -0.6706,
+    "dividend_payout_of_fcf": -0.6696
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": "Ethics question for the user: Texas Department of Insurance consent order 2025-9573 (2025-10-24, $75,000 penalty) against Stewart Title Company. Findings include consumers signing waivers whose disclosure said escrow funds were in non-interest-bearing accounts while at least $528,039.79 of interest from 14 affiliated agents' accounts went to Stewart's operating account in 2023; settlement statements with unauthorized electronic-delivery fees (company: miscoded courier fees); commingled escrow funds. The conclusions of law cite escrow, licensing and disclosure rules, not a deceptive-practice statute. Is this a regulator finding of deceptive practice (exclude) or a compliance finding (clear)?"
+}

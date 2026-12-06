@@ -1,0 +1,53 @@
+{
+  "type": "growth",
+  "ticker": "STC",
+  "name": "Stewart Information Services Corp.",
+  "_sources": "coverage/STC/sources.md. Title insurer valued on owner FCF, not tangible book: tangible equity is negative at 2026-09-30 (equity $1,673.6M less goodwill $1,418.0M and intangibles $291.4M), so the financial model's P/TBV has no base (rule 15). fcf0 = TTM (Q4 2025..Q3 2026) operating cash flow less capex, stock pay and NCI distributions, plus after-tax interest (net debt is subtracted separately). Net debt counts only parent and unregulated cash; statutory reserve funds and underwriter investments back the claims reserves. Scenarios, chances, multiples and payouts are judgment (build sheet in sources.md, written before the first run). Price is the 2026-12-04 close.",
+  "price": 45.52,
+  "price_date": "2026-12-04",
+  "shares_mn": 30.976,
+  "net_debt_mn": 613.1,
+  "revenue0_mn": 3371.8,
+  "fcf0_mn": 93.3,
+  "beta": 1.0,
+  "beta_note": "Measured 0.46 vs SPY (daily log returns 2024-12-04..2026-12-04, 499 days, Massive) on a 0.23 correlation; below the house 1.0 floor, so 1.0 is used (title revenue follows mortgage rates and home sales).",
+  "hold_reason": "Ethics question for the user: Texas Department of Insurance consent order 2025-9573 (2025-10-24, $75,000 penalty) against Stewart Title Company. Findings include consumers signing waivers whose disclosure said escrow funds were in non-interest-bearing accounts while at least $528,039.79 of interest from 14 affiliated agents' accounts went to Stewart's operating account in 2023; settlement statements with unauthorized electronic-delivery fees (company: miscoded courier fees); commingled escrow funds. The conclusions of law cite escrow, licensing and disclosure rules, not a deceptive-practice statute. Is this a regulator finding of deceptive practice (exclude) or a compliance finding (clear)?",
+  "scenarios": {
+    "Bad": {
+      "prob": 0.25,
+      "growth_y1": -0.08,
+      "growth_y3": 0.0,
+      "margin_y3": 0.02,
+      "multiple_y3": 11,
+      "share_change": 0.01,
+      "dividend_payout_of_fcf": 1.0
+    },
+    "Weak": {
+      "prob": 0.3,
+      "growth_y1": -0.03,
+      "growth_y3": 0.03,
+      "margin_y3": 0.028,
+      "multiple_y3": 14,
+      "share_change": 0.005,
+      "dividend_payout_of_fcf": 0.8
+    },
+    "Expected": {
+      "prob": 0.3,
+      "growth_y1": 0.02,
+      "growth_y3": 0.06,
+      "margin_y3": 0.036,
+      "multiple_y3": 16,
+      "share_change": 0.003,
+      "dividend_payout_of_fcf": 0.55
+    },
+    "Strong": {
+      "prob": 0.15,
+      "growth_y1": 0.06,
+      "growth_y3": 0.1,
+      "margin_y3": 0.046,
+      "multiple_y3": 19,
+      "share_change": 0.0,
+      "dividend_payout_of_fcf": 0.45
+    }
+  }
+}

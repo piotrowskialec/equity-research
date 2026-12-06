@@ -20,15 +20,16 @@
 | 14 | ACGL | $105.36 | $96.18 | -9.5% | 33% | $63.19 | $93.66 | FAIRLY VALUED |
 | 15 | TIPT | $17.26 | $14.74 | -17.1% | 30% | $11.13 | $15.26 | FAIRLY VALUED |
 | 16 | CTSH | $66.02 | $54.52 | -21.1% | 29% | $36.04 | $56.85 | FAIRLY VALUED* |
-| 17 | GAP | $21.49 | $15.84 | -35.7% | 26% | $9.67 | $17.17 | FAIRLY VALUED* |
-| 18 | TROW | $104.38 | $84.01 | -24.2% | 25% | $38.72 | $80.61 | OVERVALUED* |
-| 19 | SBC ⚑ | $6.62 | $3.45 | -91.8% | 14% | $1.34 | $3.91 | OVERVALUED |
-| 20 | MSFT | $450.00 | $237.44 | -89.5% | 6% | $155.65 | $264.10 | OVERVALUED |
+| 17 | STC ⚑ | $45.52 | $29.64 | -53.6% | 29% | $8.82 | $34.31 | FAIRLY VALUED* |
+| 18 | GAP | $21.49 | $15.84 | -35.7% | 26% | $9.67 | $17.17 | FAIRLY VALUED* |
+| 19 | TROW | $104.38 | $84.01 | -24.2% | 25% | $38.72 | $80.61 | OVERVALUED* |
+| 20 | SBC ⚑ | $6.62 | $3.45 | -91.8% | 14% | $1.34 | $3.91 | OVERVALUED |
+| 21 | MSFT | $450.00 | $237.44 | -89.5% | 6% | $155.65 | $264.10 | OVERVALUED |
 
-0 UNDERVALUED, 17 FAIRLY VALUED, 3 OVERVALUED.
+0 UNDERVALUED, 18 FAIRLY VALUED, 3 OVERVALUED.
 
-\* The verdict changes if the scenario inputs move independently or fully together (input correlation 0 or 1 instead of 0.6): LULU, YELP, EVER, CTSH, GAP, TROW. See each card.
+\* The verdict changes if the scenario inputs move independently or fully together (input correlation 0 or 1 instead of 0.6): LULU, YELP, EVER, CTSH, STC, GAP, TROW. See each card.
 
-⚑ Open eligibility question (ethics): SBC: Ethics question for the user (rule 57: buy-now-pay-later lenders are excluded): from February 2023 to November 2025 SBC's 75%-owned Medical Payment Co., Ltd. lent patients of the related-party clinics the price of their treatment (unsecured, interest-bearing, 3 months to 5 years; $14M-$21M financed a year; run-off book $6.29M at 2026-09-30, no new loans since). The rate is not disclosed: implied yield about 6-9% a year, credit-loss provisions about 1-3% of the book, interest income at most 0.7% of revenue, no regulator finding found (sources.md, 2026-12-02). Exclude, or clear with re-open triggers?
+⚑ Open eligibility question (ethics): STC: Ethics question for the user: Texas Department of Insurance consent order 2025-9573 (2025-10-24, $75,000 penalty) against Stewart Title Company. Findings include consumers signing waivers whose disclosure said escrow funds were in non-interest-bearing accounts while at least $528,039.79 of interest from 14 affiliated agents' accounts went to Stewart's operating account in 2023; settlement statements with unauthorized electronic-delivery fees (company: miscoded courier fees); commingled escrow funds. The conclusions of law cite escrow, licensing and disclosure rules, not a deceptive-practice statute. Is this a regulator finding of deceptive practice (exclude) or a compliance finding (clear)?; SBC: Ethics question for the user (rule 57: buy-now-pay-later lenders are excluded): from February 2023 to November 2025 SBC's 75%-owned Medical Payment Co., Ltd. lent patients of the related-party clinics the price of their treatment (unsecured, interest-bearing, 3 months to 5 years; $14M-$21M financed a year; run-off book $6.29M at 2026-09-30, no new loans since). The rate is not disclosed: implied yield about 6-9% a year, credit-loss provisions about 1-3% of the book, interest income at most 0.7% of revenue, no regulator finding found (sources.md, 2026-12-02). Exclude, or clear with re-open triggers?
 
-Not valued yet (28 candidates in `watchlist/master.csv`): ADSK, CRUS, DECK, DFIN, DHR, DUOL, EIKN, FICO, GRBK, HST, JANX, JKHY, KLIC, KRT, MLI, NFLX, NVDA, O, OSPN, PCTY, QNST, SPG, SSD, STC, VEEV, WVE, XZO, ZION.
+Not valued yet (27 candidates in `watchlist/master.csv`): ADSK, CRUS, DECK, DFIN, DHR, DUOL, EIKN, FICO, GRBK, HST, JANX, JKHY, KLIC, KRT, MLI, NFLX, NVDA, O, OSPN, PCTY, QNST, SPG, SSD, VEEV, WVE, XZO, ZION.

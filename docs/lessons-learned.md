@@ -561,3 +561,12 @@ User brief: "Make this system simpler and more effective. One goal: find underva
 |---|---|
 | The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (fifth run in a row); the first `checkout` of `claude/cool-brown-mganav` failed because nothing had been fetched. | Same fix as 2026-12-04: fetch each ref on its own. Still a user action. |
 | The 2026-12-02 value screen listed GAP at a 5.9x P/E. That P/E came from about $683M of pre-tax one-offs in 9M FY2026 (net IEEPA tariff recovery $420M, interchange-fee gain $313M, less a $50M gift). Normalized, GAP is at 9.7x EV / owner FCF and comes out FAIRLY VALUED (26%). | A trailing P/E or FCF yield on a screen is checked against the 10-Q's MD&A for one-offs before the name is called cheap. 2026 tariff refunds will inflate many importers' trailing figures (rule 6: screen on owner FCF). |
+
+## 2026-12-06: weekend run for the 2026-12-04 closes
+
+| Mistake | Fix |
+|---|---|
+| The 2026-11-28 triage passed STC as a financial at "P/TBV 0.89 vs Gordon fair 1.31". Tangible equity is negative (-$35.8M at 2026-09-30: equity $1,673.6M less goodwill $1,418.0M and intangibles $291.4M); the 0.89 was price to total book. Valued on owner FCF instead, it is FAIRLY VALUED (29%), not cheap. | Before a financial goes forward on P/TBV, subtract goodwill **and** intangibles from the latest 10-Q (rule 34). Negative or tiny tangible book means rule 15: the book model doesn't fit, value it on owner FCF. |
+| The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (sixth run). | Same as 2026-12-04: fetch each ref on its own. Still a user action. |
+
+**Valuation note (STC):** for an insurer valued on cash flow, count only cash the parent can use as net cash. Statutory reserve funds ($511.5M) and underwriter investments back the claims reserves and their income is already in operating cash flow; counting them too would count it twice.
