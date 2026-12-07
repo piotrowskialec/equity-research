@@ -570,3 +570,12 @@ User brief: "Make this system simpler and more effective. One goal: find underva
 | The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (sixth run). | Same as 2026-12-04: fetch each ref on its own. Still a user action. |
 
 **Valuation note (STC):** for an insurer valued on cash flow, count only cash the parent can use as net cash. Statutory reserve funds ($511.5M) and underwriter investments back the claims reserves and their income is already in operating cash flow; counting them too would count it twice.
+
+## 2026-12-07: Monday pre-market run for the 2026-12-04 closes
+
+| Mistake | Fix |
+|---|---|
+| The 2026-11-28 triage passed KRT as a compounder at "owner FCF yield 9.6% + growth 11.0%". The TTM FCF held a one-off $25.192M IEEPA tariff refund (cash received 9M 2026) and a 56.6% gross-margin Q2. Without it, owner FCF is $32.86M (6.5% of sales; 4.6% yield at $36.65), and the Q3 run rate is lower still. KRT comes out OVERVALUED (18%). It is the third importer in a row (GAP, STC's book, KRT) whose screen figure was a one-off. | Same rule as 2026-12-05, now confirmed: before valuing any importer, search the latest 10-Q for "IEEPA" and remove the refund (principal and interest) from both earnings and operating cash flow. |
+| The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (seventh run). Its rule 46 `tools/session_guard.py` no longer exists (rule 46 was retired in v3). | Fetch each ref on its own. Dropping the ref from the prompt is still a user action. |
+
+**Ethics note (KRT):** read the 10-Q's commitments note, not only the legal-proceedings item. KRT's "Legal Proceedings" says nothing material; Note 14 holds a CBP evasion determination (EAPA 7796) whose text calls the entries "material and false". A trade-law finding of false statements to a regulator isn't covered by the 2026-11-26 precedent, so it is a `hold_reason` and a question for the user.

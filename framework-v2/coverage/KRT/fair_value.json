@@ -1,0 +1,79 @@
+{
+  "ticker": "KRT",
+  "name": "Karat Packaging Inc.",
+  "type": "growth",
+  "price": 36.65,
+  "price_date": "2026-12-04",
+  "fair_value": {
+    "p10": 13.2144,
+    "p25": 17.0987,
+    "p50": 23.7359,
+    "mean": 25.7239,
+    "p75": 32.8119,
+    "p90": 41.9857,
+    "scenario_weighted": 26.1769
+  },
+  "p_undervalued": 0.178,
+  "upside_to_median": -0.3524,
+  "margin_of_safety": -0.5441,
+  "verdict": "OVERVALUED",
+  "correlation_check": {
+    "p_undervalued": {
+      "0": 0.0776,
+      "1": 0.2278
+    },
+    "verdict": {
+      "0": "OVERVALUED",
+      "1": "OVERVALUED"
+    },
+    "verdict_holds": true
+  },
+  "cost_of_equity": 0.1006,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0506,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.0121,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.2,
+      "value_y3": 14.9878,
+      "fair_value": 11.2543
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.3,
+      "value_y3": 26.324,
+      "fair_value": 19.7574
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.35,
+      "value_y3": 39.9387,
+      "fair_value": 29.9696
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.15,
+      "value_y3": 66.7266,
+      "fair_value": 50.0629
+    }
+  ],
+  "drivers": {
+    "margin_y3": 0.9286,
+    "multiple_y3": 0.8119,
+    "growth_y1": 0.715,
+    "growth_y3": 0.702,
+    "share_change": -0.6743
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": "Ethics question for the user: U.S. Customs and Border Protection, EAPA Consolidated Case 7796, final administrative determination H338101 (2024-06-11, affirming the 2024-02-05 determination): Lollicup USA (KRT's operating subsidiary) entered Chinese lightweight thermal paper converted in Taiwan 'by evasion', i.e. 'by means of material and false documents ... or material omissions' (entered as type 01 instead of type 03 AD/CVD entries; AD/CVD case numbers omitted), so anti-dumping and countervailing deposits were not paid. The decision rests on entry classification, not intent, and is to a government, not consumers. KRT paid $1.909M (2025), $0.273M (9M 2026) and $0.788M (Oct 2026); reserve $0.927M. Is this a regulator finding of deceptive practice in the last 3 years (exclude) or a trade-compliance finding (clear)?"
+}

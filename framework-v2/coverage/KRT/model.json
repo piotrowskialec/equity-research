@@ -1,0 +1,54 @@
+{
+  "type": "growth",
+  "ticker": "KRT",
+  "name": "Karat Packaging Inc.",
+  "_sources": "coverage/KRT/sources.md. Foodservice-packaging distributor valued on owner FCF (FCF after stock pay) on the growth model; margins are cyclical (freight, resin, tariffs), so the year-3 margins sit on the 2022-TTM range, not the 2023 peak. fcf0 = TTM (Q4 2025..Q3 2026) operating cash flow less the $25.192M IEEPA tariff refund received, capex incl. equipment deposits, stock pay, the noncontrolling interest's share and after-tax interest on net cash (ESTIMATE, build in sources.md). Shares and net debt are the 2026-09-30 balance sheet adjusted for the ~$5.5M bought back in Oct-Nov 2026 (ESTIMATE). Scenarios, chances, multiples and payout are judgment (build sheet in sources.md, written before the first run). Price is the 2026-12-04 close.",
+  "price": 36.65,
+  "price_date": "2026-12-04",
+  "shares_mn": 19.847,
+  "net_debt_mn": -14.87,
+  "revenue0_mn": 503.61,
+  "fcf0_mn": 32.86,
+  "dividend_payout_of_fcf": 0.9,
+  "beta": 1.0,
+  "beta_note": "House default (config/framework.yaml); not measured for KRT.",
+  "adjustments": [
+    {"label": "IEEPA refund receivable at 2026-09-30, after 23.5% tax ($1.530M x 0.765)", "amount_mn": 1.17},
+    {"label": "CBP AD/CVD (EAPA 7796) liability reserve at 2026-09-30", "amount_mn": -0.93}
+  ],
+  "hold_reason": "Ethics question for the user: U.S. Customs and Border Protection, EAPA Consolidated Case 7796, final administrative determination H338101 (2024-06-11, affirming the 2024-02-05 determination): Lollicup USA (KRT's operating subsidiary) entered Chinese lightweight thermal paper converted in Taiwan 'by evasion', i.e. 'by means of material and false documents ... or material omissions' (entered as type 01 instead of type 03 AD/CVD entries; AD/CVD case numbers omitted), so anti-dumping and countervailing deposits were not paid. The decision rests on entry classification, not intent, and is to a government, not consumers. KRT paid $1.909M (2025), $0.273M (9M 2026) and $0.788M (Oct 2026); reserve $0.927M. Is this a regulator finding of deceptive practice in the last 3 years (exclude) or a trade-compliance finding (clear)?",
+  "scenarios": {
+    "Bad": {
+      "prob": 0.2,
+      "growth_y1": 0.02,
+      "growth_y3": 0.0,
+      "margin_y3": 0.04,
+      "multiple_y3": 10,
+      "share_change": 0.0
+    },
+    "Weak": {
+      "prob": 0.3,
+      "growth_y1": 0.06,
+      "growth_y3": 0.03,
+      "margin_y3": 0.055,
+      "multiple_y3": 13,
+      "share_change": -0.002
+    },
+    "Expected": {
+      "prob": 0.35,
+      "growth_y1": 0.09,
+      "growth_y3": 0.06,
+      "margin_y3": 0.07,
+      "multiple_y3": 15,
+      "share_change": -0.005
+    },
+    "Strong": {
+      "prob": 0.15,
+      "growth_y1": 0.12,
+      "growth_y3": 0.08,
+      "margin_y3": 0.095,
+      "multiple_y3": 18,
+      "share_change": -0.008
+    }
+  }
+}
