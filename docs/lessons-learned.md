@@ -579,3 +579,11 @@ User brief: "Make this system simpler and more effective. One goal: find underva
 | The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (seventh run). Its rule 46 `tools/session_guard.py` no longer exists (rule 46 was retired in v3). | Fetch each ref on its own. Dropping the ref from the prompt is still a user action. |
 
 **Ethics note (KRT):** read the 10-Q's commitments note, not only the legal-proceedings item. KRT's "Legal Proceedings" says nothing material; Note 14 holds a CBP evasion determination (EAPA 7796) whose text calls the entries "material and false". A trade-law finding of false statements to a regulator isn't covered by the 2026-11-26 precedent, so it is a `hold_reason` and a question for the user.
+
+## 2026-12-08: Tuesday pre-market run for the 2026-12-07 closes
+
+| Mistake | Fix |
+|---|---|
+| JKHY's screen row (2026-11-28) used "owner FCF yield 5.4%". Feeds compute FCF as OCF - capex ($717M TTM), but Jack Henry also capitalizes software development ($184M in FY2026) in investing cash flow. The company's own FCF ($552.8M TTM) takes it out; owner FCF after proceeds and stock pay is $496.4M, so the yield at $173.63 is about 4.0%, not 5.4%. The name comes out FAIRLY VALUED (28%). | For any software or processing company, rebuild FCF from the release's own FCF table (`earnings_gaap_reconciliation`, "Calculation of Free Cash Flow") and subtract capitalized software, as rule 12 says. Before valuing ADSK, INTU, VEEV, PCTY, FICO or DUOL, check their investing cash flow for capitalized software. |
+| The first fcf0 in the JKHY model ($485.4M) was arithmetic done in my head; the script gave $484.71M. Caught before the first run. | Rule 59: compute every model input with code before writing it. |
+| The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (eighth run). | Fetch each ref on its own. Still a user action. |

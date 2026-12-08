@@ -1,0 +1,79 @@
+{
+  "ticker": "JKHY",
+  "name": "Jack Henry & Associates, Inc.",
+  "type": "growth",
+  "price": 173.63,
+  "price_date": "2026-12-07",
+  "fair_value": {
+    "p10": 102.6407,
+    "p25": 121.1938,
+    "p50": 148.6317,
+    "mean": 150.7003,
+    "p75": 177.7448,
+    "p90": 203.913,
+    "scenario_weighted": 152.0953
+  },
+  "p_undervalued": 0.2808,
+  "upside_to_median": -0.144,
+  "margin_of_safety": -0.1682,
+  "verdict": "FAIRLY VALUED",
+  "correlation_check": {
+    "p_undervalued": {
+      "0": 0.1864,
+      "1": 0.3144
+    },
+    "verdict": {
+      "0": "OVERVALUED",
+      "1": "FAIRLY VALUED"
+    },
+    "verdict_holds": false
+  },
+  "cost_of_equity": 0.1006,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0506,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.0,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.2,
+      "value_y3": 123.7745,
+      "fair_value": 92.8416
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.3,
+      "value_y3": 176.4935,
+      "fair_value": 132.3854
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.35,
+      "value_y3": 230.1675,
+      "fair_value": 172.6456
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.15,
+      "value_y3": 296.7251,
+      "fair_value": 222.5696
+    }
+  ],
+  "drivers": {
+    "multiple_y3": 0.9114,
+    "margin_y3": 0.8411,
+    "growth_y3": 0.7037,
+    "growth_y1": 0.6948,
+    "share_change": -0.6719
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}

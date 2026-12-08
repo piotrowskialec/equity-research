@@ -1,0 +1,47 @@
+{
+  "type": "growth",
+  "ticker": "JKHY",
+  "name": "Jack Henry & Associates, Inc.",
+  "_sources": "coverage/JKHY/sources.md. Compounder valued on the company's own free cash flow (after capitalized software) less stock pay; deconversion fees normalized to the FY2027 guide. Scenarios are judgment (build sheet written before the first run); price is the 2026-12-07 close.",
+  "price": 173.63,
+  "price_date": "2026-12-07",
+  "shares_mn": 69.618713,
+  "net_debt_mn": 59.644,
+  "revenue0_mn": 2601.148,
+  "fcf0_mn": 484.71,
+  "dividend_payout_of_fcf": 0.35,
+  "scenarios": {
+    "Bad": {
+      "prob": 0.2,
+      "growth_y1": 0.04,
+      "growth_y3": 0.03,
+      "margin_y3": 0.15,
+      "multiple_y3": 17,
+      "share_change": -0.01
+    },
+    "Weak": {
+      "prob": 0.3,
+      "growth_y1": 0.055,
+      "growth_y3": 0.05,
+      "margin_y3": 0.17,
+      "multiple_y3": 21,
+      "share_change": -0.015
+    },
+    "Expected": {
+      "prob": 0.35,
+      "growth_y1": 0.065,
+      "growth_y3": 0.065,
+      "margin_y3": 0.19,
+      "multiple_y3": 24,
+      "share_change": -0.02
+    },
+    "Strong": {
+      "prob": 0.15,
+      "growth_y1": 0.075,
+      "growth_y3": 0.08,
+      "margin_y3": 0.205,
+      "multiple_y3": 28,
+      "share_change": -0.025
+    }
+  }
+}
