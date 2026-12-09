@@ -1,36 +1,36 @@
 # lululemon athletica (LULU): FAIRLY VALUED
 
-**Price $103.89 (2026-12-01) vs fair value $134.28** (median of 10,000 simulations; 80% range $75.15 to $236.23).
+**Price $96.12 (2026-12-08) vs fair value $90.96** (median of 10,000 simulations; 80% range $56.46 to $169.93).
 
-- Chance the stock is worth more than its price: **69%**
-- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **+22.6%**
-- Upside to the median fair value: **+29.3%**
-- Downside (P10 fair value): $75.15, -27.7% vs the price
-- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 80% / 67%: the verdict rests on the correlation judgment (UNDERVALUED at 0)
-- Scenario-weighted fair value: $148.83
+- Chance the stock is worth more than its price: **45%**
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **-5.7%**
+- Upside to the median fair value: **-5.4%**
+- Downside (P10 fair value): $56.46, -41.3% vs the price
+- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 46% / 45%: the verdict holds
+- Scenario-weighted fair value: $103.91
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $75.15 | $96.05 | $134.28 | $144.99 | $185.92 | $236.23 |
+| per share | $56.46 | $67.80 | $90.96 | $102.50 | $127.55 | $169.93 |
 
 ## Scenarios (bad case first)
 
 | Scenario | Chance | Value in 3 years (price + dividends) | Fair value today |
 |---|---|---|---|
-| Bad | 25% | $88.59 | $66.45 |
-| Weak | 25% | $151.16 | $113.38 |
-| Expected | 35% | $236.98 | $177.76 |
-| Strong | 15% | $370.23 | $277.70 |
+| Bad | 30% | $71.04 | $53.28 |
+| Weak | 30% | $110.47 | $82.87 |
+| Expected | 28% | $176.04 | $132.05 |
+| Strong | 12% | $289.83 | $217.40 |
 
 ## What moves fair value most
 
 | Input | Rank correlation with fair value |
 |---|---|
-| multiple_y3 | +0.88 |
-| margin_y3 | +0.87 |
-| growth_y1 | +0.73 |
-| growth_y3 | +0.72 |
-| share_change | -0.65 |
+| margin_y3 | +0.90 |
+| multiple_y3 | +0.85 |
+| growth_y3 | +0.71 |
+| growth_y1 | +0.70 |
+| share_change | -0.66 |
 
 ## How it is measured
 

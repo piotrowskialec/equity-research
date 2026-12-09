@@ -2,31 +2,31 @@
   "ticker": "LULU",
   "name": "lululemon athletica",
   "type": "growth",
-  "price": 103.89,
-  "price_date": "2026-12-01",
+  "price": 96.12,
+  "price_date": "2026-12-08",
   "fair_value": {
-    "p10": 75.1492,
-    "p25": 96.0483,
-    "p50": 134.2805,
-    "mean": 144.9914,
-    "p75": 185.9205,
-    "p90": 236.2298,
-    "scenario_weighted": 148.8296
+    "p10": 56.4607,
+    "p25": 67.7954,
+    "p50": 90.9615,
+    "mean": 102.4998,
+    "p75": 127.5548,
+    "p90": 169.9321,
+    "scenario_weighted": 103.9063
   },
-  "p_undervalued": 0.6929,
-  "upside_to_median": 0.2925,
-  "margin_of_safety": 0.2263,
+  "p_undervalued": 0.4496,
+  "upside_to_median": -0.0537,
+  "margin_of_safety": -0.0567,
   "verdict": "FAIRLY VALUED",
   "correlation_check": {
     "p_undervalued": {
-      "0": 0.8,
-      "1": 0.6672
+      "0": 0.4643,
+      "1": 0.4542
     },
     "verdict": {
-      "0": "UNDERVALUED",
+      "0": "FAIRLY VALUED",
       "1": "FAIRLY VALUED"
     },
-    "verdict_holds": false
+    "verdict_holds": true
   },
   "cost_of_equity": 0.1006,
   "cost_of_equity_parts": {
@@ -38,35 +38,35 @@
   "scenarios": [
     {
       "scenario": "Bad",
-      "prob": 0.25,
-      "value_y3": 88.5931,
-      "fair_value": 66.4525
+      "prob": 0.3,
+      "value_y3": 71.037,
+      "fair_value": 53.2839
     },
     {
       "scenario": "Weak",
-      "prob": 0.25,
-      "value_y3": 151.1588,
-      "fair_value": 113.3822
+      "prob": 0.3,
+      "value_y3": 110.4748,
+      "fair_value": 82.8657
     },
     {
       "scenario": "Expected",
-      "prob": 0.35,
-      "value_y3": 236.984,
-      "fair_value": 177.7586
+      "prob": 0.28,
+      "value_y3": 176.0444,
+      "fair_value": 132.0486
     },
     {
       "scenario": "Strong",
-      "prob": 0.15,
-      "value_y3": 370.2275,
-      "fair_value": 277.7028
+      "prob": 0.12,
+      "value_y3": 289.8317,
+      "fair_value": 217.3989
     }
   ],
   "drivers": {
-    "multiple_y3": 0.8818,
-    "margin_y3": 0.8661,
-    "growth_y1": 0.7273,
-    "growth_y3": 0.718,
-    "share_change": -0.6546
+    "margin_y3": 0.8961,
+    "multiple_y3": 0.8549,
+    "growth_y3": 0.7057,
+    "growth_y1": 0.6983,
+    "share_change": -0.6566
   },
   "monte_carlo": {
     "paths": 10000,

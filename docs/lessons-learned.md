@@ -587,3 +587,11 @@ User brief: "Make this system simpler and more effective. One goal: find underva
 | JKHY's screen row (2026-11-28) used "owner FCF yield 5.4%". Feeds compute FCF as OCF - capex ($717M TTM), but Jack Henry also capitalizes software development ($184M in FY2026) in investing cash flow. The company's own FCF ($552.8M TTM) takes it out; owner FCF after proceeds and stock pay is $496.4M, so the yield at $173.63 is about 4.0%, not 5.4%. The name comes out FAIRLY VALUED (28%). | For any software or processing company, rebuild FCF from the release's own FCF table (`earnings_gaap_reconciliation`, "Calculation of Free Cash Flow") and subtract capitalized software, as rule 12 says. Before valuing ADSK, INTU, VEEV, PCTY, FICO or DUOL, check their investing cash flow for capitalized software. |
 | The first fcf0 in the JKHY model ($485.4M) was arithmetic done in my head; the script gave $484.71M. Caught before the first run. | Rule 59: compute every model input with code before writing it. |
 | The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (eighth run). | Fetch each ref on its own. Still a user action. |
+
+## 2026-12-09: Wednesday pre-market run for the 2026-12-08 closes
+
+| Mistake | Fix |
+|---|---|
+| The first board at the 2026-12-08 closes showed LULU UNDERVALUED* (75%) on the 2026-12-02 model, while LULU had already filed Q3 results after that close (8-K and 10-Q 2026-12-08: Q4 guide -14% to -17%, margin propped by tariff refunds). Re-valued on the filings, it is FAIRLY VALUED (45%). A verdict from a model older than the company's latest filing is stale. | Before reading the board, run `list_recent_filings` for every covered name since the last run. A name with a new 10-Q, 10-K or earnings 8-K is re-valued before its verdict is reported. |
+| The first sources draft of LULU's fcf0 inputs (D&A, capex, share counts) used rounded figures from memory of the tables; the coded figures differ by up to $17M on D&A. fcf0 ($950M) was unchanged. | Rule 59 again: compute every input in code and paste the printed values. |
+| The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (ninth run). | Fetch each ref on its own. Still a user action. |
