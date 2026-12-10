@@ -595,3 +595,11 @@ User brief: "Make this system simpler and more effective. One goal: find underva
 | The first board at the 2026-12-08 closes showed LULU UNDERVALUED* (75%) on the 2026-12-02 model, while LULU had already filed Q3 results after that close (8-K and 10-Q 2026-12-08: Q4 guide -14% to -17%, margin propped by tariff refunds). Re-valued on the filings, it is FAIRLY VALUED (45%). A verdict from a model older than the company's latest filing is stale. | Before reading the board, run `list_recent_filings` for every covered name since the last run. A name with a new 10-Q, 10-K or earnings 8-K is re-valued before its verdict is reported. |
 | The first sources draft of LULU's fcf0 inputs (D&A, capex, share counts) used rounded figures from memory of the tables; the coded figures differ by up to $17M on D&A. fcf0 ($950M) was unchanged. | Rule 59 again: compute every input in code and paste the printed values. |
 | The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (ninth run). | Fetch each ref on its own. Still a user action. |
+
+## 2026-12-10: Thursday pre-market run for the 2026-12-09 closes
+
+| Mistake | Fix |
+|---|---|
+| VEEV's `master.csv` row was first written with `next_event_date` 2026-03-04, which is last year's Q4 release date and already past, instead of the next one (2027-03-03, est.). Caught by reading the row back before the check. | When a date is "last year's release + 1 year", write the computed date and keep last year's date only in the label. Read the row back after every `csvrow.py --set`. |
+| VEEV's capex and excess tax benefit for Q4 FY2026 weren't in this pull (MetricDuck has no capex concept for Veeva; the release gives 9-month columns only). Both are small (about $43M together vs fcf0 $933M) and are labelled ESTIMATE as 9M x 4/3. | For a filer whose capex is "long-term assets", take the line from the release cash flow and say when a quarter is estimated. Refine from the FY2027 10-K. |
+| The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (tenth run). | Fetch each ref on its own. Still a user action. |

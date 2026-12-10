@@ -1,0 +1,46 @@
+{
+  "type": "growth",
+  "ticker": "VEEV",
+  "name": "Veeva Systems Inc.",
+  "_sources": "coverage/VEEV/sources.md. Life-sciences cloud software valued on owner FCF (GAAP OCF less excess tax benefit, long-term-asset purchases, stock pay and after-tax interest on the $7.73B of cash and investments, which sit in net_debt_mn). Scenarios are judgment (build sheet written before the first run); price is the 2026-12-09 close.",
+  "price": 276.22,
+  "price_date": "2026-12-09",
+  "shares_mn": 163.717201,
+  "net_debt_mn": -7727.203,
+  "revenue0_mn": 3600.298,
+  "fcf0_mn": 933.49,
+  "scenarios": {
+    "Bad": {
+      "prob": 0.2,
+      "growth_y1": 0.09,
+      "growth_y3": 0.06,
+      "margin_y3": 0.23,
+      "multiple_y3": 20,
+      "share_change": 0.005
+    },
+    "Weak": {
+      "prob": 0.3,
+      "growth_y1": 0.12,
+      "growth_y3": 0.09,
+      "margin_y3": 0.25,
+      "multiple_y3": 26,
+      "share_change": 0.0
+    },
+    "Expected": {
+      "prob": 0.35,
+      "growth_y1": 0.14,
+      "growth_y3": 0.12,
+      "margin_y3": 0.275,
+      "multiple_y3": 32,
+      "share_change": -0.005
+    },
+    "Strong": {
+      "prob": 0.15,
+      "growth_y1": 0.16,
+      "growth_y3": 0.15,
+      "margin_y3": 0.29,
+      "multiple_y3": 40,
+      "share_change": -0.01
+    }
+  }
+}

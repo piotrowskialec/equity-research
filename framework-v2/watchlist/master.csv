@@ -20,7 +20,7 @@ KURA,VALUED,biotech,coverage/KURA/fair_value.md,2026-12-03,2026-12-14,ASH 2026: 
 FICO,CANDIDATE,growth,Diamond screen 2026-11-25 (chat),2026-11-25,,,Value: revenue +27% at about 20x FCF after stock pay; old 2026-10-12 screen excluded it for debt
 NVDA,CANDIDATE,growth,../memos/NVDA-foundation-memo-2026-10-12.md,2026-10-12,,,Value on 3 years (TTM revenue +83%; check the second TTM period)
 ADSK,CANDIDATE,growth,../memos/ADSK-foundation-memo-2026-10-12.md,2026-10-12,,,Value on 3 years (TTM revenue +17.9%)
-VEEV,CANDIDATE,growth,../memos/VEEV-foundation-memo-2026-10-15.md,2026-10-15,,,Value on 3 years (TTM revenue +16.5%)
+VEEV,VALUED,growth,coverage/VEEV/fair_value.md,2026-12-10,2027-03-03,Q4 FY2027 results (est.: last year's Q4 release 8-K was 2026-03-04),"Re-value with Q4 FY2027 results and the FY2028 guide (~2027-03-03, est.)"
 KLIC,CANDIDATE,growth,../memos/KLIC-expansion-trade-2026-10-15.md,2026-10-15,,,Check whether +81% growth is a semiconductor-cycle peak before valuing
 DUOL,CANDIDATE,growth,../screens/2026-10-12/README.md,2026-10-12,,,Screened out 2026-10-12 on slowing growth; TTM revenue +22.6% now: re-check
 INTU,EXCLUDED,growth,../memos/INTU-foundation-memo-2026-10-12.md,2026-10-12,,,"FTC finding of deceptive 'free' TurboTax advertising 2024-01-22 (INTU memo s.7): excluded until 2027-01-22, then re-check; growth is no longer a bar"
