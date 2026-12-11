@@ -603,3 +603,12 @@ User brief: "Make this system simpler and more effective. One goal: find underva
 | VEEV's `master.csv` row was first written with `next_event_date` 2026-03-04, which is last year's Q4 release date and already past, instead of the next one (2027-03-03, est.). Caught by reading the row back before the check. | When a date is "last year's release + 1 year", write the computed date and keep last year's date only in the label. Read the row back after every `csvrow.py --set`. |
 | VEEV's capex and excess tax benefit for Q4 FY2026 weren't in this pull (MetricDuck has no capex concept for Veeva; the release gives 9-month columns only). Both are small (about $43M together vs fcf0 $933M) and are labelled ESTIMATE as 9M x 4/3. | For a filer whose capex is "long-term assets", take the line from the release cash flow and say when a quarter is estimated. Refine from the FY2027 10-K. |
 | The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (tenth run). | Fetch each ref on its own. Still a user action. |
+
+## 2026-12-11: Friday pre-market run for the 2026-12-10 closes
+
+| Mistake | Fix |
+|---|---|
+| NVDA's `master.csv` row said "Value on 3 years" with no warning, while the stock had fallen 25.6% in a month on a late 10-Q, material weaknesses and an investigation of the CEO. A candidate row older than the company's latest filings can hide an eligibility question. | Before valuing a candidate, read the latest 10-Q's Item 4 (controls) and the commitments note, not only the statements. An open government investigation into disclosures, with no finding yet, is a `hold_reason` and a question for the user (rules 24, 32). |
+| MetricDuck's IEX series for NVDA shows $125.65 on 2026-11-20 and $165.19 on 2026-11-23, a 31% two-day swing that no news explains. Not used. | Prices for the model come only from Massive's grouped bar. A MetricDuck close that jumps more than 15% in a day is checked against Massive before it is cited. |
+| The NVDA beta (1.5) is a judgment because there is no `bars_2y` file for it. | Measure a beta before a high-beta name's next refresh, or keep it labelled JUDGMENT with its lever result (beta 1.0: 41% vs 35%). |
+| The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (eleventh run). | Fetch each ref on its own. Still a user action. |

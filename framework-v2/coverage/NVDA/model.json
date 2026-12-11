@@ -1,0 +1,56 @@
+{
+  "type": "growth",
+  "ticker": "NVDA",
+  "name": "NVIDIA Corporation",
+  "_sources": "coverage/NVDA/sources.md. AI data-center semiconductors valued on owner FCF (TTM GAAP OCF less capex, stock pay and after-tax interest income on the cash and debt securities counted in net_debt_mn). Cyclical risk is carried by the Bad and Weak scenarios (revenue falls in year 3, margin normalizes), never by holding today's peak margin. Scenarios, beta, premium, equity haircut and the export-fine range are judgment (build sheet written before the first run). Price is the 2026-12-10 close.",
+  "price": 125.57,
+  "price_date": "2026-12-10",
+  "hold_reason": "Ethics question for the user: the 10-Q for the quarter to 2026-10-25 (filed late, 2026-12-09) reports material weaknesses (tone at the top; senior management did not report relationships), an independent board investigation of the CEO's relationship with a former Megaspeed executive and of possible export-control violations, and SEC, DOJ, Commerce and multiple state investigations that include NVIDIA's public disclosures. NVIDIA says export fines are reasonably possible and could be material. No regulator finding yet; the last SEC finding (2022-05-06, Securities Act 17(a)(2)/(3), crypto-mining disclosure, $5.5M) is outside the 3-year window. Keep as eligible pending findings, or exclude now?",
+  "shares_mn": 24063,
+  "net_debt_mn": -21141,
+  "revenue0_mn": 361807,
+  "fcf0_mn": 139219.4,
+  "dividend_payout_of_fcf": 0.17,
+  "beta": 1.5,
+  "beta_note": "JUDGMENT, not measured: a semiconductor at the centre of an AI capital-spending cycle moves more than the market. 1.5 is an assumption; a measured beta is MISSING (no 2-year bars file for NVDA)",
+  "premiums": {"governance": 0.01},
+  "premiums_note": "governance 100bp JUDGMENT: material weaknesses, CEO under independent investigation, late 10-Q, multiple government investigations (10-Q Item 4 and Note 10)",
+  "adjustments": [
+    {"label": "Marketable equity securities (44,219 current + 4,669 long-term, lock-ups through 2027) at a 25% haircut, JUDGMENT: AI-linked stocks that fall with NVIDIA's own customers. Non-marketable equity investments (about $65B, ESTIMATE = $114B total less the marketable part) are left out", "amount_mn": 36666}
+  ],
+  "contingent": {"median_mn": 2000, "p95_mn": 15000, "label": "MODELLED STRESS RANGE, not a filed figure: export-control fines and penalties for the Taiwan deliveries (NVIDIA cannot estimate them; 'could be material') plus settlement of the securities and derivative suits"},
+  "scenarios": {
+    "Bad": {
+      "prob": 0.25,
+      "growth_y1": 0.10,
+      "growth_y3": -0.30,
+      "margin_y3": 0.25,
+      "multiple_y3": 14,
+      "share_change": 0.0
+    },
+    "Weak": {
+      "prob": 0.30,
+      "growth_y1": 0.20,
+      "growth_y3": -0.10,
+      "margin_y3": 0.33,
+      "multiple_y3": 18,
+      "share_change": -0.005
+    },
+    "Expected": {
+      "prob": 0.30,
+      "growth_y1": 0.35,
+      "growth_y3": 0.05,
+      "margin_y3": 0.37,
+      "multiple_y3": 20,
+      "share_change": -0.01
+    },
+    "Strong": {
+      "prob": 0.15,
+      "growth_y1": 0.50,
+      "growth_y3": 0.20,
+      "margin_y3": 0.40,
+      "multiple_y3": 24,
+      "share_change": -0.015
+    }
+  }
+}

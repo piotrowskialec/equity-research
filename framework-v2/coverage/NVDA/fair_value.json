@@ -1,0 +1,83 @@
+{
+  "ticker": "NVDA",
+  "name": "NVIDIA Corporation",
+  "type": "growth",
+  "price": 125.57,
+  "price_date": "2026-12-10",
+  "fair_value": {
+    "p10": 43.8497,
+    "p25": 61.818,
+    "p50": 97.4056,
+    "mean": 112.0572,
+    "p75": 150.8532,
+    "p90": 206.9491,
+    "scenario_weighted": 119.2381
+  },
+  "p_undervalued": 0.3492,
+  "upside_to_median": -0.2243,
+  "margin_of_safety": -0.2891,
+  "verdict": "FAIRLY VALUED",
+  "correlation_check": {
+    "p_undervalued": {
+      "0": 0.2299,
+      "1": 0.3883
+    },
+    "verdict": {
+      "0": "OVERVALUED",
+      "1": "FAIRLY VALUED"
+    },
+    "verdict_holds": false
+  },
+  "cost_of_equity": 0.1356,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0506,
+    "beta": 1.5,
+    "equity_risk_premium": 0.05,
+    "premium_governance": 0.01
+  },
+  "adjustments_per_share": 1.5238,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.25,
+      "value_y3": 49.9642,
+      "fair_value": 35.5585
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.3,
+      "value_y3": 120.7913,
+      "fair_value": 83.9227
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.3,
+      "value_y3": 217.0238,
+      "fair_value": 149.6348
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.15,
+      "value_y3": 391.1573,
+      "fair_value": 268.5415
+    }
+  ],
+  "drivers": {
+    "growth_y3": 0.8673,
+    "growth_y1": 0.8154,
+    "margin_y3": 0.7994,
+    "multiple_y3": 0.7892,
+    "share_change": -0.6937,
+    "contingent cost": -0.0056
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": [
+      "contingent"
+    ]
+  },
+  "warnings": [],
+  "hold_reason": "Ethics question for the user: the 10-Q for the quarter to 2026-10-25 (filed late, 2026-12-09) reports material weaknesses (tone at the top; senior management did not report relationships), an independent board investigation of the CEO's relationship with a former Megaspeed executive and of possible export-control violations, and SEC, DOJ, Commerce and multiple state investigations that include NVIDIA's public disclosures. NVIDIA says export fines are reasonably possible and could be material. No regulator finding yet; the last SEC finding (2022-05-06, Securities Act 17(a)(2)/(3), crypto-mining disclosure, $5.5M) is outside the 3-year window. Keep as eligible pending findings, or exclude now?"
+}
