@@ -1,0 +1,78 @@
+{
+  "ticker": "SPG",
+  "name": "Simon Property Group, Inc.",
+  "type": "real_asset",
+  "price": 227.78,
+  "price_date": "2026-12-11",
+  "fair_value": {
+    "p10": 134.2111,
+    "p25": 154.599,
+    "p50": 186.2532,
+    "mean": 187.9569,
+    "p75": 219.8725,
+    "p90": 244.6876,
+    "scenario_weighted": 188.9431
+  },
+  "p_undervalued": 0.197,
+  "upside_to_median": -0.1823,
+  "margin_of_safety": -0.223,
+  "verdict": "OVERVALUED",
+  "correlation_check": {
+    "p_undervalued": {
+      "0": 0.1089,
+      "1": 0.2441
+    },
+    "verdict": {
+      "0": "OVERVALUED",
+      "1": "OVERVALUED"
+    },
+    "verdict_holds": true
+  },
+  "cost_of_equity": 0.1006,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0506,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.0,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.25,
+      "value_y3": 168.5015,
+      "fair_value": 126.3907
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.25,
+      "value_y3": 229.5655,
+      "fair_value": 172.194
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.35,
+      "value_y3": 286.1626,
+      "fair_value": 214.6468
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.15,
+      "value_y3": 348.1428,
+      "fair_value": 261.1373
+    }
+  ],
+  "drivers": {
+    "price_to_affo_y3": 0.9524,
+    "affo_growth_y1": 0.7749,
+    "affo_growth_y3": 0.7116,
+    "share_change": -0.6705
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}

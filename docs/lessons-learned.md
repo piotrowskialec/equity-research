@@ -612,3 +612,11 @@ User brief: "Make this system simpler and more effective. One goal: find underva
 | MetricDuck's IEX series for NVDA shows $125.65 on 2026-11-20 and $165.19 on 2026-11-23, a 31% two-day swing that no news explains. Not used. | Prices for the model come only from Massive's grouped bar. A MetricDuck close that jumps more than 15% in a day is checked against Massive before it is cited. |
 | The NVDA beta (1.5) is a judgment because there is no `bars_2y` file for it. | Measure a beta before a high-beta name's next refresh, or keep it labelled JUDGMENT with its lever result (beta 1.0: 41% vs 35%). |
 | The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (eleventh run). | Fetch each ref on its own. Still a user action. |
+
+## 2026-12-12: Saturday run for the 2026-12-11 closes
+
+| Mistake | Fix |
+|---|---|
+| The first `watchlist/prices/2026-12-11.csv` was written with CRLF line endings, while every earlier prices file is LF (CRLF applies to `master.csv` and the ledgers). Caught by comparing bytes with the 2026-12-10 file before the board ran. | Write prices files with `\n`; compare the first bytes with the previous day's file (`od -c`) when writing by script. |
+| SPG publishes no AFFO, and its release's straight-line footnote (D) covers only the joint ventures. A first draft would have deducted only the JV figure. | For a REIT without published AFFO, take consolidated straight-line rent from XBRL `StraightLineRent` and the JV share from the release footnote, and label the result an ESTIMATE. |
+| The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (twelfth run). | Fetch each ref on its own. Still a user action. |
