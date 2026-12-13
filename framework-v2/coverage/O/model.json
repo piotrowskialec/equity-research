@@ -1,0 +1,44 @@
+{
+  "type": "real_asset",
+  "ticker": "O",
+  "name": "Realty Income Corporation",
+  "_sources": "coverage/O/sources.md. Scenarios are judgment (build sheet written before the first run). AFFO is the company's own (Q4 2025 to Q3 2026, $4.42 per diluted share) less its stock-pay add-back ($0.04, 2026 guidance reconciliation): $4.38. Price is the 2026-12-11 close (Massive grouped bar). Growth inputs are TOTAL AFFO growth; share_change is the yearly issuance (a serial issuer: +3.4% shares year on year).",
+  "price": 58.79,
+  "price_date": "2026-12-11",
+  "affo_per_share0": 4.38,
+  "payout_ratio": 0.744,
+  "net_debt_to_ebitda": 5.4,
+  "beta": 1.0,
+  "beta_note": "JUDGMENT: framework default kept. Measured 2-year weekly beta vs SPY is 0.17 (correlation 0.16, 103 weekly returns, coverage/O/bars_2y_weekly.csv): too weak a fit to use; the stock trades on interest rates, not the equity market, and the company carries 5.4x net debt / EBITDA. Beta 0.6 is tested as a lever in sources.md.",
+  "hold_reason": "Ethics question for the user (gambling exclusion): Realty Income is landlord to two casino resorts, Encore Boston Harbor (Wynn Resorts, 2.0% of annualized base rent) and Bellagio Las Vegas (MGM, 1.1%), together 'Gaming' 3.1% of ABR, $165.6M a year (Q3 2026 supplemental, 8-K 0000726728-26-000056). VICI (a pure casino landlord) was rejected as gambling on 2026-11-28; whether a 3% passive rent share also excludes O is the user's call. Kept eligible until decided.",
+  "scenarios": {
+    "Bad": {
+      "prob": 0.2,
+      "affo_growth_y1": 0.01,
+      "affo_growth_y3": 0.01,
+      "price_to_affo_y3": 11.0,
+      "share_change": 0.02
+    },
+    "Weak": {
+      "prob": 0.25,
+      "affo_growth_y1": 0.04,
+      "affo_growth_y3": 0.04,
+      "price_to_affo_y3": 12.5,
+      "share_change": 0.025
+    },
+    "Expected": {
+      "prob": 0.4,
+      "affo_growth_y1": 0.07,
+      "affo_growth_y3": 0.065,
+      "price_to_affo_y3": 13.5,
+      "share_change": 0.03
+    },
+    "Strong": {
+      "prob": 0.15,
+      "affo_growth_y1": 0.09,
+      "affo_growth_y3": 0.09,
+      "price_to_affo_y3": 15.5,
+      "share_change": 0.035
+    }
+  }
+}

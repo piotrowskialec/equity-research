@@ -1,0 +1,78 @@
+{
+  "ticker": "O",
+  "name": "Realty Income Corporation",
+  "type": "real_asset",
+  "price": 58.79,
+  "price_date": "2026-12-11",
+  "fair_value": {
+    "p10": 44.2949,
+    "p25": 48.4862,
+    "p50": 53.8567,
+    "mean": 54.1394,
+    "p75": 59.5033,
+    "p90": 64.7599,
+    "scenario_weighted": 54.117
+  },
+  "p_undervalued": 0.274,
+  "upside_to_median": -0.0839,
+  "margin_of_safety": -0.0916,
+  "verdict": "FAIRLY VALUED",
+  "correlation_check": {
+    "p_undervalued": {
+      "0": 0.2137,
+      "1": 0.3028
+    },
+    "verdict": {
+      "0": "OVERVALUED",
+      "1": "FAIRLY VALUED"
+    },
+    "verdict_holds": false
+  },
+  "cost_of_equity": 0.1006,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0506,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.0,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.2,
+      "value_y3": 56.3625,
+      "fair_value": 42.2768
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.25,
+      "value_y3": 67.2541,
+      "fair_value": 50.4464
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.4,
+      "value_y3": 76.3475,
+      "fair_value": 57.2673
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.15,
+      "value_y3": 90.1508,
+      "fair_value": 67.6209
+    }
+  ],
+  "drivers": {
+    "price_to_affo_y3": 0.9373,
+    "affo_growth_y1": 0.7734,
+    "affo_growth_y3": 0.7571,
+    "share_change": 0.5999
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": "Ethics question for the user (gambling exclusion): Realty Income is landlord to two casino resorts, Encore Boston Harbor (Wynn Resorts, 2.0% of annualized base rent) and Bellagio Las Vegas (MGM, 1.1%), together 'Gaming' 3.1% of ABR, $165.6M a year (Q3 2026 supplemental, 8-K 0000726728-26-000056). VICI (a pure casino landlord) was rejected as gambling on 2026-11-28; whether a 3% passive rent share also excludes O is the user's call. Kept eligible until decided."
+}
