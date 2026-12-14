@@ -1,0 +1,43 @@
+{
+  "type": "real_asset",
+  "ticker": "HST",
+  "name": "Host Hotels & Resorts, Inc.",
+  "_sources": "coverage/HST/sources.md. Scenarios are judgment (build sheet written before the first run). AFFO is the company's FY2026 Adjusted FFO guidance ($2.21 per diluted share; 9 months actual $1.69) less its stock-pay add-back ($0.04), the one-off condominium contribution ($0.03) and insurance business-interruption gain ($0.01), and less renewal-and-replacement capex (FY2026 midpoint $295M, $0.43): $1.70. ROI (growth) capex is not deducted (lever in sources.md). Price is the 2026-12-11 close (Massive grouped bar). Growth inputs are TOTAL AFFO growth; share_change is the yearly change in share count.",
+  "price": 25.06,
+  "price_date": "2026-12-11",
+  "affo_per_share0": 1.70,
+  "payout_ratio": 0.47,
+  "net_debt_to_ebitda": 2.2,
+  "beta": 1.0,
+  "beta_note": "JUDGMENT: framework default kept. Measured 2-year weekly beta vs SPY is 0.57 (correlation 0.37, 103 weekly returns, coverage/HST/bars_2y_weekly.csv), measured over an expansion with no recession; luxury hotel demand and a hotel owner's operating leverage make it one of the most cyclical REIT types. Beta 0.6 is tested as a lever in sources.md.",
+  "scenarios": {
+    "Bad": {
+      "prob": 0.2,
+      "affo_growth_y1": -0.2,
+      "affo_growth_y3": 0.05,
+      "price_to_affo_y3": 9.0,
+      "share_change": -0.01
+    },
+    "Weak": {
+      "prob": 0.25,
+      "affo_growth_y1": -0.04,
+      "affo_growth_y3": 0.02,
+      "price_to_affo_y3": 11.5,
+      "share_change": -0.005
+    },
+    "Expected": {
+      "prob": 0.4,
+      "affo_growth_y1": 0.02,
+      "affo_growth_y3": 0.04,
+      "price_to_affo_y3": 13.0,
+      "share_change": 0.0
+    },
+    "Strong": {
+      "prob": 0.15,
+      "affo_growth_y1": 0.06,
+      "affo_growth_y3": 0.06,
+      "price_to_affo_y3": 15.5,
+      "share_change": 0.01
+    }
+  }
+}

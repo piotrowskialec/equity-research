@@ -620,3 +620,11 @@ User brief: "Make this system simpler and more effective. One goal: find underva
 | The first `watchlist/prices/2026-12-11.csv` was written with CRLF line endings, while every earlier prices file is LF (CRLF applies to `master.csv` and the ledgers). Caught by comparing bytes with the 2026-12-10 file before the board ran. | Write prices files with `\n`; compare the first bytes with the previous day's file (`od -c`) when writing by script. |
 | SPG publishes no AFFO, and its release's straight-line footnote (D) covers only the joint ventures. A first draft would have deducted only the JV figure. | For a REIT without published AFFO, take consolidated straight-line rent from XBRL `StraightLineRent` and the JV share from the release footnote, and label the result an ESTIMATE. |
 | The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (twelfth run). | Fetch each ref on its own. Still a user action. |
+
+## 2026-12-14: Monday pre-market run (market date still 2026-12-11), HST valued
+
+| Mistake | Fix |
+|---|---|
+| A paginated Massive fetch stored page 2 under the same `store_as` name as page 1 (`hst_w`): the table was replaced, not appended (42 rows became 41). Caught because the merged series started in 2025-09; page 1 was fetched again under its own name and the 105-row sum was checked at the source and on disk. | Give every page its own table name (`<t>_p1`, `<t>_p2`, ...) and UNION them in SQL; check the row count against the expected weeks before writing the file. |
+| A hotel REIT publishes Adjusted FFO with no capex deducted; using it as AFFO would overstate the cash yield by ~30% (HST: $2.21 vs $1.70). | For hotel owners, AFFO = Adjusted FFO less the stock-pay add-back, one-off items (condo sales, insurance gains) and renewal-and-replacement capex; test "all capex" (ROI included) as a lever. |
+| The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (fourteenth run). | Fetch each ref on its own. Still a user action. |

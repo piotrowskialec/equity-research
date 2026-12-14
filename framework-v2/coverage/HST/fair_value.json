@@ -1,0 +1,78 @@
+{
+  "ticker": "HST",
+  "name": "Host Hotels & Resorts, Inc.",
+  "type": "real_asset",
+  "price": 25.06,
+  "price_date": "2026-12-11",
+  "fair_value": {
+    "p10": 11.6909,
+    "p25": 14.3775,
+    "p50": 18.016,
+    "mean": 17.7765,
+    "p75": 21.0214,
+    "p90": 23.5319,
+    "scenario_weighted": 17.8927
+  },
+  "p_undervalued": 0.0082,
+  "upside_to_median": -0.2811,
+  "margin_of_safety": -0.391,
+  "verdict": "OVERVALUED",
+  "correlation_check": {
+    "p_undervalued": {
+      "0": 0.0097,
+      "1": 0.0
+    },
+    "verdict": {
+      "0": "OVERVALUED",
+      "1": "OVERVALUED"
+    },
+    "verdict_holds": true
+  },
+  "cost_of_equity": 0.1006,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0506,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.0,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.2,
+      "value_y3": 14.1407,
+      "fair_value": 10.6068
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.25,
+      "value_y3": 21.5633,
+      "fair_value": 16.1743
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.4,
+      "value_y3": 26.6744,
+      "fair_value": 20.0081
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.15,
+      "value_y3": 33.1026,
+      "fair_value": 24.8298
+    }
+  ],
+  "drivers": {
+    "price_to_affo_y3": 0.9047,
+    "affo_growth_y1": 0.8469,
+    "share_change": 0.5962,
+    "affo_growth_y3": 0.316
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}
