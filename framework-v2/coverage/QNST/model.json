@@ -1,0 +1,49 @@
+{
+  "type": "growth",
+  "ticker": "QNST",
+  "name": "QuinStreet, Inc.",
+  "_sources": "coverage/QNST/sources.md. Performance marketing (financial services 65%, home services 35% of Q1 FY2027 revenue). Valued on owner FCF: TTM OCF less capex and internal software, less stock pay, rebuilt at a full 25% tax rate because the remaining NOL and credit shield (~$40M of deferred tax assets) runs out inside the 3 years. Net debt includes acquisition post-closing and contingent consideration. Scenarios, chances, multiples and beta are judgment (build sheet in sources.md, written before the first run). Price is the 2026-12-14 close.",
+  "price": 20.71,
+  "price_date": "2026-12-14",
+  "hold_reason": "Ethics question for the user: New York Department of State consent order 2025-C-052902 (signed 2026, return due 2026-08-17; $110,000 civil penalty) against QuinStreet Incorporated d/b/a Modernize settles ALLEGED violations of NY General Business Law 399-z(5): unsolicited telemarketing calls to numbers on the national do-not-call registry. No admission; no finding of deception in the order's text; the conduct is unwanted telemarketing, not misleading consumers. A Do-Not-Call TCPA class action (Hudson v. QuinStreet, C.D. Cal. 2:26-cv-13447, filed 2026-11-18, secondary source) is pending. Not covered by the 2026-11-26 precedent (claims handling, data protection). Is a do-not-call consent order a regulator finding of deceptive practice (exclude) or a telemarketing-compliance finding (clear)?",
+  "shares_mn": 57.293,
+  "net_debt_mn": 17.69,
+  "revenue0_mn": 1424.51,
+  "fcf0_mn": 74.56,
+  "beta": 1.0,
+  "beta_note": "Measured 2-year weekly beta 0.93 vs SPY (104 returns, correlation 0.29, coverage/QNST/bars_2y_weekly.csv); 1.0 used (repo default, rounded up from the measurement). Lever: 0.93.",
+  "scenarios": {
+    "Bad": {
+      "prob": 0.25,
+      "growth_y1": -0.15,
+      "growth_y3": -0.05,
+      "margin_y3": 0.015,
+      "multiple_y3": 18,
+      "share_change": 0.01
+    },
+    "Weak": {
+      "prob": 0.25,
+      "growth_y1": 0.08,
+      "growth_y3": 0.0,
+      "margin_y3": 0.035,
+      "multiple_y3": 13,
+      "share_change": 0.0
+    },
+    "Expected": {
+      "prob": 0.35,
+      "growth_y1": 0.17,
+      "growth_y3": 0.08,
+      "margin_y3": 0.055,
+      "multiple_y3": 15,
+      "share_change": 0.0
+    },
+    "Strong": {
+      "prob": 0.15,
+      "growth_y1": 0.22,
+      "growth_y3": 0.14,
+      "margin_y3": 0.07,
+      "multiple_y3": 18,
+      "share_change": -0.01
+    }
+  }
+}

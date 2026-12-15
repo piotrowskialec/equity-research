@@ -628,3 +628,11 @@ User brief: "Make this system simpler and more effective. One goal: find underva
 | A paginated Massive fetch stored page 2 under the same `store_as` name as page 1 (`hst_w`): the table was replaced, not appended (42 rows became 41). Caught because the merged series started in 2025-09; page 1 was fetched again under its own name and the 105-row sum was checked at the source and on disk. | Give every page its own table name (`<t>_p1`, `<t>_p2`, ...) and UNION them in SQL; check the row count against the expected weeks before writing the file. |
 | A hotel REIT publishes Adjusted FFO with no capex deducted; using it as AFFO would overstate the cash yield by ~30% (HST: $2.21 vs $1.70). | For hotel owners, AFFO = Adjusted FFO less the stock-pay add-back, one-off items (condo sales, insurance gains) and renewal-and-replacement capex; test "all capex" (ROI included) as a lever. |
 | The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (fourteenth run). | Fetch each ref on its own. Still a user action. |
+
+## 2026-12-15: Tuesday pre-market run for the 2026-12-14 closes, QNST valued
+
+| Mistake | Fix |
+|---|---|
+| MetricDuck's QNST `capex` ($2.4M TTM) leaves out internal software development (about $2.8M a quarter, in investing cash flow); FCF from the feed would be overstated by about $9M a year. Caught from the release's FCF table before the model was written. | Rule 12 again, now outside software names: for every candidate, compare MetricDuck capex with total investing cash flow (less acquisitions); a gap means a capitalized line to subtract. |
+| The first eligibility search (FTC, AGs, CFPB) found only the 2012 GIBill.com settlement; a second, subsidiary-named search ("Modernize ... telemarketing") found a 2026 NY Department of State consent order. | Search each major subsidiary or brand named in the 10-Q by name, not only the parent. A regulator PDF that WebFetch can't read can often be read with `pdftotext` (save it to its own scratch folder first). |
+| The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (fifteenth run). | Fetch each ref on its own. Still a user action. |

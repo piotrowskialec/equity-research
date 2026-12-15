@@ -1,0 +1,79 @@
+{
+  "ticker": "QNST",
+  "name": "QuinStreet, Inc.",
+  "type": "growth",
+  "price": 20.71,
+  "price_date": "2026-12-14",
+  "fair_value": {
+    "p10": 5.4499,
+    "p25": 9.0376,
+    "p50": 17.1037,
+    "mean": 18.853,
+    "p75": 27.024,
+    "p90": 35.5492,
+    "scenario_weighted": 19.6743
+  },
+  "p_undervalued": 0.399,
+  "upside_to_median": -0.1741,
+  "margin_of_safety": -0.2109,
+  "verdict": "FAIRLY VALUED",
+  "correlation_check": {
+    "p_undervalued": {
+      "0": 0.3532,
+      "1": 0.4104
+    },
+    "verdict": {
+      "0": "FAIRLY VALUED",
+      "1": "FAIRLY VALUED"
+    },
+    "verdict_holds": true
+  },
+  "cost_of_equity": 0.1006,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0506,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.0,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.25,
+      "value_y3": 6.3285,
+      "fair_value": 4.747
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.25,
+      "value_y3": 15.7645,
+      "fair_value": 11.8247
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.35,
+      "value_y3": 34.1141,
+      "fair_value": 25.5885
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.15,
+      "value_y3": 58.4416,
+      "fair_value": 43.8362
+    }
+  ],
+  "drivers": {
+    "margin_y3": 0.9434,
+    "growth_y1": 0.7625,
+    "growth_y3": 0.7044,
+    "share_change": -0.6379,
+    "multiple_y3": 0.1244
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": "Ethics question for the user: New York Department of State consent order 2025-C-052902 (signed 2026, return due 2026-08-17; $110,000 civil penalty) against QuinStreet Incorporated d/b/a Modernize settles ALLEGED violations of NY General Business Law 399-z(5): unsolicited telemarketing calls to numbers on the national do-not-call registry. No admission; no finding of deception in the order's text; the conduct is unwanted telemarketing, not misleading consumers. A Do-Not-Call TCPA class action (Hudson v. QuinStreet, C.D. Cal. 2:26-cv-13447, filed 2026-11-18, secondary source) is pending. Not covered by the 2026-11-26 precedent (claims handling, data protection). Is a do-not-call consent order a regulator finding of deceptive practice (exclude) or a telemarketing-compliance finding (clear)?"
+}
