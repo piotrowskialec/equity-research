@@ -1,0 +1,78 @@
+{
+  "ticker": "ZION",
+  "name": "Zions Bancorporation, N.A.",
+  "type": "financial",
+  "price": 53.42,
+  "price_date": "2026-12-15",
+  "fair_value": {
+    "p10": 40.2085,
+    "p25": 46.2709,
+    "p50": 55.8941,
+    "mean": 56.4832,
+    "p75": 66.413,
+    "p90": 74.1737,
+    "scenario_weighted": 56.4602
+  },
+  "p_undervalued": 0.5657,
+  "upside_to_median": 0.0463,
+  "margin_of_safety": 0.0443,
+  "verdict": "FAIRLY VALUED",
+  "correlation_check": {
+    "p_undervalued": {
+      "0": 0.5722,
+      "1": 0.5834
+    },
+    "verdict": {
+      "0": "FAIRLY VALUED",
+      "1": "FAIRLY VALUED"
+    },
+    "verdict_holds": true
+  },
+  "cost_of_equity": 0.1011,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0506,
+    "beta": 1.01,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.0,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.2,
+      "value_y3": 49.3916,
+      "fair_value": 36.9975
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.25,
+      "value_y3": 66.7211,
+      "fair_value": 49.9785
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.4,
+      "value_y3": 83.2182,
+      "fair_value": 62.3359
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.15,
+      "value_y3": 103.5219,
+      "fair_value": 77.5447
+    }
+  ],
+  "drivers": {
+    "price_to_book_y3": 0.9788,
+    "roe_y1": 0.7077,
+    "roe_y3": 0.6805,
+    "share_change": -0.6147
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}

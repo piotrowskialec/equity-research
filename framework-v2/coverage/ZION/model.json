@@ -1,0 +1,42 @@
+{
+  "type": "financial",
+  "ticker": "ZION",
+  "name": "Zions Bancorporation, N.A.",
+  "price": 53.42,
+  "price_date": "2026-12-15",
+  "tangible_book_per_share": 43.50,
+  "payout_ratio": 0.27,
+  "beta": 1.01,
+  "beta_note": "Measured: weekly returns vs SPY, 104 weeks 2024-12-22..2026-12-14 (Massive weekly bars), 1.008. At the house 1.0 floor, so used as measured.",
+  "_note": "ROE inputs are returns on tangible common equity. Tangible book includes AOCI of -$1,989M (-$13.72 a share); its accretion as securities mature is NOT modelled (MISSING: the accretion schedule), which makes the model conservative. See sources.md.",
+  "scenarios": {
+    "Bad": {
+      "prob": 0.2,
+      "roe_y1": 0.06,
+      "roe_y3": 0.10,
+      "price_to_book_y3": 0.9,
+      "share_change": 0.0
+    },
+    "Weak": {
+      "prob": 0.25,
+      "roe_y1": 0.13,
+      "roe_y3": 0.12,
+      "price_to_book_y3": 1.1,
+      "share_change": -0.01
+    },
+    "Expected": {
+      "prob": 0.4,
+      "roe_y1": 0.145,
+      "roe_y3": 0.14,
+      "price_to_book_y3": 1.35,
+      "share_change": -0.018
+    },
+    "Strong": {
+      "prob": 0.15,
+      "roe_y1": 0.165,
+      "roe_y3": 0.165,
+      "price_to_book_y3": 1.65,
+      "share_change": -0.025
+    }
+  }
+}

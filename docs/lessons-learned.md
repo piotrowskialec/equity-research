@@ -636,3 +636,11 @@ User brief: "Make this system simpler and more effective. One goal: find underva
 | MetricDuck's QNST `capex` ($2.4M TTM) leaves out internal software development (about $2.8M a quarter, in investing cash flow); FCF from the feed would be overstated by about $9M a year. Caught from the release's FCF table before the model was written. | Rule 12 again, now outside software names: for every candidate, compare MetricDuck capex with total investing cash flow (less acquisitions); a gap means a capitalized line to subtract. |
 | The first eligibility search (FTC, AGs, CFPB) found only the 2012 GIBill.com settlement; a second, subsidiary-named search ("Modernize ... telemarketing") found a 2026 NY Department of State consent order. | Search each major subsidiary or brand named in the 10-Q by name, not only the parent. A regulator PDF that WebFetch can't read can often be read with `pdftotext` (save it to its own scratch folder first). |
 | The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (fifteenth run). | Fetch each ref on its own. Still a user action. |
+
+## 2026-12-16: Wednesday pre-market run for the 2026-12-15 closes, ZION valued
+
+| Mistake | Fix |
+|---|---|
+| The ZION build sheet was drafted before the first engine output but saved to `sources.md` only after a print-only run (`python3 -m engine ZION`). No input changed, but the record could not show that the sheet came first (rule 21). | Save the build sheet to `sources.md` before running even `python3 -m engine`; a print-only run counts as the first run. |
+| The first ZION eligibility searches named only the parent; the affiliates (Amegy, CB&T, NSB, Vectra, NBAZ) were searched by name only after re-reading the 2026-12-15 lesson. | For a multi-charter bank, search each affiliate bank by name in the first pass (the 10-Q's basis-of-presentation note lists them). |
+| The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (sixteenth run). | Fetch each ref on its own. Still a user action. |
