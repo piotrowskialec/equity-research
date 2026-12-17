@@ -1,26 +1,26 @@
 # Yelp Inc. (YELP): FAIRLY VALUED
 
-**Price $19.61 (2026-12-01) vs fair value $24.37** (median of 10,000 simulations; 80% range $13.67 to $42.84).
+**Price $17.49 (2026-12-16) vs fair value $24.21** (median of 10,000 simulations; 80% range $13.48 to $42.72).
 
-- Chance the stock is worth more than its price: **67%**
-- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **+19.5%**
-- Upside to the median fair value: **+24.3%**
-- Downside (P10 fair value): $13.67, -30.3% vs the price
-- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 76% / 65%: the verdict rests on the correlation judgment (UNDERVALUED at 0)
-- Scenario-weighted fair value: $26.95
+- Chance the stock is worth more than its price: **74%**
+- Margin of safety at the median (FMV_0 P50 - price) / FMV_0 P50: **+27.8%**
+- Upside to the median fair value: **+38.4%**
+- Downside (P10 fair value): $13.48, -22.9% vs the price
+- Same chance if the scenario inputs moved independently (correlation 0) or fully together (1): 86% / 70%: the verdict rests on the correlation judgment (UNDERVALUED at 0)
+- Scenario-weighted fair value: $26.80
 
 | Fair value | P10 | P25 | Median | Mean | P75 | P90 |
 |---|---|---|---|---|---|---|
-| per share | $13.67 | $17.49 | $24.37 | $26.32 | $33.65 | $42.84 |
+| per share | $13.48 | $17.31 | $24.21 | $26.17 | $33.51 | $42.72 |
 
 ## Scenarios (bad case first)
 
 | Scenario | Chance | Value in 3 years (price + dividends) | Fair value today |
 |---|---|---|---|
-| Bad | 25% | $16.12 | $12.09 |
-| Weak | 25% | $27.37 | $20.53 |
-| Expected | 35% | $42.86 | $32.15 |
-| Strong | 15% | $67.08 | $50.31 |
+| Bad | 25% | $16.22 | $11.89 |
+| Weak | 25% | $27.52 | $20.37 |
+| Expected | 35% | $43.06 | $32.02 |
+| Strong | 15% | $67.30 | $50.20 |
 
 ## What moves fair value most
 
@@ -30,13 +30,14 @@
 | multiple_y3 | +0.87 |
 | growth_y1 | +0.73 |
 | growth_y3 | +0.72 |
-| share_change | -0.65 |
+| share_change | -0.66 |
 
 ## How it is measured
 
-- Fair value today = value in 3 years ÷ (1 + 10.06%)³.
+- Fair value today = value in 3 years ÷ (1 + 10.06%)³ − adjustments $0.28 a share.
 - Cost of equity 10.06% = risk-free 5.06% + beta 1.00 × equity risk premium 5.00%.
 - Monte Carlo: 10,000 paths, seed 42, inputs drawn along the scenario ladder with correlation 0.60.
+- Adjustment: Workforce reduction (8-K 0001345016-26-000077, 2026-11-18): cash severance charges $14-16M, midpoint, pre-tax (estimate; tax shield ignored, conservative) ($-15.00M).
 
 Inputs: `coverage/YELP/model.json`; every source: `coverage/YELP/sources.md`. Scenario chances, multiples and the cost-of-equity inputs are judgment.
 

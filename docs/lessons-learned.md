@@ -644,3 +644,10 @@ User brief: "Make this system simpler and more effective. One goal: find underva
 | The ZION build sheet was drafted before the first engine output but saved to `sources.md` only after a print-only run (`python3 -m engine ZION`). No input changed, but the record could not show that the sheet came first (rule 21). | Save the build sheet to `sources.md` before running even `python3 -m engine`; a print-only run counts as the first run. |
 | The first ZION eligibility searches named only the parent; the affiliates (Amegy, CB&T, NSB, Vectra, NBAZ) were searched by name only after re-reading the 2026-12-15 lesson. | For a multi-charter bank, search each affiliate bank by name in the first pass (the 10-Q's basis-of-presentation note lists them). |
 | The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (sixteenth run). | Fetch each ref on its own. Still a user action. |
+
+## 2026-12-17: Thursday pre-market run for the 2026-12-16 closes, YELP re-valued
+
+| Mistake | Fix |
+|---|---|
+| YELP's first UNDERVALUED (75.5%, reported to the user 2026-12-16) rested on a model that had never read the company's 2026-11-18 8-K (Item 8.01: ~5% workforce cut, $14-16M cash severance). Adding the $15M as a one-off adjustment ($0.28 a share) moves it to FAIRLY VALUED (74%). The filing predates the 2026-12-02 build; the new-filing check only looks back to the previous run, so it never surfaced. | Before reporting a name as UNDERVALUED, list every filing since the 10-Q its model rests on (`list_recent_filings`, ticker, since the 10-Q date) and confirm each is in `sources.md`. A verdict within 2 points of a threshold is also given the rule-69 lever table before it is reported. |
+| The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (seventeenth run). | Fetch each ref on its own. Still a user action. |

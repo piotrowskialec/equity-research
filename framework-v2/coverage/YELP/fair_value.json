@@ -2,25 +2,25 @@
   "ticker": "YELP",
   "name": "Yelp Inc.",
   "type": "growth",
-  "price": 19.61,
-  "price_date": "2026-12-01",
+  "price": 17.49,
+  "price_date": "2026-12-16",
   "fair_value": {
-    "p10": 13.67,
-    "p25": 17.4864,
-    "p50": 24.3677,
-    "mean": 26.3195,
-    "p75": 33.6518,
-    "p90": 42.8421,
-    "scenario_weighted": 26.9541
+    "p10": 13.4788,
+    "p25": 17.3101,
+    "p50": 24.2098,
+    "mean": 26.1675,
+    "p75": 33.5098,
+    "p90": 42.7206,
+    "scenario_weighted": 26.8034
   },
-  "p_undervalued": 0.6657,
-  "upside_to_median": 0.2426,
-  "margin_of_safety": 0.1952,
+  "p_undervalued": 0.7433,
+  "upside_to_median": 0.3842,
+  "margin_of_safety": 0.2776,
   "verdict": "FAIRLY VALUED",
   "correlation_check": {
     "p_undervalued": {
-      "0": 0.7641,
-      "1": 0.6479
+      "0": 0.8619,
+      "1": 0.6979
     },
     "verdict": {
       "0": "UNDERVALUED",
@@ -34,39 +34,39 @@
     "beta": 1.0,
     "equity_risk_premium": 0.05
   },
-  "adjustments_per_share": 0.0,
+  "adjustments_per_share": -0.2754,
   "scenarios": [
     {
       "scenario": "Bad",
       "prob": 0.25,
-      "value_y3": 16.115,
-      "fair_value": 12.0877
+      "value_y3": 16.2234,
+      "fair_value": 11.8936
     },
     {
       "scenario": "Weak",
       "prob": 0.25,
-      "value_y3": 27.3687,
-      "fair_value": 20.5289
+      "value_y3": 27.5178,
+      "fair_value": 20.3653
     },
     {
       "scenario": "Expected",
       "prob": 0.35,
-      "value_y3": 42.8635,
-      "fair_value": 32.1514
+      "value_y3": 43.06,
+      "fair_value": 32.0234
     },
     {
       "scenario": "Strong",
       "prob": 0.15,
-      "value_y3": 67.0761,
-      "fair_value": 50.3129
+      "value_y3": 67.2975,
+      "fair_value": 50.2035
     }
   ],
   "drivers": {
-    "margin_y3": 0.8783,
-    "multiple_y3": 0.8696,
-    "growth_y1": 0.727,
-    "growth_y3": 0.7184,
-    "share_change": -0.6547
+    "margin_y3": 0.8785,
+    "multiple_y3": 0.8693,
+    "growth_y1": 0.7273,
+    "growth_y3": 0.7185,
+    "share_change": -0.6555
   },
   "monte_carlo": {
     "paths": 10000,

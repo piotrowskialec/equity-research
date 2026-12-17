@@ -2,13 +2,19 @@
   "type": "growth",
   "ticker": "YELP",
   "name": "Yelp Inc.",
-  "_sources": "coverage/YELP/sources.md. Scenarios, chances and multiples are judgment (build sheet in sources.md, written before the first run). FCF after stock pay; price is the 2026-12-01 close.",
-  "price": 19.61,
-  "price_date": "2026-12-01",
+  "_sources": "coverage/YELP/sources.md. Scenarios, chances and multiples are judgment (build sheet in sources.md, written before the first run). FCF after stock pay; price is the 2026-12-16 close (re-priced 2026-12-17 when the 2026-11-18 workforce-reduction 8-K was added).",
+  "price": 17.49,
+  "price_date": "2026-12-16",
   "shares_mn": 54.47,
   "net_debt_mn": -44.84,
   "revenue0_mn": 1470.0,
   "fcf0_mn": 154.82,
+  "adjustments": [
+    {
+      "label": "Workforce reduction (8-K 0001345016-26-000077, 2026-11-18): cash severance charges $14-16M, midpoint, pre-tax (estimate; tax shield ignored, conservative)",
+      "amount_mn": -15.0
+    }
+  ],
   "scenarios": {
     "Bad": {
       "prob": 0.25,
