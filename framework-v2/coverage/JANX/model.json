@@ -1,0 +1,53 @@
+{
+  "type": "biotech",
+  "ticker": "JANX",
+  "name": "Janux Therapeutics, Inc.",
+  "_sources": "coverage/JANX/sources.md. Peak sales, years to approval, costs after year 3, burn, share change, the partner-milestone adjustment and the market multipliers are judgment (build sheet in sources.md, written before the first run). Chances are the industry defaults (no override). Price is the 2026-12-17 close.",
+  "price": 10.48,
+  "price_date": "2026-12-17",
+  "shares_mn": 63.09,
+  "cash_mn": 923.0,
+  "burn_per_year_mn": 130,
+  "planned_raise_mn": 0,
+  "share_change": 0.03,
+  "discount_rate": 0.12,
+  "adjustments": [
+    {"label": "Partner milestones and royalties not in the drug list: BMS ($750.0M contingent, preclinical target) and Merck (up to $500.5M per target, two targets, status not disclosed), counted at a flat $40M (estimate)", "amount_mn": 40.0}
+  ],
+  "drugs": [
+    {
+      "name": "JANX007 PSMA-TRACTr, mCRPC (Phase 1b)",
+      "stage": "phase1",
+      "peak_sales_mn": 1500,
+      "years_to_approval": 5,
+      "royalty": 0.0,
+      "cost_after_year3_mn": 250
+    },
+    {
+      "name": "JANX011 CD19-ARM, autoimmune (Phase 1, healthy volunteers)",
+      "stage": "phase1",
+      "peak_sales_mn": 1000,
+      "years_to_approval": 6,
+      "royalty": 0.0,
+      "cost_after_year3_mn": 150
+    },
+    {
+      "name": "JANX014 double-masked PSMA-TRACTr and JANX013 PSMA-TRACIr (Phase 1, same prostate market)",
+      "stage": "phase1",
+      "peak_sales_mn": 500,
+      "years_to_approval": 7,
+      "royalty": 0.0,
+      "cost_after_year3_mn": 100
+    }
+  ],
+  "catalyst": {
+    "drug": "JANX007 PSMA-TRACTr, mCRPC (Phase 1b)",
+    "date": "2027-06-01",
+    "event": "JANX007 Phase 1b data at a medical congress, 1H 2027 (company guidance; 1 June is an estimate)"
+  },
+  "market": {
+    "Bad market": {"prob": 0.25, "drug_value_multiplier": 0.6},
+    "Normal": {"prob": 0.5, "drug_value_multiplier": 1.0},
+    "Good market": {"prob": 0.25, "drug_value_multiplier": 1.3}
+  }
+}

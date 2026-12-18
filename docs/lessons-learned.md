@@ -651,3 +651,11 @@ User brief: "Make this system simpler and more effective. One goal: find underva
 |---|---|
 | YELP's first UNDERVALUED (75.5%, reported to the user 2026-12-16) rested on a model that had never read the company's 2026-11-18 8-K (Item 8.01: ~5% workforce cut, $14-16M cash severance). Adding the $15M as a one-off adjustment ($0.28 a share) moves it to FAIRLY VALUED (74%). The filing predates the 2026-12-02 build; the new-filing check only looks back to the previous run, so it never surfaced. | Before reporting a name as UNDERVALUED, list every filing since the 10-Q its model rests on (`list_recent_filings`, ticker, since the 10-Q date) and confirm each is in `sources.md`. A verdict within 2 points of a threshold is also given the rule-69 lever table before it is reported. |
 | The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (seventeenth run). | Fetch each ref on its own. Still a user action. |
+
+## 2026-12-18: Friday pre-market run for the 2026-12-17 closes, JANX valued
+
+| Mistake | Fix |
+|---|---|
+| The JANX eligibility check used one combined search (SEC, FDA, FTC, attorneys general in one query), which rule 41 forbids. It found nothing, but a combined query can hide a hit. | Logged as a limit in `coverage/JANX/sources.md`; re-run as one search per regulator at the next JANX refresh. For a biotech the first pass is: SEC, FDA warning letters, FDA OPDP untitled letters, FTC, state attorneys general, each searched on its own. |
+| JANX's best biotech outcome came out exactly at the price ($10.48), so the card's 0% would be about 13% one cent lower. A discrete-outcome model can put a scenario on the price and make the chance jump. | For a `biotech` card, list the scenario fair values next to the price in `sources.md`; if one is within 1% of the price, say the chance is on a knife edge and give both readings. |
+| The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (eighteenth run). | Fetch each ref on its own. Still a user action. |

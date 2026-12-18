@@ -1,0 +1,75 @@
+{
+  "ticker": "JANX",
+  "name": "Janux Therapeutics, Inc.",
+  "type": "biotech",
+  "price": 10.48,
+  "price_date": "2026-12-17",
+  "fair_value": {
+    "p10": 6.3351,
+    "p25": 6.3577,
+    "p50": 8.3001,
+    "mean": 7.9612,
+    "p75": 9.5447,
+    "p90": 10.4782,
+    "scenario_weighted": 7.9754
+  },
+  "p_undervalued": 0.0,
+  "upside_to_median": -0.208,
+  "margin_of_safety": -0.2626,
+  "verdict": "OVERVALUED",
+  "correlation_check": null,
+  "cost_of_equity": 0.1006,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0506,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.634,
+  "scenarios": [
+    {
+      "scenario": "fail / Good market",
+      "prob": 0.12,
+      "value_y3": 7.6006,
+      "fair_value": 6.3351
+    },
+    {
+      "scenario": "fail / Normal",
+      "prob": 0.24,
+      "value_y3": 7.6307,
+      "fair_value": 6.3577
+    },
+    {
+      "scenario": "fail / Bad market",
+      "prob": 0.12,
+      "value_y3": 7.671,
+      "fair_value": 6.3879
+    },
+    {
+      "scenario": "success / Bad market",
+      "prob": 0.13,
+      "value_y3": 10.2203,
+      "fair_value": 8.3001
+    },
+    {
+      "scenario": "success / Normal",
+      "prob": 0.26,
+      "value_y3": 11.8795,
+      "fair_value": 9.5447
+    },
+    {
+      "scenario": "success / Good market",
+      "prob": 0.13,
+      "value_y3": 13.124,
+      "fair_value": 10.4782
+    }
+  ],
+  "drivers": {},
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}

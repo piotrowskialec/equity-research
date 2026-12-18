@@ -49,3 +49,8 @@ Re-checked 2026-11-26 in two contiguous MetricDuck windows (2021-11-24..2023-05-
 | State attorneys general (`"Axos" "attorney general" settlement deceptive`) | None (results are private class actions) | — | — | — |
 
 No regulator finding of deceptive practice. ([10-Q](https://www.sec.gov/Archives/edgar/data/1299709/000129970926000083/ax-20260930.htm))
+
+## Filings after the model (checked 2026-12-18)
+| Filing | What | Model effect |
+|---|---|---|
+| 8-K [0001299709-26-000094](https://www.sec.gov/Archives/edgar/data/1299709/000129970926000094/0001299709-26-000094-index.htm) (2026-12-17, Item 8.01) | Board added $100M to the share repurchase program; about $46M was left at 2026-12-15. No start or end date. | None: an authorization, not a purchase. |
