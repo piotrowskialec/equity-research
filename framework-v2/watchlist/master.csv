@@ -15,7 +15,7 @@ HALO,NOT_ENOUGH_EVIDENCE,growth,screens/2026-11-25-candidates/HALO-2026-11-27.md
 QNST,VALUED,growth,coverage/QNST/fair_value.md,2026-12-15,2027-02-04,FQ2 FY2027 results (est.),"Re-value at FQ2 results (~2027-02-04, est.); organic growth ex-HomeBuddy; ethics hold (NY DOS do-not-call order) for the user"
 ZION,VALUED,financial,coverage/ZION/fair_value.md,2026-12-16,2027-01-19,Q4 results (est.),"Re-value at Q4 results (~2027-01-19, est.); pull the AOCI accretion schedule"
 JANX,VALUED,biotech,coverage/JANX/fair_value.md,2026-12-18,2027-06-01,"JANX007 Phase 1b data at a medical congress, 1H 2027 (company guidance; 1 June is an estimate)",Re-value after the JANX007 data (1H 2027); measure the burn at FY2026 results (~2027-02-26 est.: FY2025 10-K filed 2026-02-26)
-WVE,CANDIDATE,biotech,screens/2026-11-25-candidates/README.md,2026-11-25,,WVE-007 Phase 2a data 2027 (company guidance),Value (runway about 8 quarters)
+WVE,VALUED,biotech,coverage/WVE/fair_value.md,2026-12-19,2027-07-01,WVE-007 six-month Phase 2a data 2027 (company guidance; date est.),"FAIRLY VALUED 29% (2026-12-18). Record WVE-006 600 mg multidose data (due 4Q 2026); re-value at FY2026 results (~2027-02-26, est.) or the WVE-006 registrational start"
 KURA,VALUED,biotech,coverage/KURA/fair_value.md,2026-12-03,2026-12-14,ASH 2026: KOMET-007 long-term poster 2026-12-14 (10-Q); KOMET-008 and KOMET-007+quizartinib orals (date not confirmed),"Re-value after ASH data and at Q4/FY2026 results (~2027-02-25, est.); KOMET-017 topline 2028 is the key catalyst"
 FICO,CANDIDATE,growth,Diamond screen 2026-11-25 (chat),2026-11-25,,,Value: revenue +27% at about 20x FCF after stock pay; old 2026-10-12 screen excluded it for debt
 NVDA,VALUED,growth,coverage/NVDA/fair_value.md,2026-12-11,2027-02-25,Q4 FY2027 results (est.; basis: FY2026 10-K filed 2026-02-25),Ethics hold for the user; re-value at Q4 FY2027 results or on any regulator finding / export-fine estimate; read the leases note (rule 16a)
@@ -45,7 +45,7 @@ SSD,CANDIDATE,cyclical,screens/2026-11-28-watchlist-expansion/triage-output.md,2
 XZO,CANDIDATE,financial,portfolio/watchlist.md,2026-11-24,,,Value with valuation-3y (the $5M trading floor was retired in v3; 20-day trading $4.3M)
 ETOR,EXCLUDED,financial,portfolio/watchlist.md,2026-11-24,,,Foreign filer; latest full data older than 30 days
 SII,EXCLUDED,financial,portfolio/watchlist.md,2026-11-24,,,Foreign filer; latest full data older than 30 days
-MKTX,EXCLUDED,financial,portfolio/watchlist.md,2026-11-24,,,Pending $167 cash takeover by ICE
+MKTX,EXCLUDED,financial,portfolio/watchlist.md,2026-11-24,,,Delisted 2026-12-18: ICE merger closed (8-K 0001193125-26-502190); no further work
 SBC,VALUED,other,coverage/SBC/fair_value.md,2026-12-01,2027-03-26,FY2026 results (est.: FY2025 results 8-K 2026-03-27 + 52 weeks),"You decide the patient-loan ethics question (hold_reason in model.json); re-value with FY2026 results (2027-03-26 est.): breach costs, the clinic fee level, the buyback/dividend record"
 YELP,VALUED,growth,coverage/YELP/fair_value.md,2026-12-17,2027-02-12,Q4 FY2026 results (est.),Re-value with Q4 results; watch search-traffic loss to AI answers and the services-ad mix
 LULU,VALUED,growth,coverage/LULU/fair_value.md,2026-12-09,2027-03-18,Q4 FY2026 results (est.),Re-value at Q4 FY2026 results: Americas comps vs the -14% to -17% Q4 guide; margin ex tariff refunds

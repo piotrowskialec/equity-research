@@ -659,3 +659,13 @@ User brief: "Make this system simpler and more effective. One goal: find underva
 | The JANX eligibility check used one combined search (SEC, FDA, FTC, attorneys general in one query), which rule 41 forbids. It found nothing, but a combined query can hide a hit. | Logged as a limit in `coverage/JANX/sources.md`; re-run as one search per regulator at the next JANX refresh. For a biotech the first pass is: SEC, FDA warning letters, FDA OPDP untitled letters, FTC, state attorneys general, each searched on its own. |
 | JANX's best biotech outcome came out exactly at the price ($10.48), so the card's 0% would be about 13% one cent lower. A discrete-outcome model can put a scenario on the price and make the chance jump. | For a `biotech` card, list the scenario fair values next to the price in `sources.md`; if one is within 1% of the price, say the chance is on a knife edge and give both readings. |
 | The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (eighteenth run). | Fetch each ref on its own. Still a user action. |
+
+## 2026-12-19: Saturday pre-market run for the 2026-12-18 closes, WVE valued
+
+| Mistake | Fix |
+|---|---|
+| The first WVE eligibility pass ran SEC, FDA warning letters, FTC and attorneys general one by one but left out FDA OPDP untitled letters, which the 2026-12-18 lesson lists for every biotech. Caught before the commit; the search found nothing. | Copy the five-regulator biotech list from the 2026-12-18 lesson into the sources table before searching, and tick each off. |
+| The first draft of the WVE price-move table had a 2026-12-16 close "estimated from the 12-17 move" ($2.68), while the real close ($2.67) was already in `watchlist/prices/2026-12-16.csv`. Removed before the commit. | A past close comes from the saved prices files, never back-solved from a percentage move. |
+| WVE's verdict (29%) is simply WVE-007's Phase 2 pass chance (28.9%): every fail branch is below the price, every success branch above. One input that is not the catalyst (WVE-006's chance) flips it to UNDERVALUED. | For a `biotech` card, the lever table always includes each non-catalyst drug at the next stage's chance, so the reader sees which chance the verdict rests on. |
+| The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (nineteenth run). | Fetch each ref on its own. Still a user action. |
+

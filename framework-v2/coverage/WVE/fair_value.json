@@ -1,0 +1,75 @@
+{
+  "ticker": "WVE",
+  "name": "Wave Life Sciences, Inc.",
+  "type": "biotech",
+  "price": 2.755,
+  "price_date": "2026-12-18",
+  "fair_value": {
+    "p10": 0.9851,
+    "p25": 1.4338,
+    "p50": 1.4338,
+    "mean": 2.8803,
+    "p75": 4.1645,
+    "p90": 6.7328,
+    "scenario_weighted": 2.8989
+  },
+  "p_undervalued": 0.2875,
+  "upside_to_median": -0.4796,
+  "margin_of_safety": -0.9215,
+  "verdict": "FAIRLY VALUED",
+  "correlation_check": null,
+  "cost_of_equity": 0.1006,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0506,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.2447,
+  "scenarios": [
+    {
+      "scenario": "fail / Bad market",
+      "prob": 0.1778,
+      "value_y3": 0.9871,
+      "fair_value": 0.9851
+    },
+    {
+      "scenario": "fail / Normal",
+      "prob": 0.3555,
+      "value_y3": 1.5852,
+      "fair_value": 1.4338
+    },
+    {
+      "scenario": "fail / Good market",
+      "prob": 0.1778,
+      "value_y3": 2.0339,
+      "fair_value": 1.7703
+    },
+    {
+      "scenario": "success / Bad market",
+      "prob": 0.0722,
+      "value_y3": 5.2258,
+      "fair_value": 4.1645
+    },
+    {
+      "scenario": "success / Normal",
+      "prob": 0.1445,
+      "value_y3": 8.6498,
+      "fair_value": 6.7328
+    },
+    {
+      "scenario": "success / Good market",
+      "prob": 0.0722,
+      "value_y3": 11.2178,
+      "fair_value": 8.6591
+    }
+  ],
+  "drivers": {},
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}
