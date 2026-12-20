@@ -669,3 +669,12 @@ User brief: "Make this system simpler and more effective. One goal: find underva
 | WVE's verdict (29%) is simply WVE-007's Phase 2 pass chance (28.9%): every fail branch is below the price, every success branch above. One input that is not the catalyst (WVE-006's chance) flips it to UNDERVALUED. | For a `biotech` card, the lever table always includes each non-catalyst drug at the next stage's chance, so the reader sees which chance the verdict rests on. |
 | The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (nineteenth run). | Fetch each ref on its own. Still a user action. |
 
+
+## 2026-12-20: Sunday run, market date 2026-12-18 (no new session), FICO valued
+
+| Mistake | Fix |
+|---|---|
+| The FICO build sheet was fixed in `model.json` before the first run, but `sources.md` was written only after a print-only `python3 -m engine FICO`, the same slip the 2026-12-15 ZION lesson names. No input changed. | Write `sources.md` (inputs, fcf0 arithmetic, build sheet) to disk first, then run the engine. A print-only run counts as the first run. |
+| An annuity factor was typed (2.47179) before it was computed; the computed value is 2.48423 ($579.65M, not $576.75M). Caught before the first run. | Every factor in an adjustment label comes from a printed computation, never from mental arithmetic. |
+| Found, not yet fixed: the growth engine keeps each year's FCF as cash. When fcf0 adds back after-tax interest (the levered names: STC, FICO), the interest the company actually pays is never subtracted, which overstates year-3 equity by about 3 years of after-tax interest. FICO takes it out as a present-value adjustment ($579.65M); STC's model ($22.9M a year added back) does not. | At STC's next refresh, add the same adjustment or explain why not. Any new model that adds interest back subtracts its present value as an adjustment. |
+| The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (twentieth run). | Fetch each ref on its own. Still a user action. |

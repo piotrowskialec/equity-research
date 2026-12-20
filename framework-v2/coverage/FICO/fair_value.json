@@ -1,0 +1,79 @@
+{
+  "ticker": "FICO",
+  "name": "Fair Isaac Corporation",
+  "type": "growth",
+  "price": 633.16,
+  "price_date": "2026-12-18",
+  "fair_value": {
+    "p10": 196.2403,
+    "p25": 301.1086,
+    "p50": 498.4564,
+    "mean": 568.0958,
+    "p75": 778.5056,
+    "p90": 1069.7549,
+    "scenario_weighted": 586.4917
+  },
+  "p_undervalued": 0.3619,
+  "upside_to_median": -0.2127,
+  "margin_of_safety": -0.2702,
+  "verdict": "FAIRLY VALUED",
+  "correlation_check": {
+    "p_undervalued": {
+      "0": 0.2833,
+      "1": 0.3955
+    },
+    "verdict": {
+      "0": "FAIRLY VALUED",
+      "1": "FAIRLY VALUED"
+    },
+    "verdict_holds": true
+  },
+  "cost_of_equity": 0.1006,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0506,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": -29.9017,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.25,
+      "value_y3": 244.3357,
+      "fair_value": 153.3713
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.3,
+      "value_y3": 559.6405,
+      "fair_value": 389.8772
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.33,
+      "value_y3": 1118.0738,
+      "fair_value": 808.7507
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.12,
+      "value_y3": 1865.187,
+      "fair_value": 1369.1503
+    }
+  ],
+  "drivers": {
+    "multiple_y3": 0.8911,
+    "growth_y1": 0.8301,
+    "margin_y3": 0.7804,
+    "growth_y3": 0.7251,
+    "share_change": -0.686
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}

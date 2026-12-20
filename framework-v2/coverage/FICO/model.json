@@ -1,0 +1,52 @@
+{
+  "type": "growth",
+  "ticker": "FICO",
+  "name": "Fair Isaac Corporation",
+  "_sources": "coverage/FICO/sources.md. Scenarios are judgment (build sheet written before the first run); FCF after stock pay with after-tax interest added back (net debt is subtracted separately); price is the 2026-12-18 close.",
+  "price": 633.16,
+  "price_date": "2026-12-18",
+  "shares_mn": 21.559,
+  "net_debt_mn": 4989.791,
+  "revenue0_mn": 2534.873,
+  "fcf0_mn": 1018.42,
+  "beta": 1.0,
+  "beta_note": "Default (config). Not measured this run; leverage of about 3.9x operating income argues for more, tested as a lever after the first run",
+  "adjustments": [
+    {"label": "Proposed antitrust class-action settlement accrued at 2026-09-30, to be paid (term sheet 2026-09-29; 8-K 0000814547-26-000037)", "amount_mn": -65.0},
+    {"label": "Present value of 3 years of after-tax interest at the Q4 FY2026 run rate (76.852 x 4 x (1 - 24.10%) = 233.33 a year x 2.48423 at 10.06%): the engine keeps unlevered FCF as cash, so interest paid must come out", "amount_mn": -579.65}
+  ],
+  "scenarios": {
+    "Bad": {
+      "prob": 0.25,
+      "growth_y1": -0.14,
+      "growth_y3": 0.03,
+      "margin_y3": 0.32,
+      "multiple_y3": 12,
+      "share_change": -0.02
+    },
+    "Weak": {
+      "prob": 0.30,
+      "growth_y1": -0.06,
+      "growth_y3": 0.05,
+      "margin_y3": 0.36,
+      "multiple_y3": 16,
+      "share_change": -0.03
+    },
+    "Expected": {
+      "prob": 0.33,
+      "growth_y1": 0.06,
+      "growth_y3": 0.09,
+      "margin_y3": 0.40,
+      "multiple_y3": 20,
+      "share_change": -0.035
+    },
+    "Strong": {
+      "prob": 0.12,
+      "growth_y1": 0.15,
+      "growth_y3": 0.12,
+      "margin_y3": 0.43,
+      "multiple_y3": 25,
+      "share_change": -0.04
+    }
+  }
+}
