@@ -1,0 +1,51 @@
+{
+  "type": "growth",
+  "ticker": "ADSK",
+  "name": "Autodesk, Inc.",
+  "_sources": "coverage/ADSK/sources.md. Scenarios are judgment (build sheet written before the first run); fcf0 is the FY2027 (to 2027-01-31) FCF guidance midpoint less intangible purchases and stock pay, with after-tax net interest added back (net debt is subtracted separately); price is the 2026-12-18 close.",
+  "price": 222.76,
+  "price_date": "2026-12-18",
+  "shares_mn": 210,
+  "net_debt_mn": 2568,
+  "revenue0_mn": 8367.5,
+  "fcf0_mn": 1938.17,
+  "beta": 1.0,
+  "beta_note": "Default (config). Not measured: no bars_2y file for ADSK; tested as a lever after the first run",
+  "adjustments": [
+    {"label": "Present value of 3 years of after-tax net interest at the post-MaintainX run rate ((178.75 - 60) x (1 - 21%) = 93.81 a year x 2.48423 at 10.06%): the engine keeps unlevered FCF as cash, so interest paid must come out", "amount_mn": -233.05}
+  ],
+  "scenarios": {
+    "Bad": {
+      "prob": 0.25,
+      "growth_y1": 0.06,
+      "growth_y3": 0.03,
+      "margin_y3": 0.20,
+      "multiple_y3": 14,
+      "share_change": -0.01
+    },
+    "Weak": {
+      "prob": 0.30,
+      "growth_y1": 0.10,
+      "growth_y3": 0.07,
+      "margin_y3": 0.24,
+      "multiple_y3": 19,
+      "share_change": -0.015
+    },
+    "Expected": {
+      "prob": 0.33,
+      "growth_y1": 0.13,
+      "growth_y3": 0.10,
+      "margin_y3": 0.27,
+      "multiple_y3": 23,
+      "share_change": -0.02
+    },
+    "Strong": {
+      "prob": 0.12,
+      "growth_y1": 0.16,
+      "growth_y3": 0.13,
+      "margin_y3": 0.30,
+      "multiple_y3": 28,
+      "share_change": -0.02
+    }
+  }
+}

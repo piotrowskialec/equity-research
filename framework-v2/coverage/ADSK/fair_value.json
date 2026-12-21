@@ -1,0 +1,79 @@
+{
+  "ticker": "ADSK",
+  "name": "Autodesk, Inc.",
+  "type": "growth",
+  "price": 222.76,
+  "price_date": "2026-12-18",
+  "fair_value": {
+    "p10": 119.9979,
+    "p25": 153.3854,
+    "p50": 210.0443,
+    "mean": 220.4609,
+    "p75": 276.5598,
+    "p90": 342.0723,
+    "scenario_weighted": 223.622
+  },
+  "p_undervalued": 0.4437,
+  "upside_to_median": -0.0571,
+  "margin_of_safety": -0.0605,
+  "verdict": "FAIRLY VALUED",
+  "correlation_check": {
+    "p_undervalued": {
+      "0": 0.4062,
+      "1": 0.4651
+    },
+    "verdict": {
+      "0": "FAIRLY VALUED",
+      "1": "FAIRLY VALUED"
+    },
+    "verdict_holds": true
+  },
+  "cost_of_equity": 0.1006,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0506,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": -1.1098,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.25,
+      "value_y3": 141.9161,
+      "fair_value": 105.3396
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.3,
+      "value_y3": 253.9019,
+      "fair_value": 189.3387
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.33,
+      "value_y3": 372.6154,
+      "fair_value": 278.3841
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.12,
+      "value_y3": 541.6249,
+      "fair_value": 405.1559
+    }
+  ],
+  "drivers": {
+    "multiple_y3": 0.9106,
+    "margin_y3": 0.827,
+    "growth_y1": 0.7271,
+    "growth_y3": 0.7252,
+    "share_change": -0.6577
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}

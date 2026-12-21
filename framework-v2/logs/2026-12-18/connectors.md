@@ -23,3 +23,15 @@ Grouped bar `/v2/aggs/grouped/locale/us/market/stocks/2026-12-18`: 12,654 rows, 
 | 4 | Web search | ✅ results returned (FICO searches) |
 
 No grouped bar requested: the 2026-12-18 prices file already exists and no session has closed since.
+
+## Scheduled run, Monday 2026-12-21 ~08:02 New York
+
+| # | Call | Result |
+|---|---|---|
+| 0 | `tools/market_date.py` | 2026-12-18 Friday (New York now 2026-12-21 08:02, pre-market): no new session |
+| 1 | MetricDuck `get_stock_price("MSFT")` | ✅ close $452.37 on 2026-12-18 (the market date, not after it) |
+| 2 | MetricDuck `get_financials("MSFT", cashflow, quarterly, 1y)` | ✅ cash flow with filing links (10-Q 0001193125-26-436133) |
+| 3 | Massive `/v2/aggs/ticker/MSFT/prev` | ✅ bar t=1797559200000 (session 2026-12-18), close 452.15 |
+| 4 | Web search | ✅ results returned (ADSK eligibility searches) |
+
+No grouped bar requested: the 2026-12-18 prices file already exists and no session has closed since.
