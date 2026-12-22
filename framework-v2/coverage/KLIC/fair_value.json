@@ -1,0 +1,79 @@
+{
+  "ticker": "KLIC",
+  "name": "Kulicke and Soffa Industries, Inc.",
+  "type": "growth",
+  "price": 60.62,
+  "price_date": "2026-12-21",
+  "fair_value": {
+    "p10": 18.8778,
+    "p25": 24.4196,
+    "p50": 37.177,
+    "mean": 41.4126,
+    "p75": 54.4226,
+    "p90": 72.0018,
+    "scenario_weighted": 42.2341
+  },
+  "p_undervalued": 0.1871,
+  "upside_to_median": -0.3867,
+  "margin_of_safety": -0.6306,
+  "verdict": "OVERVALUED",
+  "correlation_check": {
+    "p_undervalued": {
+      "0": 0.0919,
+      "1": 0.23
+    },
+    "verdict": {
+      "0": "OVERVALUED",
+      "1": "OVERVALUED"
+    },
+    "verdict_holds": true
+  },
+  "cost_of_equity": 0.1231,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0506,
+    "beta": 1.45,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.0,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.25,
+      "value_y3": 24.1238,
+      "fair_value": 17.029
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.25,
+      "value_y3": 43.3338,
+      "fair_value": 30.5895
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.35,
+      "value_y3": 67.4461,
+      "fair_value": 47.6104
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.15,
+      "value_y3": 129.0628,
+      "fair_value": 91.1057
+    }
+  ],
+  "drivers": {
+    "margin_y3": 0.9474,
+    "growth_y3": 0.7585,
+    "growth_y1": 0.7223,
+    "share_change": -0.6433,
+    "multiple_y3": 0.0681
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}
