@@ -1,0 +1,79 @@
+{
+  "ticker": "DUOL",
+  "name": "Duolingo, Inc.",
+  "type": "growth",
+  "price": 172.66,
+  "price_date": "2026-12-22",
+  "fair_value": {
+    "p10": 71.5216,
+    "p25": 90.5486,
+    "p50": 124.117,
+    "mean": 129.6025,
+    "p75": 163.8932,
+    "p90": 199.076,
+    "scenario_weighted": 133.1623
+  },
+  "p_undervalued": 0.2052,
+  "upside_to_median": -0.2811,
+  "margin_of_safety": -0.3911,
+  "verdict": "OVERVALUED",
+  "correlation_check": {
+    "p_undervalued": {
+      "0": 0.0895,
+      "1": 0.2659
+    },
+    "verdict": {
+      "0": "OVERVALUED",
+      "1": "FAIRLY VALUED"
+    },
+    "verdict_holds": false
+  },
+  "cost_of_equity": 0.1081,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0506,
+    "beta": 1.15,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 2.0039,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.2,
+      "value_y3": 81.4546,
+      "fair_value": 61.8697
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.25,
+      "value_y3": 133.3238,
+      "fair_value": 99.9915
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.4,
+      "value_y3": 206.8219,
+      "fair_value": 154.0096
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.15,
+      "value_y3": 307.3737,
+      "fair_value": 227.911
+    }
+  ],
+  "drivers": {
+    "margin_y3": 0.8839,
+    "multiple_y3": 0.8657,
+    "growth_y3": 0.7282,
+    "growth_y1": 0.7078,
+    "share_change": -0.6481
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}
