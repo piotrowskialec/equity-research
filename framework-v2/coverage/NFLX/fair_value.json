@@ -1,0 +1,79 @@
+{
+  "ticker": "NFLX",
+  "name": "Netflix, Inc.",
+  "type": "growth",
+  "price": 64.75,
+  "price_date": "2026-12-23",
+  "fair_value": {
+    "p10": 34.2767,
+    "p25": 43.1785,
+    "p50": 57.4585,
+    "mean": 58.9979,
+    "p75": 73.5269,
+    "p90": 87.2106,
+    "scenario_weighted": 60.0732
+  },
+  "p_undervalued": 0.3748,
+  "upside_to_median": -0.1126,
+  "margin_of_safety": -0.1269,
+  "verdict": "FAIRLY VALUED",
+  "correlation_check": {
+    "p_undervalued": {
+      "0": 0.289,
+      "1": 0.4078
+    },
+    "verdict": {
+      "0": "FAIRLY VALUED",
+      "1": "FAIRLY VALUED"
+    },
+    "verdict_holds": true
+  },
+  "cost_of_equity": 0.1006,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0506,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": -0.2146,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.2,
+      "value_y3": 39.5491,
+      "fair_value": 29.4506
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.25,
+      "value_y3": 62.8465,
+      "fair_value": 46.9257
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.4,
+      "value_y3": 93.0638,
+      "fair_value": 69.5913
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.15,
+      "value_y3": 130.1832,
+      "fair_value": 97.434
+    }
+  ],
+  "drivers": {
+    "multiple_y3": 0.8939,
+    "margin_y3": 0.8572,
+    "growth_y3": 0.7232,
+    "growth_y1": 0.7088,
+    "share_change": -0.6789
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}

@@ -1,0 +1,23 @@
+{
+  "type": "growth",
+  "ticker": "NFLX",
+  "name": "Netflix, Inc.",
+  "_sources": "coverage/NFLX/sources.md. Scenarios are judgment (build sheet written before the first run); fcf0 = FY2026 (9 months filed + Q4 guidance, a claim) company FCF ~$12.0B less the after-tax $2.8B WBD termination fee, plus the $729M non-routine Brazil tax payments, less stock pay, plus after-tax net interest (net debt subtracted separately; interest to be paid is an adjustment); price is the 2026-12-23 close.",
+  "price": 64.75,
+  "price_date": "2026-12-23",
+  "shares_mn": 4195.127,
+  "net_debt_mn": 6905.94,
+  "revenue0_mn": 51083.87,
+  "fcf0_mn": 10317.67,
+  "beta": 1.0,
+  "beta_note": "Default (config). Not measured this run; tested as a lever after the first run",
+  "adjustments": [
+    {"label": "Present value of 3 years of after-tax net interest at the Q3 2026 run rate ((738.8 - 280) x (1 - 21%) = 362.46 a year x 2.48423 at 10.06%): the engine keeps unlevered FCF as cash, so interest paid must come out", "amount_mn": -900.42}
+  ],
+  "scenarios": {
+    "Bad": {"prob": 0.20, "growth_y1": 0.08, "growth_y3": 0.03, "margin_y3": 0.16, "multiple_y3": 15, "share_change": -0.01},
+    "Weak": {"prob": 0.25, "growth_y1": 0.10, "growth_y3": 0.07, "margin_y3": 0.19, "multiple_y3": 19, "share_change": -0.015},
+    "Expected": {"prob": 0.40, "growth_y1": 0.12, "growth_y3": 0.10, "margin_y3": 0.22, "multiple_y3": 23, "share_change": -0.025},
+    "Strong": {"prob": 0.15, "growth_y1": 0.14, "growth_y3": 0.12, "margin_y3": 0.25, "multiple_y3": 27, "share_change": -0.03}
+  }
+}
