@@ -1,0 +1,79 @@
+{
+  "ticker": "PCTY",
+  "name": "Paylocity Holding Corporation",
+  "type": "growth",
+  "price": 179.185,
+  "price_date": "2026-12-24",
+  "fair_value": {
+    "p10": 75.0359,
+    "p25": 96.9543,
+    "p50": 135.0026,
+    "mean": 142.7708,
+    "p75": 181.2777,
+    "p90": 225.8649,
+    "scenario_weighted": 144.6954
+  },
+  "p_undervalued": 0.2606,
+  "upside_to_median": -0.2466,
+  "margin_of_safety": -0.3273,
+  "verdict": "FAIRLY VALUED",
+  "correlation_check": {
+    "p_undervalued": {
+      "0": 0.1625,
+      "1": 0.2894
+    },
+    "verdict": {
+      "0": "OVERVALUED",
+      "1": "FAIRLY VALUED"
+    },
+    "verdict_holds": false
+  },
+  "cost_of_equity": 0.1006,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0506,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.0,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.25,
+      "value_y3": 88.7658,
+      "fair_value": 66.582
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.3,
+      "value_y3": 161.0838,
+      "fair_value": 120.8268
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.33,
+      "value_y3": 241.135,
+      "fair_value": 180.8721
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.12,
+      "value_y3": 356.7817,
+      "fair_value": 267.6172
+    }
+  ],
+  "drivers": {
+    "multiple_y3": 0.8841,
+    "margin_y3": 0.8745,
+    "growth_y3": 0.6975,
+    "growth_y1": 0.6885,
+    "share_change": -0.6687
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}
