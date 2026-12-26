@@ -1,0 +1,20 @@
+{
+  "type": "growth",
+  "ticker": "DECK",
+  "name": "Deckers Outdoor Corporation",
+  "_sources": "coverage/DECK/sources.md. Scenarios are judgment (build sheet written before the first run); fcf0 is trailing-12-month company FCF to 2026-09-30 less stock pay, less the after-tax IEEPA tariff refund and refund interest received in Q2 FY2027 (one-off), less after-tax interest on net cash (ESTIMATE, 4.0%); price is the 2026-12-24 close.",
+  "price": 76.37,
+  "price_date": "2026-12-24",
+  "shares_mn": 133.479987,
+  "net_debt_mn": -1209.722,
+  "revenue0_mn": 5577.003,
+  "fcf0_mn": 931.553,
+  "beta": 1.15,
+  "beta_note": "Measured: 104 weekly returns vs SPY 2024-12-22..2026-12-21 (Massive), raw 1.24, Blume-adjusted 0.67 x 1.24 + 0.33 = 1.16, rounded to 1.15",
+  "scenarios": {
+    "Bad": {"prob": 0.25, "growth_y1": -0.04, "growth_y3": -0.06, "margin_y3": 0.11, "multiple_y3": 8, "share_change": -0.03},
+    "Weak": {"prob": 0.30, "growth_y1": 0.03, "growth_y3": 0.02, "margin_y3": 0.14, "multiple_y3": 10, "share_change": -0.05},
+    "Expected": {"prob": 0.33, "growth_y1": 0.045, "growth_y3": 0.05, "margin_y3": 0.16, "multiple_y3": 12, "share_change": -0.06},
+    "Strong": {"prob": 0.12, "growth_y1": 0.07, "growth_y3": 0.08, "margin_y3": 0.18, "multiple_y3": 15, "share_change": -0.05}
+  }
+}

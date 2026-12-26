@@ -1,0 +1,79 @@
+{
+  "ticker": "DECK",
+  "name": "Deckers Outdoor Corporation",
+  "type": "growth",
+  "price": 76.37,
+  "price_date": "2026-12-24",
+  "fair_value": {
+    "p10": 45.2976,
+    "p25": 55.7059,
+    "p50": 72.4624,
+    "mean": 75.8648,
+    "p75": 92.9468,
+    "p90": 113.209,
+    "scenario_weighted": 77.1045
+  },
+  "p_undervalued": 0.4446,
+  "upside_to_median": -0.0512,
+  "margin_of_safety": -0.0539,
+  "verdict": "FAIRLY VALUED",
+  "correlation_check": {
+    "p_undervalued": {
+      "0": 0.3837,
+      "1": 0.4777
+    },
+    "verdict": {
+      "0": "FAIRLY VALUED",
+      "1": "FAIRLY VALUED"
+    },
+    "verdict_holds": true
+  },
+  "cost_of_equity": 0.1081,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0506,
+    "beta": 1.15,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.0,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.25,
+      "value_y3": 54.7457,
+      "fair_value": 40.2359
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.3,
+      "value_y3": 92.4647,
+      "fair_value": 67.9577
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.33,
+      "value_y3": 126.7564,
+      "fair_value": 93.1608
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.12,
+      "value_y3": 180.4541,
+      "fair_value": 132.6264
+    }
+  ],
+  "drivers": {
+    "multiple_y3": 0.8672,
+    "margin_y3": 0.8613,
+    "growth_y3": 0.7546,
+    "growth_y1": 0.7427,
+    "share_change": -0.5028
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}

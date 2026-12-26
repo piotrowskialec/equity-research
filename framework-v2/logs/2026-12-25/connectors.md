@@ -1,0 +1,14 @@
+# Connector check: market date 2026-12-25
+
+## Scheduled run, Saturday 2026-12-26 ~08:05 New York (Friday 2026-12-25 was a market holiday)
+
+| # | Call | Result |
+|---|---|---|
+| 0 | `tools/market_date.py` | 2026-12-25 Friday (New York now 2026-12-26 08:02) |
+| 1 | MetricDuck `get_stock_price("MSFT")` | ✅ close $466.79 on 2026-12-24 (latest session; not after the market date) |
+| 2 | MetricDuck `get_financials("MSFT", cashflow, annual, 1y)` | ✅ cash flow with filing links (10-K 0001193125-26-323660) |
+| 3 | Massive `/v2/aggs/ticker/MSFT/prev` | ✅ bar t=1798077600000 (session 2026-12-24, the last session), close 466.63 |
+| 4 | Web search | ✅ results returned (DECK eligibility searches) |
+
+Grouped bar `/v2/aggs/grouped/locale/us/market/stocks/2026-12-25`: OK reply with **0 records**: market closed (Christmas). No prices file written.
+Massive hit its plan rate limit twice during the DECK weekly-bar pulls; a 70-second wait cleared it.
