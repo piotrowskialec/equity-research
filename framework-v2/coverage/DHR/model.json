@@ -1,0 +1,21 @@
+{
+  "type": "growth",
+  "ticker": "DHR",
+  "name": "Danaher Corporation",
+  "_sources": "coverage/DHR/sources.md. Scenarios are judgment (build sheet written before the first run); revenue0 is TTM revenue to 2026-09-25 plus Masimo's pre-close revenue and StatLab's 2025 revenue (ESTIMATE); fcf0 is TTM FCF less stock pay, plus acquired FCF at 12% (ESTIMATE), less full-year Masimo debt interest and after-tax interest on cash (ESTIMATE, 4.0%); net debt includes the $1.4bn StatLab payment of 2026-09-28; price is the 2026-12-24 close.",
+  "price": 239.49,
+  "price_date": "2026-12-24",
+  "shares_mn": 703.530815,
+  "net_debt_mn": 22200,
+  "revenue0_mn": 26891,
+  "fcf0_mn": 5275,
+  "dividend_payout_of_fcf": 0.21,
+  "beta": 0.85,
+  "beta_note": "Measured: 104 weekly returns vs SPY 2024-12-22..2026-12-21 (Massive), raw 0.80, Blume-adjusted 0.67 x 0.80 + 0.33 = 0.87, rounded to 0.85",
+  "scenarios": {
+    "Bad": {"prob": 0.20, "growth_y1": 0.01, "growth_y3": 0.02, "margin_y3": 0.17, "multiple_y3": 22, "share_change": 0.0},
+    "Weak": {"prob": 0.30, "growth_y1": 0.035, "growth_y3": 0.04, "margin_y3": 0.19, "multiple_y3": 27, "share_change": -0.005},
+    "Expected": {"prob": 0.35, "growth_y1": 0.05, "growth_y3": 0.06, "margin_y3": 0.21, "multiple_y3": 32, "share_change": -0.01},
+    "Strong": {"prob": 0.15, "growth_y1": 0.07, "growth_y3": 0.08, "margin_y3": 0.23, "multiple_y3": 37, "share_change": -0.01}
+  }
+}
