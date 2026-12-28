@@ -1,0 +1,18 @@
+{
+  "type": "growth",
+  "ticker": "CPRT",
+  "name": "Copart",
+  "_sources": "coverage/CPRT/sources.md. Scenarios, chances and multiples are judgment (build sheet written before the first run). Balance sheet is Oct 31, 2026 pro forma for the buybacks to Dec 8 and the Dec 18 term loan; revenue0 and fcf0 include a full year of ACV. Price is the 2026-12-24 close.",
+  "price": 34.14,
+  "price_date": "2026-12-24",
+  "shares_mn": 884.82,
+  "net_debt_mn": -1051.9,
+  "revenue0_mn": 5491.6,
+  "fcf0_mn": 951.0,
+  "scenarios": {
+    "Bad": {"prob": 0.25, "growth_y1": 0.0, "growth_y3": 0.02, "margin_y3": 0.155, "multiple_y3": 15, "share_change": -0.03},
+    "Weak": {"prob": 0.25, "growth_y1": 0.03, "growth_y3": 0.04, "margin_y3": 0.175, "multiple_y3": 19, "share_change": -0.04},
+    "Expected": {"prob": 0.30, "growth_y1": 0.05, "growth_y3": 0.06, "margin_y3": 0.19, "multiple_y3": 23, "share_change": -0.04},
+    "Strong": {"prob": 0.20, "growth_y1": 0.08, "growth_y3": 0.09, "margin_y3": 0.215, "multiple_y3": 28, "share_change": -0.04}
+  }
+}

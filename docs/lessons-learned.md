@@ -538,3 +538,12 @@ User brief: "Make this system simpler and more effective. One goal: find underva
 **Observation, not yet a lesson:** the `funding_stress` flag (SOFR − IORB ≥ 10bp, threshold locked 2026-11-28) switched on from one print, +13bp on 2026-11-30, a month-end date; on 2026-11-23 and 2026-11-24 SOFR was 3.92 and 3.94 against IORB 3.90 (+2 and +4bp, `macro/snapshots.csv`). Whether month-end prints should be skipped is a threshold question for the user, not changed here.
 
 **Signal Lessons:** none (no event outcome yet; HALO's trial has no result).
+
+## 2026-12-28: CPRT valuation (user request)
+| Mistake | Fix |
+|---|---|
+| The first run of the 10-year model charged working capital at 2% of new revenue, a number nobody had checked. | Rebuilt from the filings: net income + D&A + stock pay - operating cash, FY2021-26, was 22% of new revenue. Now 20%. Check every cash-flow assumption against at least five years of history before the first run. |
+| The Bull case used a 13x exit multiple that needed 5.3% growth forever. | Every exit multiple now prints the growth it implies, with a 4.5% ceiling. |
+
+- **A price-only board can create a verdict.** LULU became UNDERVALUED on a lower price with a model older than its latest results. Re-value after results before reading the verdict.
+- **Read 8-Ks filed after the brief was written.** The user's brief missed a $1,750M term loan filed ten days earlier, and two CEO option strikes differed from the proxy.
