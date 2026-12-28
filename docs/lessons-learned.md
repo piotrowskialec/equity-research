@@ -538,3 +538,16 @@ User brief: "Make this system simpler and more effective. One goal: find underva
 **Observation, not yet a lesson:** the `funding_stress` flag (SOFR − IORB ≥ 10bp, threshold locked 2026-11-28) switched on from one print, +13bp on 2026-11-30, a month-end date; on 2026-11-23 and 2026-11-24 SOFR was 3.92 and 3.94 against IORB 3.90 (+2 and +4bp, `macro/snapshots.csv`). Whether month-end prints should be skipped is a threshold question for the user, not changed here.
 
 **Signal Lessons:** none (no event outcome yet; HALO's trial has no result).
+
+## 2026-12-28: CPRT valuation (user request)
+| Mistake | Fix |
+|---|---|
+| The first run of the 10-year model charged working capital at 2% of new revenue, a number nobody had checked. | Rebuilt from the filings: net income + D&A + stock pay - operating cash, FY2021-26, was 22% of new revenue. Now 20%. Check every cash-flow assumption against at least five years of history before the first run. |
+| The Bull case used a 13x exit multiple that needed 5.3% growth forever. | Every exit multiple now prints the growth it implies, with a 4.5% ceiling. |
+
+- **A price-only board can create a verdict.** LULU became UNDERVALUED on a lower price with a model older than its latest results. Re-value after results before reading the verdict.
+- **Read 8-Ks filed after the brief was written.** The user's brief missed a $1,750M term loan filed ten days earlier, and two CEO option strikes differed from the proxy.
+- **A 10-Q cover share count can lag buybacks.** For CPRT I used the cover (872.3M) and called the 7.3M gap unexplained. The Q2 FY2026 10-Q showed the same lag. Roll the balance sheet count forward, then test it against an earlier quarter.
+- **Check what a margin includes before using it as a starting point.** CPRT's reported 31.1% US margin contained one-time deal costs and ACV, which the model also counts on its own. The clean figure was 34.0%.
+- **Rank the outcomes before trusting them.** The first 200,000-path run valued "second carrier lost" above "lasting fee pressure", because the lost-carrier case left out most of the lasting price and margin damage. The engine now stops if the carrier outcomes come out in the wrong order.
+- **Compile on the oldest Python in CI.** A backslash inside an f-string ran on 3.13 and failed on 3.11, after I had reported that all checks passed. Run `python3.11 -m compileall` and look at the GitHub checks before saying so.

@@ -1,0 +1,35 @@
+{
+ "_note": "Judgment inputs for the 10-year IC model (ic_model.py). Written 2026-12-28 BEFORE the first run; later changes are logged in sources.md. [a, b] = FY2028 value moving in a straight line to b in FY2036. All rates are yearly.",
+ "wacc": {"rf": 0.0504, "beta": 1.0, "erp": 0.05, "kd_pre": 0.0629, "tax": 0.21},
+ "prob": {"Bear": 0.30, "Base": 0.45, "Bull": 0.25},
+ "common": {"us_ins_share_of_service": 0.80, "vol_cost_elasticity": 0.85, "tax": 0.21, "nwc_pct_drev": 0.20, "finrec0": 225.5, "one_time_fy27": 17.3, "acv_amort_full": 74.15, "acv_amort_fy27": 58.7, "ceo_exp_full": 41.8, "ceo_exp_fy27": 27.9, "gordon_weight": 0.5},
+ "scenarios": {
+  "Bear": {
+   "us_ins_units_27": -0.055, "us_ins_units": [-0.015, 0.005], "us_ins_price_27": 0.015, "us_ins_price": [0.015, 0.02],
+   "us_non_units_27": 0.035, "us_non_units": [0.03, 0.02], "us_non_price": 0.015,
+   "us_veh_27": 0.08, "us_veh": 0.02, "us_vgm_27": 0.025, "us_vgm": 0.03,
+   "infl_us_27": 0.055, "infl_us": [0.03, 0.025], "ga_us_27": 0.025, "ga_us": 0.03,
+   "intl_units_27": 0.09, "intl_units": [0.05, 0.025], "intl_price_27": 0.03, "intl_price": 0.02, "intl_infl_27": 0.03, "intl_infl": 0.025, "intl_veh": 0.03, "intl_vgm": 0.13, "ga_intl": 0.05,
+   "acv_rev_27": 660, "acv_rev": [0.04, 0.03], "acv_m_27": 0.0, "acv_m": [0.01, 0.07],
+   "da_core": 0.055, "da_acv": 0.045, "capex_27": 345, "capex": [0.08, 0.075],
+   "g": 0.025, "ronic": 0.13, "exit": 8.0},
+  "Base": {
+   "us_ins_units_27": -0.04, "us_ins_units": [0.015, 0.02], "us_ins_price_27": 0.018, "us_ins_price": [0.03, 0.03],
+   "us_non_units_27": 0.05, "us_non_units": [0.055, 0.03], "us_non_price": 0.025,
+   "us_veh_27": 0.10, "us_veh": 0.03, "us_vgm_27": 0.03, "us_vgm": 0.05,
+   "infl_us_27": 0.055, "infl_us": [0.02, 0.025], "ga_us_27": 0.015, "ga_us": 0.035,
+   "intl_units_27": 0.10, "intl_units": [0.08, 0.04], "intl_price_27": 0.04, "intl_price": 0.025, "intl_infl_27": 0.03, "intl_infl": 0.025, "intl_veh": 0.05, "intl_vgm": 0.16, "ga_intl": 0.07,
+   "acv_rev_27": 677, "acv_rev": [0.08, 0.05], "acv_m_27": 0.01, "acv_m": [0.04, 0.16],
+   "da_core": 0.054, "da_acv": 0.045, "capex_27": 350, "capex": [0.09, 0.085],
+   "g": 0.03, "ronic": 0.20, "exit": 10.5},
+  "Bull": {
+   "us_ins_units_27": -0.03, "us_ins_units": [0.04, 0.03], "us_ins_price_27": 0.022, "us_ins_price": [0.04, 0.035],
+   "us_non_units_27": 0.06, "us_non_units": [0.08, 0.05], "us_non_price": 0.03,
+   "us_veh_27": 0.12, "us_veh": 0.04, "us_vgm_27": 0.04, "us_vgm": 0.07,
+   "infl_us_27": 0.05, "infl_us": [0.015, 0.025], "ga_us_27": 0.01, "ga_us": 0.04,
+   "intl_units_27": 0.11, "intl_units": [0.10, 0.06], "intl_price_27": 0.04, "intl_price": 0.03, "intl_infl_27": 0.03, "intl_infl": 0.025, "intl_veh": 0.06, "intl_vgm": 0.18, "ga_intl": 0.08,
+   "acv_rev_27": 690, "acv_rev": [0.12, 0.07], "acv_m_27": 0.02, "acv_m": [0.07, 0.23],
+   "da_core": 0.053, "da_acv": 0.045, "capex_27": 355, "capex": [0.095, 0.09],
+   "g": 0.035, "ronic": 0.25, "exit": 11.0}
+ }
+}

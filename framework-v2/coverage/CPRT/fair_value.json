@@ -1,0 +1,79 @@
+{
+  "ticker": "CPRT",
+  "name": "Copart",
+  "type": "growth",
+  "price": 34.14,
+  "price_date": "2026-12-24",
+  "fair_value": {
+    "p10": 15.2417,
+    "p25": 18.1816,
+    "p50": 23.5498,
+    "mean": 24.6255,
+    "p75": 30.1928,
+    "p90": 36.3981,
+    "scenario_weighted": 25.0574
+  },
+  "p_undervalued": 0.1445,
+  "upside_to_median": -0.3102,
+  "margin_of_safety": -0.4497,
+  "verdict": "OVERVALUED",
+  "correlation_check": {
+    "p_undervalued": {
+      "0": 0.0429,
+      "1": 0.211
+    },
+    "verdict": {
+      "0": "OVERVALUED",
+      "1": "OVERVALUED"
+    },
+    "verdict_holds": true
+  },
+  "cost_of_equity": 0.1006,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0506,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.0,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.25,
+      "value_y3": 18.6528,
+      "fair_value": 13.9912
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.25,
+      "value_y3": 27.2488,
+      "fair_value": 20.4389
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.3,
+      "value_y3": 36.9631,
+      "fair_value": 27.7255
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.2,
+      "value_y3": 54.2083,
+      "fair_value": 40.661
+    }
+  ],
+  "drivers": {
+    "multiple_y3": 0.9259,
+    "margin_y3": 0.8086,
+    "growth_y1": 0.7174,
+    "growth_y3": 0.7103,
+    "share_change": -0.5109
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}
