@@ -1,0 +1,79 @@
+{
+  "ticker": "GRBK",
+  "name": "Green Brick Partners, Inc.",
+  "type": "growth",
+  "price": 49.0,
+  "price_date": "2026-12-24",
+  "fair_value": {
+    "p10": 15.668,
+    "p25": 19.4526,
+    "p50": 27.1631,
+    "mean": 31.0928,
+    "p75": 39.2579,
+    "p90": 54.3071,
+    "scenario_weighted": 31.5528
+  },
+  "p_undervalued": 0.139,
+  "upside_to_median": -0.4457,
+  "margin_of_safety": -0.8039,
+  "verdict": "OVERVALUED",
+  "correlation_check": {
+    "p_undervalued": {
+      "0": 0.0322,
+      "1": 0.204
+    },
+    "verdict": {
+      "0": "OVERVALUED",
+      "1": "OVERVALUED"
+    },
+    "verdict_holds": true
+  },
+  "cost_of_equity": 0.1006,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0506,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.0,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.25,
+      "value_y3": 18.8034,
+      "fair_value": 14.1042
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.25,
+      "value_y3": 28.4372,
+      "fair_value": 21.3304
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.35,
+      "value_y3": 46.6974,
+      "fair_value": 35.0271
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.15,
+      "value_y3": 92.742,
+      "fair_value": 69.5645
+    }
+  ],
+  "drivers": {
+    "multiple_y3": 0.8742,
+    "growth_y1": 0.7893,
+    "growth_y3": 0.7645,
+    "margin_y3": 0.7641,
+    "share_change": -0.6817
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}
