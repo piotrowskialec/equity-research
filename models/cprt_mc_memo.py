@@ -22,9 +22,11 @@ def render(s, cal, c):
     cap, br, sh, reg, sen, tr, en, ph = s["cap"], s["cap"]["bridge"], cal["shares"], s["regimes"], s["sensitivity"], s["triggers"], s["entry"], s["p_hurdle_at"]
     med, P0 = st["median"], s["meta"]["P0"]
     sm = {k.split(" (")[0].split(",")[0]: v for k, v in sen.items()}
-    beta = next(v for k, v in sen.items() if k.startswith("Beta"))
+    beta = next(v for k, v in sen.items() if k.startswith("Beta 0.66"))
     exl = next(v for k, v in sen.items() if k.startswith("FY2036"))
     hur = next(v for k, v in sen.items() if k.startswith("Every discount"))
+    tsy = next(v for k, v in sen.items() if k.startswith("10-year"))
+    b90 = next(v for k, v in sen.items() if k.startswith("Beta 0.90"))
     lock = next(v for k, v in sen.items() if k.startswith("Brief"))
     names = {"rf_rate": "10-year Treasury rate", "us_op_margin": "US operating margin", "us_ins_unit_g": "US insurance unit growth", "rev_per_unit_g": "Revenue per unit growth", "ronic": "Terminal return on new capital",
              "acv_rev_cagr": "ACV revenue growth", "coll_freq_g": "Crash frequency", "nonins_g": "US non-insurance growth", "tlf_g": "Total loss frequency", "acv_credit_loss": "ACV credit losses", "exit_noise": "Exit multiple noise",
@@ -57,7 +59,7 @@ def render(s, cal, c):
         rows.append([k, sg(v), d(run)])
     rows += [["**200,000-path median**", "", f"**{d(b3['mc_median'])}**"], ["Right skew: median to mean", sg(b3["mc_mean"] - b3["mc_median"]), d(b3["mc_mean"])]]
     t4 = tbl(["Step", "Change", "Running value"], rows)
-    t5 = tbl(["Chance of earning 9% a year or more", "Price, held 10 years", "Price, sold at model value in July 2031"], [[p(int(k) / 100), d(v["ten_year"]), d(v["five_year"])] for k, v in en.items() if k != "50"])
+    t5 = tbl(["Chance of earning 9% a year or more", "Price, held 10 years", "Price, sold at model value in July 2031", "10-year price below the 9% breakeven by"], [[p(int(k) / 100), d(v["ten_year"]), d(v["five_year"]), p(1 - v["ten_year"] / hur["median"])] for k, v in en.items() if k != "50"])
     ub = {(a, b): x for a, b, *x in tr["bins"]["units"]}
     mb = {(a, b): x for a, b, *x in tr["bins"]["margin"]}
     j = tr["joint"]
@@ -67,6 +69,11 @@ def render(s, cal, c):
         ["**Both good: units above +3% and margin above 36%**", p(j["good"][0]), f"**{sg(j['good'][1])}**"], ["**Both bad: units below -1% and margin below 34%**", p(j["bad"][0]), f"**{sg(j['bad'][1])}**"]])
     ts = tbl(["Change one thing", "Median", f"Chance above {d(P0)}"], [[k, d(v["median"]), p(v["p_gt"], 1)] for k, v in sen.items()])
     path = s["path"]
+    n_sh = cap["basic"][1] + 6.514
+
+    def bbk(px):
+        "Loss per share from spending the whole loan on buybacks at px when the shares are worth the median."
+        return med - (med - c["loan"] / n_sh) / (1 - c["loan"] / px / n_sh)
     tp = tbl(["$M, median path"] + [f"FY{y}" for y in ("2027", "2029", "2031", "2033", "2036")], [[lab] + [(f"{path[y][k]:,.0f}" if k not in ("us_margin", "ebita_margin") else p(path[y][k], 1)) for y in ("2027", "2029", "2031", "2033", "2036")] for lab, k in (
         ("Revenue", "revenue"), ("US margin without ACV", "us_margin"), ("Profit: US insurance", "us_ins"), ("Profit: US non-insurance", "us_non"), ("Profit: ACV", "acv"), ("Profit: international", "intl"), ("EBITA", "ebita"), ("EBITA margin", "ebita_margin"), ("Free cash flow, full year", "fcff"))])
     rg = lambda k, f: " / ".join(f(v) for v in au[k].values())  # noqa: E731
@@ -91,12 +98,14 @@ Tags: `[FILING]` SEC document, `[MASSIVE/METRICDUCK]` market or vendor data, `[D
 | Chance of 9% a year or better | {p(dec['p_irr10_ge_9'], 1)} over 10 years; {p(dec['p_irr5_ge_9'], 1)} to July 2031, if the price then equals model value |
 | Median return a year | {p(dec['irr10_median'], 1)} over 10 years; {p(dec['irr5_median'], 1)} to July 2031 |
 | Worst 5% of paths | Worth {p(-dec['var5'])} less than the price at best, {p(-dec['cvar5'])} less on average |
-| Entry | $24, $22.50 and $21, in thirds |
+| Entry | $23.90, $22.50 and $20.85, in thirds |
 
 **The narrow interval is not confidence in Copart.** It only says that 200,000 paths are enough. The real uncertainty is the 80% range, and the inputs behind it are judgments.
 
 ### What could prove this wrong
-1. **The discount rate, the strongest objection.** The two-year measured beta, shrunk toward 1 and re-levered, is 0.66. Use it and the median is {d(beta['median'])}, about today's price. RB Global's measured beta is just as low (0.46), so this is not only noise. I keep 1.0 because Copart's own beta explains only 6% of its moves, and because 1.0 gives the 9.2-9.7% WACC you set. With every rate at your 9% hurdle the median is {d(hur['median'])}, with a {p(hur['p_gt'])} chance of being worth more than the price.
+1. **The discount rate, the strongest objection.** The two-year measured beta, shrunk toward 1 and re-levered, is 0.66. Use it and the median is {d(beta['median'])}, about today's price. RB Global's measured beta is just as low (0.46), so this is not only noise. Two anchors frame it:
+   - **CAPM, beta 1.0: {d(med)}.** The longer-run estimates I have seen are higher than 0.66: 0.97 from a data vendor (FMP) and 0.90 in a student report `[secondary sources]`. Beta 0.90 gives {d(b90['median'])}. You put the full five-year range at 0.89-1.00; I could not compute it, because my price history covers two years. The usual explanation for the low recent figure is that a few large technology stocks drove the index while Copart fell on its own news. That fits the 6% of Copart's moves that the index explains, but I have not tested it.
+   - **Flat 9% hurdle: {d(hur['median'])}.** This needs no beta at all. The chance of being worth more than the price is {p(hur['p_gt'], 1)}.
 2. **The exit multiple.** The model sells Copart in 2036 at {x1(au['ev_ebitda']['P50'])} EBITDA. The market has never paid less than 13.7x in ten years, at any quarter-end. At 13.7x the median is {d(exl['median'])}, still below the price. The price needs {x1(s['breakeven_exit'])}.
 
 ---
@@ -150,7 +159,7 @@ Five fresh random seeds move the median by about half a cent (one standard devia
 
 {t3c}
 
-**Lasting fee pressure is about as bad as losing a second carrier.** A lost carrier is a one-time drop in units. Lower fees and margins stay.
+**Losing a second carrier is the worst case.** It carries all the lasting price and margin damage of fee pressure, because the insurers that stay gain bargaining power. On top of that, 10-15% of US insurance units leave for good over FY2028-29 `[ASSUMPTION]`. Fee pressure alone already costs about 8% of units over FY2027-30. The first version left out most of the lasting damage and ranked the two the wrong way round.
 
 ---
 
@@ -160,7 +169,7 @@ Five fresh random seeds move the median by about half a cent (one standard devia
 *Steps run in order, so another order would split them slightly differently.*
 
 - **Card to 10-year model.** The card stops in year three, while profit is still recovering. Years 4 to 10 add {d(sum(v for k, v in b3['to_pr'] if k.startswith('Years')))}. Dropping the card's {b3['card_multiple']:.0f}x exit multiple takes back {d(-b3['to_pr'][1][1])}.
-- **10-year model to this one.** The bad states, heavier capital spending and slower growth all cut value. The brief's lower Treasury rate adds {d(b3['to_mc'][1][1])}, and that is the friendliest input here: at today's 5.02% the median is {d(sm['10-year Treasury centred on today\'s 5.02%']['median'])}.
+- **10-year model to this one.** The bad states, heavier capital spending and slower growth all cut value. The brief's lower Treasury rate adds {d(b3['to_mc'][1][1])}, and that is the friendliest input here: at today's 5.02% the median is {d(tsy['median'])}.
 
 ---
 
@@ -169,8 +178,22 @@ Five fresh random seeds move the median by about half a cent (one standard devia
 
 *Ten years means holding to July 2036 and selling at model value then.*
 
-**Buy in thirds: $24 ({p(ph['24'])} chance of 9% a year), $22.50 ({p(ph['22.5'])}) and $21 ({p(ph['21'])}).** This replaces the $27, $25 and $23.50 in PR #32, where the chances are {p(ph['27'])}, {p(ph['25'])} and {p(ph['23.5'])}. The 52-week low is $25.72, so you may wait a long time or never own it.
+**The 9% breakeven is {d(hur['median'])}.** That is the median value when you, and the buyer in 2036, both want exactly 9%. At {d(P0)} you would pay {p(P0 / hur['median'] - 1)} more than that. At $23.90, $22.50 and $20.85 you would pay {p(1 - 23.9 / hur['median'])}, {p(1 - 22.5 / hur['median'])} and {p(1 - 20.85 / hur['median'])} less: that is the margin of safety.
 
+**Buy in thirds: $23.90 ({p(ph['23.9'])} chance of 9% a year), $22.50 ({p(ph['22.5'])}) and $20.85 ({p(ph['20.85'])}).** This replaces the $27, $25 and $23.50 in PR #32, where the chances are {p(ph['27'])}, {p(ph['25'])} and {p(ph['23.5'])}. The 52-week low is $25.72, so you may wait a long time or never own it.
+
+### First checkpoint: Q2 FY2027, about mid-February 2027 `[ESTIMATE]`
+| Watch | Compare with | Reading |
+|---|---|---|
+| ACV revenue, first full quarter | About ${c['acv0'] / 4:,.0f}M, a quarter of the $855M a year in the model `[ESTIMATE]` | Clearly below: the deal is losing dealers |
+| ACV Capital net charge-offs | About ${.04 * cal['acv_net_write_offs']['gross_book_oct_2026'] / 4:.1f}M a quarter, 4.0% a year on the $232.9M October loan book | Twice that: closer to the ACV failure case |
+| US margin without ACV and one-time costs | 34.0% in Q1 `[DERIVED]` | Each point is worth about {d(tr['per_point_margin'])} a share, going by the Q3 reading below |
+| Use of the $1,750M loan | Shares bought since December 8 and the average price | Spending all of it at $30 costs about {d(bbk(30))} a share against the {d(med)} median; at $34, about {d(bbk(34))} |
+| Share count | 865.0M at December 8, less later buybacks | Use the January 31 balance sheet, not the cover |
+
+This report cannot settle the carrier question. The lost customer may still be in the comparison.
+
+### Main test: Q3 FY2027, about late May 2027 `[ESTIMATE]`
 **What the Q3 FY2027 report (about late May 2027 `[ESTIMATE]`) would do**
 
 {t5b}
@@ -233,11 +256,18 @@ Ranges are 5th percentile / median / 95th percentile.
 | Reinvestment rate, g / RONIC | {rg('reinvest', p)} |
 | WACC | {rg('wacc', lambda v: p(v, 1))}. The smallest gap to growth is {p(au['spread_min'], 1)}, above the 3.5% floor |
 | Option dilution | Solved exactly on every path; largest error below $0.01M |
-| Land | 21,000 acres at $250-400K each `[ESTIMATE]` is {d(s['land']['250']['per_share'])} to {d(s['land']['400']['per_share'])} a share. Practically no path falls below it. It is a floor, but {p(1 - s['land']['400']['per_share'] / P0)} below the price |
+| Land | 21,000 acres at $250-400K each `[ESTIMATE]` is {d(s['land']['250']['per_share'])} to {d(s['land']['400']['per_share'])} a share. Practically no path falls below it. It is a floor, but {p(1 - s['land']['400']['per_share'] / P0)} below the price. See the ownership note below |
+
+**Land ownership.** Copart owns most of its land, and that supports the {d(s['land']['250']['per_share'])}-{d(s['land']['400']['per_share'])} floor. How much is less certain:
+- You cite company disclosures of more than 90%. I have not found that in a filing I read. The proxy gives "more than 21,000 acres" without a split `[FILING]`, and the 10-K says Copart owns *or leases* its US sites `[FILING]`.
+- A student report puts owned *yards* at about 90% `[secondary source]`.
+- At 90% owned, the floor would be {d(.9 * s['land']['250']['per_share'])}-{d(.9 * s['land']['400']['per_share'])}.
+- Owned, underused yards could also let land spending fall. Capex dropped to $337M in FY2026 from $569M. The model already lets growth spending fade after FY2031.
+
+None of this changes the verdict at {d(P0)}.
 
 **What I could not check**
 - Copart option prices are not in the Massive plan, so there is no implied-volatility check.
 - Massive returned two years of daily prices, not five. There is no five-year beta of my own.
-- The proxy says vehicles sit on "more than 21,000 acres". The 10-K says Copart owns *or leases* its US sites, so "21,000 owned acres" is not confirmed.
 - Carrier names, consensus estimates and US insurance revenue remain undisclosed or unavailable.
 """

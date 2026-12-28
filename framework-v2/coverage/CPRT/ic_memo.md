@@ -4,7 +4,7 @@
 
 Tags: `[FILING]` SEC document, `[DERIVED]` arithmetic on filed numbers, `[ASSUMPTION]` or `[ESTIMATE]` my judgment. Links are in [sources.md](sources.md). Tables are built by `ic_tables.py`; `ic_model.xlsx` holds the same model with live formulas.
 
-> **Updated the same day by the [200,000-path model](../../../memos/cprt_mc_200k_fair_value.md):** median fair value $25.12. Its entry prices ($24, $22.50, $21) replace the ones below.
+> **Updated the same day by the [200,000-path model](../../../memos/cprt_mc_200k_fair_value.md):** median fair value $25.00. Its entry prices ($23.90, $22.50, $20.85) replace the ones below.
 
 ## Executive tear sheet
 

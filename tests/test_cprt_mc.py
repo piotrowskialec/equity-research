@@ -41,6 +41,11 @@ class CopartMonteCarlo(unittest.TestCase):
         self.assertGreaterEqual(self.o["spread"].min(), .035)
         self.assertTrue(np.isfinite(self.o["fv"]).all())
 
+    def test_carrier_outcomes_rank_as_they_should(self):
+        clean, pressure, second_loss = (float(np.median(self.o["fv"][self.o["A"] == i])) for i in range(3))
+        self.assertGreater(clean, pressure)
+        self.assertGreater(pressure, second_loss)
+
     def test_saved_summary_matches_the_code(self):
         s = json.loads((ROOT / "outputs/cprt_mc_summary.json").read_text())
         self.assertLess(abs(np.median(self.o["fv"]) - s["stats"]["median"]), .15)

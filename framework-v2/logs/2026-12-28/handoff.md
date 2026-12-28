@@ -4,7 +4,7 @@
 
 ## Done
 - **CPRT valued.** Card: OVERVALUED, $34.14 against a $23.55 median, 14% chance it is worth more. The 10-year memo (`coverage/CPRT/ic_memo.md`) gives $29.00 weighted and says AVOID, first entry at $27.
-- **200,000-path CPRT model** (`models/cprt_mc_200k.py`, memo `memos/cprt_mc_200k_fair_value.md`): $25.12 median, 8.4% chance it is worth more than $34.14. Entries are now $24, $22.50 and $21. The result depends most on the discount rate: see the memo's first objection.
+- **200,000-path CPRT model** (`models/cprt_mc_200k.py`, memo `memos/cprt_mc_200k_fair_value.md`): $25.00 median, 8.2% chance it is worth more than $34.14. Entries are now $23.90, $22.50 and $20.85. The memo lists what to check at Q2 FY2027. The result depends most on the discount rate: see the memo's first objection.
 - **Board re-run at the 2026-12-24 closes** (`watchlist/prices/2026-12-24.csv`; MKTX had no bar in the pull and is missing). No price files exist for 2026-12-02 to 2026-12-23.
 
 ## Read the board with care

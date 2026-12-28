@@ -47,7 +47,7 @@ C = dict(  # every constant that is judgment, in one place [ASSUMPTION] unless n
     phi_m=.57, phi_g=.60,                                             # yearly persistence: margin [DERIVED, bias-corrected quarterly AR(1)]; growth
     parc=.007, rpu_lr=.025, nonins=(.065, .025, .04), intl=(.085, .03, .045), intl_veh_gap=.06, intl_m=(.31, .03),
     acv0=855.0, acv_shift=(.03, 0.0, -.07), acv_m=((.19, .025), (.11, .03), (.02, .02)), acv_ramp=(0, .10, .25, .45, .60, .75, .85, .93, 1, 1), acv_lr=.04, friction=.01, fail_loss=2.5,
-    press=dict(units=-.02, rpu=-.01, margin=-.02), loss=dict(lo=.08, hi=.12, ins_share=.80, margin=-.01, transient=-.025), p_lap=.75,
+    press=dict(units=-.02, rpu=-.01, margin=-.02), loss=dict(lo=.08, hi=.12, ins_share=.80, transient=-.025), p_lap=.75,
     seg_gap=.10, ronic=(.19, .022, .14, .24), ronic_rho=.5, noise=.115, nwc=.20, tax=(.21, .24), da=(.054, .045), beta=1.0, erp=.05, wd=.0555, kd=.0125,
     cash=2252.013, buyback=1165.8, loan=1750.0, leases=134.878, excise=18.854, nci=15.419, lease_i=134.878 * .053, book=225.5, sh=(865.009, 872.262), vest=1.0, base_capex27=.02, fade_capex=True, regimes=True, m0=.3405)
 RSU = 6.514
@@ -144,6 +144,9 @@ def simulate(U, copula="t", c=None, priors=None, full=True):
     if not c["regimes"]:
         A, B = np.zeros(n, int), np.ones(n, int)
     a2, a3 = (A == 1) * 1.0, (A == 2) * 1.0
+    # a second carrier leaving contains the fee-pressure case: the same lasting price and margin loss on the cars that stay,
+    # plus a permanent step down in units (never recovered) and a temporary margin hit from idle yards
+    ap = a2 + a3
     tax = c["tax"][0] + (c["tax"][1] - c["tax"][0]) * e["tax"]
 
     # ---- US insurance: near-term growth (FY28-30) is the draw; later it decays to car parc + total loss rate + crash rate
@@ -153,13 +156,13 @@ def simulate(U, copula="t", c=None, priors=None, full=True):
     q4 = np.where(lap, .8 * d1, -.01 + a2 * c["press"]["units"])
     lr = c["parc"] + x["tlf_g"] + x["coll_freq_g"]
     S = (c["loss"]["lo"] + (c["loss"]["hi"] - c["loss"]["lo"]) * e["shock"]) / c["loss"]["ins_share"] * a3
-    dp = x["rev_per_unit_g"] + a2 * c["press"]["rpu"]
+    dp = x["rev_per_unit_g"] + ap * c["press"]["rpu"]
     zn = .3 * g10[:, 0] + .3 * g10[:, 3] + np.sqrt(1 - .18 - .18 * CORR[0, 3]) * q["nonins_g"]
     dn, di = c["nonins"][0] + c["nonins"][1] * zn, c["intl"][0] + c["intl"][1] * q["intl_g"]
     da_ = x["acv_rev_cagr"] + np.take(c["acv_shift"], B)
     zm = .3 * g10[:, 5] + np.sqrt(.91) * q["acv_margin"]
     am = np.take([m for m, _ in c["acv_m"]], B) + np.take([s for _, s in c["acv_m"]], B) * zm
-    mstar = x["us_op_margin"] + a2 * c["press"]["margin"] + a3 * c["loss"]["margin"]
+    mstar = x["us_op_margin"] + ap * c["press"]["margin"]
     im = c["intl_m"][0] + c["intl_m"][1] * q["intl_margin"]
     lo, hi = c["ronic"][2:]
     ronic = ppf(("beta", *c["ronic"]), special.ndtr(c["ronic_rho"] * g10[:, 4] + np.sqrt(1 - c["ronic_rho"] ** 2) * q["ronic"]))
@@ -342,6 +345,8 @@ def main():
     fv = o["fv"]
     assert all(np.isfinite(o[k]).all() for k in ("fv", "fv_vd", "fv_ex", "irr5", "irr10", "v9_10")), "NaN or inf"
     assert o["spread"].min() >= .035 - 1e-12
+    by = [float(np.median(fv[o["A"] == i])) for i in range(3)]
+    assert by[2] < by[1] < by[0], f"carrier outcomes out of order: {by}"
     # the option solution must satisfy its own fixed point on every path
     p = fv
     lhs = p * (o["base"] + RSU) + sum(n * np.maximum(p - k, 0) for n, k in OPT + CEO)
@@ -364,7 +369,7 @@ def main():
     s["decision"] = {"p_fv_gt_p0": float((fv > P0).mean()), "p_fv_gt_1.2p0": float((fv > 1.2 * P0).mean()), "p_irr5_ge_9": float((o["irr5"] >= .09).mean()), "p_irr10_ge_9": float((o["irr10"] >= .09).mean()),
                      "irr5_median": float(np.median(o["irr5"])), "irr10_median": float(np.median(o["irr10"])), "var5": float(q5 / P0 - 1), "cvar5": float(fv[fv <= q5].mean() / P0 - 1), "v9_10_median": float(np.median(o["v9_10"]))}
     s["entry"] = {str(c): dict(ten_year=float(np.percentile(o["v9_10"], 100 - c)), five_year=float(np.percentile(o["v9_5"], 100 - c)), p_fv=float((fv > np.percentile(o["v9_10"], 100 - c)).mean())) for c in (50, 65, 75, 80, 85, 90)}
-    s["p_hurdle_at"] = {str(x): float((o["v9_10"] >= x).mean()) for x in (34.14, 27, 25, 24, 23.5, 22.5, 21)}
+    s["p_hurdle_at"] = {str(x): float((o["v9_10"] >= x).mean()) for x in (34.14, 27, 25, 23.9, 23.5, 22.5, 20.85)}
     dec, r2 = decompose(o)
     s["variance"], s["r2"] = dec, r2
     AN, BN, CN = ("Clean lap", "Fee pressure", "Second carrier lost"), ("Synergy", "Base", "Failure"), ("Buybacks", "Land or M&A", "Hold, then repay")
@@ -390,6 +395,7 @@ def main():
         "Brief's priors exactly as given (US margin 35.5%, credit loss 1.8%)": dict(priors=LOCKED),
         "10-year Treasury centred on today's 5.02%, not 4.75%": dict(priors={"rf_rate": ("normal", .0502, .0065, .03, .065)}),
         "Beta 0.66 (measured over 2 years, shrunk toward 1, re-levered) instead of 1.0": dict(c={"beta": .66}),
+        "Beta 0.90 instead of 1.0": dict(c={"beta": .90}),
         "Every discount rate set to your 9% hurdle": dict(c={"fix_wacc": .09}),
         "FY2036 sale at 13.7x EBITDA, the 10-year low": dict(c={"force_exit": 13.7}),
         "Tax rate 21% flat": dict(c={"tax": (.21, .21)}),
