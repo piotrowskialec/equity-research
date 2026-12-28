@@ -132,7 +132,7 @@ Five fresh random seeds move the median by about half a cent (one standard devia
 | Fee pressure | $24.72 | $23.35 | $22.17 |
 | Second carrier lost | $24.16 | $22.62 | $21.41 |
 
-**Losing a second carrier is the worst case.** It carries all the lasting price and margin damage of fee pressure, because the insurers that stay gain bargaining power. On top of that, 10-15% of US insurance units leave for good over FY2028-29 `[ASSUMPTION]`. Fee pressure alone already costs about 8% of units over FY2027-30. The first version left out most of the lasting damage and ranked the two the wrong way round.
+**Losing a second carrier is the worst case.** It carries all the lasting price and margin damage of fee pressure, because the insurers that stay gain bargaining power. On top of that, 10-15% of US insurance units leave for good over FY2028-29 `[ASSUMPTION]`. Fee pressure alone already costs about 7% of units over FY2027-30. The first version left out most of the lasting damage and ranked the two the wrong way round.
 
 ---
 
