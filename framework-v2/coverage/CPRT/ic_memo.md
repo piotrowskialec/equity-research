@@ -4,6 +4,8 @@
 
 Tags: `[FILING]` SEC document, `[DERIVED]` arithmetic on filed numbers, `[ASSUMPTION]` or `[ESTIMATE]` my judgment. Links are in [sources.md](sources.md). Tables are built by `ic_tables.py`; `ic_model.xlsx` holds the same model with live formulas.
 
+> **Updated the same day by the [200,000-path model](../../../memos/cprt_mc_200k_fair_value.md):** median fair value $25.12. Its entry prices ($24, $22.50, $21) replace the ones below.
+
 ## Executive tear sheet
 
 **Verdict: AVOID at $34.14. A great business, priced about 18% above what I think it is worth. Start buying at $27.**
@@ -29,7 +31,7 @@ Tags: `[FILING]` SEC document, `[DERIVED]` arithmetic on filed numbers, `[ASSUMP
 2. **The two middle CEO strikes are $34.94 and $43.61**, not $35.03 and $43.78 `[FILING]`.
 3. **-7.1% and +3.6% measure different things.** US insurance units *sold* fell 7.1%. Assignments *received* fell 5.6%, or rose 3.6% without the lost customer. The like-for-like gap is about 9 points.
 4. **ACV cost about $1,954M, not $1.66B or $1.72B.** Copart also repaid $175.1M of ACV debt `[DERIVED]`.
-5. **The share count does not tie.** 901.8M less 36.8M bought is 865.0M; the 10-Q cover says 872.3M. December insider filings do not explain the 7.3M gap. Unsettled trades are the likely cause, not confirmed. I use the higher count; the lower one would add about 0.8% to value per share.
+5. **The share count on the 10-Q cover is stale.** 901.8M less 36.8M bought is 865.0M; the cover says 872.3M. The March 2026 cover lagged buybacks the same way, and the next balance sheet proved it. This memo still uses the higher count; the right one adds about 0.8% to value per share.
 
 ---
 
@@ -495,7 +497,7 @@ Base value, revenue growth against the FY2036 margin:
 | Check | Result |
 |---|---|
 | Units and signs | Pass. The Excel workbook recalculates all three cases from formulas and matches Python to the cent |
-| Balance sheet tie-out | Pass for cash and debt. **Open item: 7.3M shares** (tear sheet, point 5) |
+| Balance sheet tie-out | Pass for cash and debt. The 7.3M share gap is explained (tear sheet, point 5) |
 | Stock pay counted once | Pass. Ordinary stock pay is an expense. Awards already granted are dilution. The CEO option is dilution only |
 | ACV Capital loans | Pass. Operating asset, not added to the bridge |
 | GAAP and non-GAAP kept apart | Pass. One non-GAAP figure (ACV's adjusted EBITDA) is used, labelled, and only for the deal multiple |

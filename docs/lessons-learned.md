@@ -547,3 +547,5 @@ User brief: "Make this system simpler and more effective. One goal: find underva
 
 - **A price-only board can create a verdict.** LULU became UNDERVALUED on a lower price with a model older than its latest results. Re-value after results before reading the verdict.
 - **Read 8-Ks filed after the brief was written.** The user's brief missed a $1,750M term loan filed ten days earlier, and two CEO option strikes differed from the proxy.
+- **A 10-Q cover share count can lag buybacks.** For CPRT I used the cover (872.3M) and called the 7.3M gap unexplained. The Q2 FY2026 10-Q showed the same lag. Roll the balance sheet count forward, then test it against an earlier quarter.
+- **Check what a margin includes before using it as a starting point.** CPRT's reported 31.1% US margin contained one-time deal costs and ACV, which the model also counts on its own. The clean figure was 34.0%.

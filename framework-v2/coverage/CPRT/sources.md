@@ -37,7 +37,7 @@ Every input to `model.json` (the 3-year fair value card) and `ic_model.py` / `ic
 | Redeemable minority interest (Purple Wave) | -15.4 | 10-Q |
 | **Net cash** | **1,051.9** | [DERIVED]; operating leases (134.9) stay in operating cost, finance receivables (225.5) stay an operating asset |
 | Shares, Dec 8 | 872,262,440 | 10-Q cover |
-| **Share gap** | 901.785 - 36.776 = 865.009, not 872.262: 7.25M unexplained | December Form 4s show only small insider exercises; trades not yet settled or retired are the likely cause (not confirmed). The higher cover count is used |
+| **Share gap** | 901.785 - 36.776 = 865.009, not 872.262 | Explained on 2026-12-28: the cover count lags buybacks. [Q2 FY2026 10-Q](https://www.sec.gov/Archives/edgar/data/900075/000119312526088593/cprt-20260131.htm): cover 963.308 on Mar 2, 2026, after 24.262 had been bought since Jan 31 (963.291). [Q3 10-Q](https://www.sec.gov/Archives/edgar/data/900075/000119312526245578/cprt-20260430.htm): 925.811 at Apr 30. The card and the 10-year memo keep the cover count (value about 0.8% too low); the 200,000-path model uses 865.0 |
 | Dilution at $34.14 | 12.6M: 6.514 share units, 14.679M options at $26.21, 4.843M at $23.67, CEO tranche 1 (5M at $26.27) | 10-Q; Proxy; treasury stock method |
 | **shares_mn** | **884.82** | [DERIVED] |
 
@@ -99,6 +99,6 @@ Both changes lower fair value. `model.json` is unchanged since its first run.
 | `ic_model.xlsx` | The same model with live formulas (`ic_xlsx.py`). Recalculated in LibreOffice on 2026-12-28: all three cases match Python |
 | `ic_numbers.json` | Every computed number |
 
-The weights, segment multiples, exit multiples, tail shocks and entry prices in `ic_tables.py` and the memo are `[ASSUMPTION]`. Peer and historical multiples are MetricDuck vendor figures at 2026-12-24 (cross-check only).
+The weights, segment multiples, exit multiples, tail shocks and entry prices in `ic_tables.py` and the memo are `[ASSUMPTION]`. Peer and historical multiples are MetricDuck vendor figures at 2026-12-24 (cross-check only). The 200,000-path model is separate: `models/cprt_mc_200k.py`, inputs in `data/cprt_mc_calibration.json`, memo in `memos/cprt_mc_200k_fair_value.md`.
 
 Other secondary sources: the uninsured-driver figures come from a search summary of [MoneyGeek](https://www.moneygeek.com/insurance/auto/uninsured-motorist-statistics/); the study itself was not read. Not found: consensus estimates (data plan), the lost customer's name and start date from Copart, carrier volume splits from a filing.

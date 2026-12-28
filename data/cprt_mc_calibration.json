@@ -1,0 +1,222 @@
+{
+ "_note": "Built by models/cprt_mc_calibrate.py on 2026-12-28. FILING = SEC EDGAR via MetricDuck; vendor = cross-check only.",
+ "price": {
+  "P0": 34.14,
+  "date": "2026-12-24",
+  "tag": "MASSIVE, latest settled close; the Dec 28 session was still open"
+ },
+ "rates": {
+  "dgs10": 0.0502,
+  "dgs10_date": "2026-12-22",
+  "sofr": 0.0419,
+  "sofr_30d": 0.0406,
+  "tag": "user brief"
+ },
+ "filed_history_FY2017_26": {
+  "revenue_growth": {
+   "mean": 0.1422,
+   "sd": 0.0941,
+   "min": 0.0041,
+   "max": 0.3002,
+   "ar1": 0.267,
+   "n": 9
+  },
+  "service_growth": {
+   "mean": 0.1355,
+   "sd": 0.0731,
+   "min": 0.0002,
+   "max": 0.2449,
+   "ar1": 0.249,
+   "n": 9
+  },
+  "vehicle_sales_mix": {
+   "mean": 0.1457,
+   "sd": 0.0234,
+   "min": 0.1117,
+   "max": 0.1851,
+   "ar1": 0.503,
+   "n": 10
+  },
+  "operating_margin": {
+   "mean": 0.3652,
+   "sd": 0.031,
+   "min": 0.3186,
+   "max": 0.4221,
+   "ar1": 0.574,
+   "n": 10
+  },
+  "capex_pct": {
+   "mean": 0.1447,
+   "sd": 0.055,
+   "min": 0.0723,
+   "max": 0.2684,
+   "ar1": 0.456,
+   "n": 10
+  },
+  "da_pct": {
+   "mean": 0.0437,
+   "sd": 0.0032,
+   "min": 0.0394,
+   "max": 0.0492,
+   "ar1": 0.356,
+   "n": 10
+  },
+  "growth_capex_pct": {
+   "mean": 0.101,
+   "sd": 0.0548,
+   "min": 0.0231,
+   "max": 0.2224,
+   "ar1": 0.501,
+   "n": 10
+  },
+  "growth_capex_pct_last5": {
+   "mean": 0.0648,
+   "sd": 0.0265,
+   "min": 0.0231,
+   "max": 0.0923,
+   "ar1": -0.543,
+   "n": 5
+  },
+  "sbc_pct": {
+   "mean": 0.0111,
+   "sd": 0.0025,
+   "min": 0.0082,
+   "max": 0.0152,
+   "ar1": 0.502,
+   "n": 10
+  },
+  "tax_rate": {
+   "mean": 0.1786,
+   "sd": 0.0429,
+   "min": 0.1042,
+   "max": 0.2569,
+   "ar1": -0.275,
+   "n": 10
+  }
+ },
+ "nwc_pct_of_new_revenue_FY22_26": 0.219,
+ "roniac": {
+  "FY17_26": 0.298,
+  "FY23_26": 0.154
+ },
+ "quarterly_margin_ar1": {
+  "phi_quarter": 0.781,
+  "phi_year": 0.371,
+  "n": 40,
+  "tag": "METRICDUCK, seasonally adjusted"
+ },
+ "us_margin_basis": {
+  "reported_q1_fy27": 0.3108,
+  "ex_acv_ex_one_time_q1_fy27": 0.3405,
+  "fy2026": 0.3727,
+  "fy2024": 0.412,
+  "fy2023": 0.429,
+  "tag": "FILING / DERIVED: removes ACV stub (revenue 31.849, loss 0.9) and 17.3 of one-time deal cost"
+ },
+ "beta_2y_weekly": {
+  "window": "2025-01 to 2026-12-24",
+  "n": 103,
+  "CPRT": 0.452,
+  "RBA": 0.463,
+  "OPLN_KAR": 0.832,
+  "corr_CPRT": 0.243,
+  "vol_CPRT_weekly_ann": 0.314,
+  "vol_SPY": 0.169,
+  "std_error": 0.178,
+  "vasicek_to_1.0_prior_sd_0.25": 0.636,
+  "blume": 0.633,
+  "relevered_at_5.55pct_debt": 0.665,
+  "tag": "MASSIVE / DERIVED"
+ },
+ "realized_vol": {
+  "2y_daily": 0.302,
+  "1y_daily": 0.35,
+  "tag": "MASSIVE"
+ },
+ "ev_ebitda_history": {
+  "mean": 21.4162,
+  "sd": 4.7504,
+  "min": 13.68,
+  "max": 30.49,
+  "ar1": 0.798,
+  "n": 39,
+  "median": 21.05,
+  "log_sd": 0.23,
+  "tag": "METRICDUCK vendor multiple"
+ },
+ "peers_operating_margin": {
+  "RBA_2020_25": [
+   0.191,
+   0.17,
+   0.262,
+   0.128,
+   0.178,
+   0.155
+  ],
+  "OPLN_2020_25": [
+   0.052,
+   0.088,
+   0.062,
+   -0.08,
+   0.102,
+   0.102
+  ],
+  "RBA_ROIC_2020_25": [
+   0.109,
+   0.077,
+   0.148,
+   0.054,
+   0.054,
+   0.055
+  ],
+  "tag": "METRICDUCK"
+ },
+ "acv_net_write_offs": {
+  "2023": 3.133,
+  "2024": 3.56,
+  "2025": 6.474,
+  "H1_2026_ex_fraud": 6.4,
+  "H1_2026_fraud": 18.7,
+  "gross_book_oct_2026": 232.883,
+  "tag": "FILING"
+ },
+ "shares": {
+  "oct31_2026": 901.784849,
+  "bought_nov1_dec8": 36.77591,
+  "roll_forward": 865.009,
+  "cover_dec8": 872.26244,
+  "gap": 7.254,
+  "precedent": {
+   "jan31_2026": 963.290932,
+   "bought_feb1_mar2": 24.262025,
+   "cover_mar2": 963.308388,
+   "bought_feb1_apr30": 37.952973,
+   "apr30_2026": 925.811482,
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/900075/000119312526088593/cprt-20260131.htm",
+    "https://www.sec.gov/Archives/edgar/data/900075/000119312526245578/cprt-20260430.htm"
+   ]
+  },
+  "acv_replacement_rsu": 4.1,
+  "tag": "FILING"
+ },
+ "term_loan_8k": {
+  "principal": 1750.0,
+  "drawn": "in full, 2026-12-18",
+  "maturity": "2029-12-18",
+  "amortization": "none",
+  "spread": [
+   0.01,
+   0.0125
+  ],
+  "pricing_grid": "consolidated total net leverage ratio",
+  "use": "general corporate purposes; no other debt repaid is mentioned",
+  "source": "https://www.sec.gov/Archives/edgar/data/900075/000119312526503454/d198529d8k.htm",
+  "tag": "FILING"
+ },
+ "not_available": [
+  "CPRT options chain: not in the Massive plan (NOT_ENTITLED)",
+  "5-year daily closes: the Massive plan returns 2 years",
+  "consensus estimates"
+ ]
+}
