@@ -1,0 +1,75 @@
+{
+  "ticker": "EIKN",
+  "name": "Eikon Therapeutics, Inc.",
+  "type": "biotech",
+  "price": 5.55,
+  "price_date": "2026-12-28",
+  "fair_value": {
+    "p10": 1.1018,
+    "p25": 1.7931,
+    "p50": 1.7931,
+    "mean": 3.1944,
+    "p75": 4.2211,
+    "p90": 6.9919,
+    "scenario_weighted": 3.2148
+  },
+  "p_undervalued": 0.2138,
+  "upside_to_median": -0.6769,
+  "margin_of_safety": -2.0952,
+  "verdict": "OVERVALUED",
+  "correlation_check": null,
+  "cost_of_equity": 0.1006,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0506,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.0,
+  "scenarios": [
+    {
+      "scenario": "fail / Bad market",
+      "prob": 0.1778,
+      "value_y3": 1.4688,
+      "fair_value": 1.1018
+    },
+    {
+      "scenario": "fail / Normal",
+      "prob": 0.3555,
+      "value_y3": 2.3905,
+      "fair_value": 1.7931
+    },
+    {
+      "scenario": "fail / Good market",
+      "prob": 0.1778,
+      "value_y3": 3.0818,
+      "fair_value": 2.3116
+    },
+    {
+      "scenario": "success / Bad market",
+      "prob": 0.0722,
+      "value_y3": 5.6274,
+      "fair_value": 4.2211
+    },
+    {
+      "scenario": "success / Normal",
+      "prob": 0.1445,
+      "value_y3": 9.3215,
+      "fair_value": 6.9919
+    },
+    {
+      "scenario": "success / Good market",
+      "prob": 0.0722,
+      "value_y3": 12.0921,
+      "fair_value": 9.0701
+    }
+  ],
+  "drivers": {},
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}
