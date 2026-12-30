@@ -1,0 +1,20 @@
+{
+  "type": "growth",
+  "ticker": "OSPN",
+  "name": "OneSpan Inc.",
+  "_sources": "coverage/OSPN/sources.md. Scenarios are judgment (build sheet written before the first run); fcf0 is trailing-12-month operating cash flow less capex (incl. capitalized software) to 2026-09-30, less stock pay, less after-tax interest on net cash (ESTIMATE, 4.0% yield, 20% tax); net debt counts the Build38/Nok Nok holdback liability as debt; price is the 2026-12-29 close.",
+  "price": 27.05,
+  "price_date": "2026-12-29",
+  "shares_mn": 36.894789,
+  "net_debt_mn": -41.405,
+  "revenue0_mn": 253.213,
+  "fcf0_mn": 30.782,
+  "dividend_payout_of_fcf": 0.5,
+  "dividend_note": "Judgment: the $0.13 quarterly dividend ($0.52 a year x 36.89M shares = $19.2M) is 62% of fcf0 and ~40% of Expected year-3 FCF; 50% used throughout.",
+  "scenarios": {
+    "Bad": {"prob": 0.25, "growth_y1": 0.01, "growth_y3": -0.02, "margin_y3": 0.10, "multiple_y3": 11, "share_change": -0.005},
+    "Weak": {"prob": 0.30, "growth_y1": 0.04, "growth_y3": 0.03, "margin_y3": 0.13, "multiple_y3": 15, "share_change": -0.01},
+    "Expected": {"prob": 0.33, "growth_y1": 0.055, "growth_y3": 0.06, "margin_y3": 0.16, "multiple_y3": 20, "share_change": -0.01},
+    "Strong": {"prob": 0.12, "growth_y1": 0.08, "growth_y3": 0.10, "margin_y3": 0.20, "multiple_y3": 26, "share_change": -0.01}
+  }
+}

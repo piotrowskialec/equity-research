@@ -1,0 +1,79 @@
+{
+  "ticker": "OSPN",
+  "name": "OneSpan Inc.",
+  "type": "growth",
+  "price": 27.05,
+  "price_date": "2026-12-29",
+  "fair_value": {
+    "p10": 8.9946,
+    "p25": 11.4681,
+    "p50": 16.253,
+    "mean": 18.145,
+    "p75": 23.2406,
+    "p90": 30.8493,
+    "scenario_weighted": 18.4314
+  },
+  "p_undervalued": 0.1608,
+  "upside_to_median": -0.3992,
+  "margin_of_safety": -0.6643,
+  "verdict": "OVERVALUED",
+  "correlation_check": {
+    "p_undervalued": {
+      "0": 0.0654,
+      "1": 0.2115
+    },
+    "verdict": {
+      "0": "OVERVALUED",
+      "1": "OVERVALUED"
+    },
+    "verdict_holds": true
+  },
+  "cost_of_equity": 0.1006,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0506,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.0,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.25,
+      "value_y3": 10.6876,
+      "fair_value": 8.0166
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.3,
+      "value_y3": 18.6815,
+      "fair_value": 14.0128
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.33,
+      "value_y3": 30.5166,
+      "fair_value": 22.8901
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.12,
+      "value_y3": 51.8792,
+      "fair_value": 38.9139
+    }
+  ],
+  "drivers": {
+    "multiple_y3": 0.8898,
+    "margin_y3": 0.8649,
+    "growth_y3": 0.7149,
+    "growth_y1": 0.6988,
+    "share_change": -0.5288
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}

@@ -715,3 +715,10 @@ User brief: "Make this system simpler and more effective. One goal: find underva
 | The first `watchlist/prices/2026-12-28.csv` was written with CRLF endings, while every earlier prices file is LF (only `master.csv` and the ledgers are CRLF). Caught by comparing with `od -c` on the 2026-12-24 file before commit; rewritten as LF and the board re-run. | Write prices files in the same line endings as the previous day's file; check with `od -c` before running the board. |
 | Method finding, not a slip: the biotech engine uses one `raise_price` in every catalyst branch. For EIKN, which must raise about 2.2x its market value before year 3, the raise price alone moves the median from $1.79 to $2.74 and the verdict from OVERVALUED to FAIRLY VALUED. | Show the raise price as a lever on every biotech that needs a raise before year 3; open question 15 for the user. |
 | The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (twenty-ninth run). | Fetch each ref on its own. Still a user action. |
+
+## 2026-12-30: Wednesday run, market date 2026-12-29, OSPN valued
+| Mistake | Fix |
+|---|---|
+| The first OSPN engine run (`python3 -m engine`) came before the scenario build sheet was written into `sources.md` (rule 21). The inputs had been fixed before the run and were not changed after it, apart from a $0.001M rounding fix logged in the changes table. | Write `sources.md` with the build sheet first, then run the engine, even for a quick preview run. |
+| Method finding, not a slip: OSPN's 9-month revenue growth (+5.6%) includes two acquisitions (Build38, Nok Nok) and $2.9M of FX; organic growth is not disclosed. Reported growth would have overstated the base trend. | For any name with a goodwill jump in the last 12 months, write an organic-growth estimate (labelled) next to reported growth before setting growth inputs. |
+| The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (thirtieth run). | Fetch each ref on its own. Still a user action. |
