@@ -722,3 +722,9 @@ User brief: "Make this system simpler and more effective. One goal: find underva
 | The first OSPN engine run (`python3 -m engine`) came before the scenario build sheet was written into `sources.md` (rule 21). The inputs had been fixed before the run and were not changed after it, apart from a $0.001M rounding fix logged in the changes table. | Write `sources.md` with the build sheet first, then run the engine, even for a quick preview run. |
 | Method finding, not a slip: OSPN's 9-month revenue growth (+5.6%) includes two acquisitions (Build38, Nok Nok) and $2.9M of FX; organic growth is not disclosed. Reported growth would have overstated the base trend. | For any name with a goodwill jump in the last 12 months, write an organic-growth estimate (labelled) next to reported growth before setting growth inputs. |
 | The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (thirtieth run). | Fetch each ref on its own. Still a user action. |
+
+## 2026-12-31: Thursday run, market date 2026-12-30, MLI valued
+| Mistake | Fix |
+|---|---|
+| Method finding, not a slip: for a metal fabricator that passes the metal price through (MLI: COMEX copper +34% year on year in Q3 2026, revenue +32%), the GRBK way of normalizing (5-year FCF margin × TTM revenue) would have put fcf0 at $674M, above the TTM's $619M, because a spread business's margin falls as the metal price lifts revenue. | For pass-through businesses, take the lower of the normalized-margin figure and the TTM, and say which one; MLI uses the TTM (13.19% < 14.29%). The lever table shows the choice barely moves the answer (15% vs 14%). |
+| The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (thirty-first run). | Fetch each ref on its own. Still a user action. |

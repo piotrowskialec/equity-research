@@ -1,0 +1,79 @@
+{
+  "ticker": "MLI",
+  "name": "Mueller Industries, Inc.",
+  "type": "growth",
+  "price": 51.3,
+  "price_date": "2026-12-30",
+  "fair_value": {
+    "p10": 23.8995,
+    "p25": 28.4447,
+    "p50": 35.9683,
+    "mean": 37.5255,
+    "p75": 45.4108,
+    "p90": 54.1861,
+    "scenario_weighted": 38.1249
+  },
+  "p_undervalued": 0.1422,
+  "upside_to_median": -0.2989,
+  "margin_of_safety": -0.4263,
+  "verdict": "OVERVALUED",
+  "correlation_check": {
+    "p_undervalued": {
+      "0": 0.03,
+      "1": 0.2076
+    },
+    "verdict": {
+      "0": "OVERVALUED",
+      "1": "OVERVALUED"
+    },
+    "verdict_holds": true
+  },
+  "cost_of_equity": 0.1006,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0506,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.0,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.25,
+      "value_y3": 28.6956,
+      "fair_value": 21.5242
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.25,
+      "value_y3": 43.0453,
+      "fair_value": 32.2877
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.35,
+      "value_y3": 58.3576,
+      "fair_value": 43.7733
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.15,
+      "value_y3": 83.1134,
+      "fair_value": 62.3423
+    }
+  ],
+  "drivers": {
+    "multiple_y3": 0.8587,
+    "margin_y3": 0.8319,
+    "growth_y1": 0.8203,
+    "growth_y3": 0.7423,
+    "share_change": -0.6914
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}

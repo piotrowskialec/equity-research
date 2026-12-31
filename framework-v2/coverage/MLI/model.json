@@ -1,0 +1,21 @@
+{
+  "type": "growth",
+  "ticker": "MLI",
+  "name": "Mueller Industries, Inc.",
+  "_sources": "coverage/MLI/sources.md. Scenarios are judgment (build sheet written before the first run); cyclical (copper tube, fittings, industrial metals) valued on owner FCF: the TTM FCF after stock pay to 2026-09-26, less after-tax interest on net cash and the noncontrolling share, which is below the FY2021-25 normalized margin (rule 57: never peak margins); price is the 2026-12-30 close.",
+  "price": 51.30,
+  "price_date": "2026-12-30",
+  "shares_mn": 217.974381,
+  "net_debt_mn": -1475.656,
+  "revenue0_mn": 5001.911,
+  "fcf0_mn": 619.48,
+  "dividend_payout_of_fcf": 0.25,
+  "beta": 1.0,
+  "beta_note": "Default 1.0; not measured this run.",
+  "scenarios": {
+    "Bad": {"prob": 0.25, "growth_y1": -0.15, "growth_y3": -0.03, "margin_y3": 0.095, "multiple_y3": 10, "share_change": -0.01},
+    "Weak": {"prob": 0.25, "growth_y1": -0.06, "growth_y3": 0.0, "margin_y3": 0.115, "multiple_y3": 12, "share_change": -0.015},
+    "Expected": {"prob": 0.35, "growth_y1": 0.0, "growth_y3": 0.04, "margin_y3": 0.125, "multiple_y3": 14, "share_change": -0.02},
+    "Strong": {"prob": 0.15, "growth_y1": 0.06, "growth_y3": 0.06, "margin_y3": 0.14, "multiple_y3": 17, "share_change": -0.025}
+  }
+}
