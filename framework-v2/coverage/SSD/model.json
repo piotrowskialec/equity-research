@@ -1,0 +1,21 @@
+{
+  "type": "growth",
+  "ticker": "SSD",
+  "name": "Simpson Manufacturing Co., Inc.",
+  "_sources": "coverage/SSD/sources.md. Scenarios are judgment (build sheet written before the first run); cyclical (structural connectors, fasteners and anchors for US housing) valued on owner FCF: the FY2021-25 normalized FCF-after-stock-pay margin (10.79%) on TTM revenue to 2026-09-30, less after-tax interest on net cash (rule 57: the TTM 19.3% margin rides a capex pause and a receivables release and is not used); price is the 2026-12-31 close.",
+  "price": 177.22,
+  "price_date": "2026-12-31",
+  "shares_mn": 40.541461,
+  "net_debt_mn": -183.251,
+  "revenue0_mn": 2436.515,
+  "fcf0_mn": 254.94,
+  "dividend_payout_of_fcf": 0.19,
+  "beta": 1.0,
+  "beta_note": "Default 1.0; not measured this run.",
+  "scenarios": {
+    "Bad": {"prob": 0.25, "growth_y1": -0.08, "growth_y3": 0.0, "margin_y3": 0.10, "multiple_y3": 15, "share_change": -0.01},
+    "Weak": {"prob": 0.25, "growth_y1": -0.02, "growth_y3": 0.02, "margin_y3": 0.125, "multiple_y3": 18, "share_change": -0.015},
+    "Expected": {"prob": 0.35, "growth_y1": 0.03, "growth_y3": 0.04, "margin_y3": 0.145, "multiple_y3": 20, "share_change": -0.02},
+    "Strong": {"prob": 0.15, "growth_y1": 0.06, "growth_y3": 0.07, "margin_y3": 0.165, "multiple_y3": 23, "share_change": -0.025}
+  }
+}

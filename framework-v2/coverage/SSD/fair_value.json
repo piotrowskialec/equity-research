@@ -1,0 +1,79 @@
+{
+  "ticker": "SSD",
+  "name": "Simpson Manufacturing Co., Inc.",
+  "type": "growth",
+  "price": 177.22,
+  "price_date": "2026-12-31",
+  "fair_value": {
+    "p10": 84.1767,
+    "p25": 103.8305,
+    "p50": 135.9023,
+    "mean": 140.7318,
+    "p75": 173.7868,
+    "p90": 206.3956,
+    "scenario_weighted": 142.9003
+  },
+  "p_undervalued": 0.2298,
+  "upside_to_median": -0.2331,
+  "margin_of_safety": -0.304,
+  "verdict": "OVERVALUED",
+  "correlation_check": {
+    "p_undervalued": {
+      "0": 0.0971,
+      "1": 0.2814
+    },
+    "verdict": {
+      "0": "OVERVALUED",
+      "1": "FAIRLY VALUED"
+    },
+    "verdict_holds": false
+  },
+  "cost_of_equity": 0.1006,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0506,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05
+  },
+  "adjustments_per_share": 0.0,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.25,
+      "value_y3": 99.921,
+      "fair_value": 74.9494
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.25,
+      "value_y3": 160.502,
+      "fair_value": 120.3904
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.35,
+      "value_y3": 224.0165,
+      "fair_value": 168.0318
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.15,
+      "value_y3": 313.3348,
+      "fair_value": 235.0283
+    }
+  ],
+  "drivers": {
+    "margin_y3": 0.8917,
+    "multiple_y3": 0.8322,
+    "growth_y1": 0.7755,
+    "growth_y3": 0.7223,
+    "share_change": -0.6859
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}

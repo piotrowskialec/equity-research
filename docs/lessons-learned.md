@@ -728,3 +728,10 @@ User brief: "Make this system simpler and more effective. One goal: find underva
 |---|---|
 | Method finding, not a slip: for a metal fabricator that passes the metal price through (MLI: COMEX copper +34% year on year in Q3 2026, revenue +32%), the GRBK way of normalizing (5-year FCF margin × TTM revenue) would have put fcf0 at $674M, above the TTM's $619M, because a spread business's margin falls as the metal price lifts revenue. | For pass-through businesses, take the lower of the normalized-margin figure and the TTM, and say which one; MLI uses the TTM (13.19% < 14.29%). The lever table shows the choice barely moves the answer (15% vs 14%). |
 | The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (thirty-first run). | Fetch each ref on its own. Still a user action. |
+
+## 2027-01-01: Friday run, market date 2026-12-31, SSD valued
+| Mistake | Fix |
+|---|---|
+| The 2026-12-30 handoff named "2027-01-02 (Friday)" as the next session; 2027-01-02 is a Saturday. No call was made on it, but a run trusting the handoff date would have asked for a weekend bar. | Dates in a handoff are checked against `tools/market_date.py` before any call (rule 45); the new handoff names Monday 2027-01-04. |
+| Method note, not a slip: SSD's TTM owner margin (19.3%) rides a capex pause ($81M vs ~$103M D&A after two $160-180M footprint years) and a receivables release, against a 10.8% FY2021-25 average. The two fcf0 bases change the chance by only 2 points (23% vs 25%) because the engine moves from fcf0 to the year-3 margin; the year-3 margin (+0.89) and multiple carry the answer. | Rule 57 basis kept (5-year normalized); the TTM basis reported as a lever. |
+| The scheduled prompt's combined fetch failed again on the missing `claude/gifted-mayer-dma6a6` (thirty-second run). | Fetch each ref on its own. Still a user action. |
