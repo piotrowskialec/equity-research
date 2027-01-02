@@ -1,0 +1,80 @@
+{
+  "ticker": "XZO",
+  "name": "Exzeo Group, Inc.",
+  "type": "growth",
+  "price": 13.2,
+  "price_date": "2026-12-31",
+  "fair_value": {
+    "p10": 7.5548,
+    "p25": 8.637,
+    "p50": 10.4891,
+    "mean": 10.918,
+    "p75": 12.8201,
+    "p90": 15.1309,
+    "scenario_weighted": 11.0343
+  },
+  "p_undervalued": 0.2185,
+  "upside_to_median": -0.2054,
+  "margin_of_safety": -0.2584,
+  "verdict": "OVERVALUED",
+  "correlation_check": {
+    "p_undervalued": {
+      "0": 0.0943,
+      "1": 0.2649
+    },
+    "verdict": {
+      "0": "OVERVALUED",
+      "1": "FAIRLY VALUED"
+    },
+    "verdict_holds": false
+  },
+  "cost_of_equity": 0.1256,
+  "cost_of_equity_parts": {
+    "risk_free_rate": 0.0506,
+    "beta": 1.0,
+    "equity_risk_premium": 0.05,
+    "premium_governance": 0.025
+  },
+  "adjustments_per_share": 0.0,
+  "scenarios": [
+    {
+      "scenario": "Bad",
+      "prob": 0.25,
+      "value_y3": 9.9585,
+      "fair_value": 6.983
+    },
+    {
+      "scenario": "Weak",
+      "prob": 0.25,
+      "value_y3": 13.7338,
+      "fair_value": 9.6303
+    },
+    {
+      "scenario": "Expected",
+      "prob": 0.35,
+      "value_y3": 17.4591,
+      "fair_value": 12.2425
+    },
+    {
+      "scenario": "Strong",
+      "prob": 0.15,
+      "value_y3": 24.6825,
+      "fair_value": 17.3076
+    }
+  ],
+  "drivers": {
+    "multiple_y3": 0.903,
+    "margin_y3": 0.7859,
+    "growth_y1": 0.7846,
+    "growth_y3": 0.7613,
+    "share_change": -0.6751
+  },
+  "monte_carlo": {
+    "paths": 10000,
+    "seed": 42,
+    "input_correlation": 0.6,
+    "shocks": []
+  },
+  "warnings": [],
+  "hold_reason": null
+}

@@ -1,0 +1,23 @@
+{
+  "type": "growth",
+  "ticker": "XZO",
+  "name": "Exzeo Group, Inc.",
+  "_sources": "coverage/XZO/sources.md. Scenarios are judgment (build sheet written before the first run). Insurance technology and MGA services, 83.6% owned by HCI Group; about 95% of revenue comes from HCI-controlled carriers and reciprocals. Valued on TTM FCF after stock pay to 2026-09-30 (the only period under the 2025 affiliate contracts), less after-tax interest on the cash and Treasury book; price is the 2026-12-31 close.",
+  "price": 13.2,
+  "price_date": "2026-12-31",
+  "shares_mn": 89.522897,
+  "net_debt_mn": -350.183,
+  "revenue0_mn": 221.823,
+  "fcf0_mn": 75.69,
+  "dividend_payout_of_fcf": 0.0,
+  "beta": 1.0,
+  "beta_note": "Default 1.0; not measured (listed since November 2025, about 13 months of bars).",
+  "premiums": {"governance": 0.025},
+  "premiums_note": "governance 250bp, the SBC precedent (user brief 2026-12-02: control plus related-party pricing): HCI owns 83.6% and sets the fees its own carriers pay, about 95% of revenue (10-Q Q3 2026 Note 8). No cash haircut: buybacks are running and HCI would take 83.6% of any distribution (tested as a lever).",
+  "scenarios": {
+    "Bad": {"prob": 0.25, "growth_y1": -0.08, "growth_y3": -0.03, "margin_y3": 0.28, "multiple_y3": 7, "share_change": -0.005},
+    "Weak": {"prob": 0.25, "growth_y1": 0.0, "growth_y3": 0.02, "margin_y3": 0.32, "multiple_y3": 9, "share_change": -0.01},
+    "Expected": {"prob": 0.35, "growth_y1": 0.04, "growth_y3": 0.06, "margin_y3": 0.34, "multiple_y3": 11, "share_change": -0.01},
+    "Strong": {"prob": 0.15, "growth_y1": 0.09, "growth_y3": 0.12, "margin_y3": 0.37, "multiple_y3": 14, "share_change": -0.015}
+  }
+}

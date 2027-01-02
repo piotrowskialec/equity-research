@@ -42,7 +42,7 @@ HST,VALUED,real_assets,coverage/HST/fair_value.md,2026-12-14,2027-02-17,FY2026 r
 OSPN,VALUED,compounder,coverage/OSPN/fair_value.md,2026-12-30,2027-02-25,Q4/FY2026 results (est.: FY2025 10-K and release 2026-02-26),Re-value on FY2026 results and FY2027 guidance (OVERVALUED 16% at $27.05; median $16.25)
 MLI,VALUED,cyclical,coverage/MLI/fair_value.md,2026-12-31,2027-02-02,FY2026 results (est.: FY2025 8-K 2026-02-03 + 52 weeks; MetricDuck get_company_events),Re-value with FY2026 results (~2027-02-02 est.); measure the copper price vs volume split and a beta
 SSD,VALUED,cyclical,coverage/SSD/fair_value.md,2027-01-01,2027-02-08,FY2026 results (est.: Q4 FY2025 call 2026-02-09 + 52 weeks; MetricDuck get_company_events),"Re-value with FY2026 results (~2027-02-08 est.): capex plan, January 2027 price rise, steel; measured beta"
-XZO,CANDIDATE,financial,portfolio/watchlist.md,2026-11-24,,,Value with valuation-3y (the $5M trading floor was retired in v3; 20-day trading $4.3M)
+XZO,VALUED,growth,coverage/XZO/fair_value.md,2027-01-02,2027-02-25,FY2026 results (est.: 10-K filed 2026-02-26 + 52 weeks),"Re-value with FY2026 results (~2027-02-25 est.): fee rate per managed premium, non-affiliate revenue, 2027 affiliate terms"
 ETOR,EXCLUDED,financial,portfolio/watchlist.md,2026-11-24,,,Foreign filer; latest full data older than 30 days
 SII,EXCLUDED,financial,portfolio/watchlist.md,2026-11-24,,,Foreign filer; latest full data older than 30 days
 MKTX,EXCLUDED,financial,portfolio/watchlist.md,2026-11-24,,,Delisted 2026-12-18: ICE merger closed (8-K 0001193125-26-502190); no further work
